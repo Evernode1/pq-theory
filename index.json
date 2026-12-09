@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "T1.5 QROM one-time unforgeability of WOTS+C: wots_c_qrom_unforgeability <= 36 n w^2 (q+1)^2 / |Y|",
       "status": "credited",
-      "points": "960",
+      "points": "1120",
       "walletTotalPoints": {
         "impact_points": "31",
         "initial_points": "4215",
@@ -35,15 +35,15 @@
       "awardBudget": "1200",
       "initialPaid": "960",
       "impactReserve": "240",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "160",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-8-5db399dec565-7fea6ada8fea",
-        "status": "provisional",
+        "status": "settled",
         "budget": 240,
         "band_points": 80,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "80",
+        "returned_points": "160",
         "allocations": [
           {
             "band": 1,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-8-5db399dec565-7fea6ada8fea.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48423727729",
-      "updatedAt": "2026-12-09T23:27:34.116Z",
+      "updatedAt": "2026-12-09T23:27:40.229Z",
       "commentId": 7568394365,
       "needsResume": true
     },
