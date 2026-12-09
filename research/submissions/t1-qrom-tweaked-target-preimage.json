@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 QROM preimage bound for input-dependent (tweaked) targets: Pr[H a in R a] <= 8 m (q+1)^2 / |Y|",
+  "claim": "Proves `qrom_relation_preimage_bound` over pinned `VCVio@de1c84d6`: for finite `X`, finite additive group `Y`, any interpretation `I`, any `q`-query program `x : QuantumComp₂ L (qromSpec X Y) A B X` with `x.IsQueryBound (fun _ => q)`, any `ρ : SubState A`, and any target relation `R : X → Finset Y` with `(R a).card <= m` for every `a`, `qromEvalDistMap₂ I x ρ (fun H a => H a ∈ R a) {True} <= 8 * m * (q + 1)^2 / |Y|`. The single-target core `qrom_targeted_preimage_bound` (also in the bundle) gives `Pr[H a = c a] <= 8 (q + 1)^2 / |Y|` for every fixed target function `c : X → Y`. With `X = tweak × message` and `R` assigning each tweak its own target, this is the multi-target preimage bound for a tweakable hash whose right-hand side does not grow with the number of targets, whereas T1.2 applied to the union of all targets gives `8 t (q + 1)^2 / |Y|` for `t` targets. This is the form a WOTS+C / leanXMSS chain-hash reduction (T1.5, T1 summit) consumes, where every chain position carries its own tweak. Standard axioms only; imports `VCVio.Quantum.Oracle.Model`; reuses credited T1.2 as a dependency.",
+  "novelty": "New reusable QROM lemma on the T1 ladder (T1.4 'reusable compressed-oracle library theorems' toward T1.5). Technique: an additive oracle re-randomization. A program translation `shiftT` follows every oracle call with the gate `U_c ⊗ 1` (one call to the oracle of `c` on the exposed query register); `run_shiftT` proves that the translated program run against `G` has exactly the run of the original against `G + c` (via `oracleEquiv_add` and a basis-matrix computation of `queryStep`), and the translation preserves `IsQueryBound`. Reindexing the uniform average by `H = G + c` turns the input-dependent event `H a = c a` into the fixed-target event `G a ∈ {0}`, to which T1.2 applies with `|S| = 1`. A union bound over an enumeration of each `R a` (proved for arbitrary observed events, `qromEvalDistMap₂_le_sum_of_cover`) gives the relation version. Unlike T1.3 (#5), which patches the oracle on a fixed input set with an ancilla swap gadget, this reduction needs no ancilla and handles targets that differ per input.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3 (playfaculty, T1.2 `qrom_preimage_bound`, contribution pr-3-d385adc6c093-add9229dfca1)",
+      "relationship": "Used as a black-box dependency: after the shift reduction, `qrom_preimage_bound` with `S = {0}` bounds each targeted event. Its fixed-set bound applied directly to `S = ⋃ R a` would give a factor equal to the number of distinct targets instead of `m`."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5 (playfaculty, T1.3 `qrom_second_preimage_bound`)",
+      "relationship": "Also reduces to T1.2 through a program translation, but for second preimages via oracle patching on a fixed input set and an ancilla conditional-swap gadget. Its code was read for the VCVio translation idiom (IFreeM.fold over QuantumComp); no lemma or gadget from it is used, and the shift translation, run lemma and union bound here are new."
+    },
+    {
+      "reference": "A. Hülsing, J. Rijneveld, F. Song, 'Mitigating Multi-Target Attacks in Hash-Based Signatures', PKC 2016, ePrint 2015/1256",
+      "relationship": "Introduces keyed/tweaked hashing so that multi-target attacks do not gain from the number of targets; this lemma is the QROM preimage form of that statement for fixed, input-dependent targets."
+    },
+    {
+      "reference": "D. J. Bernstein, A. Hülsing, S. Kölbl, R. Niederhagen, J. Rijneveld, P. Schwabe, 'The SPHINCS+ Signature Framework', CCS 2019, ePrint 2019/1086",
+      "relationship": "Defines tweakable hash functions and the single-function multi-target notions used in SPHINCS+/XMSS-style proofs; the tweak-indexed relation `R` here models a tweakable hash with one target per tweak."
+    },
+    {
+      "reference": "M. Zhandry, 'How to Record Quantum Queries, and Applications to Quantum Indifferentiability', CRYPTO 2019, ePrint 2018/276",
+      "relationship": "Compressed-oracle technique underlying the T1.2 bound that this result reduces to."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS QROM unforgeability): reusable QROM preimage bound for per-input (tweaked) targets toward WOTS+C",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2015/1256",
+        "title": "Mitigating Multi-Target Attacks in Hash-Based Signatures",
+        "authors": [
+          "Andreas Hülsing",
+          "Joost Rijneveld",
+          "Fang Song"
+        ],
+        "relationship": "Source of the multi-target / tweaked-hash security idea formalized here in the QROM.",
+        "priority_evidence": "PKC 2016, IACR ePrint 2015/1256."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2019/1086",
+        "title": "The SPHINCS+ Signature Framework",
+        "authors": [
+          "Daniel J. Bernstein",
+          "Andreas Hülsing",
+          "Stefan Kölbl",
+          "Ruben Niederhagen",
+          "Joost Rijneveld",
+          "Peter Schwabe"
+        ],
+        "relationship": "Tweakable hash function abstraction that the per-input target relation models.",
+        "priority_evidence": "ACM CCS 2019, IACR ePrint 2019/1086."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-tweaked-target-preimage.json",
+    "reproduce": "Run `pnp check research/submissions/t1-qrom-tweaked-target-preimage.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack (VCVio@de1c84d6); the bundle depends on credited contribution pr-3-d385adc6c093-add9229dfca1."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3-d385adc6c093-add9229dfca1",
+      "use": "Applies `B_bd3681cfc589dec20e9cea340383b5472d3e0616367f6e5554744deae645a13f.qrom_preimage_bound` to the shift-translated program `shiftT I c x` (instruments interpretation, same query bound) with target set `{0}`, after reindexing the oracle average by `H = G + c`.",
+      "importance": "Supplies the compressed-oracle quadratic preimage bound; this contribution adds the oracle re-randomization reduction and the union bound that lift it from one fixed target set to targets that depend on the queried input."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Designed and formalized the additive oracle re-randomization translation `shiftT`, its query-bound preservation and run identity `run_shiftT` (basis-matrix computation of `queryStep`), the reindexing to T1.2, the union bound for observed QROM events, and the relation corollary. Written by Claude (claude-opus-5-5) for PowerVANO."
+  },
+  "limitations": "Idealized QROM only; says nothing about a concrete hash. The targets `c` / `R` are fixed in advance and may not depend on the random function `H`; in WOTS+C the chain targets are themselves hash outputs, so a T1.5 reduction still has to separate those (for example by reprogramming or patching). The relation version loses a factor `m` by a union bound and inherits T1.2's constant 8 (within 2x of the Grover constant 4). The program must output a single input; outputting several candidates needs a further union bound. No new compressed-oracle bound is proved; the quantitative core is T1.2."
+}
