@@ -20,13 +20,30 @@
       "impactReserve": "240",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-8-5db399dec565-7fea6ada8fea",
+        "status": "provisional",
+        "budget": 240,
+        "band_points": 80,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-3-d385adc6c093-add9229dfca1",
+            "points": "80",
+            "reason_excerpt": "The exact verified artifact supplies the QROM preimage bound applied with a singleton target to each patched ideal-game chain layer after ancilla translation. This quantitatively closes the ideal-game forgery estimate, so the reuse is substantive rather than citation-only. However, the reused result is known, replaceable cryptographic infrastructure; the downstream hybrid and patching arguments do not justify discovery credit or a higher impact band for this dependency.",
+            "reason_hash": "67a6e46147d774dadb12fd87ab6cd7a5167e80307ef804cb793fff581eb0e775"
+          }
+        ],
+        "reason": "Award one band, transferring 80 points from the existing 240-point reserve. The evidence identifies a distinct mathematical bound and its concrete role, with no demonstrated artificial splitting, circular attribution, or duplicate allocation. It supports useful infrastructure impact, not unusually strong impact. The remaining 160 points return to the downstream contributor; the upfront payout remains unchanged, and no recursive credit is assigned."
+      },
       "dependencies": [
         "pr-3-d385adc6c093-add9229dfca1"
       ],
       "report": "reports/pr-8-5db399dec565-7fea6ada8fea.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48420577706",
-      "updatedAt": "2026-12-09T23:12:54.522Z",
+      "updatedAt": "2026-12-09T23:13:00.426Z",
       "commentId": 7568394365,
       "needsResume": true
     },
