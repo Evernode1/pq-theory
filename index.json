@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "T1 QROM preimage bound for input-dependent (tweaked) targets: Pr[H a in R a] <= 8 m (q+1)^2 / |Y|",
       "status": "credited",
-      "points": "380",
+      "points": "444",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "380",
@@ -35,15 +35,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "64",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-7-cfabf4c372a3-9d9e4ca41dbb",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "31",
+        "returned_points": "64",
         "allocations": [
           {
             "band": 1,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-7-cfabf4c372a3-9d9e4ca41dbb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48420577706",
-      "updatedAt": "2026-12-09T23:02:43.798Z",
+      "updatedAt": "2026-12-09T23:02:51.248Z",
       "commentId": 7567922961,
       "needsResume": true
     },
