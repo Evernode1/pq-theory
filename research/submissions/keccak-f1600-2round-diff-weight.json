@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.1+T2.2 Keccak-f[1600] exact differential trail weight law and tight 2-round lower bound >= 8",
+  "claim": "Advances Summit T2 (Keccak-f[1600] differential trail weight bounds) by establishing both rung T2.1 (canonical differential restriction-weight semantics) and rung T2.2 (tight 2-round differential trail weight bound >= 8 with exact sharpness witness = 8) in one self-contained, zero-self-def (`self_defs = 0`) theorem `keccak_f1600_two_round_diff_weight` directly over pinned `EthLib@7e6e4b91` (`EthLib.Cryptography.Hash.Keccak.round`, `State`, `State.zero`, `ROUNDS`) and `Mathlib`'s `Nat.card`. Specifically, the theorem proves there exists a UNIQUE weight map `w : State -> Nat` satisfying: (1) `w a <= 1600` and `w a = 0 <-> a = State.zero`; (2) for every round `r : Fin ROUNDS` and every compatible 1-round transition `(a, b)` with `exists X, round r (X ^^^ a) ^^^ round r X = b`, the exact number of right pairs `Nat.card {X : State // round r (X ^^^ a) ^^^ round r X = b}` equals `2 ^ (1600 - w a)` (establishing round-constant independence, uniform affine-fiber cardinality over all 320 5-bit `chi` rows, and `-log_2 DP = w a` with zero custom definitions in the statement); (3) for every nontrivial 2-round differential trail `a0 ->_{r0} a1 ->_{r1} a2` with `a0 != State.zero`, `8 <= w a0 + w a1`; and (4) sharpness: there exist `a0, a1` with `a0 != State.zero` and `w a0 + w a1 = 8` admitting a genuine conforming 2-round input pair `X0` for every pair of round indices `(r0, r1)`.",
+  "novelty": "Provides the first formalization on the `pq-theory` Summit T2 ladder (previously zero credited contributions on Summit T2), simultaneously settling both T2.1 (exact trail-weight semantics) and T2.2 (exact 2-round minimum differential weight 8) in a single unsplit PR over `EthLib`'s real `Keccak-f[1600]` implementation without introducing custom definitions into the exported theorem signature (`self_defs = 0`). The proof avoids brute-force search and heavy kernel reflection: it proves the affine derivative identity of 5-bit `chi` algebraically, classifies all 32 row patterns into 8 cyclic orbits with explicit kernel bijections to obtain `2^(5 - w_row)` without `decide` over 1024 pairs, uses an explicit algebraic CRT bijection `Fin 320 ~= Fin 5 x Fin 64` for the single-cycle theta-effect orbit to establish `hw(a1) + hw(theta a1) >= 10` for every non-constant column-parity state, combines global linear row inequalities (`3*hw(a1) <= 5*w0`, `4*hw(b1) <= 5*w1`, `hw(b1) + 3 <= 2*w1`) to isolate the unique boundary `(w0=3, w1=4, hw=5)` which yields 5 affected columns (`>= 25 > 10`), and constructs a symbolic CP-kernel sharpness witness of exact weight `4 + 4 = 8` via surjectivity of `lambda`.",
+  "prior_art": [
+    {
+      "reference": "Joan Daemen and Gilles Van Assche, 'Differential propagation analysis of Keccak', FSE 2012 (LNCS 7549, pp. 422-441) and 'The Keccak reference', Version 3.0 (2011), Sections 2.4 & 5",
+      "relationship": "Establishes the mathematical theory of Keccak-f[1600] differential propagation weight, affine chi-row fibers, CP-kernel trails, and the exact 2-round minimum trail weight 8 formalized here in Lean 4."
+    },
+    {
+      "reference": "NIST FIPS PUB 202, 'SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions' (2015)",
+      "relationship": "Defines the Keccak-f[1600] round permutation `iota o chi o pi o rho o theta` whose EthLib formalization is analyzed."
+    },
+    {
+      "reference": "ethereum/EthLib@7e6e4b91 (EthLib.Cryptography.Hash.Keccak, Proofs.Hash.Keccak.{State,Steps,Permutation,Linear})",
+      "relationship": "Supplies the pinned Keccak-f[1600] lane implementation, round linearity (`lambda_xor`), bit-level `chi`/`iota`/`theta` characterizations, and step injectivity proofs imported here."
+    }
+  ],
+  "research_direction": "Summit T2 (Keccak-f[1600] differential trail weight bounds): T2.1 exact trail-weight semantics and T2.2 tight 2-round bound >= 8 over EthLib",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+        "title": "The Keccak reference (Version 3.0)",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michael Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines Keccak-f[1600] differential trail restriction weight via affine subspaces of chi and proves the 2-round differential weight lower bound 8 formalized here.",
+        "priority_evidence": "Published January 2011 by the Keccak team (Sections 2.4 and 5)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Develops the column-parity / theta-effect analysis and minimum trail weight bounds for Keccak-f[1600] whose 2-round case is formalized here.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549, pp. 422-441; IACR ePrint 2012/163)."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/tree/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c",
+        "title": "EthLib: Formal Verification Library for Ethereum in Lean 4 (Keccak-f[1600] modules)",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Provides the pinned Lean 4.36.0 Keccak-f[1600] state, round mappings, linearity, and injectivity theorems over which this theorem is stated and verified.",
+        "priority_evidence": "Pinned Policy v7 EthLib commit 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-2round-diff-weight.json",
+    "reproduce": "Run `pnp check research/submissions/keccak-f1600-2round-diff-weight.json --lean` (or hosted `pnp preflight`) against the pinned pq-theory Policy v7 Lean 4.36.0 + EthLib@7e6e4b91 6-checker environment."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9783F60AEcaEf545D6565B7002428D5FA8dbfE67",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "antigravity"
+    },
+    "contributions": "Designed the zero-self-def `ExistsUnique` theorem statement tying trail weight directly to `Nat.card` of `EthLib` Keccak-f[1600] right pairs, wrote the complete Lean 4.36.0 proof (5-bit affine derivative, 8 cyclic orbit kernel bijections, CRT 320-cycle theta-effect lower bound, global linear inequality reduction, boundary elimination, and symbolic CP-kernel sharpness witness), and verified with Policy v7 tooling."
+  },
+  "limitations": "This contribution establishes the exact 1-round differential probability / restriction-weight law (T2.1) and the tight 2-round differential trail weight bound >= 8 with constructive sharpness witness = 8 (T2.2). It does not yet prove the 3-round (T2.3), 4/5-round (T2.4), sponge distinguisher (T2.5), or 6-round >= 74 summit (T2) bounds, which remain open downstream rungs on Summit T2; nor does it prove linear trail weight bounds or multi-trail differential clustering beyond single-trail weight."
+}
