@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T1.3 QROM multi-target second-preimage bound in Lean 4: qrom_second_preimage_bound <= 8 |T| (q+1)^2 / |Y|",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-5-deeee0a54ad2-af9ee50ed28f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48411406936",
-      "updatedAt": "2026-12-09T21:54:47.905Z",
+      "updatedAt": "2026-12-09T21:54:53.031Z",
       "commentId": 7566652888,
       "needsResume": true
     },
