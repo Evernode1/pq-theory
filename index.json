@@ -15,6 +15,23 @@
       "title": "T2.1+T2.2 Keccak-f[1600] exact differential trail weight law and tight 2-round lower bound >= 8",
       "status": "credited",
       "points": "650",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "650",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "650",
+        "problem": "pq-theory",
+        "returned_points": "130",
+        "total_award_budgets": "4475",
+        "total_awarded": "4285",
+        "total_impact_points": "0",
+        "total_initial_points": "4285",
+        "total_note_points": "0",
+        "total_reserved_points": "190",
+        "total_returned_points": "1005",
+        "transferable": false
+      },
       "awardBudget": "650",
       "initialPaid": "520",
       "impactReserve": "130",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-6-befabeb20561-406d1514f28a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48420577706",
-      "updatedAt": "2026-12-09T23:01:14.462Z",
+      "updatedAt": "2026-12-09T23:01:19.944Z",
       "commentId": 7568010228,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-7-cfabf4c372a3-9d9e4ca41dbb",
