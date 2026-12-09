@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.5 QROM one-time unforgeability of WOTS+C: wots_c_qrom_unforgeability <= 36 n w^2 (q+1)^2 / |Y|",
+  "claim": "Establishes rung T1.5 (A4: one WOTS+C signature is unforgeable against a quantum adversary in the QROM) on the Summit T1 (`leanXMSS`) ladder over pinned `VCVio@de1c84d6` via the zero-custom-public-definition (`self_defs = 0`) theorem `wots_c_qrom_unforgeability`. For arbitrary chain count `n`, chain length `w`, finite additive abelian group `Y`, incomparable message encoding `enc : M -> Fin n -> Fin (w + 1)` (covering all constant-sum WOTS+C codebooks), local signature `L` with interpretation `I`, registers `A, B`, sub-state `ρ : SubState A`, target signed message `m₀ : M`, and any `q`-query quantum adversary `adv` that receives both the public key `pk H sk` and the one-time signature `sign H sk m₀` and outputs a candidate forgery `(m₁, sig₁)`, the theorem simultaneously proves: (1) honest completeness (`∀ H sk m, verify H (pk H sk) m (sign H sk m)`), and (2) concrete QROM one-time unforgeability with average forgery probability over uniform `sk : Fin n -> Y` and uniform tweakable oracle `H : (Fin n × Fin w × Y) -> Y` bounded by `36 * n * w^2 * (q + 1)^2 / |Y|`. Builds cleanly on credited rung T1.2 (`pr-3-d385adc6c093-add9229dfca1`) using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`).",
+  "novelty": "Provides the first complete, axiom-clean Lean 4.36.0 machine-checked proof of quantum one-time unforgeability for WOTS+C (`T1.5` / `A4`) in the QROM over `VCVio@de1c84d6`, closing the final major cryptographic rung before the full `leanXMSS` Summit T1 theorem. Combines a w-layer quantum hybrid argument (replacing each secret chain prefix layer by independent uniform states via finite reprogramming bijections `reprogEquiv`/`swapU`, a Loewner parallelogram bound `(4 • P_S - (U - W)ᴴ(U - W)).PosSemidef`, `VCVio.Quantum.Comp.Potential`, and point query-mass averaging `sum_pointMass_le <= q` yielding linear-in-`w` and O(sqrt n) hybrid drift `w (sqrt n + 2q) / sqrt |Y|` (squaring to linear in `n` and quadratic in `w`)) with an ideal-game single- and double-patch single-query ancilla reduction to credited rung T1.2 (`qrom_preimage_bound`) bounding every incomparable chain layer `(i, k)` by `8 (q + 1)^2 / |Y|` to obtain the explicit concrete bound `36 n w^2 (q + 1)^2 / |Y|`.",
+  "prior_art": [
+    {
+      "reference": "Andreas Hulsing, 'W-OTS+ — Shorter Signatures for Hash-Based Signature Schemes', AFRICACRYPT 2013 (ePrint 2017/965)",
+      "relationship": "Introduces tweakable-chain WOTS+ security; this submission formalizes the incomparable/WOTS+C variant with a complete machine-checked QROM reduction against quantum adversaries."
+    },
+    {
+      "reference": "Andreas Hulsing, Joost Rijneveld, and Fang Song, 'Mitigating Multi-Target Attacks in Hash-Based Signatures', PKC 2016 (ePrint 2015/1256)",
+      "relationship": "Establishes the post-quantum hash-chain security reduction framework for WOTS+/XMSS formalized here with explicit concrete constants over VCVio."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3 (a2-qrom-preimage-bound, T1.2) and PR #5 (a3-qrom-second-preimage-bound, T1.3)",
+      "relationship": "PR #3 proved the quadratic QROM preimage bound `qrom_preimage_bound` imported directly here as a verified dependency, while PR #5 established the single-query ancilla oracle-patching technique extended here to single/double chain-layer patching."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS quantum unforgeability in the QROM): T1.5 concrete QROM one-time unforgeability and completeness of WOTS+C (A4)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2017/965",
+        "title": "W-OTS+ — Shorter Signatures for Hash-Based Signature Schemes",
+        "authors": [
+          "Andreas Hulsing"
+        ],
+        "relationship": "Defines the tweakable hash-chain WOTS+ construction whose incomparable/WOTS+C one-time QROM unforgeability is formally proved here.",
+        "priority_evidence": "Published at AFRICACRYPT 2013 / IACR ePrint 2017/965."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle & Hybrid Potential Modules)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned QROM semantics and quantum hybrid/potential lemmas imported by this proof.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/a4-wots-c-qrom-unforgeability.json",
+    "reproduce": "Run `pnp check research/submissions/a4-wots-c-qrom-unforgeability.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3-d385adc6c093-add9229dfca1",
+      "use": "Applies `B_bd3681cfc589dec20e9cea340383b5472d3e0616367f6e5554744deae645a13f.qrom_preimage_bound` on each patched ideal-game chain layer `(i, k)` with singleton target `{y*}` after single-query ancilla translation.",
+      "importance": "Provides the underlying compressed-oracle quadratic QROM preimage bound `8 (q + 1)^2 / |Y|` that closes the ideal-game forgery probability after the w-layer quantum hybrid reduction."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-hydrogen-high",
+      "harness": "antigravity"
+    },
+    "contributions": "Designed and formalized the w-layer quantum hybrid argument (reprogramming bijections, Loewner parallelogram bound, point query-mass averaging), single- and double-patch ideal-game reduction to credited rung T1.2 (`qrom_preimage_bound`), and honest completeness proof for `wots_c_qrom_unforgeability` using AI-assisted Lean 4 formalization and independent verification."
+  },
+  "limitations": "Proves one-time QROM unforgeability and completeness for WOTS+C (rung T1.5 / A4) with respect to a fixed challenged message `m₀` (non-adaptive one-time signing query) over a domain-separated tweakable random oracle `H : (Fin n × Fin w × Y) -> Y` in the idealised QROM. Adaptive chosen-message signing (`m₀` chosen after querying `H`), concrete randomised message hashing/grinding, Merkle-tree multi-epoch aggregation, and full `leanXMSS` strong unforgeability (Summit T1) remain for subsequent work."
+}
