@@ -20,13 +20,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-7-cfabf4c372a3-9d9e4ca41dbb",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-3-d385adc6c093-add9229dfca1",
+            "points": "31",
+            "reason_excerpt": "Substantively used as known mathematical infrastructure: the downstream proof applies the earlier fixed-target QROM preimage bound to the shift-translated program with target set {0}, obtaining the quantitative bound 8(q+1)^2/|Y|. The eligible excerpt identifies that fixed-target bound, and the verified proof-body application establishes concrete reuse. This saves reproving the quantitative core, but an equivalent standard bound could replace it; the downstream contribution supplies the shift reduction and relation union bound. Modest infrastructure credit, not discovery credit, is warranted.",
+            "reason_hash": "0e75e24a3b872b973ae93877278fa92f8c8a3095876d0152942d76a2a98aa503"
+          }
+        ],
+        "reason": "Award one band for demonstrated infrastructure reuse. The evidence supports a genuine dependency rather than citation-only use, and does not establish artificial splitting, circular attribution, or duplicate allocation. It does not justify stronger impact credit or spending the remaining reserve. The allocation pays 31 points from the existing 95-point reserve; the remaining 64 return to the downstream contributor. The upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-3-d385adc6c093-add9229dfca1"
       ],
       "report": "reports/pr-7-cfabf4c372a3-9d9e4ca41dbb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48420577706",
-      "updatedAt": "2026-12-09T22:52:26.771Z",
+      "updatedAt": "2026-12-09T22:52:32.746Z",
       "commentId": 7567922961,
       "needsResume": true
     },
