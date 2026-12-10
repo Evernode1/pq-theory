@@ -20,13 +20,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-12-2babfafcbbc8-65ef511999ea",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-2-a44654984c1e-d765d4bf891d",
+            "points": "31",
+            "reason_excerpt": "The earlier artifact supplies the capped QROM collision-probability theorem actually invoked on the downstream composed collision-search program. It provides the cubic probability estimate after honest setup, adversary queries and suffix replay are counted. This is concrete quantitative reuse, not merely a citation or import. However, the generic collision bound is known, replaceable infrastructure; the downstream work supplies the same-message reduction, trace consistency and branch-mass preservation. The evidence supports modest infrastructure impact, not discovery credit or a higher band.",
+            "reason_hash": "39f36482483d68921b2ea950e80d6258b09e73838c183dfb016a560dc15c004f"
+          }
+        ],
+        "reason": "Award one band, paying 31 points from the existing 95-point attribution reserve. The bounded eligible excerpt identifies the general capped collision theorem, and the downstream evidence identifies its substantive application. No artificial splitting, circular attribution or duplicate allocation is evidenced. The remaining 64 points return to the downstream contributor; the existing 380-point upfront payout remains unchanged. No additional bands are justified merely because reserve remains."
+      },
       "dependencies": [
         "pr-2-a44654984c1e-d765d4bf891d"
       ],
       "report": "reports/pr-12-2babfafcbbc8-65ef511999ea.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48442667597",
-      "updatedAt": "2026-12-10T01:19:31.145Z",
+      "updatedAt": "2026-12-10T01:19:37.684Z",
       "commentId": 7570891423,
       "needsResume": true
     },
