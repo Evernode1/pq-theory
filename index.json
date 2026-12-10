@@ -16,19 +16,19 @@
       "status": "credited",
       "points": "180",
       "walletTotalPoints": {
-        "impact_points": "30",
+        "impact_points": "60",
         "initial_points": "540",
         "mode": "contribution points on this Intelligent Contract",
         "note_points": "0",
-        "points": "570",
+        "points": "600",
         "problem": "pq-theory",
         "returned_points": "0",
         "total_award_budgets": "21825",
-        "total_awarded": "21685",
-        "total_impact_points": "981",
+        "total_awarded": "21730",
+        "total_impact_points": "1026",
         "total_initial_points": "20704",
         "total_note_points": "0",
-        "total_reserved_points": "140",
+        "total_reserved_points": "95",
         "total_returned_points": "3544",
         "transferable": false
       },
@@ -68,9 +68,9 @@
       ],
       "report": "reports/pr-52-154fb34bd421-f9c847502020.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48617010417",
-      "updatedAt": "2026-12-10T19:03:11.610Z",
+      "updatedAt": "2026-12-10T19:03:18.123Z",
       "commentId": 7596295032,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-53-bd12a1e6f5f3-84194c2b2ec9",
