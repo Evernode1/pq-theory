@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Unique-decoding linear-n curve CA, strong MCA, and r-dimensional affine-space CA across unique-decoding and Johnson regimes",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-17-1526e4d7ba07-2cb23d08f780"
+      ],
       "report": "reports/pr-26-ce8ee34c90b1-164289b88ebe.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48480886811",
-      "updatedAt": "2026-12-10T05:55:16.773Z",
+      "updatedAt": "2026-12-10T05:55:21.503Z",
       "commentId": 7576294511,
       "needsResume": true
     },
