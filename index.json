@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2.3: every nonzero three-round Keccak-f[1600] differential trail has weight at least 26 (formal; previous bound 24)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-33-f5882b33e256-ad59fad95f32"
+      ],
       "report": "reports/pr-38-a424c0b70390-f595d60c15e7.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542303886",
-      "updatedAt": "2026-12-10T12:31:39.815Z",
+      "updatedAt": "2026-12-10T12:31:44.352Z",
       "commentId": 7585409120,
       "needsResume": true
     },
