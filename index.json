@@ -15,6 +15,23 @@
       "title": "Summit T5: Exact Reed-Solomon pencil list-mass identity and universal choose(n, k+1) bound with attainment",
       "status": "credited",
       "points": "325",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1750",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1750",
+        "problem": "pq-theory",
+        "returned_points": "350",
+        "total_award_budgets": "12275",
+        "total_awarded": "12180",
+        "total_impact_points": "271",
+        "total_initial_points": "11909",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "2389",
+        "transferable": false
+      },
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-24-ae9884c2292c-914f16266464.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48476510023",
-      "updatedAt": "2026-12-10T05:19:43.329Z",
+      "updatedAt": "2026-12-10T05:19:49.520Z",
       "commentId": 7575651022,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-21-a9be5dbc3186-ac2446bc4976",
