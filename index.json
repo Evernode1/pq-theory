@@ -1,6 +1,70 @@
 {
   "entries": [
     {
+      "id": "pr-40-94f15bef1048-c4926bad4cd0",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 40,
+      "head": "94f15bef1048151481b1f0f0b400db91e1ef0ad5",
+      "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
+      "protocolCommit": "d650601451e51ac9cd04687b176544531d5d32d5",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T2.3: Unconditional three-round Keccak-f[1600] differential trail weight >= 28 (formal)",
+      "status": "credited",
+      "points": "180",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "180",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "180",
+        "problem": "pq-theory",
+        "returned_points": "0",
+        "total_award_budgets": "17975",
+        "total_awarded": "17740",
+        "total_impact_points": "640",
+        "total_initial_points": "17100",
+        "total_note_points": "0",
+        "total_reserved_points": "235",
+        "total_returned_points": "3020",
+        "transferable": false
+      },
+      "awardBudget": "225",
+      "initialPaid": "180",
+      "impactReserve": "45",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-40-94f15bef1048-c4926bad4cd0",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-19-db6d813b0ca7-007216188c2e",
+            "points": "30",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof uses the exact verified artifact's row relations, slice/line charging, kernel-pair and Cover lemmas, and round-semantics bridge. Its five-branch framework supplies the structure that the downstream arguments strengthen from 24 to 28. Replacing this specialized machinery would require reconstructing substantial mathematical arguments, not merely replacing an import or citation. The earlier bound alone does not imply 28; credit is for the reused framework, not the downstream strengthening.",
+            "reason_hash": "9ee574892e8adb6c19c9f223434ab6153624a13239d325e132b6b540b1e5275b"
+          }
+        ],
+        "reason": "Award two bands, totaling 30 points from the existing 45-point attribution reserve. The verified proof-body use and concrete account of reused charging and kernel machinery support band2. The evidence does not establish unusually strong impact warranting band3. No separate awards are made for the theorem citation, individual framework components, or unlisted antecedents; there is no demonstrated circular attribution or artificial splitting. The remaining 15 points return to the downstream contributor, and the existing 180-point upfront payout remains unchanged."
+      },
+      "dependencies": [
+        "pr-19-db6d813b0ca7-007216188c2e"
+      ],
+      "report": "reports/pr-40-94f15bef1048-c4926bad4cd0.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542799132",
+      "updatedAt": "2026-12-10T12:56:42.095Z",
+      "commentId": 7585483114,
+      "needsResume": true
+    },
+    {
       "id": "pr-38-a424c0b70390-f595d60c15e7",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -63,70 +127,6 @@
       "updatedAt": "2026-12-10T12:53:17.146Z",
       "commentId": 7585409120,
       "needsResume": false
-    },
-    {
-      "id": "pr-40-94f15bef1048-c4926bad4cd0",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 40,
-      "head": "94f15bef1048151481b1f0f0b400db91e1ef0ad5",
-      "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
-      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
-      "protocolCommit": "d650601451e51ac9cd04687b176544531d5d32d5",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T2.3: Unconditional three-round Keccak-f[1600] differential trail weight >= 28 (formal)",
-      "status": "credited",
-      "points": "180",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "180",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "180",
-        "problem": "pq-theory",
-        "returned_points": "0",
-        "total_award_budgets": "17975",
-        "total_awarded": "17740",
-        "total_impact_points": "640",
-        "total_initial_points": "17100",
-        "total_note_points": "0",
-        "total_reserved_points": "235",
-        "total_returned_points": "3020",
-        "transferable": false
-      },
-      "awardBudget": "225",
-      "initialPaid": "180",
-      "impactReserve": "45",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-40-94f15bef1048-c4926bad4cd0",
-        "status": "provisional",
-        "budget": 45,
-        "band_points": 15,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-19-db6d813b0ca7-007216188c2e",
-            "points": "30",
-            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof uses the exact verified artifact's row relations, slice/line charging, kernel-pair and Cover lemmas, and round-semantics bridge. Its five-branch framework supplies the structure that the downstream arguments strengthen from 24 to 28. Replacing this specialized machinery would require reconstructing substantial mathematical arguments, not merely replacing an import or citation. The earlier bound alone does not imply 28; credit is for the reused framework, not the downstream strengthening.",
-            "reason_hash": "9ee574892e8adb6c19c9f223434ab6153624a13239d325e132b6b540b1e5275b"
-          }
-        ],
-        "reason": "Award two bands, totaling 30 points from the existing 45-point attribution reserve. The verified proof-body use and concrete account of reused charging and kernel machinery support band2. The evidence does not establish unusually strong impact warranting band3. No separate awards are made for the theorem citation, individual framework components, or unlisted antecedents; there is no demonstrated circular attribution or artificial splitting. The remaining 15 points return to the downstream contributor, and the existing 180-point upfront payout remains unchanged."
-      },
-      "dependencies": [
-        "pr-19-db6d813b0ca7-007216188c2e"
-      ],
-      "report": "reports/pr-40-94f15bef1048-c4926bad4cd0.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542303886",
-      "updatedAt": "2026-12-10T12:51:35.573Z",
-      "commentId": 7585483114,
-      "needsResume": true
     },
     {
       "id": "pr-39-135128017f6f-4d5bcfa50bef",
