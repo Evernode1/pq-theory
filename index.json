@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Summit T2.3: three-round Keccak-f[1600] trail weight is at least 26 whenever the middle difference is outside the column-parity kernel (24 otherwise, PR 19)",
       "status": "credited",
-      "points": "180",
+      "points": "195",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "180",
@@ -35,15 +35,15 @@
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "15",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-33-f5882b33e256-ad59fad95f32",
-        "status": "provisional",
+        "status": "settled",
         "budget": 45,
         "band_points": 15,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "30",
+        "returned_points": "15",
         "allocations": [
           {
             "band": 2,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-33-f5882b33e256-ad59fad95f32.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48535832924",
-      "updatedAt": "2026-12-10T11:44:02.608Z",
+      "updatedAt": "2026-12-10T11:44:08.430Z",
       "commentId": 7583220535,
       "needsResume": true
     },
