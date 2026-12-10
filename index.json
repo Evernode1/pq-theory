@@ -20,13 +20,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-58-6972c4d94761-a10983e7bdc2",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-37-0196b7096ec5-f5f527b88285",
+            "points": "62",
+            "reason_excerpt": "The downstream proof relies fundamentally on the compressed-oracle library and non-adaptive multi-user QROM unforgeability machinery established in pr-37-0196b7096ec5-f5f527b88285, which supplies both quantitative reductions and the necessary verifier-replay library for the adaptive Merkle WOTS+C analysis.",
+            "reason_hash": "68f94cfbe0908a162f31c3a0d87638d066ed59d674257e0abf546876158b55d0"
+          }
+        ],
+        "reason": "The allocation recognizes substantive reuse of the compressed-oracle and verifier-replay machinery from pr-37-0196b7096ec5-f5f527b88285 to support the adaptive multi-user QROM strong unforgeability theorem in pr-58-6972c4d94761-a10983e7bdc2."
+      },
       "dependencies": [
         "pr-37-0196b7096ec5-f5f527b88285"
       ],
       "report": "reports/pr-58-6972c4d94761-a10983e7bdc2.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48633014780",
-      "updatedAt": "2026-12-10T21:05:30.017Z",
+      "updatedAt": "2026-12-10T21:05:37.008Z",
       "commentId": 7599524570,
       "needsResume": true
     },
