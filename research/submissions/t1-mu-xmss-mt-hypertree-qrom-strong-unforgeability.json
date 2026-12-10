@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Tight U- and 2^((d+1)*h)-independent non-adaptive multi-user (d+1)-layer hypertree XMSS^MT QROM strong unforgeability",
+  "claim": "Establishes honest completeness and tight, U-, 2^((d+1)*h)-, and |S|-independent (with zero multiplicative U, 2^((d+1)*h), |S|, d, or n loss on q^2 / |Y|, and only the single-verification cost (d + 1) * (n * w + n + h) entering additively in Q = q + (d + 1) * (n * w + n + h)) non-adaptive multi-user (d + 1)-layer hypertree XMSS^MT QROM strong unforgeability (MU-SUF-CMA) via the self-contained top-level theorem mu_xmss_mt_qrom_strong_unforgeability (zero custom public definitions in its statement) over pinned VCVio@de1c84d6, composing directly on credited Summit T1.4 rung pr-37. For arbitrary user count U, layer parameter d ((d + 1) hypertree layers, T = 2^(d * h) trees per layer, K = 2^h leaves per tree, N = 2^((d + 1) * h) total bottom-layer leaves per user), subtree height h, WOTS+C chain count n, chain length w, finite additive abelian group Y, finite nontrivial message space M, incomparable (antichain) bottom-layer message encoding (encM : M -> Fin n -> Fin (w + 1), hencM : forall m1 != m2, exists i, encM m1 i < encM m2 i), incomparable upper-layer root encoding (encR : Y -> Fin n -> Fin (w + 1), hencR : forall y1 != y2, exists i, encR y1 i < encR y2 i), local signature L with interpretation I, registers A, B, query bound q, and sub-state rho : SubState A over the unified domain-separated tweaked oracle X = Fin U x Fin (d + 1) x Fin T x Fin K x ((Fin n x Fin w x Y) + (Fin (n + h) x Y x Y)), the theorem proves: (1) honest completeness verify H (topRoot H sk u) u l_tot m (sign H sk u l_tot m) for every oracle H, multi-layer secret key sk, user u, bottom leaf l_tot, and message m; and (2) for any non-adaptive signed (user, leaf) set S : Finset (Fin U x Fin N), per-(user, leaf) message map m0 : Fin U -> Fin N -> M, and q-query quantum adversary receiving all U top roots and valid (d + 1)-layer hypertree signatures for every (u, l_tot) in S, over uniformly random independent secret seeds sk and random oracle H, the probability of outputting a verifying strong forgery (u*, l_tot*, m*, sig*) with (u*, l_tot*) not in S, m* != m0 u* l_tot*, or sig* != sign H sk u* l_tot* (m0 u* l_tot*) is at most (4 * (2 * Q + 1)^2 + 8 * w^2 * Q^2) / |Y| where Q = q + (d + 1) * (n * w + n + h). Uses only standard Lean axioms [propext, Classical.choice, Quot.sound].",
+  "novelty": "Generalizes tight multi-user QROM strong unforgeability from single-tree leanXMSS (d = 0, credited in pr-37) to full arbitrary-depth (d + 1)-layer multi-tree hypertrees (XMSS^MT, the hypertree paradigm underlying SPHINCS+ and leanSPHINCS) with zero multiplicative U, 2^((d+1)*h), |S|, d, or n loss on q^2 / |Y|. Composes directly on pr-37's reusable Summit T1.4 compressed-oracle recording library (T14MuXmss.qrom_o2h_reprogram_secret_points_rpow, evalDist₂_simPatch, evalDist₂_bindClassical, and qrom_option_relation_preimage_bound_tight): reduces the single-layer case d = 0 directly to pr-37's mu_xmss_qrom_strong_unforgeability, and for d = d' + 1 constructs a (d' + 2)-layer w-step O2H reprogramming hybrid across all U * (d + 1) * 2^((d+1)*h) * n secret seeds simultaneously alongside a deterministic ((d + 1) * (n * w + n + h))-query classical hypertree forgery extractor that climbs bottom-to-top from layer 0 up to top layer d to isolate the first layer where the forged signature diverges from the honest hypertree and extract a single-target-per-tweak (M = 1) second-preimage or WOTS+C forgery witness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Credited Summit T1.4 reusable compressed-oracle recording library and tight single-tree (d = 0) multi-user leanXMSS QROM strong unforgeability rung; directly imported and composed here both for the d = 0 base case and via its T14MuXmss O2H, simPatch, ClassicalProg/bindClassical, and compressed-oracle recording primitives to lift security to arbitrary (d + 1)-layer XMSS^MT hypertrees."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/13",
+      "relationship": "Credited single-user single-tree height-h XMSS QROM strong unforgeability rung with exponential 2^h union-bound loss; strictly generalized here to U users and (d + 1) hypertree layers with U- and 2^((d+1)*h)-independent bounds."
+    },
+    {
+      "reference": "https://datatracker.ietf.org/doc/html/rfc8391",
+      "relationship": "Hulsing et al. (RFC 8391, XMSS and XMSS^MT): specifies the multi-tree hypertree XMSS^MT architecture formalized here in the QROM with machine-checked multi-user concrete bounds."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2015/1256",
+      "relationship": "Hulsing-Rijneveld-Song (PKC 2016): establishes multi-target-mitigated tweaked hash-based signature security extended here to multi-user (d + 1)-layer XMSS^MT in Lean 4.36.0."
+    }
+  ],
+  "research_direction": "Summit T1 (XMSS^MT hypertree QROM security): tight U- and 2^((d+1)*h)-independent non-adaptive multi-user strong unforgeability",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://datatracker.ietf.org/doc/html/rfc8391",
+        "title": "XMSS: eXtended Merkle Signature Scheme (RFC 8391, Section 4.2 XMSS^MT)",
+        "authors": [
+          "Andreas Hulsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "relationship": "Defines the multi-tree hypertree XMSS^MT construction formalized here with concrete QROM multi-user bounds.",
+        "priority_evidence": "IRTF RFC 8391 (May 2018)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2015/1256",
+        "title": "Mitigating Multi-Target Attacks in Hash-Based Signatures",
+        "authors": [
+          "Andreas Hulsing",
+          "Joost Rijneveld",
+          "Fang Song"
+        ],
+        "relationship": "Establishes domain-separated multi-target security for XMSS and XMSS^MT formalized here in the QROM.",
+        "priority_evidence": "PKC 2016 / IACR ePrint 2015/1256."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle, Compressed Equivalence, and Potential Modules)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned QROM semantics and compressed-oracle equivalence framework imported by pr-37 and this proof.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-mu-xmss-mt-hypertree-qrom-strong-unforgeability.json",
+    "reproduce": "Run `pnp check research/submissions/t1-mu-xmss-mt-hypertree-qrom-strong-unforgeability.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [
+    {
+      "id": "pr-37-0196b7096ec5-f5f527b88285",
+      "use": "Invokes mu_xmss_qrom_strong_unforgeability directly for the single-layer d = 0 case and composes T14MuXmss.qrom_o2h_reprogram_secret_points_rpow, evalDist₂_simPatch, evalDist₂_bindClassical, ClassicalProg, and qrom_option_relation_preimage_bound_tight for the multi-layer d = d' + 1 O2H reprogramming and M = 1 hypertree forgery extraction proof.",
+      "importance": "Supplies the entire Summit T1.4 compressed-oracle recording, O2H secret-point reprogramming, oracle patching, and classical verifier-appending library plus the d = 0 base theorem without re-proving any QROM infrastructure."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the (d + 1)-layer multi-user hypertree XMSS^MT scheme, honest completeness proof, (d + 1)-layer O2H reprogramming hybrid, deterministic bottom-to-top (layer 0 to layer d) hypertree forgery extractor, and tight U- and 2^((d+1)*h)-independent non-adaptive MU-SUF-CMA QROM bound composing directly on credited rung pr-37 with AI-assisted Lean 4 formalization and independent verification."
+  },
+  "limitations": "Proves concrete U-, 2^((d+1)*h)-, and |S|-independent non-adaptive QROM strong unforgeability (MU-SUF-CMA) and honest completeness for abstract domain-separated multi-user (d + 1)-layer hypertree XMSS^MT using n-step sequential fold leaf compression (rather than a binary L-tree) against a non-adaptive signed-(user, leaf) query set S and per-(user, leaf) message map m0 in the idealized QROM. The query count Q = q + (d + 1) * (n * w + n + h) includes the single hypertree verification cost (d + 1) * (n * w + n + h) additively (while q^2 / |Y| carries zero multiplicative U, 2^((d+1)*h), |S|, d, or n factor, and O2H carries the standard w^2 factor from w chain layers). In the secret-key uniformity average, SK allocates a uniform array of T = 2^(d * h) trees at every layer j = 0..d (upper layers j > 0 only use the lower 2^((d - j) * h) trees; unused trees are independent of all roots and signatures and average out cleanly). Adaptive chosen-message / chosen-leaf signing queries interleaved with quantum oracle calls, FORS+C few-time bottom leaves for full stateless SPHINCS+/leanSPHINCS, randomized message-digest grinding, PRNG seed derivation from master seeds, and byte-level Keccak-256 sponge instantiation remain for subsequent work."
+}
