@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T2.4: Five-round Keccak-f[1600] differential trail weight is at least 37",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-27-66aefd84c254-bde8ce4a6e67.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48491044803",
-      "updatedAt": "2026-12-10T06:56:55.099Z",
+      "updatedAt": "2026-12-10T06:56:59.946Z",
       "commentId": 7577530813,
       "needsResume": true
     },
