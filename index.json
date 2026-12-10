@@ -15,6 +15,23 @@
       "title": "Exact weighted same-support Reed-Solomon failure under repeated rational-curve batching, with a matching realization theorem",
       "status": "credited",
       "points": "325",
+      "walletTotalPoints": {
+        "impact_points": "182",
+        "initial_points": "5982",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "6164",
+        "problem": "pq-theory",
+        "returned_points": "1002",
+        "total_award_budgets": "23750",
+        "total_awarded": "23655",
+        "total_impact_points": "1253",
+        "total_initial_points": "22402",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "3702",
+        "transferable": false
+      },
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-60-c8d63fee053c-c765f55cb386.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48640851659",
-      "updatedAt": "2026-12-10T21:28:17.420Z",
+      "updatedAt": "2026-12-10T21:28:23.103Z",
       "commentId": 7600412433,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-58-6972c4d94761-a10983e7bdc2",
