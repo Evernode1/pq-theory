@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Proofs.Hash.Keccak.Linear",
+    "Mathlib.SetTheory.Cardinal.Finite",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Fin"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! Summit T2.4 (pq-theory): every nonzero four-round Keccak-f[1600] difference trail has\nrestriction weight at least 31, improving the credited four-round bound 28 (PR #21).\nThe first three rounds carry weight at least 29 by the credited three-round bound (PR #45).\nThe fourth input difference is nonzero, because each round maps nonzero differences to nonzero\ndifferences (PR #21's `round_rows`), so it has an active row and weight at least 2.\nThe weight function is PR #6's exact row restriction weight, verbatim as in PRs #19, #21, #40, #45. -/\nopen EthLib.Cryptography.Hash.Keccak\nopen Finset\nnamespace Trail31\nopen _root_.B_37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281.Trail20\n\n/-- A nonzero state difference has round weight at least 2 (one active row). -/\ntheorem two_le_weight {a : State} (h : a ≠ State.zero) : 2 ≤ roundDiffWeight a := by\n  obtain ⟨y,z,ha⟩ := active_of_nonzero (lambda_nz h)\n  have h2 := active_cost ha\n  have hle : cost (lambda a) y z ≤ stateChiWeight (lambda a) := by\n    rw [weight_lines]\n    exact le_trans (single_le_univ_sum (fun z => cost (lambda a) y z) z)\n      (single_le_univ_sum (fun y => line (lambda a) y) y)\n  exact le_trans h2 hle\n\n/-- One round maps a nonzero difference to a nonzero difference. -/\ntheorem next_nz {r : Fin ROUNDS} {X a b : State} (h : round r (X ^^^ a) ^^^ round r X = b)\n    (ha : a ≠ State.zero) : b ≠ State.zero := by\n  obtain ⟨y,z,hy⟩ := active_of_nonzero (lambda_nz ha)\n  exact nz_of_active ((round_rows _ _ _ _ h y z).mp hy)\n\nend Trail31\n\ntheorem keccak_f1600_four_round_weight31 :\n  let wt : State → Nat := fun a => ∑ p : Fin 5 × Fin 64,\n    let d := fun x : Fin 5 => (lambda a).bit (bitIndex x p.1 p.2)\n    let n := ∑ x : Fin 5, (d x).toNat\n    if n = 0 then 0 else if n = 1 then 2 else if n = 2 then 3 else if n = 3 then\n      (if (d 0 && d 1 && d 2) || (d 1 && d 2 && d 3) || (d 2 && d 3 && d 4) ||\n          (d 3 && d 4 && d 0) || (d 4 && d 0 && d 1) then 4 else 3)\n    else 4\n  ∀ (r s t : Fin ROUNDS) (a b d f : State), a ≠ State.zero →\n    (∃ X, round r (X ^^^ a) ^^^ round r X = b) →\n    (∃ Y, round s (Y ^^^ b) ^^^ round s Y = d) →\n    (∃ Z, round t (Z ^^^ d) ^^^ round t Z = f) → 31 ≤ wt a + wt b + wt d + wt f := by\n  intro wt r s t a b d f hn hX' hY' hZ'\n  -- the credited four-round bound 28 (PR #21), strengthened to 31 below\n  have h28 := _root_.B_37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281.keccak_f1600_four_round_weight28 r s t a b d f hn hX' hY' hZ'\n  refine (And.intro h28 ?_).right\n  -- the credited three-round bound 29 (PR #45) on the first three rounds\n  have h29 : 29 ≤ wt a + wt b + wt d :=\n    _root_.B_0711174cce482eed796672662d043729fd11fac8688d88edb39ae0d66a4b4d97.Trail29.keccak_f1600_three_round_weight29 r s a b d hn hX' hY'\n  obtain ⟨X,hX⟩ := hX'; obtain ⟨Y,hY⟩ := hY'; obtain ⟨Z,hZ⟩ := hZ'\n  have nf : f ≠ State.zero :=\n    Trail31.next_nz hZ (Trail31.next_nz hY (Trail31.next_nz hX hn))\n  have wid : wt f = _root_.B_37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281.Trail20.roundDiffWeight f := by\n    simp only [wt, _root_.B_37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281.Trail20.roundDiffWeight, _root_.B_37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281.Trail20.stateChiWeight,\n      _root_.B_37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281.Trail20.rowWeight_ite]\n    rfl\n  have h2 : 2 ≤ wt f := wid ▸ Trail31.two_le_weight nf\n  omega\n",
+  "theorem": "keccak_f1600_four_round_weight31",
+  "dependencies": [
+    {
+      "id": "pr-45-0f19cfa82267-29bbc24821a1",
+      "bundle_hash": "0711174cce482eed796672662d043729fd11fac8688d88edb39ae0d66a4b4d97"
+    },
+    {
+      "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+      "bundle_hash": "37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281"
+    }
+  ]
+}
