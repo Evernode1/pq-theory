@@ -15,6 +15,23 @@
       "title": "Exact agreement four versus two for a quartic Reed–Solomon pencil over prime fields",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2432",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2432",
+        "problem": "pq-theory",
+        "returned_points": "412",
+        "total_award_budgets": "15375",
+        "total_awarded": "15280",
+        "total_impact_points": "610",
+        "total_initial_points": "14670",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "2670",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-30-482eff945085-bfde6de31e7a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48518559978",
-      "updatedAt": "2026-12-10T10:04:04.227Z",
+      "updatedAt": "2026-12-10T10:04:10.339Z",
       "commentId": 7581967486,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-31-59ca30a2c60c-8a63f76a6901",
