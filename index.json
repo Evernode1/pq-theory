@@ -15,6 +15,23 @@
       "title": "Exactly t+1 Reed–Solomon line exceptions from error-support matching",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1719",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1719",
+        "problem": "pq-theory",
+        "returned_points": "319",
+        "total_award_budgets": "9625",
+        "total_awarded": "9530",
+        "total_impact_points": "271",
+        "total_initial_points": "9259",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "1859",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-18-d0cc86f4e0eb-67dd6ff7792d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48459461402",
-      "updatedAt": "2026-12-10T03:17:29.475Z",
+      "updatedAt": "2026-12-10T03:17:35.498Z",
       "commentId": 7573259509,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-17-1526e4d7ba07-2cb23d08f780",
