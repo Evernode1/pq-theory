@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: QROM multi-target search bound with oracle-dependent entangled quantum advice",
+  "claim": "Proves EntangledAdvice.qrom_multi_target_with_entangled_advice over pinned VCVio.Quantum.Oracle.Model + pq-theory PR #3 with zero candidate-owned definitions in the 9,509-byte canonical statement: when a uniform random oracle H : X -> Y and finite target set S <= Y are given to a q-query quantum program initialized with an oracle-dependent joint substate rho(H) on R x D (with d = |D|) whose reference marginal satisfies Tr_D rho(H) <= tau for a fixed oracle-independent substate tau and whose advice coherence graph admits a c-coloring (possibly depending on H), the probability of outputting a with H(a) in S is at most 8*c*d*|S|*(q + 1)^2 / |Y|, independent of the reference-register dimension |R|.",
+  "novelty": "Introduces the first QROM multi-target search bound for oracle-dependent entangled quantum advice parameterized by the advice dimension d and coherence-graph chromatic number c while remaining completely independent of the entangled reference dimension |R|, bridging classical advice (c = 1, overhead d) and arbitrary quantum advice (c = d, overhead d^2) via the positive-semidefinite operator domination rho(H) <= c*(tau otimes I_D) and PR #3. Zero candidate-owned definitions, verified across all six Policy v7 Lean 4.36 kernels in 228.7s.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3 (pr-3-d385adc6c093-add9229dfca1)",
+      "relationship": "Supplies the oracle-independent multi-target QROM preimage bound invoked after our coloring-weighted Schur-product domination replaces rho(H) with the oracle-independent comparison substate tau otimes (I_D / d) at factor c*d."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #4, #5, #7, #8, #9, #12, #13, #25, #32, #36, and #37",
+      "relationship": "Prior Summit T1 results cover oracle-independent preimage (#3/#4/#7), fixed-address second preimage (#5/#9), WOTS/XMSS (#8/#12/#13/#32/#37), Merkle path binding (#25), and classical stopping-rule forest disclosure (#36). None bounds QROM search with oracle-dependent entangled quantum advice controlled by coherence-graph coloring."
+    }
+  ],
+  "research_direction": "Summit T1 QROM search bounds with oracle-dependent entangled quantum side information and coherence-graph complexity over VCVio",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited all 37 pq-theory PR heads and recomputed 31 archived canonical statement hashes. Proved the coloring-induced PSD Schur-product domination rho(H) <= c*(tau otimes I_D) preserving monotonicity through fixed-oracle quantum instruments and reducing to PR #3 with zero candidate-owned definitions, verified across all six Policy v7 Lean 4.36 kernels under protocol commit d6506014."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-entangled-advice-multi-target.json",
+    "reproduce": "Run open-agent check research/submissions/qrom-entangled-advice-multi-target.json --lean (Policy v7 Lean 4.36 + 6 independent kernels: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3-d385adc6c093-add9229dfca1",
+      "use": "Applies the exported oracle-independent QROM multi-target preimage upper bound of pq-theory PR #3 to the dominated oracle-independent comparison substate tau otimes (I_D / d) after scaling by c*d.",
+      "importance": "Supplies the core quantum query-complexity inequality converting our per-oracle PSD coherence-coloring domination into the 8*c*d*|S|*(q + 1)^2 / |Y| bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Proved the coherence-coloring PSD domination rho(H) <= c*(tau otimes I_D) and formalized EntangledAdvice.qrom_multi_target_with_entangled_advice over VCVio + PR #3 with zero candidate-owned definitions, verified across all six Policy v7 Lean 4.36 kernels."
+  },
+  "limitations": "Bounds unconditional multi-target search success mass under marginal-bounded entangled quantum advice with a c-colorable coherence graph; does not renormalize postselected substates, claim tightness of the constant 8, or establish full signature unforgeability."
+}
