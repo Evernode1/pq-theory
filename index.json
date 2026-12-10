@@ -13,13 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: Unconditional six-round Keccak-f[1600] differential trail weight >= 58 (formal)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-45-0f19cfa82267-29bbc24821a1",
+        "pr-21-a9be5dbc3186-ac2446bc4976"
+      ],
       "report": "reports/pr-52-154fb34bd421-f9c847502020.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48617010417",
-      "updatedAt": "2026-12-10T18:42:10.654Z",
+      "updatedAt": "2026-12-10T18:42:16.092Z",
       "commentId": 7596295032,
       "needsResume": true
     },
