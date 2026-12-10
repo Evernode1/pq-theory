@@ -15,6 +15,23 @@
       "title": "Summit T1.4 compressed-oracle recording library and tight U-, 2^h-independent non-adaptive multi-user leanXMSS QROM strong unforgeability",
       "status": "credited",
       "points": "1200",
+      "walletTotalPoints": {
+        "impact_points": "548",
+        "initial_points": "9500",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "10048",
+        "problem": "pq-theory",
+        "returned_points": "1760",
+        "total_award_budgets": "17275",
+        "total_awarded": "17180",
+        "total_impact_points": "640",
+        "total_initial_points": "16540",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "3020",
+        "transferable": false
+      },
       "awardBudget": "1200",
       "initialPaid": "960",
       "impactReserve": "240",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-37-0196b7096ec5-f5f527b88285.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48538300007",
-      "updatedAt": "2026-12-10T12:05:58.878Z",
+      "updatedAt": "2026-12-10T12:06:03.978Z",
       "commentId": 7584833084,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-33-f5882b33e256-ad59fad95f32",
