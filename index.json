@@ -15,6 +15,23 @@
       "title": "Exact lossless correlated agreement at two adjacent radii for RS(7,2) over F7",
       "status": "credited",
       "points": "325",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "769",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "769",
+        "problem": "pq-theory",
+        "returned_points": "129",
+        "total_award_budgets": "7775",
+        "total_awarded": "7680",
+        "total_impact_points": "271",
+        "total_initial_points": "7409",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "1489",
+        "transferable": false
+      },
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-15-54743b65f86d-ab96a52a682a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48451636664",
-      "updatedAt": "2026-12-10T02:03:20.106Z",
+      "updatedAt": "2026-12-10T02:03:24.995Z",
       "commentId": 7572129967,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-13-2bfa32baad87-d401ae8544b4",
