@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4 compressed-oracle recording library and tight U-, 2^h-independent non-adaptive multi-user leanXMSS QROM strong unforgeability",
+  "claim": "Delivers both the Summit T1.4 reusable compressed-oracle database-predicate recording library over pinned VCVio@de1c84d6 (VCVio.Quantum.Oracle.Compressed.Equivalence) and a tight, U-, 2^h-, and |S|-independent (with zero multiplicative U, 2^h, |S|, or n loss on q^2 / |Y|, and only the single-verification cost n * w + n + h entering additively in Q = q + n * w + n + h) non-adaptive multi-user leanXMSS QROM strong unforgeability (MU-SUF-CMA) and honest completeness theorem via the self-contained top-level theorem mu_xmss_qrom_strong_unforgeability (zero custom public definitions in its statement). For arbitrary user count U, tree height h (N = 2^h leaves per user), chain count n, chain length w, finite additive abelian group Y, finite nontrivial message space M, incomparable WOTS+C encoding enc : M -> Fin n -> Fin (w + 1), local signature L with interpretation I, registers A, B, query bound q, and sub-state rho : SubState A over a single unified domain-separated tweaked oracle X = Fin U x Fin (2^h) x ((Fin n x Fin w x Y) + (Fin (n + h) x Y x Y)), the theorem proves: (1) honest completeness for every oracle H, multi-user secret key sk, user u, leaf l, and message m; and (2) for any non-adaptive signed (user, leaf) set S : Finset (Fin U x Fin (2^h)), per-(user, leaf) messages m0 : Fin U -> Fin (2^h) -> M, and q-query quantum adversary receiving all U Merkle roots and valid signatures for every (u, l) in S, over uniformly random independent secret seeds sk and random oracle H, the probability of outputting a verifying strong forgery (u*, l*, m*, sig*) with (u*, l*) not in S, m* != m0 u* l*, or sig* != sign H sk u* l* (m0 u* l*) is at most (4 * (2 * Q + 1)^2 + 8 * w^2 * Q^2) / |Y| where Q = q + n * w + n + h. In addition to the primary theorem, the bundle exports four reusable Summit T1.4 library theorems over VCVio.Quantum.Oracle.Compressed.Equivalence: T14MuXmss.qrom_compressed_database_recording_bound (<= 8 * M * q^2 / |Y|), T14MuXmss.qrom_kpoint_decompression_recording_bound (<= 2 * M * (2 * q + k)^2 / |Y|), T14MuXmss.qrom_multi_target_tweaked_second_preimage_bound (|T|-independent <= 2 * B_bound * (2 * q + 1)^2 / |Y|), and T14MuXmss.qrom_o2h_reprogram_secret_points (|kappa|-independent <= 2 * Pr[H_base] + 8 * Q^2 / |Y|). All theorems use only standard Lean axioms [propext, Classical.choice, Quot.sound].",
+  "novelty": "Resolves both Summit T1.4 and the tight multi-user multi-target XMSS QROM barrier left open by PR #13 (which proved single-user U = 1 XMSS with an exponential 2^h and linear n union-bound loss ((36 |S| + 72 (2^h - |S|)) n w^2 + 8 |S| n w + 8 * 2^h * (n + 1)) (q + 1)^2 / |Y|). First, constructs a general reusable compressed-oracle database-predicate recording library (T14MuXmss.qrom_compressed_database_recording_bound and qrom_kpoint_decompression_recording_bound) over pinned VCVio.Quantum.Oracle.Compressed.Equivalence parameterized by arbitrary decidable database predicates (including all monotone predicates) and two-sided transition-branching bound M, avoiding per-application re-proofs of Zhandry's compressed-oracle framework. Second, derives a |T|-independent multi-target tweaked second-preimage theorem (qrom_multi_target_tweaked_second_preimage_bound) via |+>-ancilla oracle patching (simPatch) and a |kappa|-independent multi-point O2H reprogramming theorem (qrom_o2h_reprogram_secret_points) over VCVio's query-weight hybrid framework, together with a ClassicalProg / bindClassical classical verifier-appending compiler. Third, proves tight non-adaptive multi-user leanXMSS strong unforgeability (MU-SUF-CMA) for arbitrary U users and 2^h leaves per user: a w-step O2H hybrid replaces all U * 2^h * n secret seeds simultaneously without incurring any U, 2^h, or n factor, and domain-separated tweaking collapses the Hybrid-w forgery extractor's multi-target transition branching from M = U * 2^h * n * w down to M = 1, yielding (4 (2Q + 1)^2 + 8 w^2 Q^2) / |Y| with Q = q + n * w + n + h -- completely eliminating the exponential 2^h factor, user-count U factor, signed-leaf |S| factor, and chain-count n multiplicative factor on q^2 / |Y|.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/13",
+      "relationship": "Credited single-user height-h XMSS QROM strong unforgeability rung (U = 1) with exponential 2^h union-bound loss ((36 |S| + 72 (2^h - |S|)) n w^2 + 8 |S| n w + 8 * 2^h * (n + 1)) (q + 1)^2 / |Y|; this work strictly generalizes it to U users and exponentially tightens the bound to (4 (2Q + 1)^2 + 8 w^2 Q^2) / |Y| (zero U, 2^h, |S|, or n multiplicative factor on q^2 / |Y|) using the new T1.4 compressed-oracle recording library."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2",
+      "relationship": "Credited T1.1 QROM collision bound (C = 4) proving a single specialized compressed-oracle recording instance; this work generalizes that machinery into the reusable Summit T1.4 database-predicate recording and k-point decompression library."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/25",
+      "relationship": "Credited adaptive two-opening Merkle authentication-path binding rung in the QROM; complementary to our multi-user WOTS+C + Merkle non-adaptive MU-SUF-CMA theorem and compressed-oracle recording library."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2015/1256",
+      "relationship": "Hulsing-Rijneveld-Song (PKC 2016) multi-target hash-based signature security framework showing how domain-separated tweaking removes the 2^h and U multi-target factors; formalized here in the QROM with explicit concrete constants and machine-checked Lean 4.36.0 proofs."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/1076",
+      "relationship": "Zhandry (CRYPTO 2019) compressed random oracle recording technique generalized here into the reusable Summit T1.4 Lean library over pinned VCVio.Quantum.Oracle.Compressed.Equivalence."
+    }
+  ],
+  "research_direction": "Summit T1 (T1.4 compressed-oracle recording library and tight U-, 2^h-independent non-adaptive multi-user leanXMSS QROM strong unforgeability)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2015/1256",
+        "title": "Mitigating Multi-Target Attacks in Hash-Based Signatures",
+        "authors": [
+          "Andreas Hulsing",
+          "Joost Rijneveld",
+          "Fang Song"
+        ],
+        "relationship": "Establishes the domain-separated multi-target XMSS paradigm formalized here in the QROM with U- and 2^h-independent concrete bounds.",
+        "priority_evidence": "Published at PKC 2016 / IACR ePrint 2015/1256."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/1076",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed random oracle recording framework formalized as the reusable Summit T1.4 database-predicate recording library.",
+        "priority_evidence": "Published at CRYPTO 2019 / IACR ePrint 2018/1076."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle, Compressed Equivalence, and Potential Modules)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned QROM semantics, compressed-oracle equivalence theorem, and potential framework directly imported by this proof.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-4-compressed-oracle-mu-xmss.json",
+    "reproduce": "Run `pnp check research/submissions/t1-4-compressed-oracle-mu-xmss.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the Summit T1.4 reusable compressed-oracle database-predicate recording library, k-point decompression bridge, |T|-independent multi-target tweaked second-preimage theorem, |kappa|-independent O2H secret-point reprogramming engine, ClassicalProg / bindClassical verifier-appending compiler, and tight U- and 2^h-independent non-adaptive multi-user leanXMSS QROM strong unforgeability (MU-SUF-CMA) theorem over pinned VCVio@de1c84d6 with AI-assisted Lean 4 formalization and independent verification."
+  },
+  "limitations": "Proves concrete U- and 2^h-independent QROM strong unforgeability (MU-SUF-CMA) and honest completeness for abstract domain-separated multi-user height-h Merkle-tree WOTS+C (leanXMSS) using n-step sequential fold leaf compression (rather than a binary L-tree) against a non-adaptive signed-(user, leaf) query set S and per-(user, leaf) message map m0 : Fin U -> Fin (2^h) -> M in the idealized QROM. The query count Q = q + n * w + n + h includes the single verification evaluation cost n * w + n + h (entering additively in Q, while q^2 / |Y| carries zero multiplicative U, 2^h, |S|, or n factor, and O2H carries the standard w^2 factor from w chain layers). Adaptive chosen-message / chosen-leaf signing queries interleaved with quantum oracle calls, randomized message-digest grinding, PRNG seed derivation from per-user master seeds, and byte-level Keccak-256 sponge instantiation of leanXMSS remain for subsequent work."
+}
