@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: WHIR/STIR multi-point polynomial quotienting, shift-query constraint-folding CA, and multi-round WHIR soundness",
+  "claim": "Establishes three composable Summit T5 WHIR/STIR Reed-Solomon quotienting, constraint-folding, and multi-round soundness theorems via the zero-custom-public-definition theorem rs_whir_quotient_constraint_folding_and_multiround_soundness over Mathlib, composing directly on credited rungs pr-17 (Johnson CA), pr-26 (unique-decoding MCA and affine-space CA), pr-28 (coset-folding proximity gaps and multi-round IOPP soundness), and pr-49 (OOD list disambiguation and end-to-end RS-IOPP soundness), where fnClose D k t f p denotes degree-< k agreement on at least t points of D. Over any field F (and finite field F where cardinality/fraction bounds apply), the theorem proves: (1) Exact multi-point polynomial quotienting and degree-drop equivalence: for Disjoint D W and |W| < k, with vanishing polynomial zVan W = prod_{w in W} (X - C w), Lagrange interpolant iLag W y (having natDegree < k and matching y on W), and quotiented word quotF W y f x = (f x - eval (iLag W y) x) / eval (zVan W) x, proves the exact equivalence ((forall w in W, p(w) = y(w)) and fnClose D k t f p) <-> exists q, p = iLag W y + zVan W * q and fnClose D (k - |W|) t (quotF W y f) q, exact agreement-count preservation on D, and existential constrained-RS proximity equivalence; (2) WHIR random-linear-combination quotient constraint-folding and shift-query soundness for whirComb f w y gamma x = f x + sum_{j : Fin s} gamma^(j+1) * ((f x - y j) / (x - w j)) (for s >= 1 and w j not in D): in (2a) the unique-decoding regime (0 < k, k + 2e <= |D|, k < |D| - e, |S| > s(|D| + e)), (2b) the Johnson list-decoding regime (0 < k <= |D|, t <= |D|, m >= 1, (m+1)k|D| < m t^2, |S| > errorBound |D| k t m s), and (2c) combined coset-folding plus shift-query constraint folding on isCosetDomain D D' omega l (0 < k, k + 2e <= |D'|, k < |D'| - e, w_j^(l+1) not in D', |S_1| > l(|D'| + e), |S_2| > s(|D'| + e)) lifting to a degree-< (l+1)k polynomial P with agreement >= (l+1)(|D'| - e) on D satisfying P(omega^c * w j) = sum_i (omega^c * w j)^i * y j i; and (3) Unified multi-round WHIR soundness composing multi-point quotienting over W (kW = k0 + |W|, Disjoint (D 0) W, Disjoint S_ood W), OOD-adaptive shift-query constraint folding at w_c (s_c >= 1, w_c j not in D 0 and not in W) with random gamma in F, s_ood-point OOD sampling over S_ood on any constrained list L of polynomials agreeing with y_W on W and with f0 on >= t0 points of D 0, and R-round coset-folding IOPP plus Q final queries across both Johnson (M >= 1, k R <= |D R|, t R <= |D R|) and unique-decoding eR regimes: proves both the exact Nat bad-tuple count and the real bad-fraction bound badAll / (|S_ood|^s_ood * |F|^(R+1) * n0^Q) <= E_fold / |F| + (sum_{r < R} E r) / |F| + (1 - delta)^Q + choose(L_bound, 2) * ((k0 - 1) / |S_ood|)^s_ood (where delta = 1 - t0 / n0 is the relative distance, when n0 > 0 and (|S_ood| > 0 or s_ood = 0)). Uses only standard Lean axioms [propext, Classical.choice, Quot.sound].",
+  "novelty": "Resolves the core WHIR/STIR constraint-folding soundness problem left explicitly open by pr-49 by formalizing exact multi-point polynomial quotienting, random-linear-combination quotient constraint-folding correlated agreement in both unique-decoding and Johnson list-decoding regimes, and unified multi-round WHIR soundness composing directly on all four credited Summit T5 rungs (pr-17, pr-26, pr-28, pr-49). First, establishes the exact degree-dropping bijection between constrained Reed-Solomon codes RS[F, D, k]|_{W=y} and unconstrained degree-(k - |W|) quotient codes via Lagrange interpolation and vanishing polynomials, proving exact agreement preservation and reducing OOD collision degree from kW - 1 to k0 - 1 when Disjoint S_ood W. Second, proves WHIR's random-linear-combination shift-query constraint-folding theorem (whirComb with rational poles (x - w_j)^(-1)) across three settings: unique decoding via pr-26, full Johnson list-decoding via pr-17, and combined coset-folding plus shift-query lifting across all coset shifts {omega^c * w_j} via pr-28 and pr-49. Third, unifies quotienting over W, OOD-adaptive shift-query folding over gamma in F, s_ood-point OOD list disambiguation over S_ood, and R-round coset-folding plus Q-query IOPP soundness into a single explicit finite-field counting and real bad-fraction bound over (w, gamma, z, qs) in S_ood^s_ood x F x F^R x D_0^Q.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/49",
+      "relationship": "Credited Summit T5 OOD list disambiguation, OOD-constrained coset-folding CA, and end-to-end RS-IOPP soundness rung (whose limitations explicitly identified WHIR's quotienting and shift-query constraint-folding step as the next milestone); directly composed here for OOD list disambiguation, OOD-preserving coset lifting, and multi-round IOPP soundness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Credited Summit T5 coset-folding proximity gaps and multi-round adaptive RS-IOPP soundness rung; directly composed here for coset-domain scaling and multi-round commit-plus-query soundness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited Summit T5 unique-decoding linear-n curve CA, strong MCA, and affine-space CA rung; directly composed here to prove unique-decoding shift-query quotient constraint folding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Credited Summit T5.1 Reed-Solomon Johnson correlated agreement rung; directly composed here to prove Johnson-regime shift-query quotient constraint folding."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/1586",
+      "relationship": "Arnon-Chiesa-Fenzi-Yogev (WHIR, EUROCRYPT 2025): introduces shift-query quotient constraint-folding and multi-round WHIR soundness formalized here over arbitrary finite fields."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/390",
+      "relationship": "Arnon-Chiesa-Fenzi-Yogev (STIR, CRYPTO 2024): introduces multi-point quotienting for degree-preserving Reed-Solomon proximity testing formalized here in Part 1."
+    }
+  ],
+  "research_direction": "Summit T5: WHIR/STIR multi-point polynomial quotienting, shift-query constraint-folding CA, and multi-round WHIR soundness",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2024/1586",
+        "title": "WHIR: Reed-Solomon Proximity Testing with Super-Fast Verification",
+        "authors": [
+          "Gal Arnon",
+          "Alessandro Chiesa",
+          "Giacomo Fenzi",
+          "Eylon Yogev"
+        ],
+        "relationship": "Establishes WHIR random-linear-combination quotient constraint-folding and multi-round soundness formalized here.",
+        "priority_evidence": "IACR ePrint 2024/1586 (EUROCRYPT 2025)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2024/390",
+        "title": "STIR: Reed-Solomon Proximity Testing with Fewer Queries",
+        "authors": [
+          "Gal Arnon",
+          "Alessandro Chiesa",
+          "Giacomo Fenzi",
+          "Eylon Yogev"
+        ],
+        "relationship": "Establishes multi-point polynomial quotienting and degree-drop proximity preservation formalized here.",
+        "priority_evidence": "IACR ePrint 2024/390 (CRYPTO 2024)."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-quotient-constraint-folding-multiround-soundness.json",
+    "reproduce": "Run `pnp check research/submissions/t5-whir-quotient-constraint-folding-multiround-soundness.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [
+    {
+      "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+      "use": "Invokes JohnsonCA.rs_johnson_correlated_agreement.1 and reuses rsClose, rsAgree, curveEval, and errorBound to prove Johnson-regime random-linear-combination shift-query constraint-folding correlated agreement.",
+      "importance": "Supplies the Johnson list-decoding correlated agreement theorem powering Part 2b and the Johnson-regime E_fold term in Part 3."
+    },
+    {
+      "id": "pr-26-ce8ee34c90b1-164289b88ebe",
+      "use": "Invokes AffineCA.rs_unique_decoding_mca_and_affine_space_ca.1 and .2 together with AffineCA.scalarCurve to prove unique-decoding shift-query constraint-folding correlated agreement.",
+      "importance": "Supplies linear-in-n unique-decoding curve CA powering Part 2a, Part 2c, and the unique-decoding E_fold term in Part 3."
+    },
+    {
+      "id": "pr-28-5271d17e391a-eaf0844de353",
+      "use": "Reuses CosetFoldingIOPP.fnClose, isCosetDomain, cosetFold, prefixProd, and ioppAccepts together with rs_coset_folding_and_multiround_iopp_soundness for coset-domain scaling and multi-round IOPP commit/query soundness.",
+      "importance": "Provides the coset-folding and multi-round IOPP predicates and soundness kernel integrated into Parts 2c and 3."
+    },
+    {
+      "id": "pr-49-021c1ef32d1b-023cd785d504",
+      "use": "Invokes rs_ood_disambiguation_and_end_to_end_iopp_soundness (.1, .2.2.1, .3.2) for OOD list disambiguation on quotiented codewords, OOD-preserving coset-folding lifting in Part 2c, and the base multi-round OOD + commit + query soundness kernel in Part 3.",
+      "importance": "Supplies the OOD disambiguation, coset-folding OOD lifting, and end-to-end RS-IOPP soundness foundation extended here with multi-point quotienting and shift-query constraint folding."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized exact multi-point polynomial quotienting and degree-drop proximity equivalence, WHIR random-linear-combination shift-query constraint-folding correlated agreement across unique-decoding, Johnson, and coset-folded regimes, and unified multi-round WHIR soundness composing on credited rungs pr-17, pr-26, pr-28, and pr-49 with AI-assisted Lean 4 formalization and independent verification."
+  },
+  "limitations": "Covers multi-point polynomial quotienting over disjoint constraint sets W, single-step and coset-folded random-linear-combination shift-query constraint folding (up to the Johnson agreement threshold (m+1)k|D| < m t^2), and unified multi-round WHIR soundness combining an initial quotient over W, one OOD-adaptive shift-query constraint-folding challenge gamma in F, s_ood-point OOD sampling (note: at s_ood = 0 the OOD-collision disjunct is vacuous and bounded by choose(L_bound, 2)), and R-round coset-folding IOPP plus Q final queries in the idealized algebraic oracle model over arbitrary finite fields F. Beyond-Johnson (list-decoding capacity 1 - rate) proximity gaps, interleaved per-round shift-query constraint accumulation across every intermediate round r = 1..R-1 with dynamic domain shrinking, and Merkle/Fiat-Shamir cryptographic compilation remain for subsequent work."
+}
