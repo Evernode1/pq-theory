@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Summit T1 QROM strong unforgeability of height-h Merkle-tree WOTS+C (XMSS): xmss_qrom_strong_unforgeability",
       "status": "credited",
-      "points": "520",
+      "points": "521",
       "walletTotalPoints": {
         "impact_points": "111",
         "initial_points": "4895",
@@ -35,15 +35,15 @@
       "awardBudget": "650",
       "initialPaid": "520",
       "impactReserve": "130",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "1",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-13-2bfa32baad87-d401ae8544b4",
-        "status": "provisional",
+        "status": "settled",
         "budget": 130,
         "band_points": 43,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "129",
+        "returned_points": "1",
         "allocations": [
           {
             "band": 2,
@@ -68,7 +68,7 @@
       ],
       "report": "reports/pr-13-2bfa32baad87-d401ae8544b4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48443641699",
-      "updatedAt": "2026-12-10T01:35:52.315Z",
+      "updatedAt": "2026-12-10T01:35:58.917Z",
       "commentId": 7571010204,
       "needsResume": true
     },
