@@ -20,14 +20,38 @@
       "impactReserve": "240",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-28-5271d17e391a-eaf0844de353",
+        "status": "provisional",
+        "budget": 240,
+        "band_points": 80,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+            "points": "80",
+            "reason_excerpt": "Its verified correlated-agreement theorem and explicit Johnson error bound supply the downstream single-round Johnson folding gap and the Johnson-regime multi-round commit-error bound. This is substantive mathematical reuse, not citation or import credit. The evidence supports modest infrastructure impact for formalized known mathematics, not discovery credit or an unusually strong impact award.",
+            "reason_hash": "385b75074769ffac3ab232f9b0bca383b66722fe6f2d2071a95abb5176fa10cf"
+          },
+          {
+            "band": 1,
+            "id": "pr-26-ce8ee34c90b1-164289b88ebe",
+            "points": "80",
+            "reason_excerpt": "Its verified unique-decoding correlated-agreement and Strong MCA results supply the downstream unique-decoding folding gap, coefficient-level Strong Folding MCA, and linear-in-domain-size multi-round error bound. Credit is confined to this distinct unique-decoding contribution; its Johnson branch's reliance on pr-17 is not counted again. This supports modest infrastructure impact rather than discovery credit.",
+            "reason_hash": "ae8c72fec5d69ee43c10a06c7ffccb245beb4dad9687baa36946c1cf018080c6"
+          }
+        ],
+        "reason": "The bounded dependency evidence, concrete downstream applications, and independently verified proof-body use establish meaningful reuse of both artifacts. The two awards cover distinct regime-specific inputs, with no demonstrated artificial splitting or circular attribution. Existing mathematical provenance and limited evidence of broader impact do not justify higher bands. Two bands allocate 160 points from the existing 240-point reserve; the remaining 80 points return to the downstream contributor. The upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-17-1526e4d7ba07-2cb23d08f780",
         "pr-26-ce8ee34c90b1-164289b88ebe"
       ],
       "report": "reports/pr-28-5271d17e391a-eaf0844de353.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48502711702",
-      "updatedAt": "2026-12-10T08:23:25.655Z",
+      "updatedAt": "2026-12-10T08:23:31.931Z",
       "commentId": 7579091664,
       "needsResume": true
     },
