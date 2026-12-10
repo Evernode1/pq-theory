@@ -15,6 +15,23 @@
       "title": "T2.5 Tightness of the sponge capacity bound: explicit 2q-query distinguisher with advantage >= 1 - exp(-q(q-1)(|R|-1)/(2|R||C|)) - q(q-1)/(2|R|)",
       "status": "credited",
       "points": "650",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1094",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1094",
+        "problem": "pq-theory",
+        "returned_points": "194",
+        "total_award_budgets": "6325",
+        "total_awarded": "6230",
+        "total_impact_points": "111",
+        "total_initial_points": "6119",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "1359",
+        "transferable": false
+      },
       "awardBudget": "650",
       "initialPaid": "520",
       "impactReserve": "130",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-11-38b20324f81c-1857f1e336df.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48441271892",
-      "updatedAt": "2026-12-10T00:51:22.155Z",
+      "updatedAt": "2026-12-10T00:51:28.116Z",
       "commentId": 7570703944,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-9-5eea789d7415-ae3c3da5466b",
