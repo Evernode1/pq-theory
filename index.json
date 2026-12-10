@@ -20,7 +20,38 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-61-692ff5a72c3e-e4e7248bcd70",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+            "points": "31",
+            "reason_excerpt": "The verified proof invokes the Johnson correlated-agreement theorem to establish Johnson-regime shift-query constraint folding and its explicit error term. This is meaningful reuse of a quantitative theorem, not merely shared definitions or a citation. It earns modest formal-infrastructure impact for known mathematics, not discovery credit.",
+            "reason_hash": "7e01c4c117f2663c5be1ac2684034237e18c30c5db16b9950fd40762c9d1b50c"
+          },
+          {
+            "band": 1,
+            "id": "pr-26-ce8ee34c90b1-164289b88ebe",
+            "points": "31",
+            "reason_excerpt": "The verified proof invokes the unique-decoding correlated-agreement results and scalar-curve construction for shift-query constraint folding, including the combined coset-folded setting. This supplies a distinct decoding-regime argument rather than duplicating the Johnson award. The known mathematical machinery is replaceable infrastructure, warranting one band.",
+            "reason_hash": "b92e2316a6e03240cc8e0c47184482969ff01c5fb6a9dcd71ac2ff12d9456196"
+          },
+          {
+            "band": 1,
+            "id": "pr-49-021c1ef32d1b-023cd785d504",
+            "points": "31",
+            "reason_excerpt": "The verified proof uses OOD list disambiguation on quotiented codewords, OOD-preserving coset lifting, and the end-to-end soundness kernel in the unified bound. These are concrete compositional uses beyond an import. One infrastructure band recognizes the OOD-specific contribution without separately rewarding all foundations inherited from earlier records.",
+            "reason_hash": "6dce475fdfc4e0d7cb46b4141a773b18118f946924cd0ae312b78bcee6078fe2"
+          }
+        ],
+        "reason": "The bounded dependency excerpts and independently verified proof-body uses establish meaningful reuse. The credited roles are distinct: Johnson constraint folding, unique-decoding constraint folding, and OOD-aware composition. These formalizations of known mathematics receive infrastructure impact only; the evidence does not justify discovery credit or unusually strong impact bands. No artificial splitting or circular attribution is demonstrated. Although pr-28 is genuinely used for coset-domain scaling and multi-round soundness, that role overlaps the soundness foundation composed through pr-"
+      },
       "dependencies": [
         "pr-17-1526e4d7ba07-2cb23d08f780",
         "pr-26-ce8ee34c90b1-164289b88ebe",
@@ -29,7 +60,7 @@
       ],
       "report": "reports/pr-61-692ff5a72c3e-e4e7248bcd70.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48640851659",
-      "updatedAt": "2026-12-10T21:39:14.542Z",
+      "updatedAt": "2026-12-10T21:39:22.982Z",
       "commentId": 7600408470,
       "needsResume": true
     },
