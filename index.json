@@ -20,14 +20,38 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-52-154fb34bd421-f9c847502020",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-45-0f19cfa82267-29bbc24821a1",
+            "points": "30",
+            "reason_excerpt": "The verified proof applies this record's three-round weight-29 bound to a→b→d and f→g→h, supplying both numerical halves of 58. This is substantive reuse beyond routine infrastructure: substituting the preceding weight-28 bound would yield only 56 by this composition. The two applications earn one allocation, not duplicate awards. The evidence supports band2, not unusually strong band3 impact.",
+            "reason_hash": "bd275ebfc24ebc6c5b6c6b1e6e6fbc70494d85f12ac1572f62442cc4c23955fb"
+          },
+          {
+            "band": 1,
+            "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+            "points": "15",
+            "reason_excerpt": "The proof concretely reuses round_rows, active_of_nonzero, nz_of_active and lambda_nz to establish next_nz, then applies it three times to prove f is nonzero, enabling the second weight-29 application. This is useful but replaceable nonzero-propagation infrastructure, not discovery credit. The separate four-round weight-28 invocation is discarded through an And projection and earns no additional credit.",
+            "reason_hash": "c4d1836bd382e9d728df04e1a972e1375fd6e47491467c80da3efd841d94db45"
+          }
+        ],
+        "reason": "Allocate three bands total, paying 45 points from the existing downstream reserve while leaving the 180-point upfront payout unchanged. The awards distinguish the substantive numerical bound from supporting infrastructure; repeated applications and the redundant four-round invocation receive no separate awards. The evidence supports these actual mathematical uses without relying on identity, account arrangements, generic importance claims or recursive attribution."
+      },
       "dependencies": [
         "pr-45-0f19cfa82267-29bbc24821a1",
         "pr-21-a9be5dbc3186-ac2446bc4976"
       ],
       "report": "reports/pr-52-154fb34bd421-f9c847502020.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48617010417",
-      "updatedAt": "2026-12-10T18:51:24.757Z",
+      "updatedAt": "2026-12-10T18:51:30.838Z",
       "commentId": 7596295032,
       "needsResume": true
     },
