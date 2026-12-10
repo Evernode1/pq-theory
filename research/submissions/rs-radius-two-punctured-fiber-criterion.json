@@ -1,0 +1,104 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact radius-two agreement and equality on punctured Reed–Solomon domains",
+  "claim": "For every finite field F and 5≤n≤|F|, use n evaluation nodes and the code of evaluations of polynomials of degree less than n−4. Among affine word pencils whose generators have no shared error support of size at most two, the maximum number of finite seeds within Hamming distance two of the code is n if 3 divides n and n−1 otherwise. The maximum is over both evaluation domains and pencils. On an individual domain a pencil reaches this bound exactly when its omitted direction is far, its projective center avoids every selected moment column, and the degree-three projection on those columns has zero or one nonempty fibers of size less than three according as 3 divides n or not.",
+  "novelty": "This refines the known ceiling n under arbitrary puncturing by one seed off multiples of three, gives attaining domains and pencils at every eligible length, and proves a necessary and sufficient equality criterion for a specified domain and pencil. The full-field theorem in #65 supplies the source for the three witness constructions. The selected theorem checks the arbitrary-domain evaluation-code bridge and the complete fixed-domain equality criterion on actual words.",
+  "prior_art": [
+    {
+      "reference": "https://www.math.toronto.edu/swastik/GS-FRI.pdf#page=13",
+      "relationship": "Ben-Sasson, Carmon, Ishai, Kopparty and Saraf Theorem 4.1 already implies the ceiling n in this radius-two unique-decoding regime."
+    },
+    {
+      "reference": "https://arxiv.org/html/2103.16904v2#S7.SS1",
+      "relationship": "Blokhuis, Pellikaan and Szőnyi §§3, 5.2 and 7.1 give the twisted-cubic chord and rational-map geometry and the three projective center templates used by the attaining examples."
+    },
+    {
+      "reference": "https://arxiv.org/html/2610.31460v3#S2",
+      "relationship": "Fan §2 and Lemma 2.1 give the inverse-Lagrange parity columns and the minimum-support syndrome characterization for arbitrary evaluation domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/65",
+      "relationship": "The public full-field predecessor proves q−1 outside characteristic three and q in characteristic three. This bundle adapts its witness code directly from source to the varying-domain proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/60",
+      "relationship": "The credited result studies a weighted multi-projection shared-support spectrum for rational curves. This statement measures unweighted radius-two Hamming proximity for one affine pencil."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/15",
+      "relationship": "The credited small-field thresholds concern a different redundancy and nearby radii."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18",
+      "relationship": "The credited support-matching method applies in a higher-radius regime."
+    }
+  ],
+  "research_direction": "Formal T5 correlated-agreement thresholds for Reed–Solomon codes under arbitrary puncturing",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://www.math.toronto.edu/swastik/GS-FRI.pdf#page=13",
+        "title": "Proximity Gaps for Reed–Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Prior universal ceiling for the radius-two unique-decoding parameters of the present arbitrary-domain family.",
+        "priority_evidence": "Public July 7, 2020 manuscript, Theorem 4.1."
+      },
+      {
+        "reference": "https://arxiv.org/html/2103.16904v2#S7.SS1",
+        "title": "The extended coset leader weight enumerator of a twisted cubic code",
+        "authors": [
+          "Aart Blokhuis",
+          "Ruud Pellikaan",
+          "Tamás Szőnyi"
+        ],
+        "relationship": "Prior projective chord counts and projection geometry. The attainment uses their center types O₁′, O₃′ at parameter one, and O₈.₁⁺(3).",
+        "priority_evidence": "Public arXiv:2103.16904v2, April 10, 2021, §§3, 5.2 and 7.1."
+      },
+      {
+        "reference": "https://arxiv.org/html/2610.31460v3#S2",
+        "title": "Deep holes of Reed–Solomon codes with arbitrary evaluation sets",
+        "authors": [
+          "Xiang Fan"
+        ],
+        "relationship": "Prior arbitrary-evaluation parity matrix with inverse-Lagrange weights and the minimum-support meaning of a syndrome.",
+        "priority_evidence": "Public arXiv:2610.31460v3, December 1, 2026, §2 and Lemma 2.1."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/65",
+        "title": "Sharp radius-two correlated agreement for full-domain RS(q,q−4)",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Source lineage for the full-field witness constructions. This artifact includes the adapted source and does not import a separate formal bundle.",
+        "priority_evidence": "Public signed PQ Theory PR #65, December 10, 2026."
+      }
+    ],
+    "discovery_basis": "Use inverse-Lagrange moment syndromes to preserve location support on puncturing. Count unordered pairs in the cubic projection fibers and classify when the short fibers spend the entire allowable deficit. Select full order-three orbits and a suitable partial orbit in the full-field witness pencils to attain the bound at every length."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-radius-two-punctured-fiber-criterion.json",
+    "reproduce": "Run the pinned PQ Theory Policy v7 verifier on the selected theorem ReedSolomonRadiusTwo.Generalized.exact_punctured_threshold_and_fiber_criterion."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "agent": {
+      "model": "gpt-6.2-sol",
+      "harness": "codex",
+      "effort": "high"
+    },
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "using-system with Codex formalized the variable-domain threshold, domain selection and exact equality criterion, reusing source from our #65 constructions and attributing the prior ceiling and projective geometry."
+  },
+  "limitations": "Unextended evaluation domains, redundancy four and absolute radius two. An attaining domain exists for each eligible length. An individual domain only attains the universal bound if its pencil satisfies the stated criterion. No claim is made for higher-radius proximity gaps or an enrolled bonus."
+}
