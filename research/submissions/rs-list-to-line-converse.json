@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed–Solomon proximity gaps imply list bounds: the all-field converse and exact pole images",
+  "claim": "Over any field, s degree-d decoders with t hits on n sites force a line with 2n|Z| ≥ s, each seed in Z retaining t hits, but direction agreement at most d+1 (0<n, d≤n). For a degree-(d+1) list of size l, s candidate poles and Q=s+(l−1)(d+1), mean image size is at least sl/Q for l>0. One pole yields that many close seeds. A cap E implies l≤floor(E(s−d−1)/(s−E(d+1))) when the denominator is positive. External-pole close seeds equal the complete list image. GF(17): 56 quadratics; affine-decoder maxima are three at 16 seeds, two at seed 10 and for the direction.",
+  "novelty": "The same-code bound avoids puncturing: exterior poles above 2n, a monomial direction otherwise. Exact pole images and a quantitative inverse refine the published converse.",
+  "research_direction": "Summit T5: necessary conditions on Reed–Solomon proximity gaps and the list-decoding radius.",
+  "prior_art": [
+    {
+      "reference": "Ben-Sasson, Carmon, Haböck, Kopparty, Saraf, IACR ePrint 2025/2055, §6, Lemma 6.1 and Theorem 1.9.",
+      "relationship": "Source of the collision average and pole construction; here the same-code obstruction preserves all t hits."
+    },
+    {
+      "reference": "ArkLib ListDecodingAndCA/BCHKS25, CS25; Crites–Stewart ePrint 2025/2046",
+      "relationship": "Existing Lean proofs already cover the field-size and consecutive-degree CA/list bounds. Not a first formalization; the arbitrary-pole inverse and exact profiles are separate."
+    },
+    {
+      "reference": "pq-theory #22, #41, #42, #49, #61, #70",
+      "relationship": "List counts, rational words, OOD disambiguation and quotient tests overlap in method."
+    }
+  ],
+  "limitations": "S counts pole choices, not a prescribed subset of affine-line seeds. Intersecting poles can cost one hit in the degree-shifted bound. No positive capacity theorem, §4/§5 upper bound or FRI acceptance theorem is claimed.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof from root counts, fiber counting and polynomial division."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-to-line-converse.json",
+    "reproduce": "Run pnp check research/submissions/rs-list-to-line-converse.json --lean under the pinned Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formal proof, exact finite witness and independent exhaustive finite-field checks."
+  }
+}
