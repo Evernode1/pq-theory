@@ -20,13 +20,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-38-a424c0b70390-f595d60c15e7",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-33-f5882b33e256-ad59fad95f32",
+            "points": "62",
+            "reason_excerpt": "Provides the essential stage-1 foundation and framework (including the out-of-kernel half of the bound and core infrastructure lemmas such as two_outside and k2) that enables pr-38-a424c0b70390-f595d60c15e7 to resolve the in-kernel middle case and complete the unconditional three-round bound of 26.",
+            "reason_hash": "1ec20e2ddf7a5ec0ef413d8f885812cc6bbe8a3b6f89be104b083f3b6454a7ea"
+          }
+        ],
+        "reason": "The downstream artifact successfully establishes the unconditional three-round weight bound of 26 for Keccak-f[1600] by solving the in-kernel middle case. This substantive mathematical advance heavily relies on the foundational stage-1 lemmas and infrastructure from pr-33-f5882b33e256-ad59fad95f32, justifying a band 2 allocation."
+      },
       "dependencies": [
         "pr-33-f5882b33e256-ad59fad95f32"
       ],
       "report": "reports/pr-38-a424c0b70390-f595d60c15e7.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542303886",
-      "updatedAt": "2026-12-10T12:39:31.825Z",
+      "updatedAt": "2026-12-10T12:39:37.864Z",
       "commentId": 7585409120,
       "needsResume": true
     },
