@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: three-round Keccak-f[1600] trail weight is at least 26 whenever the middle difference is outside the column-parity kernel (24 otherwise, PR 19)",
+  "claim": "Proves Trail26S1.keccak_f1600_three_round_weight_by_kernel over pinned EthLib Keccak: every nonzero three-round difference trail a -> b -> d of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices) has exact restriction weight wt a + wt b + wt d at least (if theta b = b then 24 else 26): 26 whenever the middle difference is outside the column-parity kernel, and PR 19's 24 (used directly) in the kernel case, with the weight function of PRs 6 and 19 verbatim. Inside the proof, Trail26.two_outside gives 28 when d is also outside the kernel, and Trail26.k2 gives 26 when d is in the kernel. PR 19 proves 24 for every trail; in its proof both out-of-kernel cases stop at 24 (20 from one pair of affected columns plus 4). This is stage 1 of the three-round bound 26: the in-kernel middle case (theta b = b), which needs a no-cover lemma for kernel states, follows in stage 2, which cites this record. The whole proof (about 45 KB) does not fit the 30 KB source cap of one bundle.",
+  "novelty": "On 2026-12-10 I read all T2 records (PRs 6, 16, 19, 21, 27, 31) and the open PRs: none bounds the out-of-kernel three-round case above 24. New arguments: (1) two_outside charges the affected columns of b and of d together. With F the two boundary slices of d, the slots of b's two affected columns that land outside F give wA + (wB - sliceB F) >= 10, and PR 19's pair_charge on (lambda b, d) gives sliceB F + wD >= 18, so T >= 28. (2) k2 uses that a kernel d forces every active slice of lambda b to hold two active rows (cost >= 4), plus a surviving bit of an unaffected odd column in b's boundary slice (or, if every column there is affected, five active rows), so wA + wB >= 22 and T >= 26.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/19",
+      "relationship": "Dependency: three-round bound 24 with the slot, collision and pair-charge lemmas reused here; this record raises its out-of-kernel cases from 24 to 26 and 28."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/16",
+      "relationship": "Earlier three-round bound 13."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+      "relationship": "Row restriction-weight definition used verbatim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/31",
+      "relationship": "Six-round bound 48 from two windows of PR 19; any three-round gain transfers doubled."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2017/1146",
+      "relationship": "Mella, Daemen, Van Assche (ToSC 2017) prove the exact three-round minimum 32 by computer search; this is a structural, kernel-checked partial step toward it."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the six-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Computed in Python where PR 19's proof is loose: the out-of-kernel two-round minimum is 22, not 20, so one pair of rounds cannot give more than 22 there. The gain therefore has to couple the three rounds, either through the affected columns of both b and d or through the pairing that a kernel d imposes on lambda b."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-3round-outside-kernel-weight-26.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-3round-outside-kernel-weight-26.json --lean with the track-pinned tools (Policy v7, Lean 4.36, 6 kernels). Selected theorem Trail26S1.keccak_f1600_three_round_weight_by_kernel; two_outside and k2 are the two cases. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-19-db6d813b0ca7-007216188c2e",
+      "use": "Reuses Trail20 (PR 19): state coordinates, sameRows, rowRel, cost/slice/line, slots via bit_lam, line_charge, pair_charge, collisions, oriented_edges, boundary_affected, peer_slice, kernel_slice_cost, kernel_right4, round_rows and theta_eq_self_of_cp_kernel.",
+      "importance": "Essential: the charging framework and the round semantics come from PR 19; the new content is the double charging (two_outside) and the pairing-plus-survivor argument (k2)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "Found the case analysis, wrote and compiled the Lean proof and this record. Work done by AI coding agents (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This covers only trails whose middle difference is outside the column-parity kernel. The in-kernel middle case is stage 2, so on its own this record does not raise the unconditional three-round bound above PR 19's 24. 26 is below the known exact minimum 32. It bounds one trail, not a differential probability."
+}
