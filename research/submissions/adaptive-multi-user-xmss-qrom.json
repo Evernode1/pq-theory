@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Adaptive multi-user QROM strong unforgeability of height-h Merkle WOTS+C under one global query budget",
+  "claim": "For any finite number of users, tree height, finite signing horizon, and q-query quantum adversary, honest signatures verify and the probability of a fresh verifying tuple is at most [2(2Q+1)^2 + U 2^h n w (8(q+1)^2+1)] / |Y|, with Q=q+nw+n+h. Public keys precede all signing choices. At each stage an instrument-valued quantum computation with a retained register may stop or select any user, leaf and message. The challenger answers once per user/leaf, logs the entire issued signature, and rejects duplicate requests. The verification-and-freshness predicate accepts a different signature on a previously issued message. The probability averages over a shared uniform random oracle and independent uniform chain seeds. The proof assumes an antichain encoding, not a signature-security or reprogramming hypothesis.",
+  "novelty": "Replaces the predetermined signed positions and message map of #37 by an oracle-interleaved classical signing interface. A protected chain cut reindexes the true oracle and key jointly; on histories that have not disclosed the watched word the signer can be simulated with independent labels. Equality is proved on branches, without resetting the quantum register. One O2H comparison per cut charges the global budget rather than a signing-round count. A separate full-information verifier-replay argument covers distinct verifying signatures. These two cases bound the actual adaptive strong-forgery event without guessing a schedule of messages.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Uses the archived non-adaptive multi-user theorem for honest completeness and its O2H and verifier-replay library for security; the new signing requests depend on the evolving classical and quantum interaction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/13",
+      "relationship": "The prior single-key Merkle WOTS+C experiment fixes signed messages and leaves in advance. The interactive game has arbitrary users and adaptive choices."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "That single-WOTS+C result models first-success grinding; the present theorem instead models full Merkle authentication and repeatable adaptive signing across many independently seeded leaves and users."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/8",
+      "relationship": "The fixed-message WOTS+C component does not address Merkle authentication or a multi-user history of adaptively requested signatures."
+    }
+  ],
+  "research_direction": "Summit T1: adaptive multi-user QROM strong unforgeability for the independent-seed height-h Merkle WOTS+C abstraction of leanXMSS.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+        "title": "Compressed-oracle library and non-adaptive multi-user XMSS QROM strong unforgeability",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Credited scheme, O2H inequality, completeness, and patched-oracle verifier replay; the replay extractor is adapted for the all-signatures-advice case.",
+        "priority_evidence": "Merged record pr-37-0196b7096ec5-f5f527b88285; proof source pinned at 0196b7096ec5f75fdb9f5a9910782ed1c6149b58."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-multi-user-xmss-qrom.json",
+    "reproduce": "Run pnp check research/submissions/adaptive-multi-user-xmss-qrom.json --lean against the pinned pq-theory Policy v7 environment."
+  },
+  "dependencies": [
+    {
+      "id": "pr-37-0196b7096ec5-f5f527b88285",
+      "use": "Instantiates the credited public theorem for completeness, applies the secret-point O2H inequality to the censored adaptive program, and reuses the underlying patched-oracle probability bound for verifier replay.",
+      "importance": "The prior O2H and compressed-oracle machinery supplies both quantitative reductions without assuming either search bound. The adaptive signing experiment, joint chain resampling and fresh-signature analysis are new."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the adaptive signing game, protected-cut distributional equivalences, online extraction split, all-signatures binding adaptation, concrete bound, and its public restatement. The dependency and adapted proof source are credited above."
+  },
+  "limitations": "Uniform independent secret chain seeds, domain-separated ideal additive oracle, sequential leaf compression and one issuance per user/leaf. The bound loses a multiplicative U 2^h n w in the hidden-word term; it is not the tight non-adaptive bound of #37. No byte-level LeanVM equivalence, master-seed PRF, message grinding, pruned keys, or concrete Keccak assumption. Signing requests are classical; only the shared random oracle is queried in superposition."
+}
