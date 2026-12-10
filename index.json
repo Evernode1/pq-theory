@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: Adaptive two-opening Merkle authentication-path binding in the QROM",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-25-3cfddce85a80-9c2b1c8d8b2c.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48480886811",
-      "updatedAt": "2026-12-10T06:06:55.695Z",
+      "updatedAt": "2026-12-10T06:07:01.061Z",
       "commentId": 7576332856,
       "needsResume": true
     },
