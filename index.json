@@ -20,13 +20,30 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-33-f5882b33e256-ad59fad95f32",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-19-db6d813b0ca7-007216188c2e",
+            "points": "30",
+            "reason_excerpt": "Substantive reuse of PR 19's charging framework, coordinate definitions, state lemmas, and round semantics (Trail20) to prove the advanced three-round out-of-kernel bound in pr-33-f5882b33e256-ad59fad95f32.",
+            "reason_hash": "73287552b75c1c62cc0e7f1eab500a385accf184dfc49c06afe1af90fbebd29e"
+          }
+        ],
+        "reason": "PR 19 provides essential structural dependencies and charging lemmas that are directly integrated and built upon in PR 33 to establish the 26-weight bound for out-of-kernel middle differences."
+      },
       "dependencies": [
         "pr-19-db6d813b0ca7-007216188c2e"
       ],
       "report": "reports/pr-33-f5882b33e256-ad59fad95f32.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48527214864",
-      "updatedAt": "2026-12-10T10:56:38.172Z",
+      "updatedAt": "2026-12-10T10:56:44.496Z",
       "commentId": 7583220535,
       "needsResume": true
     },
