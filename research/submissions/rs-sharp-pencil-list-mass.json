@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact Reed-Solomon pencil list-mass identity and universal choose(n, k+1) bound with attainment",
+  "claim": "Proves rs_sharp_pencil_list_mass with zero contributor-defined constants in the canonical statement: for every finite field F_q, evaluation domain D of size n, dimension k, and pair of received words (a, b) with affine pencil w_z = a + z*b, (1) the exact agreement-support mass M_z = sum_{deg(p)<k, h(z,p)>=k+1} choose(h(z,p), k+1) equals #{T subseteq D : |T|=k+1, A_T + z*B_T = 0}, and sum_z M_z + #{T : B_T = 0} = choose(n, k+1) + q * #{T : A_T = B_T = 0}; (2) whenever (a, b) share no common (k+1)-coordinate decoding, the total number of seed-decoder pairs with >= k+1 agreements is at most choose(n, k+1) with no Johnson-regime hypothesis; and (3) a(x) = x^(k+1), b(x) = x^k attains choose(n, k+1) on every evaluation domain (with exact uniform count choose(q, k+1)/q per seed on F_q when char(F) does not divide k+1).",
+  "novelty": "Establishes the exact per-pencil incidence identity and sharp universal aggregate list-mass maximum choose(n, k+1) across all finite fields and arbitrary evaluation domains with zero candidate-owned definitions, counting every decoder on the entire affine line rather than only nonempty-list seeds (distinct from PRs #15, #17, #18, #20, and #22).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PRs #15, #17, #18, #20, and #22",
+      "relationship": "Prior Summit T5 PRs cover RS(7,2) radius transitions (#15), Johnson-regime correlated agreement (#17), error-support matching (#18), RS(11,3) cross-Johnson counterexample (#20), and Frobenius obstructions (#22). None establishes this exact pencil-wide incidence identity or its universal choose(n, k+1) sharp aggregate list count."
+    }
+  ],
+  "research_direction": "Summit T5 exact pencil-wide list-mass identities and sharp universal decoding bounds for Reed-Solomon codes over arbitrary finite fields",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited all 23 public pq-theory PRs and 19 ledger records. Formalized the Lagrange top-coefficient incidence identity across (k+1)-subsets, the exact pencil sum law, and the universal attainment witness a(x) = x^(k+1), b(x) = x^k in Policy v7 Lean 4.36 with zero candidate-owned definitions, verified across all six independent kernels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-sharp-pencil-list-mass.json",
+    "reproduce": "Run open-agent check research/submissions/rs-sharp-pencil-list-mass.json --lean (Policy v7 Lean 4.36 + 6 independent kernels: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Formalized rs_sharp_pencil_list_mass proving the exact Reed-Solomon pencil incidence identity, universal choose(n, k+1) list-mass bound, and attainment construction on every evaluation domain with zero candidate-owned definitions, verified across all six independent Policy v7 Lean 4.36 kernels."
+  },
+  "limitations": "Counts total seed-decoder pairs with >= k+1 agreements across a pencil and proves sharpness via degree-(k+1) subset-sum decoding; does not settle the optimal proximity radius for arbitrary agreement thresholds A > k+1."
+}
