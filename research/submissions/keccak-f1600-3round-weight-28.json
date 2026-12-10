@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: Unconditional three-round Keccak-f[1600] differential trail weight >= 28 (formal)",
+  "claim": "Proves Trail28.keccak_f1600_three_round_weight28 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear with PR #6's exact row restriction-weight formula, in the statement shape of PR #19 with 24 replaced by 28: every nonzero three-round differential trail a -> b -> d of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices r and s) has total restriction weight wt a + wt b + wt d >= 28. This raises the credited unconditional three-round bound from 24 (PR #19) by +4, with no hypothesis on the middle or last difference; it subsumes the conditional bound 26 of PR #33 (middle difference outside the column-parity kernel).",
+  "novelty": "PR #19's core24 case split lands at exactly 24 in all five of its branches (first weight below 4, and the four kernel / non-kernel combinations of the middle difference b and the last difference d); each branch is raised to 28 here. (1) b outside the kernel (Trail28Out.out28): column theta counts read off lambda b, run-start and run-end parity tables over the 5-cycle (the first slice of an odd run is fully flipped or has two odd theta columns), an empty affected column whenever the first weight is below 8 (using the chi row relation: a full output row needs input weight 3), forced active slices of lambda b (six of them below first weight 4, from two empty columns with disjoint rho offsets), and for a kernel d a split on the number of active slices of lambda b (1, 2, 3, or at least 4) charged against the run boundaries of b. (2) b and d both in the kernel (Trail28In.kk28): the mixed Cover cases (one side covered by two slices, the other spread over three) with a column-pair parity table. (3) b in the kernel, d outside (Trail28.kn28): b lies in one slice, so every active slice of d holds one row; the run boundaries of d give two empty affected columns, with adjacent-slice rho-offset tables. Self-contained apart from PR #19.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "Canonical EthLib row restriction-weight formula; reused verbatim in the theorem statement, as in PR #19."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #19 (keccak-f1600-3round-weight-24)",
+      "relationship": "Credited unconditional three-round bound 24 and its charging framework; declared dependency, its theorem is used in the proof and its lemmas are reused; strengthened here to 28."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #33 (keccak-f1600-3round-outside-kernel-weight-26)",
+      "relationship": "Conditional bound: 26 when the middle difference is outside the kernel (28 when the last one is too). Our out-of-kernel branch reaches 28 for every last difference by a different argument and the theorem here is unconditional; not used as a dependency."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #21 (keccak-f1600-4round-weight-28)",
+      "relationship": "Credited four-round bound 28; the three-round bound proved here reaches the same value with one round fewer."
+    },
+    {
+      "reference": "J. Daemen, G. Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Unverified search gives the exact three-round minimum 32; this machine-checked bound narrows the verified gap from 8 to 4."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Analysed which branches of PR #19's three-round case split are tight at 24, found an explicit two-round out-of-kernel pattern showing a purely two-round sharpening is false, and derived the cross-round arguments above (theta parity propagation along odd runs, forced slices of lambda b, slice-count charging for a kernel last difference). Formalized in Lean 4.36 over pinned EthLib and checked with the Policy v7 verifier across all six kernels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-3round-weight-28.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-3round-weight-28.json --lean (Policy v7, Lean 4.36.0, dependency PR #19; six independent kernels: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-19-db6d813b0ca7-007216188c2e",
+      "use": "Reuses PR #19's Trail20 framework (state coordinates, sameRows, rowRel, cost/slice/line charging, bit_lam slots, outside20, pair_charge, collisions, oriented_edges, boundary_affected, isolated_cols, one_row, kernel_slice_cost, kernel_pair, Cover, no_rectangle, round_rows, rel_round) and cites its theorem keccak_f1600_three_round_weight24 in the final proof.",
+      "importance": "Essential: the round semantics and the charging framework come from PR #19; the new content is the per-branch argument that lifts each of its five branches from 24 to 28."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the cross-round arguments for all five branches, formalized them over PR #19's framework (Lean 4.36, pinned EthLib), and ran the Policy v7 verifier locally (six kernels, pass). The row-weight formula is PR #6's; coordinates, charging lemmas and round semantics are PR #19's."
+  },
+  "limitations": "Proves weight >= 28 rather than the exact three-round minimum 32 found by unverified search (Daemen and Van Assche). The bound is for consecutive rounds of the real EthLib permutation with arbitrary round indices; four- and six-round (>= 74) bounds remain for later T2 rungs."
+}
