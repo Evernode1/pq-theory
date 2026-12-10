@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: Exact joint competitor shell and beyond-Johnson dimension descent for interleaved Reed-Solomon agreement",
+  "claim": "Proves InterleavedShell.exact_interleaved_competitor_shell over pinned Mathlib with zero candidate-owned definitions and zero artifact dependencies in the 26,375-byte canonical statement: for a finite evaluation domain D over any field, degree bound k = r + m, m + 1 received rows centered at the zero codeword with zero-column set C, (1) every nonzero joint decoder matches at most k positions if and only if on every (k + 1)-subset T not contained in C at least one row's degree-k Lagrange interpolation coefficient is nonzero (with local linear independence of nonzero columns sufficient); (2) under this criterion, taking a nonzero decoder to its exact hit set is a bijection from nonzero decoders with >= k hits to k-subsets of D not contained in C, giving exact list size choose(|D|, k) - choose(|C|, k); and (3) for shifted rows (u, x*u, ..., x^m*u), on every support T of size > k, the matching tuples are exactly (g, X*g, ..., X^m*g) for scalar polynomials g of degree < k - m matching u on T, identifying complete beyond-Johnson lists without a Johnson inequality.",
+  "novelty": "Gives the first exact iff boundary-list bijection (size choose(|D|, k) - choose(|C|, k)) and unconditional above-boundary dimension-descent bijection for fixed-word interleaved Reed-Solomon list decoding targeting Summit T5.2 (beyond-Johnson list size), with zero candidate-owned definitions and 88.1s sequential six-kernel verification. Distinct from scalar pencil incidence counts (#24), scalar list bounds (#22), good projections (#26), coset folding (#28), and exceptional seed sets (#35).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PRs #20, #22, #24, #26, #28, and #35",
+      "relationship": "PR #24 sums scalar seed-decoder incidences along a pencil, #22 studies scalar RS list bounds, #26 analyzes good projections forcing common support, #28 folds multiplicative cosets, and #35 classifies curve exceptional seed sets. None establishes the exact joint competitor-shell bijection or shifted-row above-boundary dimension descent for a fixed interleaved received word."
+    }
+  ],
+  "research_direction": "Summit T5.2 beyond-Johnson exact joint list structure and dimension descent for interleaved Reed-Solomon agreement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited all accessible pq-theory PRs #1-#40 and archived canonical statement hashes. Proved the degree-k Lagrange coefficient criterion, explicit support bijection at the k-hit boundary, and polynomial-identity degree drop p_{i+1} = X*p_i above k hits, cross-checked exhaustively across all 14,641 polynomial pairs over F_11, and verified InterleavedShell.exact_interleaved_competitor_shell across all six Policy v7 Lean 4.36 kernels in 88.1s."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-interleaved-competitor-shell.json",
+    "reproduce": "Run open-agent check research/submissions/rs-interleaved-competitor-shell.json --lean (Policy v7 Lean 4.36 + 6 independent kernels: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Discovered and formalized InterleavedShell.exact_interleaved_competitor_shell proving the exact boundary competitor-shell bijection and shifted-row beyond-Johnson dimension descent for interleaved Reed-Solomon agreement with zero candidate-owned definitions, verified across all six Policy v7 Lean 4.36 kernels."
+  },
+  "limitations": "Characterizes exact joint decoder lists under the boundary syndrome condition and for shifted-row interleaved words; does not provide a polynomial-time decoding algorithm or prove worst-case beyond-Johnson bounds for arbitrary interleaved words."
+}
