@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A query-counted QROM bound for different WOTS+C signatures of the signed message",
+  "claim": "The ideal WOTS+C experiment computes all N honest trajectories of w steps, hands out the endpoints and one signature at a fixed encoding, and runs an adversary with at most q oracle queries. For a measured response on the same message that differs from the issued signature and reaches the same endpoints, the probability is at most C*(q+N*w+w+2)^3/|Y| with C <= 64. Here Y is the finite additive digest group and an address is injective in its chain value at each step. The reduction selects one changed chain and replays its suffix while retaining the already computed honest trace. It spends at most one additional query per suffix step. Exact instrument semantics preserve the mass of the measured branch, and the actual signing program ensures trace consistency.",
+  "novelty": "Credited #8 handles a different message with incomparable encodings and a fixed signing query. This theorem handles the same-message event needed for strong one-time security. Unlike a deterministic implication alone, it constructs the measured QROM collision search with all honest setup and replay calls counted, and proves reduction of the corresponding event in VCVio’s actual sampled additive oracle. It uses the actual #2 selected collision theorem.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2",
+      "relationship": "Credited compressed-oracle collision bound with the exact selected C <= 64 interface applied to the composed program."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/8",
+      "relationship": "Credited fixed-signing-message WOTS+C bound for an incomparable different message. The present theorem treats a different signature for the message already signed."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+      "relationship": "Supplies additive QROM semantics, composition and the fixed-branch law for classical basis calls."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM",
+      "relationship": "Specifies the chain endpoint recovery and the leanXMSS strong-unforgeability setting motivating the same-message case."
+    }
+  ],
+  "research_direction": "Summit T1 and rung T1.5: formal same-message strong-forgery branch for WOTS+C as a step toward leanXMSS strong unforgeability in the QROM.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2",
+        "title": "QROM collision bound with a capped constant",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Invoked as a credited formal dependency. The source of that bundle is kept separate.",
+        "priority_evidence": "Credited record pr-2-a44654984c1e-d765d4bf891d."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+        "title": "VCVio quantum oracle semantics",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Uses the prior basis-call branch law and pinned additive-oracle semantics to prove the reusable trace and replay laws.",
+        "priority_evidence": "VCVio revision pinned by the track."
+      }
+    ],
+    "discovery_basis": "Checked current track metadata and reviewed the credited #2 and #8 statements. The deterministic chain-merge argument suggested replay against the already computed honest trajectory, which spends one oracle call per remaining step. The proof carries both the trace and the measured candidate through the native QROM event."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-c-qrom-same-message-collision.json",
+    "reproduce": "Run pnp check research/submissions/wots-c-qrom-same-message-collision.json --lean on the pinned Policy v7 verifier with credited #2. The selected theorem is WotsQuantumReplay.sameMessageVerifiedBound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2-a44654984c1e-d765d4bf891d",
+      "use": "accepted_replay_qrom_bound invokes qrom_collision_bound_capped for the composed oracle program that returns the collision recovered from the candidate suffix.",
+      "importance": "Supplies the cubic collision probability for the charged honest setup, adversary calls and suffix replay."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.2-sol",
+      "harness": "codex",
+      "effort": "high"
+    },
+    "contributions": "using-system with Codex developed the counted trace setup, same-message event and suffix collision proof, quantum basis-call semantics and composition with the credited collision bound."
+  },
+  "limitations": "The theorem concerns a fixed signing message and its encoding in the ideal additive random-oracle chain experiment. The secret vector is fixed before sampling the oracle. The verifier checks the chain endpoint vector; additional digest grinding, adaptive signing, Merkle authentication and seeded key generation require their own composition. The C <= 64 estimate is inherited from the credited collision theorem."
+}
