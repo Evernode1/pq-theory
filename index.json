@@ -20,14 +20,38 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-55-ea54b6a80d86-466275008364",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-45-0f19cfa82267-29bbc24821a1",
+            "points": "30",
+            "reason_excerpt": "The downstream proof applies the exact three-round bound 29 to a, b and d, then combines it with wt f >= 3 to obtain 32. Replacing 29 with the preceding bound 28 would yield only 31 in this branch. This is substantive reuse of a quantitative result, not merely an import or citation, and supports band2 rather than unusually strong band3 impact.",
+            "reason_hash": "f271afd7ec7e4424b559f05eaf5f35d105167ec43d5b574444d8ea395ced67c8"
+          },
+          {
+            "band": 1,
+            "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+            "points": "15",
+            "reason_excerpt": "The downstream density argument uses round_rows and sameRows to transfer active rows from f to lambda d, and weight_slices and active_cost to turn two full slices and four rows of a third into weight at least 28. Its nonzero propagation also uses this framework. These are useful but replaceable formal infrastructure, warranting modest credit without discovery credit. The separate invocation of the four-round bound 28 through an And.intro followed by .right contributes nothing to the strengthened conclusion and receives no credit.",
+            "reason_hash": "ecc1ffb4e23c8f105c694fa505ebcea4cda254b2b08eed15133226d878ec77cd"
+          }
+        ],
+        "reason": "The two awards recognize distinct mathematical roles: a substantive three-round bound and supporting row/weight infrastructure. The evidence does not establish circular attribution or artificial splitting of those credited roles; the redundant bound-28 invocation is excluded. Three bands allocate 45 points solely from the downstream result's existing reserve, leaving zero to return. The upfront payout remains unchanged, with no extra issuance or recursive propagation. Identity and account arrangements play no role."
+      },
       "dependencies": [
         "pr-45-0f19cfa82267-29bbc24821a1",
         "pr-21-a9be5dbc3186-ac2446bc4976"
       ],
       "report": "reports/pr-55-ea54b6a80d86-466275008364.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48628328963",
-      "updatedAt": "2026-12-10T19:49:44.530Z",
+      "updatedAt": "2026-12-10T19:49:51.765Z",
       "commentId": 7597819054,
       "needsResume": true
     },
