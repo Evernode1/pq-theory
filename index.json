@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Summit T1: QROM multi-target search bound with oracle-dependent entangled quantum advice",
       "status": "credited",
-      "points": "180",
+      "points": "195",
       "walletTotalPoints": {
         "impact_points": "122",
         "initial_points": "2849",
@@ -35,15 +35,15 @@
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "15",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-39-135128017f6f-4d5bcfa50bef",
-        "status": "provisional",
+        "status": "settled",
         "budget": 45,
         "band_points": 15,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "30",
+        "returned_points": "15",
         "allocations": [
           {
             "band": 2,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-39-135128017f6f-4d5bcfa50bef.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48543703867",
-      "updatedAt": "2026-12-10T13:15:21.614Z",
+      "updatedAt": "2026-12-10T13:15:27.435Z",
       "commentId": 7585615866,
       "needsResume": true
     },
