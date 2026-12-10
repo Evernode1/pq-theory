@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.5 one WOTS+C signature is unforgeable in the QROM (hidden key, grinding signer, adaptive message): Pr <= 20 (vw+K)(q+1)^2/|Y|",
+  "claim": "qrom_wotsc_adaptive_one_signature_unforgeable_capped: there is C <= 64 (C = 20) such that: a uniform secret key sk : Fin v -> Y and one random function H on message cells M x Fin G and chain cells Fin v x Fin w x Y are sampled together; pk_i = chain_i(0, sk_i); the message m(pk) is any function of pk; the signer grinds r < G and signs with the first r whose digest dec(H(inl(m(pk), r))) has digit sum S, revealing sigma_i, the chain of sk_i after digit_i steps. The forger runs against H extended by view cells holding pk and sigma, makes at most q queries and outputs (m', r', sigma'): Pr[the signer found r, m' != m(pk), the forged digest has digit sum S and its chains from sigma' reach pk] <= C (v w + K)(q+1)^2/|Y|, where at most K values of Y decode to any codeword (sampledEvalDistMap2 of the event {True}).\n\nProof (our own, on VCVio's compressed oracle). The probability over H is rewritten as a mixture of pinned starts: the honest chain cells (and the honest message cell) are pinned to their values, every other cell is uniform. A forgery reads a walk through the oracle: from the forged message cell (whose digest must decode to the honest codeword, at most K values) or from the forged chain value below the honest digit, step by step until it first steps from an unpinned cell onto the next honest value. PqWalk.walk_le bounds the compressed operator of such a walk by twice the projector onto 'an unpinned cell holds one of its targets' plus 4/|Y| per level's targets; that event gains at most 6k/|Y| per query (VCVio's population-leak certificate, ePrint 2025/2166 Sec. 9.3). Altogether Pr <= 12 k q^2/|Y| + 4 (K + v w)/|Y| <= 12 (vw + K) (q+1)^2/|Y|. The real game (T15d, T15i): the average over the secret key and H is a uniform weighting of pinned starts, one per honest datum (all chain values and the signed message's grinding row), with the view cells pinned to pk and the signature. A forgery is such a walk (Pr <= 12 (vw+K)(q+1)^2/|Y|) or outputs a chain value hidden below the signature. For the latter the hidden cells are released by a hybrid: changing the function on a set S of cells at most doubles an event's probability plus 8 q times the query mass of S (PqGame.hyb_le, from VCVio's square-root hybrid rpow_inv_two_outcomeLawWith_le', the Kraus weight of the change bounded by trace algebra in PqGame.kraus_core); averaging over each hidden value then gives v w (2 + 8 q^2)/|Y|. Altogether C = 20.",
+  "novelty": "The enrolled T1.5 statement, proved on the compressed oracle with our own walk bound (PqWalk.walk_le: a read walk through many cells measured once at the end) and pinned-start mixture (PqCore, our T1.2/T1.3 core). Merged T1.5-titled records by other authors, compared by their titles only (files not read): #8 states one-time unforgeability of WOTS+C with bound 36 n w^2 (q+1)^2/|Y|; #12 states same-message strong unforgeability; #13 states XMSS strong unforgeability. This record: Pr <= 20 (vw+K)(q+1)^2/|Y| (statement_hash da3fab796bbd659c...).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CollisionPotential.lean",
+      "relationship": "VCVio (pinned de1c84d6): the compressed oracle, its equivalence with the purified oracle, and the charged event-weight certificate with the population leak; used as stated."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "The compressed-oracle framework VCVio formalises (Sec. 9.3 population drop and leak), on which the per-query bound of the level event rests."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/276",
+      "relationship": "Zhandry, How to record quantum queries (CRYPTO 2019): the compressed oracle."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/778",
+      "relationship": "Hulsing, Kudinov, Ronen, Yogev, SPHINCS+C: WOTS+C, Winternitz chains with a fixed target digit sum and a grinding counter instead of the checksum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/8",
+      "relationship": "Merged record by another author titled 'T1.5 QROM one-time unforgeability of WOTS+C: wots_c_qrom_unforgeability <= 36 n w^2 (q+1)^2 / |Y|' (files not read). Compared by title only: see novelty."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/12",
+      "relationship": "Merged record by another author titled 'T1 WOTS+C same-message strong unforgeability in the QROM' (files not read)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/13",
+      "relationship": "Merged record by another author titled 'Summit T1 QROM strong unforgeability of height-h Merkle-tree WOTS+C (XMSS): xmss_qrom_strong_unforgeability' (files not read)."
+    }
+  ],
+  "research_direction": "T1.5: one WOTS+C signature is unforgeable against a quantum adversary (A4), for the T1 summit.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/778",
+        "title": "SPHINCS+C: Compressing SPHINCS+ With (Almost) No Cost",
+        "authors": [
+          "A. Hulsing",
+          "M. Kudinov",
+          "E. Ronen",
+          "E. Yogev"
+        ],
+        "relationship": "WOTS+C: chains, target digit sum, grinding counter.",
+        "priority_evidence": "Published at IEEE S&P 2023 (ePrint 2022/778)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CollisionPotential.lean",
+        "title": "VCVio quantum oracle library",
+        "authors": [
+          "Quang Dao",
+          "VCVio contributors"
+        ],
+        "relationship": "The compressed oracle and its event-weight certificates.",
+        "priority_evidence": "Pinned in Policy v7 (de1c84d6)."
+      }
+    ],
+    "discovery_basis": "A WOTS+C forgery is a walk through the oracle that first steps from a fresh cell onto the honest chain; bounding the compressed operator of a whole walk by one level event per position gives the bound with one compressed-oracle certificate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-wotsc-adaptive-one-signature-unforgeable-capped.json",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/qrom-wotsc-adaptive-one-signature-unforgeable-capped.json --lean (Policy v7 image; no dependencies; six-kernel check of qrom_wotsc_adaptive_one_signature_unforgeable_capped)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb922EF713Eb02f449765Ef7fAc969AF8bB9E32F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "acastellana, with Claude Opus 5.5. The compressed oracle, its purified-oracle equivalence and the event-weight certificates are VCVio's (Quang Dao et al.); WOTS+C is Hulsing, Kudinov, Ronen and Yogev's; the statement, the walk bound and the proofs are ours."
+  },
+  "limitations": "(1) The message is a function of pk fixed in the statement: the forger's first stage cannot query H before the message is chosen. (2) One signature, one user, one epoch; EUF (m' != m(pk)), not SUF. (3) If no r < G reaches digit sum S the signer outputs nothing and no forgery counts. (4) pk and sigma are view cells of the forger's oracle, counted by the query bound, and r* is not delivered: a forger given (pk, r*, sigma) for free is covered with q replaced by about q + 2v + G."
+}
