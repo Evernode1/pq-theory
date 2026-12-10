@@ -15,6 +15,23 @@
       "title": "Summit T5.2/T5.3/T5.4 Infinite-family Reed-Solomon sharpness, counterexamples, and list-size bounds: rs_proximity_gap_sharpness_and_counterexamples",
       "status": "credited",
       "points": "900",
+      "walletTotalPoints": {
+        "impact_points": "271",
+        "initial_points": "6696",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "6967",
+        "problem": "pq-theory",
+        "returned_points": "1396",
+        "total_award_budgets": "10525",
+        "total_awarded": "10430",
+        "total_impact_points": "271",
+        "total_initial_points": "10159",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "2039",
+        "transferable": false
+      },
       "awardBudget": "900",
       "initialPaid": "720",
       "impactReserve": "180",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-22-d1eb2bbe74fa-a3a97b7a2882.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48467784959",
-      "updatedAt": "2026-12-10T04:11:19.688Z",
+      "updatedAt": "2026-12-10T04:11:25.973Z",
       "commentId": 7574401602,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-18-d0cc86f4e0eb-67dd6ff7792d",
