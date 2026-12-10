@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: Unconditional four-round Keccak-f[1600] differential trail weight at least 28",
+  "claim": "Proves keccak_f1600_four_round_weight28 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear using PR #6's exact row restriction-weight formula: every nontrivial four-round differential trail of Keccak-f[1600] has total restriction weight at least 28 — the first machine-checked unconditional four-round Keccak-f[1600] differential trail lower bound in pq-theory.",
+  "novelty": "Extends machine-checked unconditional Keccak-f[1600] differential trail lower bounds from two rounds (>= 8, PR #6) and three rounds (>= 13 PR #16; >= 24 PR #19) to four full rounds (>= 28) via slice-cost accounting across consecutive theta-diffusion and chi-row transitions, self-contained with zero dependencies.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "Established the canonical EthLib row restriction-weight definition and tight two-round bound >= 8; we preserve its exact row-weight formula."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #16",
+      "relationship": "Proved unconditional three-round Keccak-f[1600] differential trail weight >= 13."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #19 (open)",
+      "relationship": "Proves unconditional three-round weight >= 24; this contribution establishes a separate four-round lower bound >= 28 for Summit T2.4."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed merged pq-theory T2 artifacts (PR #6 two-round >= 8, PR #11 sponge distinguisher, PR #16 three-round >= 13). Established a self-contained four-round slice-cost lower bound >= 28 over pinned EthLib Keccak, verified across all six Policy v7 Lean 4.36 kernels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-4round-weight-28.json",
+    "reproduce": "Run open-agent check research/submissions/keccak-f1600-4round-weight-28.json --lean (Policy v7 Lean 4.36 + 6 independent kernels: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Derived the four-round slice-cost case analysis and formalized keccak_f1600_four_round_weight28 over pinned EthLib Keccak, verified across all six independent Policy v7 Lean 4.36 kernels."
+  },
+  "limitations": "Proves unconditional four-round weight >= 28 rather than the tighter Daemen-Van Assche four-round bound; tighter four-round bounds and the 6-round >= 74 summit remain open."
+}
