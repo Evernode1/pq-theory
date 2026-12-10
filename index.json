@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Summit T5: Unique-decoding linear-n curve CA, strong MCA, and r-dimensional affine-space CA across unique-decoding and Johnson regimes",
       "status": "credited",
-      "points": "520",
+      "points": "564",
       "walletTotalPoints": {
         "impact_points": "271",
         "initial_points": "7216",
@@ -35,15 +35,15 @@
       "awardBudget": "650",
       "initialPaid": "520",
       "impactReserve": "130",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "44",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-26-ce8ee34c90b1-164289b88ebe",
-        "status": "provisional",
+        "status": "settled",
         "budget": 130,
         "band_points": 43,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "86",
+        "returned_points": "44",
         "allocations": [
           {
             "band": 2,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-26-ce8ee34c90b1-164289b88ebe.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48480886811",
-      "updatedAt": "2026-12-10T06:15:21.540Z",
+      "updatedAt": "2026-12-10T06:15:27.551Z",
       "commentId": 7576294511,
       "needsResume": true
     },
