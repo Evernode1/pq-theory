@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: Adaptive FORS+C-style forest subset resilience in the QROM",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-3-d385adc6c093-add9229dfca1"
+      ],
       "report": "reports/pr-36-b69b704d5068-5787d83bc4c5.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48538300007",
-      "updatedAt": "2026-12-10T12:07:38.799Z",
+      "updatedAt": "2026-12-10T12:07:42.655Z",
       "commentId": 7584943700,
       "needsResume": true
     },
