@@ -15,6 +15,23 @@
       "title": "Summit T5.2: Exact joint competitor shell and beyond-Johnson dimension descent for interleaved Reed-Solomon agreement",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "122",
+        "initial_points": "3339",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "3461",
+        "problem": "pq-theory",
+        "returned_points": "619",
+        "total_award_budgets": "18675",
+        "total_awarded": "18580",
+        "total_impact_points": "762",
+        "total_initial_points": "17818",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "3178",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-41-08517951b03b-8dd448b0a111.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48554115885",
-      "updatedAt": "2026-12-10T13:33:07.211Z",
+      "updatedAt": "2026-12-10T13:33:14.099Z",
       "commentId": 7587218229,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-39-135128017f6f-4d5bcfa50bef",
