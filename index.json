@@ -20,13 +20,30 @@
       "impactReserve": "180",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-54-4aca405a289e-3e3413dff83b",
+        "status": "provisional",
+        "budget": 180,
+        "band_points": 60,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-45-0f19cfa82267-29bbc24821a1",
+            "points": "120",
+            "reason_excerpt": "Substantive mathematical reuse beyond routine infrastructure: the credited unconditional three-round weight bound of 29 is applied to both adjacent triples to constrain the endpoint weights in the four-round proof. Its kernel versus outside-kernel edge estimates further support the case reductions. Exact artifact use is independently verified. These quantitative bounds supply the global budget on which the new endpoint exclusions operate, rather than merely providing notation or imports. Band 3 is not justified: the downstream proof supplies substantial new orbital exclusions, endpoint classif",
+            "reason_hash": "151a2af9edb8691b857a6b0763ac3f8e10ba7eabe3e9a5556645edc6d1645cff"
+          }
+        ],
+        "reason": "Award two bands, totaling 120 points, from the existing 180-point attribution reserve. The evidence supports meaningful reuse of one earlier mathematical result, without a separate award for its constituent lemmas or inherited infrastructure. No circular attribution or artificial splitting is established. The remaining 60 points return to the downstream contributor; the 720-point upfront payout and fixed 900-point total budget remain unchanged. No recursive propagation occurs."
+      },
       "dependencies": [
         "pr-45-0f19cfa82267-29bbc24821a1"
       ],
       "report": "reports/pr-54-4aca405a289e-3e3413dff83b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48630480220",
-      "updatedAt": "2026-12-10T20:34:25.432Z",
+      "updatedAt": "2026-12-10T20:34:32.452Z",
       "commentId": 7598108599,
       "needsResume": true
     },
