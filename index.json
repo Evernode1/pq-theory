@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Sharp query-count soundness on a two-fold punctured grid",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-57-165c8f5e15d2-8b0b9a62546e.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48633014780",
-      "updatedAt": "2026-12-10T20:50:12.753Z",
+      "updatedAt": "2026-12-10T20:50:19.631Z",
       "commentId": 7598462565,
       "needsResume": true
     },
