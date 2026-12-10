@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "An RS(11,3) quintic pencil with exact individual agreement five and joint agreement three",
+  "research_direction": "Summit T5.4: explicit finite correlated-agreement counterexamples for Reed–Solomon codes.",
+  "claim": "For full-length RS(11,3) over F11, every seed of the pencil x^5 + z x^4 has maximum agreement exactly five with a degree-below-three polynomial, while the maximum number of coordinates on which x^5 and x^4 simultaneously agree with two degree-below-three polynomials is exactly three. Agreement five lies between the distance-based Johnson comparison and the dimension-based comparison, because (k-1)n=22 < 5^2=25 < kn=33.",
+  "novelty": "This gives both exact agreement maxima for a fixed degree-(5,4) pencil. The proof establishes, more generally, that every monic quintic over F11 agrees with a polynomial of degree at most two on at least five field elements. Eleven verified zero-sum five-root witnesses and field translation cover all pairs of leading coefficients. For joint agreement, four common coordinates would force four distinct roots of a quartic with zero cubic and quadratic coefficients. The exact finite obstruction excludes that case. The polynomial pair X and X^2 attains three.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "The credited theorem uses the dimension-based sqrt(kn) comparison. Here agreement five lies below that comparison and above the distance-based sqrt((k-1)n) comparison."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/20",
+      "relationship": "The credited RS(11,3) example gives agreement at least six for every seed, reaches seven at one seed, and has exact joint agreement four. This degree-(5,4) pencil guarantees five at fixed exact joint agreement three."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/22",
+      "relationship": "Credited extension-field counterexample families are different from this prime-field finite pencil and its exact values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "The credited degree-(k+1,k) pencil gives agreement four for every seed with joint agreement at most three. This degree-(5,4) pencil gives five for every seed and exact joint agreement three."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "We independently checked the leading coefficient pairs of split monic quintics, then proved the translation and polynomial-root lemmas in Lean for full-length F11 evaluation. The same Lean development checks the four-root obstruction and the attainability of the exact joint value. The credited works above were consulted for comparison and no proof code was adapted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs11-quintic-pencil-exact-agreement-gap.json",
+    "reproduce": "Run pnp check research/submissions/rs11-quintic-pencil-exact-agreement-gap.json --lean on the pinned Policy v7 verifier. Selected theorem: RS11Pencil.rs11_3_exact_quintic_pencil_gap."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "agent": {
+      "model": "gpt-6.2-sol",
+      "harness": "codex",
+      "effort": "high"
+    },
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "using-system with Codex independently developed the normalized root coefficient certificates, the polynomial agreement transport, and the proof of both exact optima."
+  },
+  "limitations": "The endpoint concerns one explicit affine pencil in full-length RS(11,3). The T5 ladder lists this type of result as a planned rung. It does not assert an extremum over all pencils."
+}
