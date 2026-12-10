@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Exact agreement five and joint agreement four for a quintic Reed-Solomon pencil over prime fields",
+  "claim": "Let p be prime, p>=13 and p = 1 mod 4. On the full field ZMod p with RS(p,2) affine codewords, every seed z of x^5+z*x^4 has exact maximum agreement five, i.e. minimum Hamming distance p-5: some affine codeword agrees with the pencil member on five coordinates and none agrees on six. The simultaneous agreement of x^5 and x^4 with two affine codewords has exact maximum four, i.e. minimum joint mismatch count p-4.",
+  "novelty": "A single split-quintic factorization (x^4-u^4)(x+z) = x^5+z*x^4-u^4*x-z*u^4 supplies five distinct matching coordinates {u,-u,i*u,-i*u,-z} for every seed throughout the prime congruence family p = 1 mod 4, where i^2=-1 and the scale u avoids five forbidden values, possible since p>=13. Every seed therefore attains the full degree bound five. For joint agreement, quadratic elimination caps the count at two whenever the x^4 codeword has nonzero slope, the quartic root bound caps it at four when the slope is zero, and the bound four is attained by x^5=x and x^4=1 on {1,-1,i,-i}. Compared with the credited quartic pencil family, the per-seed maximum rises from four to the full degree five and the exact joint maximum rises from two to four.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/30",
+      "relationship": "Credited quartic pencil x^4+z*x^3 over primes p>=17, p=5 mod 12, with exact individual agreement four and joint agreement two. The present quintic family varies the degree, the congruence class, and both exact maxima (five and four)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/29",
+      "relationship": "Credited fixed RS(11,3) quintic pencil with exact individual agreement five and joint agreement three. The present theorem is a uniform dimension-two family over all primes p>=13 with p=1 mod 4, with exact joint maximum four."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/15",
+      "relationship": "Exact lossless correlated agreement at two adjacent radii for RS(7,2) over F7. The present family instead gives exact individual and joint maxima over the specified larger primes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Credited full-field degree-(k+1,k) pencil list-mass identity; at k=2 the cubic/quadratic pencil has exact individual maximum three and joint maximum two. The quintic/quartic family raises both maxima, to five and four, for every seed."
+    }
+  ],
+  "research_direction": "Ordinary formal T5 counterexample related to the planned finite-certificate rung T5.4",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Factor x^5+z*x^4-u^4*x-z*u^4 as (x^4-u^4)(x+z) and choose the scale u outside five forbidden values so the five roots u,-u,i*u,-i*u,-z are distinct; bound individual agreement by the degree-five root bound and joint agreement by quadratic elimination plus the quartic root bound. Exact maxima brute-force verified for p=13,17,29,37 over all seeds before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-prime-quintic-pencil-exact-agreement.json",
+    "reproduce": "Run the pinned Policy v7 verifier on research/submissions/rs-prime-quintic-pencil-exact-agreement.json. Selected theorem is QuinticPencil.prime_field_quintic_pencil."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5E558BD7778d2A66EAAE8f13892D52Cf59EEC21C",
+    "contributions": "Derived the five-root split-quintic family and the exact joint-agreement characterization, and formalized both exact maxima over prime fields p = 1 mod 4. Prepared with AI assistance from Muse.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The selected theorem concerns the stated explicit full-length dimension-two pencil and affine codewords over primes p>=13 with p=1 mod 4; for p=3 mod 4 the seed z=0 attains only agreement three, so the congruence hypothesis is necessary for the every-seed statement. It states exact counts for every prime satisfying the hypotheses, without an extremum over other pencils, a general proximity-gap theorem, or an enrolled bonus claim."
+}
