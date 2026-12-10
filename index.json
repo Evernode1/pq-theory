@@ -15,6 +15,23 @@
       "title": "Exact surviving challenge pairs after two honest Reed–Solomon folds",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "122",
+        "initial_points": "4139",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "4261",
+        "problem": "pq-theory",
+        "returned_points": "779",
+        "total_award_budgets": "19475",
+        "total_awarded": "19380",
+        "total_impact_points": "762",
+        "total_initial_points": "18618",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "3338",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-43-71c903e1f0ce-f84c86b3eede.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48579425899",
-      "updatedAt": "2026-12-10T15:38:55.945Z",
+      "updatedAt": "2026-12-10T15:39:02.828Z",
       "commentId": 7590911229,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-42-473ba18c20b0-cf1eccc32f22",
