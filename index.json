@@ -15,6 +15,23 @@
       "title": "Summit T5.2: Exact Reed-Solomon lists and extremal list mass for rational received words with prescribed poles",
       "status": "credited",
       "points": "325",
+      "walletTotalPoints": {
+        "impact_points": "122",
+        "initial_points": "3664",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "3786",
+        "problem": "pq-theory",
+        "returned_points": "684",
+        "total_award_budgets": "19000",
+        "total_awarded": "18905",
+        "total_impact_points": "762",
+        "total_initial_points": "18143",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "3243",
+        "transferable": false
+      },
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-42-473ba18c20b0-cf1eccc32f22.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48560450593",
-      "updatedAt": "2026-12-10T14:04:30.383Z",
+      "updatedAt": "2026-12-10T14:04:35.884Z",
       "commentId": 7588134308,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-41-08517951b03b-8dd448b0a111",
