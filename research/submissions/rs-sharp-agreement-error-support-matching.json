@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exactly t+1 Reed–Solomon line exceptions from error-support matching",
+  "research_direction": "Summit T5.3 (exact below-Johnson correlated-agreement thresholds for Reed–Solomon codes).",
+  "claim": "Let n be the size of any evaluation set over a field and use codewords of degree below k. For t ≥ 3 and k ≥ 1, assume n + 2 = 3t + k and n < (t+2)t - floor((t+2)/2). Among affine lines without a joint agreement support of size n-t, the maximum number of parameters whose combined word agrees with some codeword on at least n-t coordinates is exactly t+1. The lower witness has a direction word that itself has no agreement of size n-t. For example, every [43,27,17] Reed–Solomon code has exactly seven worst-case exceptional seeds at radius six, so eight close seeds force joint agreement on 37 coordinates.",
+  "novelty": "At minimum distance 3t-1, failure of a forcing pair makes every exact pair error union at least 2t-1. A triple union of size at most 3t-2 would force collinearity of the three nearby polynomials, which contradicts the pair bounds because t ≥ 3. The resulting triple constraint forces an intersection matching for uniform error supports. A smaller support makes all pairs disjoint and allows only one support of size t-1. This yields the stated length range and exact count. On [43,27,17] at radius six, TR25-169 Theorem 1.3 gives 16 close seeds as a sufficient threshold, and the strict divisibility inequality in the proof of Claim 2.3 gives 13. The matching proof needs eight.",
+  "limitations": "The statement is ordinary lossless correlated agreement for scalar affine lines. The length condition is sufficient for the sharp seed count. It gives no claim about necessity of this length condition, a general bound at other distances, or same-support MCA. The formal development is independent of credited #15's full-domain F7 obstruction at radius three.",
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.2-sol",
+      "harness": "codex",
+      "effort": "high"
+    },
+    "contributions": "using-system with Codex developed the error-support matching and smaller-support argument, derived the length range, and formalized the upper bound and the published sparse witness pattern."
+  },
+  "prior_art": [
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2025/169/",
+      "relationship": "Theorem 1.3 and Corollary 1.4 give earlier thresholds. At minimum distance 3t-1, the proof of Claim 2.3 with its strict divisibility test gives a > 2n/(t+1). Lemma 2.4 and Remark 2.5 supply the post-collinearity counting and sparse witness pattern. Theorem 7.1 gives examples at larger lengths."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/2617",
+      "relationship": "Lemmas 4.5, 4.6, 4.9 and 4.10 supply root counting, interpolation, noncoherent triple bounds, and collinearity ingredients. Lemma 5.2 supplies the generic moment comparison. This result uses the exact pair and triple support constraints to derive the matching range."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2611.15128",
+      "relationship": "Proposition 6.1 at zero agreement loss gives the same scalar lower count t+1 and a direction word failing the target agreement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/15",
+      "relationship": "Our earlier credited result treats the [7,2,6] code over F7. It obtains three exceptional seeds at radius two and a separate seven-seed obstruction at radius three. This theorem uses a different minimum-distance relation and does not import the earlier bundle."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2025/169/",
+        "title": "On Proximity Gaps for Reed–Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Ulrich Haböck",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "The formal proof adapts the post-collinearity counting and the sparse extremizer of Lemma 2.4 and Remark 2.5. We compare to Theorem 1.3 and the proof of Claim 2.3.",
+        "priority_evidence": "ECCC TR25-169, November 2025."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2617",
+        "title": "Mutual Correlated Agreement and List-Decoding: Improvements and Separations",
+        "authors": [
+          "Ignacio Manzur"
+        ],
+        "relationship": "The algebraic steps are instances of the published interpolation and collinearity ingredients. We combine them with an exact error-support matching count.",
+        "priority_evidence": "IACR ePrint 2026/2617, revision of November 3, 2026."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2611.15128",
+        "title": "Affine Combiners for Reed–Solomon Proximity Gaps",
+        "authors": [
+          "Alessandro Chiesa",
+          "Guy Weissenberg",
+          "Eylon Yogev",
+          "Kai Zhe Zheng"
+        ],
+        "relationship": "Proposition 6.1 independently gives the same scalar lower count.",
+        "priority_evidence": "arXiv:2611.15128, Proposition 6.1, November 2026."
+      }
+    ],
+    "discovery_basis": "Starting from the overlap argument in our own finite work, we found that, under the minimum-distance condition, failure of a forcing pair prohibits close decoded triples on a common codeword line. The resulting constraints on exact error supports give a matching in the equal-size case and disjointness in the smaller-size case. Competing open pull requests were screened using title and state metadata only."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-sharp-agreement-error-support-matching.json",
+    "reproduce": "Run pnp check research/submissions/rs-sharp-agreement-error-support-matching.json --lean on the pinned Policy v7 verifier. The selected theorem is RSSecondMoment.sharp_lossless_agreement_matching."
+  }
+}
