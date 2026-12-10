@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Exact agreement four versus two for a quartic Reed–Solomon pencil over prime fields",
+  "claim": "Let q=p be prime, p≥17 and p≡5 mod 12. On the full field ZMod p with RS(p,2) affine codewords, every seed z of x^4+z*x^3 has exact maximum agreement four, i.e. minimum Hamming distance p−4. The simultaneous agreement of x^4 and x^3 with two affine codewords has exact maximum two, i.e. minimum joint mismatch count p−2. The individual agreement satisfies 4^2=16<p=(k−1)n<kn=2p.",
+  "novelty": "A single translated split-quartic formula supplies four distinct matching coordinates for every seed throughout the prime congruence family. Three simultaneous matches would make a degree-at-most-two elimination polynomial vanish identically, then contradict injectivity of cubing in the prime field. The affine map x attains joint agreement at 0 and 1. Compared with the credited cubic/quadratic specialization at dimension two, the per-seed maximum rises from three to four while the joint maximum stays two.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/15",
+      "relationship": "Exact lossless correlated agreement at two adjacent radii for RS(7,2) over F7. The present family instead exhibits an exact agreement gap over the specified larger primes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Proves the credited positive dimension-based Johnson-regime comparison. Agreement four in this family lies below both agreement thresholds, since 16 < p < 2p."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/20",
+      "relationship": "The fixed RS(11,3) example attains at least six for every seed and exact joint four. The present theorem is a uniform dimension-two family with individual four and joint two."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/22",
+      "relationship": "The credited extension-field sharpness family uses norm/Frobenius structure. The present construction uses full prime fields and elementary quartic factorization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "The credited full-field degree-(k+1,k) specialization at k=2 gives a cubic/quadratic pencil with exact individual maximum three and exact joint maximum two. Positive class counts and the degree bound give three for every seed, while the quadratic component and interpolation give joint maximum two. The quartic/cubic family raises every seed’s maximum to four with the same exact joint maximum two."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/29",
+      "relationship": "The credited fixed RS(11,3) quintic pencil has exact individual five and joint three. The new uniform construction varies the prime and fixes dimension two."
+    },
+    {
+      "reference": "https://opencryptology.org/2025/2055.pdf",
+      "relationship": "Ben-Sasson, Carmon, Haböck, Kopparty and Saraf give high-rate vanishing-distance prime-field examples in Theorems 1.15–1.16. Their §7.3 and Theorem 1.13 also cover constant-distance multiplicative-subgroup domains. The present construction instead evaluates over the full field at fixed dimension two and gives both exact maxima."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/782",
+      "relationship": "Krachun, Kazanin and Haböck give a distinct near-capacity construction over multiplicative-subgroup domains of prime fields."
+    }
+  ],
+  "research_direction": "Ordinary formal T5 counterexample related to the planned finite-certificate rung T5.4",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Translate the quartic to remove its cubic term and choose two symmetric pairs with the required square sum. Bound joint agreement by quadratic elimination and the prime-field cube permutation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-prime-quartic-pencil-exact-agreement.json",
+    "reproduce": "Run the pinned Policy v7 verifier on research/submissions/rs-prime-quartic-pencil-exact-agreement.json. Selected theorem is PrimePencil.prime_field_quartic_pencil."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "agent": {
+      "model": "gpt-6.2-sol",
+      "harness": "codex",
+      "effort": "high"
+    },
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "using-system with Codex independently derived the translated four-root family and formalized the exact prime-field agreement maxima."
+  },
+  "limitations": "The selected theorem concerns the stated explicit full-length dimension-two pencil and affine codewords. The distance-based Johnson comparison is exceeded in distance, equivalently agreement four lies below its agreement threshold. It states exact counts for every prime satisfying the hypotheses, without an extremum over other pencils, a general proximity-gap theorem or an enrolled bonus claim. The separation is between individual closeness and lossless common agreement. The ordinary proximity-gap dichotomy permits the all-close branch, which this pencil satisfies."
+}
