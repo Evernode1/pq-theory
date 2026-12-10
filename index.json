@@ -20,14 +20,38 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-45-0f19cfa82267-29bbc24821a1",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-40-94f15bef1048-c4926bad4cd0",
+            "points": "30",
+            "reason_excerpt": "The proof body cites Trail28.keccak_f1600_three_round_weight28 and reuses its branch lemmas (forced_set, spreadF, start_bound, two_pairs6, three_bits_slice5, no_three_col, kn_row, run_pair18 and others). The downstream case split is PR #40's, and each of its 13 tight spots at 28 is re-proved at 29. This is substantive reuse beyond routine infrastructure, and the dependency was independently verified as used in the proof body. It is not band 3 because the new result is an incremental +1 improvement and the downstream significance is modest.",
+            "reason_hash": "d991e0293e3ff6d8adf21b663df7243189d05ff54d43f0d151c60b08dd803e0b"
+          },
+          {
+            "band": 1,
+            "id": "pr-19-db6d813b0ca7-007216188c2e",
+            "points": "15",
+            "reason_excerpt": "The proof reuses PR #19's Trail20 framework: state coordinates, sameRows/rowRel, the cost/slice/line charging, bit_lam, line_charge, collisions and round semantics. The downstream outside21 lemma sharpens PR #19's outside20. This is useful and necessary foundation, but it is largely known infrastructure that PR #40 already built on, so it earns only band 1. No recursive credit is given for what PR #40 inherits from it.",
+            "reason_hash": "0fbfd36419cc2bb12b452c6c82a3f558a739ffeddc750c60d3d914d0a3a40dbf"
+          }
+        ],
+        "reason": "Both dependencies were verified as used in the proof body. PR #40 supplies the branch structure and many branch arguments, so it gets band 2. PR #19 supplies the charging and round-semantics framework, which is useful but more replaceable, so it gets band 1. That is 3 bands in total, at the global ceiling. The PR #6 row-weight formula is not an eligible ID here, and no credit is given for it. The unallocated reserve returns to the downstream contributor."
+      },
       "dependencies": [
         "pr-40-94f15bef1048-c4926bad4cd0",
         "pr-19-db6d813b0ca7-007216188c2e"
       ],
       "report": "reports/pr-45-0f19cfa82267-29bbc24821a1.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48588238168",
-      "updatedAt": "2026-12-10T16:24:58.630Z",
+      "updatedAt": "2026-12-10T16:25:04.210Z",
       "commentId": 7592068055,
       "needsResume": true
     },
