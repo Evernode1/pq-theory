@@ -20,7 +20,31 @@
       "impactReserve": "130",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-49-021c1ef32d1b-023cd785d504",
+        "status": "provisional",
+        "budget": 130,
+        "band_points": 43,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-28-5271d17e391a-eaf0844de353",
+            "points": "86",
+            "reason_excerpt": "The downstream theorem uses pr-28's coset-folding lifting (.1) and its multi-round adaptive IOPP soundness kernel (.2) in the proof body. These supply the OOD-preserving coset-folding lift and the commit-plus-query term of the end-to-end (w, z, qs) bound. They also supply the isCosetDomain, cosetFold, prefixProd and ioppAccepts structure that the unified bound is built on. This is substantive reuse beyond routine infrastructure, though the OOD counting and the final union-bound assembly are new work in the downstream result.",
+            "reason_hash": "8f5c6bf540da8274b9af0af50508d798abafdbf9a90b6f7ce40d0682d66e63c4"
+          },
+          {
+            "band": 1,
+            "id": "pr-26-ce8ee34c90b1-164289b88ebe",
+            "points": "43",
+            "reason_excerpt": "The downstream proof invokes pr-26's unique-decoding curve CA (.2) and scalarCurve to get coefficientwise agreement for the OOD-constrained batched CA. It then derives the simultaneous evaluation constraints (f i).eval (w j) = y j i. This is useful and verified, but it is largely a known correlated-agreement result applied to a coefficientwise extension, so it is replaceable known infrastructure and earns band 1.",
+            "reason_hash": "13dae49bb6e0b0808db82a0d875a21de2e19033ea2f4706a2a48f52db2bc57f2"
+          }
+        ],
+        "reason": "Three bands are allowed in total, and the dependencies are ranked by how much the downstream proof relies on each. pr-28 gets band 2 because it is the structural core of the end-to-end soundness and coset-lifting parts. pr-26 gets band 1 for the unique-decoding curve CA and scalarCurve use. pr-17 is used for the Real.sqrt Johnson threshold bridge and for definitional reuse (errorBound, curveEval, rsClose). That is the thinnest and most replaceable use, since the bridge is essentially elementary real arithmetic, so it gets band 0. The ceiling is also exhausted by the 2+1 allocation. Wallet and "
+      },
       "dependencies": [
         "pr-17-1526e4d7ba07-2cb23d08f780",
         "pr-26-ce8ee34c90b1-164289b88ebe",
@@ -28,7 +52,7 @@
       ],
       "report": "reports/pr-49-021c1ef32d1b-023cd785d504.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48601841621",
-      "updatedAt": "2026-12-10T17:51:14.960Z",
+      "updatedAt": "2026-12-10T17:51:24.262Z",
       "commentId": 7594156220,
       "needsResume": true
     },
