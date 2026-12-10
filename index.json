@@ -15,6 +15,23 @@
       "title": "Summit T5: Quadratic RS(11, 3) gap-2 cross-Johnson counterexample and sharp two-pencil threshold",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "950",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "950",
+        "problem": "pq-theory",
+        "returned_points": "190",
+        "total_award_budgets": "11475",
+        "total_awarded": "11380",
+        "total_impact_points": "271",
+        "total_initial_points": "11109",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "2229",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-20-99dd3d82020e-857676e8d307.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48472263986",
-      "updatedAt": "2026-12-10T04:44:31.693Z",
+      "updatedAt": "2026-12-10T04:44:36.985Z",
       "commentId": 7575041112,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-23-ffcdf5b8b583-813d0310df8f",
