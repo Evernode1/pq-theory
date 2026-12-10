@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.4: Five-round Keccak-f[1600] differential trail weight is at least 37",
+  "research_direction": "Summit T2.4: machine-checked four- and five-round differential trail-weight lower bounds for Keccak-f[1600].",
+  "claim": "Every nonzero-input five-round difference trail of pinned EthLib Keccak-f[1600] has exact restriction weight at least 37. The theorem quantifies over real EthLib round-transition witnesses and all round-constant indices.",
+  "novelty": "The credited three- and two-round bounds give the additive floor 32. The credited four-round theorem and kernel inequalities imply that a total below 37 has final kernel, third weight at most 20, and fourth weight at most eight. If the fourth weight is eight the final weight is exactly four. Final-kernel slice costs force the fourth chi input into one depth slice when its weight is at most seven. In the weight-eight case the weight-four final kernel state has exactly two bits in one depth slice, again forcing the fourth chi input into that slice. The normalized inverse-theta map on one slice has nine disjoint coordinate projections, each with a checked inverse over GF(2). Every nonzero slice therefore changes at least nine theta column parities. The fourth weight caps its post-theta Hamming weight at ten, giving at least 35 pre-theta bits, whereas the preceding weight cap permits at most 33 output bits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+      "relationship": "Credited exact restriction-weight law and two-round lower bound eight. Row formulas and rho/pi reindexing used with attribution."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/19",
+      "relationship": "Credited unconditional three-round bound 24. With #6 this yields the additive five-round floor 32."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/21",
+      "relationship": "Credited unconditional four-round lower bound 28, plus the kernel/row geometry used in the five-round composition. Both the selected theorem and supporting results are used directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/23",
+      "relationship": "The present proof adapts the CompactLowWeight support helpers rowMask, stateHW_chiDiff_le, HW_round_output, HW_lambda and output_nonzero from our closed #23 package. #23’s selected weight-five local diffusion lemma scored zero because it was outside the listed ladder objectives and is not a formal dependency."
+    },
+    {
+      "reference": "https://doi.org/10.46586/tosc.v2019.i4.407-437",
+      "relationship": "Liu, Qiu and Tu (ToSC 2019, issue 4, pp. 407–437) report a five-round Keccak-f[1600] differential trail lower bound of 58. This is a partial formal T2.4 result in Lean over pinned EthLib."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+        "title": "Exact differential trail weight law and two-round lower bound",
+        "authors": [
+          "95xp4qk8y5-code"
+        ],
+        "relationship": "Metric, row formulas, and rho/pi coordinate reindexing credited as antecedents.",
+        "priority_evidence": "Merged #6 precedes the present independent low-weight analysis."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/21",
+        "title": "Unconditional four-round Keccak-f[1600] differential trail weight at least 28",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Direct selected theorem dependence and reuse of the checked kernel and nonkernel inequalities.",
+        "priority_evidence": "Credited pr-21-a9be5dbc3186-ac2446bc4976; exact bundle SHA-256 37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281; merged at 7593c6950c7697ecea552dcc7cf203865d81a645."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/23",
+        "title": "Closed grade-five Keccak-f local diffusion package",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The present proof adapts the CompactLowWeight support helpers rowMask, stateHW_chiDiff_le, HW_round_output, HW_lambda and output_nonzero from our closed #23 package. #23’s selected weight-five local diffusion lemma scored zero because it was outside the listed ladder objectives and is not a formal dependency.",
+        "priority_evidence": "The archived own #23 package predates the five-round theorem and supplies only private support code."
+      }
+    ],
+    "discovery_basis": "We independently reduced the five-round low-weight profiles using credited inequalities, then identified the one-slice invariant, derived the exact pinned EthLib inverse-theta transport, and checked a disjoint-projection linear certificate. No open competitor proof, artifact, patch or body was consulted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-five-round-weight-at-least-37.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-five-round-weight-at-least-37.json --lean on the pinned Policy v7 verifier. Selected theorem: FiveRoundWeight.keccak_f1600_five_round_weight_at_least_37."
+  },
+  "dependencies": [
+    {
+      "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+      "use": "Uses the exact selected four-round theorem on both overlapping windows and its verified kernel and nonkernel geometry.",
+      "importance": "Essential for the overlapping-window bounds that constrain the remaining kernel status and round weights."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "agent": {
+      "model": "gpt-6.2-sol",
+      "harness": "codex",
+      "effort": "high"
+    },
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "using-system with Codex independently developed the multiround profile reduction, actual single-slice transport, and disjoint-rank inverse-theta certificate."
+  },
+  "limitations": "The result is a lower bound for one trail over five rounds. It does not assert tightness, any six-round summit claim, a differential hull probability, or security of the full sponge."
+}
