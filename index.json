@@ -15,6 +15,23 @@
       "title": "Summit T5.1 Full Johnson-regime correlated agreement for Reed-Solomon codes over arbitrary finite fields: rs_johnson_correlated_agreement",
       "status": "credited",
       "points": "900",
+      "walletTotalPoints": {
+        "impact_points": "271",
+        "initial_points": "5796",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "6067",
+        "problem": "pq-theory",
+        "returned_points": "1216",
+        "total_award_budgets": "9150",
+        "total_awarded": "9055",
+        "total_impact_points": "271",
+        "total_initial_points": "8784",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "1764",
+        "transferable": false
+      },
       "awardBudget": "900",
       "initialPaid": "720",
       "impactReserve": "180",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-17-1526e4d7ba07-2cb23d08f780.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48459461402",
-      "updatedAt": "2026-12-10T03:08:51.010Z",
+      "updatedAt": "2026-12-10T03:08:56.861Z",
       "commentId": 7573213878,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-16-4b6c656cdadc-02897b6cbc4b",
