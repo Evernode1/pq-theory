@@ -1,6 +1,70 @@
 {
   "entries": [
     {
+      "id": "pr-25-3cfddce85a80-9c2b1c8d8b2c",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 25,
+      "head": "3cfddce85a80fb459abd2df6cce2a95b01008fd5",
+      "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
+      "protocolCommit": "e1847ff8ad5df9197a143efd536747e5d29e50b3",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T1: Adaptive two-opening Merkle authentication-path binding in the QROM",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2130",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2130",
+        "problem": "pq-theory",
+        "returned_points": "350",
+        "total_award_budgets": "13400",
+        "total_awarded": "13080",
+        "total_impact_points": "271",
+        "total_initial_points": "12809",
+        "total_note_points": "0",
+        "total_reserved_points": "320",
+        "total_returned_points": "2389",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-25-3cfddce85a80-9c2b1c8d8b2c",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-2-a44654984c1e-d765d4bf891d",
+            "points": "31",
+            "reason_excerpt": "The bounded dependency excerpt supplies a QROM collision-probability bound for query-bounded quantum computations. The downstream proof substantively applies this exact artifact to its two-path replay program, whose query bound is q + 2*(h-1), and uses the capped constant to obtain the stated Merkle binding bound. This is useful, replaceable infrastructure implementing known collision-bound mathematics, not discovery credit. The adaptive extractor, state-preservation argument and query saving belong to the downstream contribution; their novelty does not justify a higher dependency award.",
+            "reason_hash": "a35e7960ad4b34fce0e16d6051d40e20833d363eca522e266ac05d9089d830e6"
+          }
+        ],
+        "reason": "Award one band, paying 31 points from the existing 95-point reserve; return the remaining 64 points to the downstream contributor without changing the upfront payout. The evidence establishes concrete mathematical use rather than citation or import alone. It does not establish unusually strong impact or substantive reuse beyond known infrastructure warranting additional bands. No artificial splitting, circular attribution or duplicate allocation is evidenced."
+      },
+      "dependencies": [
+        "pr-2-a44654984c1e-d765d4bf891d"
+      ],
+      "report": "reports/pr-25-3cfddce85a80-9c2b1c8d8b2c.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48481136279",
+      "updatedAt": "2026-12-10T06:17:08.939Z",
+      "commentId": 7576332856,
+      "needsResume": true
+    },
+    {
       "id": "pr-26-ce8ee34c90b1-164289b88ebe",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -63,70 +127,6 @@
       "updatedAt": "2026-12-10T06:15:34.483Z",
       "commentId": 7576294511,
       "needsResume": false
-    },
-    {
-      "id": "pr-25-3cfddce85a80-9c2b1c8d8b2c",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 25,
-      "head": "3cfddce85a80fb459abd2df6cce2a95b01008fd5",
-      "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
-      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
-      "protocolCommit": "e1847ff8ad5df9197a143efd536747e5d29e50b3",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T1: Adaptive two-opening Merkle authentication-path binding in the QROM",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "2130",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "2130",
-        "problem": "pq-theory",
-        "returned_points": "350",
-        "total_award_budgets": "13400",
-        "total_awarded": "13080",
-        "total_impact_points": "271",
-        "total_initial_points": "12809",
-        "total_note_points": "0",
-        "total_reserved_points": "320",
-        "total_returned_points": "2389",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-25-3cfddce85a80-9c2b1c8d8b2c",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-2-a44654984c1e-d765d4bf891d",
-            "points": "31",
-            "reason_excerpt": "The bounded dependency excerpt supplies a QROM collision-probability bound for query-bounded quantum computations. The downstream proof substantively applies this exact artifact to its two-path replay program, whose query bound is q + 2*(h-1), and uses the capped constant to obtain the stated Merkle binding bound. This is useful, replaceable infrastructure implementing known collision-bound mathematics, not discovery credit. The adaptive extractor, state-preservation argument and query saving belong to the downstream contribution; their novelty does not justify a higher dependency award.",
-            "reason_hash": "a35e7960ad4b34fce0e16d6051d40e20833d363eca522e266ac05d9089d830e6"
-          }
-        ],
-        "reason": "Award one band, paying 31 points from the existing 95-point reserve; return the remaining 64 points to the downstream contributor without changing the upfront payout. The evidence establishes concrete mathematical use rather than citation or import alone. It does not establish unusually strong impact or substantive reuse beyond known infrastructure warranting additional bands. No artificial splitting, circular attribution or duplicate allocation is evidenced."
-      },
-      "dependencies": [
-        "pr-2-a44654984c1e-d765d4bf891d"
-      ],
-      "report": "reports/pr-25-3cfddce85a80-9c2b1c8d8b2c.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48480886811",
-      "updatedAt": "2026-12-10T06:13:55.141Z",
-      "commentId": 7576332856,
-      "needsResume": true
     },
     {
       "id": "pr-24-ae9884c2292c-914f16266464",
