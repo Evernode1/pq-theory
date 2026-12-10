@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: Unconditional four-round Keccak-f[1600] differential trail weight >= 32 (formal)",
+  "claim": "Proves keccak_f1600_four_round_weight32 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear with PR #6's exact row restriction-weight formula, in exactly the statement shape of PR #21 (and PR #48) with the bound replaced by 32: every nonzero four-round differential trail a -> b -> d -> f of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices r, s and t) has total restriction weight wt a + wt b + wt d + wt f >= 32. This raises the credited unconditional four-round bound from 31 (PR #48) by +1 and from 28 (PR #21) by +4.",
+  "novelty": "PR #48 obtained 31 as 29 + 2 by splitting off the last round, using only that the last difference f is nonzero. This submission adds a new structural fact about the theta step: if the last round has weight at most 2, the last difference cannot be sparse. Weight <= 2 forces lambda f to be a single bit (one_bit), so theta f = e_q is a single bit (theta_single). Writing f = theta^{-1}(e_q) slice by slice, the column-parity recurrence of theta (finite facts vecA, vecB, vecC on Fin 5 -> Bool, checked by decide) forces f to have all five rows active in slice zq-1, at least four rows active in slice zq, and all five rows active in one of slices zq-2 or zq+1 (rows_full, rows_four, flip_before, flip_at, flip_side). Since f has exactly the active rows of lambda d (PR #21's round_rows), lambda d has weight >= 10 + 8 + 10 = 28 (dense28), and with >= 2 each for a and b the trail has weight >= 32. In the other case wt f >= 3 and PR #45's three-round bound gives 29 + 3 = 32. The theta-inverse density lemma is new on the ledger and applies to any round whose output has weight <= 2.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #21 (keccak-f1600-4round-weight-28)",
+      "relationship": "Credited unconditional four-round bound 28 in the same statement shape; declared dependency, its theorem is cited in the final proof and its Trail20 lemmas (round_rows, sameRows, lambda, theta parity definitions, active_of_nonzero, nz_of_active, lambda_nz, active_cost, weight_lines, weight_slices, single_le_univ_sum, roundDiffWeight, rowWeight_ite) are reused."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #45 (keccak-f1600-3round-weight-29)",
+      "relationship": "Credited unconditional three-round bound 29; declared dependency, applied to the first three rounds."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #48 (keccak-f1600-4round-weight-31)",
+      "relationship": "Credited four-round bound 31 (29 + 2) in the same statement shape; this submission improves it to 32 by the theta-inverse density argument for the case where the last round has weight <= 2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "Canonical EthLib row restriction-weight formula, reused verbatim in the theorem statement as in PRs #19, #21, #40 and #45."
+    },
+    {
+      "reference": "J. Daemen, G. Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Unverified trail search gives much larger exact multi-round minima; the observation that low-weight theta outputs have dense theta inputs (the column-parity kernel) is standard in that literature. This is a machine-checked lower bound only."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "After PR #48 (four rounds, 31 = 29 + 2) was credited, asked when the last round can have weight 2: only when lambda f is a single bit. Computed theta^{-1} of a single bit in Python (all 64 slices nonzero, every slice dense) and extracted a three-slice density argument that is provable from the column-parity recurrence alone. Formalized in Lean 4.36 over pinned EthLib and compiled locally with the dependency bundles (standard axioms only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-4round-weight-32.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-4round-weight-32.json --lean (Policy v7, Lean 4.36.0, dependencies PR #45 and PR #21)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-45-0f19cfa82267-29bbc24821a1",
+      "use": "Cites Trail29.keccak_f1600_three_round_weight29 on the first three rounds a -> b -> d, which settles the case wt f >= 3.",
+      "importance": "Essential: supplies 29 of the 32 in the case wt f >= 3."
+    },
+    {
+      "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+      "use": "Cites keccak_f1600_four_round_weight28 in the final proof and reuses PR #21's Trail20 framework (round_rows and sameRows for the row correspondence between lambda d and f, the theta/lambda definitions, slice and line decompositions of the weight) for the theta-inverse density lemma dense28 and the nonzero propagation next_nz.",
+      "importance": "Essential: the round semantics and weight decompositions behind the case wt f <= 2."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Produced by an AI coding agent (Claude, via Claude Code) run by the PR author, the contributor of record. The agent found the case split on the last round's weight, proved that a single-bit theta output forces a dense theta input (dense28: three dense slices of lambda d, weight >= 28) from the column-parity recurrence, and formalized and compiled the result in Lean 4.36 over pinned EthLib (standard axioms only). The row-weight formula is PR #6's; the round semantics are PR #21's; the three-round bound is PR #45's."
+  },
+  "limitations": "Proves weight >= 32; the exact four-round minimum found by unverified search is much larger. The density argument uses only three slices of theta^{-1}(e_q), so it gives 28 for lambda d although that difference is in fact much heavier; a stronger counting of the dense slices, or a better three-round bound, lifts this result. Five- and six-round splits through this bound (32 + 2, 32 + 8) do not beat the credited 37 and 58. The local compile used the Lean front end and kernel only; the six-checker verification is left to the hosted preflight."
+}
