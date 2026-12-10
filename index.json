@@ -15,6 +15,23 @@
       "title": "Reed–Solomon proximity gaps imply list bounds: the all-field converse and exact pole images",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "213",
+        "initial_points": "6682",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "6895",
+        "problem": "pq-theory",
+        "returned_points": "1142",
+        "total_award_budgets": "26825",
+        "total_awarded": "26635",
+        "total_impact_points": "1439",
+        "total_initial_points": "25196",
+        "total_note_points": "0",
+        "total_reserved_points": "190",
+        "total_returned_points": "4036",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-71-7be4e4b560d7-4b21bd4341d0.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48671338917",
-      "updatedAt": "2026-12-10T23:36:26.785Z",
+      "updatedAt": "2026-12-10T23:36:32.156Z",
       "commentId": 7603838303,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-70-d45ffc9582d2-f8de1906b740",
