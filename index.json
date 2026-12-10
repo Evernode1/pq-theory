@@ -1,6 +1,70 @@
 {
   "entries": [
     {
+      "id": "pr-26-ce8ee34c90b1-164289b88ebe",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 26,
+      "head": "ce8ee34c90b1205c128d2aff03111d50504ab690",
+      "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
+      "protocolCommit": "e1847ff8ad5df9197a143efd536747e5d29e50b3",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5: Unique-decoding linear-n curve CA, strong MCA, and r-dimensional affine-space CA across unique-decoding and Johnson regimes",
+      "status": "credited",
+      "points": "520",
+      "walletTotalPoints": {
+        "impact_points": "271",
+        "initial_points": "7216",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "7487",
+        "problem": "pq-theory",
+        "returned_points": "1396",
+        "total_award_budgets": "12925",
+        "total_awarded": "12700",
+        "total_impact_points": "271",
+        "total_initial_points": "12429",
+        "total_note_points": "0",
+        "total_reserved_points": "225",
+        "total_returned_points": "2389",
+        "transferable": false
+      },
+      "awardBudget": "650",
+      "initialPaid": "520",
+      "impactReserve": "130",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-26-ce8ee34c90b1-164289b88ebe",
+        "status": "provisional",
+        "budget": 130,
+        "band_points": 43,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+            "points": "86",
+            "reason_excerpt": "The verified proof-body use is substantive. The downstream Conjunct 1(a), the full Johnson-regime r-dimensional affine-space correlated agreement, instantiates pr-17's rs_johnson_correlated_agreement. It also uses JohnsonCA.errorBound for the threshold B = errorBound n k t m r + 1 and JohnsonCA.curveEval for the curve statement. The GL_r(F) transitive-action averaging argument lifts the one-parameter curve theorem to arbitrary r-dimensional affine spaces. This supplies the Guruswami-Sudan, Hensel and Frobenius engine, which is hard to replace and is not routine library infrastructure. The reus",
+            "reason_hash": "e67e540d5efae13fee63f1deedc474e64f12adc590642734c01179ec9d27500b"
+          }
+        ],
+        "reason": "One eligible dependency, pr-17, is used essentially in the proof body for the Johnson-regime r-dimensional affine-space branch. That is meaningful, hard-to-replace reuse, so it earns band 2 (two bands of 43 points). It does not earn band 3 because it covers only one branch of the downstream theorem, the other branch and Conjunct 2 are independent, and the GL_r averaging lift is known mathematics. Treatment is the same regardless of wallet or account identity. The unspent reserve returns to the downstream contributor."
+      },
+      "dependencies": [
+        "pr-17-1526e4d7ba07-2cb23d08f780"
+      ],
+      "report": "reports/pr-26-ce8ee34c90b1-164289b88ebe.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48480886811",
+      "updatedAt": "2026-12-10T06:14:05.791Z",
+      "commentId": 7576294511,
+      "needsResume": true
+    },
+    {
       "id": "pr-25-3cfddce85a80-9c2b1c8d8b2c",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -62,70 +126,6 @@
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48480886811",
       "updatedAt": "2026-12-10T06:13:55.141Z",
       "commentId": 7576332856,
-      "needsResume": true
-    },
-    {
-      "id": "pr-26-ce8ee34c90b1-164289b88ebe",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 26,
-      "head": "ce8ee34c90b1205c128d2aff03111d50504ab690",
-      "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
-      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
-      "protocolCommit": "e1847ff8ad5df9197a143efd536747e5d29e50b3",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5: Unique-decoding linear-n curve CA, strong MCA, and r-dimensional affine-space CA across unique-decoding and Johnson regimes",
-      "status": "credited",
-      "points": "520",
-      "walletTotalPoints": {
-        "impact_points": "271",
-        "initial_points": "7216",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "7487",
-        "problem": "pq-theory",
-        "returned_points": "1396",
-        "total_award_budgets": "12925",
-        "total_awarded": "12700",
-        "total_impact_points": "271",
-        "total_initial_points": "12429",
-        "total_note_points": "0",
-        "total_reserved_points": "225",
-        "total_returned_points": "2389",
-        "transferable": false
-      },
-      "awardBudget": "650",
-      "initialPaid": "520",
-      "impactReserve": "130",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-26-ce8ee34c90b1-164289b88ebe",
-        "status": "provisional",
-        "budget": 130,
-        "band_points": 43,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
-            "points": "86",
-            "reason_excerpt": "The verified proof-body use is substantive. The downstream Conjunct 1(a), the full Johnson-regime r-dimensional affine-space correlated agreement, instantiates pr-17's rs_johnson_correlated_agreement. It also uses JohnsonCA.errorBound for the threshold B = errorBound n k t m r + 1 and JohnsonCA.curveEval for the curve statement. The GL_r(F) transitive-action averaging argument lifts the one-parameter curve theorem to arbitrary r-dimensional affine spaces. This supplies the Guruswami-Sudan, Hensel and Frobenius engine, which is hard to replace and is not routine library infrastructure. The reus",
-            "reason_hash": "e67e540d5efae13fee63f1deedc474e64f12adc590642734c01179ec9d27500b"
-          }
-        ],
-        "reason": "One eligible dependency, pr-17, is used essentially in the proof body for the Johnson-regime r-dimensional affine-space branch. That is meaningful, hard-to-replace reuse, so it earns band 2 (two bands of 43 points). It does not earn band 3 because it covers only one branch of the downstream theorem, the other branch and Conjunct 2 are independent, and the GL_r averaging lift is known mathematics. Treatment is the same regardless of wallet or account identity. The unspent reserve returns to the downstream contributor."
-      },
-      "dependencies": [
-        "pr-17-1526e4d7ba07-2cb23d08f780"
-      ],
-      "report": "reports/pr-26-ce8ee34c90b1-164289b88ebe.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48480886811",
-      "updatedAt": "2026-12-10T06:03:43.544Z",
-      "commentId": 7576294511,
       "needsResume": true
     },
     {
