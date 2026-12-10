@@ -15,6 +15,23 @@
       "title": "Exact radius-two agreement and equality on punctured Reed–Solomon domains",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3382",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "3382",
+        "problem": "pq-theory",
+        "returned_points": "602",
+        "total_award_budgets": "26125",
+        "total_awarded": "25840",
+        "total_impact_points": "1346",
+        "total_initial_points": "24494",
+        "total_note_points": "0",
+        "total_reserved_points": "285",
+        "total_returned_points": "3894",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-69-c3e9c80d26f4-4d28bbe2b50a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48656934761",
-      "updatedAt": "2026-12-10T23:09:35.354Z",
+      "updatedAt": "2026-12-10T23:09:41.535Z",
       "commentId": 7602294079,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-68-ac4e6adbc90f-268877b09ccb",
