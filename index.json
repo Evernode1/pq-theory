@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Six-round Keccak successor-core classification below weight 62",
       "status": "credited",
-      "points": "380",
+      "points": "382",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "380",
@@ -35,15 +35,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "2",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-68-ac4e6adbc90f-268877b09ccb",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "93",
+        "returned_points": "2",
         "allocations": [
           {
             "band": 2,
@@ -68,7 +68,7 @@
       ],
       "report": "reports/pr-68-ac4e6adbc90f-268877b09ccb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48656934761",
-      "updatedAt": "2026-12-10T23:11:27.067Z",
+      "updatedAt": "2026-12-10T23:11:33.254Z",
       "commentId": 7601802192,
       "needsResume": true
     },
