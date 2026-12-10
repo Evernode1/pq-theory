@@ -15,6 +15,23 @@
       "title": "Summit T5: Exact classification and realization of exceptional seed sets for arbitrary-degree Reed-Solomon curves",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "62",
+        "initial_points": "2669",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2731",
+        "problem": "pq-theory",
+        "returned_points": "509",
+        "total_award_budgets": "16075",
+        "total_awarded": "15935",
+        "total_impact_points": "610",
+        "total_initial_points": "15325",
+        "total_note_points": "0",
+        "total_reserved_points": "140",
+        "total_returned_points": "2765",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-35-266bdbfaf360-fbc9469b28d4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48535832924",
-      "updatedAt": "2026-12-10T11:42:31.099Z",
+      "updatedAt": "2026-12-10T11:42:37.880Z",
       "commentId": 7584472933,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-33-f5882b33e256-ad59fad95f32",
