@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Summit T2.3: Unconditional three-round Keccak-f[1600] differential trail weight >= 28 (formal)",
       "status": "credited",
-      "points": "180",
+      "points": "195",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "180",
@@ -35,15 +35,15 @@
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "15",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-40-94f15bef1048-c4926bad4cd0",
-        "status": "provisional",
+        "status": "settled",
         "budget": 45,
         "band_points": 15,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "30",
+        "returned_points": "15",
         "allocations": [
           {
             "band": 2,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-40-94f15bef1048-c4926bad4cd0.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542799132",
-      "updatedAt": "2026-12-10T12:58:13.991Z",
+      "updatedAt": "2026-12-10T12:58:19.330Z",
       "commentId": 7585483114,
       "needsResume": true
     },
