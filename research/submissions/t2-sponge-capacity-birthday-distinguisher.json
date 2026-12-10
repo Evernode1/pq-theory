@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5 Tightness of the sponge capacity bound: explicit 2q-query distinguisher with advantage >= 1 - exp(-q(q-1)(|R|-1)/(2|R||C|)) - q(q-1)/(2|R|)",
+  "claim": "Proves `sponge_capacity_birthday_distinguisher` (Mathlib only, no dependencies): for any finite rate alphabet `R` (an additive group, blocks are absorbed by addition) and finite capacity alphabet `C`, any `q` distinct first blocks `M : Fin q ↪ R` and any block `Z`, the explicit distinguisher `distinguisher q M Z` (query the one-block messages `M i`, read their rate outputs `r_i`, query the two-block messages `(M i, Z - r_i)`, output 1 iff two of these `q` answers coincide; `2q` queries) satisfies `Pr_π[D(spongeOut π)] - Pr_g[D(g)] >= 1 - exp(-(q(q-1)/2) (|R|-1)/(|R||C|)) - q(q-1)/(2|R|)`, where `π` is a uniformly random permutation of the state `R × C` and `spongeOut π` is the sponge (initial state `(0,0)`, absorb into the rate, squeeze one rate block) on one- and two-block messages, and `g` is a uniformly random function on the same messages. Probabilities are exact counting ratios over `Equiv.Perm (R × C)` and over `(R ⊕ R × R) → R`. Corollary `sponge_capacity_birthday_distinguisher_const`: if `2|C| <= q(q-1) <= 4|C|` and `|R| >= 16|C|` the advantage is at least `1/3`. So `Θ(2^(c/2))` queries distinguish the sponge from a random oracle with constant advantage, matching the `q^2/2^(c+1)` sponge indifferentiability bound up to a constant: the explicit distinguisher of rung T2.5 (B3).",
+  "novelty": "First result on rung T2.5 of the T2 ladder (no prior PR touches the sponge bound). Machine-checked, with exact rather than asymptotic probabilities: (1) for a uniformly random permutation the values at `q` distinct inputs form a uniform injective tuple (`card_filter_firstValues`, via fibre counting with `Equiv.extendSubtype`), and the injective tuples in `R × C` with pairwise distinct capacity parts number `|R|^q · |C|^(q falling)` (`card_no_inner_collision`); (2) an inner collision forces the distinguisher to fire because the chosen second blocks reset the rate input of the second call to `Z` (`distinguisher_of_inner_collision`); (3) in the random-oracle world, after conditioning on the one-block answers, the `q` two-block queries are distinct points, so a pairwise union bound gives `q(q-1)/(2|R|)` (`ro_prob_le`, via `Equiv.piSplitAt` counting); (4) a falling-factorial estimate `|R|^q |C|^(q falling) / (|R||C|)^(q falling) <= exp(-(q(q-1)/2)(|R|-1)/(|R||C|))` proved by induction from the exact identity `(1-t)(|R||C|-k) - (|C|-k)|R| = k^2(|R|-1)/(|R||C|)` and `1 - t <= e^{-t}` (`descFactorial_ratio_le`). The random-permutation model (rather than a random function) is the one matching Keccak-f.",
+  "prior_art": [
+    {
+      "reference": "G. Bertoni, J. Daemen, M. Peeters, G. Van Assche, 'On the Indifferentiability of the Sponge Construction', EUROCRYPT 2008",
+      "relationship": "Proves the sponge indifferentiability upper bound about N^2/2^(c+1) and notes that inner collisions give a matching generic attack; this contribution formalizes an explicit inner-collision distinguisher with a concrete lower bound on its advantage."
+    },
+    {
+      "reference": "G. Bertoni, J. Daemen, M. Peeters, G. Van Assche, 'Sponge functions', ECRYPT Hash Workshop 2007, and 'Cryptographic sponge functions' (Keccak team, 2011)",
+      "relationship": "Define the sponge construction and the inner-collision / capacity generic attacks; the distinguisher here is the standard inner-collision attack made explicit."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (95xp4qk8y5-code, T2.1+T2.2 Keccak-f[1600] trail weights)",
+      "relationship": "Other T2-ladder work (differential trail weights of the permutation); unrelated technique, nothing reused."
+    }
+  ],
+  "research_direction": "Summit T2 (machine-checked Keccak-f[1600] / sponge security): rung T2.5, tightness of the sponge bound via an explicit distinguisher (B3)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/files/SpongeIndifferentiability.pdf",
+        "title": "On the Indifferentiability of the Sponge Construction",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Upper bound that this explicit distinguisher shows tight up to a constant.",
+        "priority_evidence": "EUROCRYPT 2008, LNCS 4965."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-capacity-birthday-distinguisher.json",
+    "reproduce": "Run `pnp check research/submissions/t2-sponge-capacity-birthday-distinguisher.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack (Mathlib only)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Designed and formalized the sponge and distinguisher definitions, the uniform-injective-tuple law for random permutations, the inner-collision count, the random-oracle union bound, the falling-factorial exponential estimate, and the constant-advantage corollary. Written by Claude (claude-opus-5-5) for PowerVANO."
+  },
+  "limitations": "Generic (ideal-permutation) result: says nothing about Keccak-f itself. Messages are taken after padding, as one or two rate blocks; the sponge squeezes a single rate block and starts from the all-zero state; the random oracle is restricted to the same one- and two-block inputs. It is a plain distinguishing lower bound (no access to the permutation is needed), which implies the indifferentiability bound cannot be improved beyond a constant, but no matching formal indifferentiability upper bound is proved here. The bound is useful when |R| is much larger than |C| (true for Keccak instances, r > c); constants are not optimized."
+}
