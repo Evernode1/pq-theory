@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.1 Full Johnson-regime correlated agreement for Reed-Solomon codes over arbitrary finite fields: rs_johnson_correlated_agreement",
+  "claim": "Proves full Johnson-regime correlated agreement for Reed-Solomon codes over any finite field F of arbitrary characteristic (rs_johnson_correlated_agreement), establishing Summit T5 rung T5.1 with explicit polynomial constants. For any finite field F, evaluation domain D : Finset F of size n = D.card, dimension 0 < k <= n, agreement threshold s <= n, curve degree l >= 1 (with l = 1 specializing to affine lines u_0 + z u_1), and multiplicity m >= 1 satisfying m * s^2 > (m + 1) * k * n, let D_X = m * s - 1, D_Y = floor((m * s - 1) / k), N_mon = sum_{j=0}^{D_Y} (D_X - j * k + 1), N_eq = n * (m * (m + 1) / 2), D_Z = floor((l * D_Y * N_eq) / (N_mon - N_eq)), and errorBound = 13 * l * n * D_Y^4 * D_X * (D_Z + 1). The theorem proves: (1) for any tuple u : Fin (l + 1) -> (D -> F), if strictly more than errorBound values z in F admit a polynomial f : Polynomial F with f.natDegree < k agreeing with curveEval u z on at least s points of D, then there exist a single subset D' <= D with D'.card >= s and polynomials f : Fin (l + 1) -> Polynomial F with all (f i).natDegree < k such that (f i).eval x = u i x for all i and all x in D'; and (2) full Johnson-regime coverage: for every s' with 1 - s' / n < 1 - sqrt(k / n), there exists m' >= 1 with m' * s'^2 > (m' + 1) * k * n. Proved in Lean 4.36.0 using only standard axioms.",
+  "novelty": "Delivers the first complete, machine-checked Lean 4.36.0 proof of full Johnson-regime (delta < 1 - sqrt(rho)) correlated agreement for Reed-Solomon codes on parameterized curves of arbitrary degree l >= 1 (including affine lines l = 1) over finite fields of arbitrary characteristic, advancing Summit T5 rung T5.1 with explicit polynomial constants. Avoids power-series/Puiseux machinery and characteristic restrictions by introducing a self-contained algebraic pipeline over nested Polynomial rings: (1) arbitrary-characteristic 2D Hasse-Taylor vanishing and direct F-linear Guruswami-Sudan interpolation; (2) UFD factorization and structural-recursion Frobenius separability extraction (R(Z, X, Y) = R_hat(Z, X, Y^{q_0}) with q_0 = p^e and d_W R_hat != 0); (3) self-contained Sylvester matrix resultant/adjugate Bezout bounds; (4) per-step pseudo-reduced truncated Hensel lifting up to N = q_0 * k with linear Z-degree growth (tightening the error bound to O(l * n * D_Y^4 * D_X * (D_Z + 1))); and (5) resultant vanishing in the function-field extension AdjoinRoot P_{1,K}, double-counting to |D'| >= s > k, Lagrange interpolation on k points, and Frobenius injectivity.",
+  "prior_art": [
+    {
+      "reference": "Eli Ben-Sasson, Dan Carmon, Yuval Ishai, Swastik Kopparty, and Shubhangi Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 / JACM 2023 (ePrint 2020/654)",
+      "relationship": "Establishes the Johnson-regime correlated agreement theorem for Reed-Solomon codes on affine lines and parameterized curves (Theorems 1.2, 1.5, 4.1, and 6.2), formalized here in Lean 4.36.0 over arbitrary finite fields with explicit polynomial constants."
+    },
+    {
+      "reference": "Venkatesan Guruswami and Madhu Sudan, 'Improved Decoding of Reed-Solomon and Algebraic-Geometry Codes', IEEE Trans. Inf. Theory 1999",
+      "relationship": "Introduces the multiplicity-m bivariate polynomial interpolation and weighted (1, k)-degree list-decoding method underlying the trivariate interpolation step of this proof."
+    }
+  ],
+  "research_direction": "Summit T5 (Proximity gaps for Reed-Solomon codes): rung T5.1 full Johnson-regime correlated agreement with explicit constants over arbitrary finite fields",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Source theorem for Johnson-regime correlated agreement on Reed-Solomon lines and parameterized curves formalized here with explicit polynomial constants in arbitrary characteristic.",
+        "priority_evidence": "Published at FOCS 2020 / JACM 2023 (IACR ePrint 2020/654)."
+      },
+      {
+        "reference": "https://doi.org/10.1109/18.782097",
+        "title": "Improved Decoding of Reed-Solomon and Algebraic-Geometry Codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Madhu Sudan"
+        ],
+        "relationship": "Provides the multiplicity-m bivariate interpolation and Hasse-derivative vanishing method used in the Johnson-regime interpolation step.",
+        "priority_evidence": "Published in IEEE Transactions on Information Theory, Vol. 45, No. 6, 1999."
+      }
+    ],
+    "discovery_basis": "Reviewed MuncleUscles/pq-theory README.md Summit T5 roadmap and all open/merged PRs (zero prior T5 submissions), then formalized rung T5.1 (full Johnson-regime correlated agreement for Reed-Solomon codes on parameterized curves over arbitrary finite fields with explicit polynomial constants) in Lean 4.36.0 using pure Mathlib algebra."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-1-rs-johnson-correlated-agreement.json",
+    "reproduce": "Run `pnp check research/submissions/t5-1-rs-johnson-correlated-agreement.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-hydrogen-high",
+      "harness": "antigravity"
+    },
+    "contributions": "Designed and formalized the arbitrary-characteristic truncated-Hensel / Sylvester-resultant / Frobenius-extraction proof of full Johnson-regime correlated agreement for Reed-Solomon parameterized curves (rs_johnson_correlated_agreement) with explicit polynomial error bound 13 * l * n * D_Y^4 * D_X * (D_Z + 1) and full Real.sqrt Johnson coverage in Lean 4.36.0 using AI-assisted formalization and independent verification."
+  },
+  "limitations": "Proves correlated agreement for parameterized curves of arbitrary degree l >= 1 (including affine lines l = 1) throughout the full Johnson regime delta < 1 - sqrt(rho) with explicit polynomial bad-z count errorBound = 13 * l * n * D_Y^4 * D_X * (D_Z + 1) (yielding error probability errorBound / |F| scaling as O(l^2 * m^7 * n^2 / (rho^(3/2) * |F|)) at delta = 1 - sqrt(rho) - 1/(2m) for fixed rho with m >= 1/sqrt(rho), O(l^2 * m^7 * n^2 / (rho^2 * |F|)) at s/n = sqrt(rho) * (1 + 1/m), and O(l^2 * m^7 * n^2 / (rho^(5/2) * |F|)) at the tight threshold s/n = sqrt(rho) * (1 + 1/(2m)) for m >= 1/sqrt(rho); looser in constants, l-exponent, and small-rho scaling than BCIKS20's sharper (m + 1/2)^7 / (3 * rho^(3/2)) * n^2 / |F| for lines and linear-in-l curve bound). Multi-dimensional affine-space correlated agreement (BCIKS20 Section 6.2), weighted correlated agreement, beyond-Johnson list-size bounds (T5.2), small-field thresholds (T5.3), and ArkLib interface adapters remain for subsequent Summit T5 rungs."
+}
