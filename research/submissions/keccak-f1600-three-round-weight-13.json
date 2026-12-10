@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Unconditional Keccak-f[1600] three-round differential trail weight lower bound of 13 in Lean",
+  "claim": "For every nonzero initial EthLib Keccak-f[1600] state difference a0 and compatible successive round transitions a0 to a1 and a1 to a2, the sum of the three exact input restriction weights is at least 13. The theorem quantifies over both round indices and both actual round-difference witnesses. Its third input weight depends only on a2, so the inequality holds for every compatible output difference of a third round. The exported Lean statement inlines the credited pq-theory #6 row formula and uses the pinned EthLib State and round directly.",
+  "novelty": "The credited two-round minimum 8 and nonzero single-round minimum 2 give an additive baseline of 10. Our proof gives a strict machine-checked increment using the geometry of the same state through adjacent rounds. A shared certificate for all 155 nonzero single-row profiles bounds the theta column corrections, and the forward Hamming bound handles a low first weight. The sole residual total-12 profile is (4,4,4). The proof classifies weight-four states using the inverse rho/pi coordinate map. Nine shared marker positions suffice for all 319 relative nonzero two-column parity configurations. Equal columns force two bits within one column and zero column parity. Consecutive states of that form are impossible because rho/pi puts the bits in distinct rows and columns, and the checked singleton chi derivative preserves the column whenever its output is a singleton. The certificate checks use the Lean kernel via decide.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+      "relationship": "The credited exact restriction-weight law and tight two-round bound of 8 establish the baseline. This bundle adapts the row and round weight formulas and the rho/pi coordinate reindexing from the credited source."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen and Van Assche give the exact three-round minimum 32 for Keccak-f[1600] and develop the column-parity analysis. The contribution formalizes a weaker lower bound over the pinned executable EthLib permutation."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2017/181",
+      "relationship": "Mella, Daemen and Van Assche retain the exact three-round value of 32 for width 1600 in Table 1 and improve higher-round lower bounds through trail search."
+    }
+  ],
+  "research_direction": "Summit T2, partial progress toward T2.3 through an unconditional machine-checked three-round differential weight bound for Keccak-f[1600]",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+        "title": "Keccak-f[1600] exact differential trail weight law and tight two-round bound",
+        "authors": [
+          "95xp4qk8y5-code"
+        ],
+        "relationship": "Source of the credited row and round weight formulas and rho/pi reindexing, adapted with attribution in the bundle under its tri-license.",
+        "priority_evidence": "Merged and credited on 2026-12-09."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Prior mathematical lower bounds, column-parity-kernel analysis and exact three-round minimum of 32.",
+        "priority_evidence": "Published at FSE 2012, see Table 2."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2017/181",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Later published comparison for the three-round minimum of 32 and stronger bounds for longer trails.",
+        "priority_evidence": "IACR Transactions on Symmetric Cryptology 2017, Table 1."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/tree/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c",
+        "title": "EthLib Keccak-f[1600]",
+        "authors": [
+          "Ethereum EthLib contributors"
+        ],
+        "relationship": "Provides the actual round implementation and the pinned facts on state, linearity, coordinate maps and theta parity.",
+        "priority_evidence": "EthLib commit 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c, pinned by Policy v7."
+      }
+    ],
+    "discovery_basis": "Starting from #6's exact metric, we separately derived the single-row parity certificates, the shared nine-marker certificate and the adjacent kernel-pair exclusion in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-three-round-weight-13.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-three-round-weight-13.json --lean under pq-theory Policy v7 (protocol e1847ff8ad5df9197a143efd536747e5d29e50b3, Lean 4.36.0, EthLib 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c). The native wrapper checks keccak_f1600_three_round_weight13 with only propext, Classical.choice and Quot.sound. Raw artifact SHA-256 3ea9bab4213d1441349f583aca877a00565b6ed84bc5675c1eed1bcb35d66376."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.2-sol",
+      "harness": "codex"
+    },
+    "contributions": "using-system and Codex developed the actual adjacent-round proof, exact theta and rho/pi geometry, shared finite certificates and adjacent zero-parity exclusion. The credited source adapted from pq-theory #6 is separately attributed in the source and provenance."
+  },
+  "limitations": "The result is an unconditional lower bound of 13. The published exact three-round minimum is 32. The bundle establishes neither tightness at 13 nor the six-round summit bound. Its scope is single-trail restriction weight over EthLib. The separate conditional bounds of 24 and 27 for selected row profiles are outside this bundle."
+}
