@@ -15,6 +15,23 @@
       "title": "An RS(11,3) quintic pencil with exact individual agreement five and joint agreement three",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2282",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2282",
+        "problem": "pq-theory",
+        "returned_points": "382",
+        "total_award_budgets": "15225",
+        "total_awarded": "14890",
+        "total_impact_points": "450",
+        "total_initial_points": "14440",
+        "total_note_points": "0",
+        "total_reserved_points": "335",
+        "total_returned_points": "2560",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-29-acb1481496af-7ad4ba036a15.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48505772566",
-      "updatedAt": "2026-12-10T08:50:36.990Z",
+      "updatedAt": "2026-12-10T08:50:43.264Z",
       "commentId": 7580113537,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-27-66aefd84c254-bde8ce4a6e67",
