@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact lossless correlated agreement at two adjacent radii for RS(7,2) over F7",
+  "research_direction": "Summit T5.3 (small-field thresholds) and T5.4 (finite counterexample certificate).",
+  "claim": "Use all seven field elements as coordinates and the affine polynomials as codewords. At agreement 5, any affine line without a common five-coordinate agreement set has at most three seeds close to the code, and three is attained. At agreement 4, an explicit affine line has one unique nearby codeword at each of its seven seeds while its two generators have no common four-coordinate agreement set.",
+  "novelty": "For the agreement-5 upper bound, four five-coordinate agreement sets cannot have pairwise disjoint two-coordinate complements. An overlap of size at least four makes every nearby codeword lie on one interpolated line. Outside common support, each coordinate can then agree at most once among the four seeds. At agreement 4, kernel-checked finite witnesses show all seven nearby codewords are unique despite the absence of a common support.",
+  "limitations": "This is a lossless correlated-agreement result for the full-domain [7,2,6] Reed-Solomon code over F7. It gives exact exceptional seed fractions 3/7 at distance at most 2 and 1 at distance at most 3. The second construction is in the all-close branch of ordinary proximity gaps. The theorem does not establish a uniform field-size estimate, an ordinary proximity-gap counterexample, or a tight general Johnson-regime radius.",
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.2-sol",
+      "harness": "codex",
+      "effort": "high"
+    },
+    "contributions": "using-system with Codex independently found the full seven-seed line, proved the four-seed rigidity bound and formalized both exact finite thresholds."
+  },
+  "prior_art": [
+    {
+      "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+      "relationship": "Classical Reed-Solomon line proximity gaps and correlated agreement in unique-decoding and Johnson regimes. This bundle determines adjacent radii for one full-domain small-field code."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2025/169/",
+      "relationship": "Theorem 1.3 and Corollary 1.4 give different thresholds or regimes. Lemma 2.4 supplies the standard counting pattern once a coherent codeword line is known, and Remark 2.5 gives the published sparse construction template for equality."
+    },
+    {
+      "reference": "https://doi.org/10.4230/LIPIcs.ITCS.2020.5",
+      "relationship": "Appendix B gives a trace-polynomial obstruction in characteristic two above half the minimum distance. The finite F7 witnesses are in odd characteristic at and below half the minimum distance."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2610.39256",
+      "relationship": "Section 5 surveys small-field Reed-Solomon obstructions and gives related algebraic-geometric constructions, with field-size and radius regimes distinct from this exact finite classification."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Context for line proximity gaps and correlated agreement.",
+        "priority_evidence": "ECCC TR20-083, revision 3, July 2021."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2025/169/",
+        "title": "On proximity gaps for Reed-Solomon codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Ulrich Haböck",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "The standard counting step and sparse extremizer match Lemma 2.4 and Remark 2.5. The four-seed structural proof and fixed seven-seed uniqueness certificate are independent.",
+        "priority_evidence": "ECCC TR25-169, Lemma 2.4 and Remark 2.5."
+      }
+    ],
+    "discovery_basis": "Only public pull-request title and state metadata were screened for competing T5 work. The seven-seed line came from deterministic independent search and was verified by kernel computation on the concrete witness. The upper proof reasons over arbitrary seven-coordinate words."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-seven-sharp-correlated-agreement.json",
+    "reproduce": "Run pnp check research/submissions/rs-seven-sharp-correlated-agreement.json --lean on the pinned Policy v7 verifier. The selected theorem is RSSeven.sharp_threshold."
+  }
+}
