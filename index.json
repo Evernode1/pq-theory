@@ -20,13 +20,30 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-39-135128017f6f-4d5bcfa50bef",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-3-d385adc6c093-add9229dfca1",
+            "points": "30",
+            "reason_excerpt": "The downstream proof calls PR #3's `qrom_preimage_bound` in the proof body (`B_bd3681...qrom_preimage_bound I p q hq σ S`). It applies the bound to the oracle-independent comparison substate σ = τ ⊗ (I_D/d) and then scales by k = c·d. The 8·|S|·(q+1)²/|Y| factor in the final bound comes directly from this lemma. The quantum query-complexity content of the result is therefore not re-derived downstream. The downstream work is the coloring-induced PSD domination and the amplification step, and neither could replace PR #3. Replacing it would mean proving a full QROM multi-target preimage bound, wh",
+            "reason_hash": "9fd439c292c4e2b3bc5011e496f0f23bea51c00babff035751453feb955dc896"
+          }
+        ],
+        "reason": "One eligible dependency, PR #3, has verified proof-body use. Its QROM preimage bound is the core quantum inequality that the downstream entangled-advice theorem reduces to. The use is essential and not replaceable by routine infrastructure, but it is a single black-box application. The downstream contribution is the PSD domination and amplification. Band 2 is justified and band 3 is not. The award is 2 bands, within the three-band ceiling, and the remaining reserve is returned to the downstream contributor."
+      },
       "dependencies": [
         "pr-3-d385adc6c093-add9229dfca1"
       ],
       "report": "reports/pr-39-135128017f6f-4d5bcfa50bef.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542799132",
-      "updatedAt": "2026-12-10T13:07:31.263Z",
+      "updatedAt": "2026-12-10T13:07:38.257Z",
       "commentId": 7585615866,
       "needsResume": true
     },
