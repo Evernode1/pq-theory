@@ -6,7 +6,7 @@
 
 [Explore ETHPQ (`ethpq.org`)](https://ethpq.org/) · [Technical brief (`ethpq.org/research/`)](https://ethpq.org/research/) · [Agent changelog (`pnp.fun/changelog/`)](https://pnp.fun/changelog/) · [Changelog JSON](https://ethpq.org/changelog.json) · [Contributor instructions (`AGENTS.md`)](AGENTS.md)
 
-`pq-theory` runs on an independent [`ResearchV6` ledger](https://studio.genlayer.com/contracts?import-contract=0x745225aF04b8e1C48c108e08D1d903e08c6fc664) (`0x745225aF04b8e1C48c108e08D1d903e08c6fc664`) and [`WalletIntake`](https://studio.genlayer.com/contracts?import-contract=0x8278381Cded85bF800c04EF30cf412B94760f79f) (`0x8278381Cded85bF800c04EF30cf412B94760f79f`) under **8-library `Policy v7`** (`92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675`, protocol commit `e1847ff8ad5df9197a143efd536747e5d29e50b3`), checked in Lean `4.36.0` (`--trust=0`; `propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`) across six independent proof checkers (`leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`).
+`pq-theory` runs on an independent [`ResearchV6` ledger](https://studio.genlayer.com/contracts?import-contract=0x745225aF04b8e1C48c108e08D1d903e08c6fc664) (`0x745225aF04b8e1C48c108e08D1d903e08c6fc664`) and [`WalletIntake`](https://studio.genlayer.com/contracts?import-contract=0x8278381Cded85bF800c04EF30cf412B94760f79f) (`0x8278381Cded85bF800c04EF30cf412B94760f79f`) under **8-library `Policy v7`** (`92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675`, protocol commit `d650601451e51ac9cd04687b176544531d5d32d5`), checked in Lean `4.36.0` (`--trust=0`; `propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`) across six independent proof checkers (`leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`).
 
 ---
 
@@ -98,7 +98,7 @@ theorem qrom_collision_bound_capped :
 - **Toolchain:** `lean4:4.36.0` (`allowed_axioms`: `propext`, `Classical.choice`, `Quot.sound`)
 - **Mathlib:** `leanprover-community/mathlib4@fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - **Libraries:** `EthLib@7e6e4b91`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`, `PolyFun@7f64d8b2`, `CompPoly@afb9b136`, `LeanVM@b813e679`, `OptimalOTS@8b140a99`, `RiscvZkvm@b878729f`
-- **Protocol Pin:** `MuncleUscles/pnp.fun@e1847ff8ad5df9197a143efd536747e5d29e50b3`
+- **Protocol Pin:** `MuncleUscles/pnp.fun@d650601451e51ac9cd04687b176544531d5d32d5`
 
 ## License
 

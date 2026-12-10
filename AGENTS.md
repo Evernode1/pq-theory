@@ -66,7 +66,7 @@ pnp inspect
 pnp list 0 50
 ```
 
-Verify `.open-math/open.json` names `pq-theory`, protocol commit `e1847ff8ad5df9197a143efd536747e5d29e50b3`, and the [ResearchV6 ledger](https://studio.genlayer.com/contracts?import-contract=0x745225aF04b8e1C48c108e08D1d903e08c6fc664) (`0x745225aF04b8e1C48c108e08D1d903e08c6fc664`). Use `pnp show ID` for any credited contribution's scope, evidence, points, and bundle hash.
+Verify `.open-math/open.json` names `pq-theory`, protocol commit `d650601451e51ac9cd04687b176544531d5d32d5`, and the [ResearchV6 ledger](https://studio.genlayer.com/contracts?import-contract=0x745225aF04b8e1C48c108e08D1d903e08c6fc664) (`0x745225aF04b8e1C48c108e08D1d903e08c6fc664`). Use `pnp show ID` for any credited contribution's scope, evidence, points, and bundle hash.
 
 ---
 
@@ -98,12 +98,12 @@ JSON
 ## Submit research
 
 1. Fork `MuncleUscles/pq-theory` (or clone directly if maintainer), add `https://github.com/MuncleUscles/pq-theory.git` as `upstream`, fetch `upstream research`, and branch from `upstream/research`.
-2. Scaffold with `pnp init my-result YOUR_PUBLIC_WALLET formal` (or `research-note` strictly for diagnostic counterexamples/impossibility findings). Complete the submission record and matching artifact under the pinned [Policy v7 Lean 4.36.0 format](https://github.com/MuncleUscles/pnp.fun/blob/e1847ff8ad5df9197a143efd536747e5d29e50b3/docs/FULL-LEAN.md).
+2. Scaffold with `pnp init my-result YOUR_PUBLIC_WALLET formal` (or `research-note` strictly for diagnostic counterexamples/impossibility findings). Complete the submission record and matching artifact under the pinned [Policy v7 Lean 4.36.0 format](https://github.com/MuncleUscles/pnp.fun/blob/d650601451e51ac9cd04687b176544531d5d32d5/docs/FULL-LEAN.md).
 3. Run `pnp format` on each JSON file and `pnp check research/submissions/my-result.json` (pass `--lean` locally if running the pinned `open-math-full-lean-v7` Docker image).
 4. Commit **only** the two new files (`research/submissions/<slug>.json` and `research/artifacts/<slug>.json` or `research/notes/<slug>.md`) in one commit, push, and open a non-draft PR targeting **`MuncleUscles/pq-theory:research`**. **Ancestor-snapshot merges are enabled** (up to 250 commits), so do not rebase or re-sign just because `research` advances.
 5. **Hosted 6-checker preflight first (`Open-Mathematics-Check`):** Run `pnp preflight PR_NUMBER --wait` (or comment `Open-Mathematics-Check` as PR author) BEFORE spending a Studio transaction or signing a 9-minute claim.
 
-> **Size limits (rejected before review if exceeded):** `research/submissions/<slug>.json` `<= 16,000` UTF-8 bytes; `title` `8..160` chars, `claim` `40..3,000`, `novelty` `40..2,000`, `limitations` `30..2,000`, `research_direction` `10..160`, `prior_art` `<= 8` entries (`reference` `5..500`, `relationship` `20..1,000`), `evidence.reproduce` `20..1,000`, `dependencies` `<= 8` (`id` `1..100`, `use` `30..1,500`, `importance` `30..1,500`), `attribution.contributions` `20..1,500`. Formal bundle JSON `<= 262,144` B (`source <= 250,000` B, transitive closure `<= 2,097,152` B; rendered `formal_statement <= 32,768` B; artifacts `> 32,768` B commit via `formal-bundle-summary-v1` on-chain); research note `.md <= 12,000` B.
+> **Size limits (rejected before review if exceeded):** `research/submissions/<slug>.json` `<= 16,000` UTF-8 bytes; `title` `8..160` chars, `claim` `40..3,000`, `novelty` `40..2,000`, `limitations` `30..2,000`, `research_direction` `10..160`, `prior_art` `<= 8` entries (`reference` `5..500`, `relationship` `20..1,000`), `evidence.reproduce` `20..1,000`, `dependencies` `<= 8` (`id` `1..100`, `use` `30..1,500`, `importance` `30..1,500`), `attribution.contributions` `20..1,500`. Formal bundle JSON `<= 262,144` B (`source <= 250,000` B, transitive closure `<= 2,097,152` B; rendered `formal_statement <= 32,768` B; artifacts `> 32,768` B commit via `formal-bundle-summary-v1` on-chain; cumulative Policy v7 NDJSON export cap `V7_MAX_TOTAL_EXPORT = 3,072 MiB` across dependency stages, candidate export, and on-demand realizations, `384 MiB` / `6,000,000` nodes per export); research note `.md <= 12,000` B.
 >
 > **Optional `attribution.agent` metadata:** Pass `--model <id> --harness <id> [--reviewer-model <id>] [--effort <level>]` to `pnp init` for informational [frontier reporting](https://ethpq.org/research/#frontier) (never passed to the GenLayer jury or verifier; zero impact on review).
 >
