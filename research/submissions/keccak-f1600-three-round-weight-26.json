@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: every nonzero three-round Keccak-f[1600] differential trail has weight at least 26 (formal; previous bound 24)",
+  "claim": "Proves Trail26S2.keccak_f1600_three_round_weight26 over pinned EthLib Keccak: every nonzero three-round difference trail a -> b -> d of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices) has exact restriction weight wt a + wt b + wt d at least 26, with the weight function of PRs 6, 19 and 33 verbatim. This removes the kernel condition of PR 33 (which proved 26 only when theta b ≠ b): the in-kernel middle case theta b = b is now also bounded by 26. Stage 2 of the three-round bound 26; stage 1 (PR 33) is used directly for theta b ≠ b.",
+  "novelty": "PR 33 left the case theta b = b at PR 19's 24, and no open PR handles it. New arguments: (1) no_cover: a kernel b lying in two slices can never be fully covered so as to feed a kernel d. The orbit_partner relation gives a GF(2) system on two 5x5 slices; a peeling table over the rho offsets kills it, with two exceptional (x,y,u) pairs closed by one more peel. Hence cover_or_twelve gives wA >= 12. (2) kernel_six: a nonzero kernel d inside two slices has wD >= 6, since its four images under rho-pi occupy at least 3 rows or two 2-bit rows. With eight_of_kernel this gives 12 + 8 + 6 = 26 when both b and d are in the kernel. (3) k1_single: if b is in the kernel inside one slice and d is outside, slice z0+4 of lambda b is empty (4 is not a rho offset), which gives d two boundary columns, so wD >= 14. When |b| = 2, two fully lambda-covered affected columns of d give wD >= 18.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/33",
+      "relationship": "Dependency (stage 1): 26 when the middle difference is outside the kernel; this record covers the remaining kernel case and drops the condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/19",
+      "relationship": "Three-round bound 24 and the charging framework (via PR 33)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+      "relationship": "Row restriction-weight definition used verbatim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/31",
+      "relationship": "Six-round bound 48 from two three-round windows; the same composition gives 52 from this bound."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2017/1146",
+      "relationship": "Mella, Daemen, Van Assche (ToSC 2017) prove the exact three-round minimum 32 by computer search; this is a structural kernel-checked step toward it."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the six-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Python search over the in-kernel configurations (cover.py, coverd.py): no two-slice kernel b admits a covering kernel d; the minimum with a covered d is 39. The peeling exceptions were found by exhaustive search over the 25x25 rho-offset differences."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-three-round-weight-26.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-three-round-weight-26.json --lean with the track-pinned tools (Policy v7, Lean 4.36, 6 kernels). Selected theorem Trail26S2.keccak_f1600_three_round_weight26. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-33-f5882b33e256-ad59fad95f32",
+      "use": "Uses Trail26S1.keccak_f1600_three_round_weight_by_kernel (PR 33) for the theta b ≠ b branch, plus its two_outside and k2 in core26, and through it PR 19's Trail20 framework.",
+      "importance": "Essential: the out-of-kernel half of the bound is PR 33; this record adds the in-kernel half (no_cover, kernel_six, k1_single)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "Found the case analysis, wrote and compiled the Lean proof and this record. Work done by AI coding agents (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "26 is still below the known exact three-round minimum 32. It bounds the weight of one trail, not a differential probability. The six-round corollary (52) is not stated here."
+}
