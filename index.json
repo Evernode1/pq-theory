@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "A query-counted QROM bound for different WOTS+C signatures of the signed message",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-2-a44654984c1e-d765d4bf891d"
       ],
       "report": "reports/pr-12-2babfafcbbc8-65ef511999ea.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48442667597",
-      "updatedAt": "2026-12-10T01:18:13.419Z",
+      "updatedAt": "2026-12-10T01:18:18.818Z",
       "commentId": 7570891423,
       "needsResume": true
     },
