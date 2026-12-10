@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Reed-Solomon OOD list disambiguation, OOD-constrained coset-folding CA, and end-to-end RS-IOPP soundness",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-49-021c1ef32d1b-023cd785d504.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48601841621",
-      "updatedAt": "2026-12-10T17:44:05.633Z",
+      "updatedAt": "2026-12-10T17:44:11.140Z",
       "commentId": 7594156220,
       "needsResume": true
     },
