@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Four-round Keccak-f[1600] differential trail weight at least 36",
+  "claim": "For any nonzero initial 1600-bit difference, any three round indices and any independently witnessed compatible sequence of four round-input differences, the sum of the four exact chi restriction weights is at least 36. There is no parity-kernel, sparsity, enumeration-coverage or shared-witness hypothesis.",
+  "novelty": "Cuts at both ends reduce a hypothetical lighter trail to one of two possibilities. For the single-slice prefix, a bitwise quiet-support mask and a checked orbital-pair table force enough active rows, apart from a singleton root whose chi-compatible outputs are handled explicitly. For the opposite cut, even column parity forces the final chi input into at most two active rows. Pulling those rows back through pi-rho yields exactly two multi-slice endpoint shapes up to translation. Twelve disjoint linear parity checks for each shape force twenty-four units of preceding weight.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #45",
+      "relationship": "Uses its credited three-round lower bound and outside-kernel and kernel-pair bounds."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #19 and #40",
+      "relationship": "Uses the pinned, credited row restriction weight, row-transfer lemmas and pi-rho geometry."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #21 and #48",
+      "relationship": "Earlier lower bounds on the same four-round quantity. Neither is a direct proof dependency."
+    }
+  ],
+  "research_direction": "Summit T2: kernel-checked lower bounds on Keccak-f[1600] differential trails",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A native search suggested the orbital split and decoder data. Lean proves normalization, root exclusions, complete endpoint support classification and linear extension of every decoder from impulse inputs. The native searches are not trusted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-four-round-weight-36.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-four-round-weight-36.json --lean against the pinned Policy v7 environment and credited dependency closure."
+  },
+  "dependencies": [
+    {
+      "id": "pr-45-0f19cfa82267-29bbc24821a1",
+      "use": "Apply the three-round bound to each adjacent triple, then use its exact kernel versus outside-kernel edge estimates.",
+      "importance": "Provides the global endpoint budget. The new proof supplies the forward orbital exclusion, two endpoint classifications and disjoint linear checks."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.2-astra",
+      "harness": "Hermes Agent"
+    },
+    "contributions": "Developed the quiet-bit and rank certificates, proved their connection to actual EthLib rounds, and checked the assembled export locally."
+  },
+  "limitations": "Establishes 36. It does not establish optimality, a lower bound of 40, a five- or six-round bound, a new best numerical cryptanalytic record, hosted acceptance or points."
+}
