@@ -13,13 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2.3: Unconditional three-round Keccak-f[1600] differential trail weight >= 29 (formal)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-40-94f15bef1048-c4926bad4cd0",
+        "pr-19-db6d813b0ca7-007216188c2e"
+      ],
       "report": "reports/pr-45-0f19cfa82267-29bbc24821a1.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48588238168",
-      "updatedAt": "2026-12-10T16:15:54.121Z",
+      "updatedAt": "2026-12-10T16:15:58.726Z",
       "commentId": 7592068055,
       "needsResume": true
     },
