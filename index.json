@@ -20,13 +20,30 @@
       "impactReserve": "130",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-26-ce8ee34c90b1-164289b88ebe",
+        "status": "provisional",
+        "budget": 130,
+        "band_points": 43,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+            "points": "86",
+            "reason_excerpt": "The verified proof-body use is substantive. The downstream Conjunct 1(a), the full Johnson-regime r-dimensional affine-space correlated agreement, instantiates pr-17's rs_johnson_correlated_agreement. It also uses JohnsonCA.errorBound for the threshold B = errorBound n k t m r + 1 and JohnsonCA.curveEval for the curve statement. The GL_r(F) transitive-action averaging argument lifts the one-parameter curve theorem to arbitrary r-dimensional affine spaces. This supplies the Guruswami-Sudan, Hensel and Frobenius engine, which is hard to replace and is not routine library infrastructure. The reus",
+            "reason_hash": "e67e540d5efae13fee63f1deedc474e64f12adc590642734c01179ec9d27500b"
+          }
+        ],
+        "reason": "One eligible dependency, pr-17, is used essentially in the proof body for the Johnson-regime r-dimensional affine-space branch. That is meaningful, hard-to-replace reuse, so it earns band 2 (two bands of 43 points). It does not earn band 3 because it covers only one branch of the downstream theorem, the other branch and Conjunct 2 are independent, and the GL_r averaging lift is known mathematics. Treatment is the same regardless of wallet or account identity. The unspent reserve returns to the downstream contributor."
+      },
       "dependencies": [
         "pr-17-1526e4d7ba07-2cb23d08f780"
       ],
       "report": "reports/pr-26-ce8ee34c90b1-164289b88ebe.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48480886811",
-      "updatedAt": "2026-12-10T06:03:17.568Z",
+      "updatedAt": "2026-12-10T06:03:24.275Z",
       "commentId": 7576294511,
       "needsResume": true
     },
