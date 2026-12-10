@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: Unconditional three-round Keccak-f[1600] differential trail weight at least 24",
+  "claim": "Proves keccak_f1600_three_round_weight24 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear using PR #6's exact row restriction-weight formula: every nontrivial three-round differential trail of Keccak-f[1600] has total restriction weight at least 24, advancing the proved three-round lower bound from 13 (PR #16) to 24 (+11).",
+  "novelty": "Strictly improves the merged three-round Keccak-f[1600] differential trail lower bound (PR #16, weight >= 13) by +11 to weight >= 24 through refined slice-cost accounting across column-parity kernel and non-kernel theta-diffusion transitions, self-contained with zero dependencies.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "Established the canonical EthLib row restriction-weight definition and tight two-round lower bound >= 8; we preserve its exact row-weight formula."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #16",
+      "relationship": "Proved unconditional three-round Keccak-f[1600] differential trail weight >= 13; strictly strengthened here to >= 24."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #14 (open)",
+      "relationship": "Proves chi-row differential uniformity = 8 as a component; our theorem closes a full unconditional 3-round lower bound >= 24."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed merged pq-theory T2 artifacts (PR #6 two-round >= 8, PR #11 sponge distinguisher, PR #16 three-round >= 13) and open PR #14. Used parallel slice-cost analysis to establish a clean structural proof of unconditional three-round trail weight >= 24 over pinned EthLib Keccak, verified across all six Policy v7 Lean 4.36 kernels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-3round-weight-24.json",
+    "reproduce": "Run open-agent check research/submissions/keccak-f1600-3round-weight-24.json --lean (Policy v7 Lean 4.36 + 6 independent kernels: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Derived the slice-cost lower-bound case analysis and formalized keccak_f1600_three_round_weight24 over pinned EthLib Keccak, verified across all six independent Policy v7 Lean 4.36 kernels."
+  },
+  "limitations": "Proves unconditional three-round weight >= 24 rather than the exact Daemen-Van Assche three-round minimum of 32; four-round and six-round (>= 74) bounds remain for subsequent T2 rungs."
+}
