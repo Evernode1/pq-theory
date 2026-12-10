@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact weighted same-support Reed-Solomon failure under repeated rational-curve batching, with a matching realization theorem",
+  "claim": "For arbitrary fields, dimensions k, finite domains, batch sizes, independent polynomial numerator bases of degree at most d, pole-free seed sets S, and finite families of eligible supports, proves a necessary-and-sufficient gcd criterion for all rationally batched degree-<k RS fits on each support T. G_T=0 exactly for jointly consistent T; otherwise its S-roots Z_T are exactly the scalar-fit seeds, and t+deg(G_T)<=d+1 for every t independent anchored residuals. For every repetition count r, counts exactly those tuples for which a single inconsistent eligible support fits every projection: inclusion-exclusion on intersections of Z_T, with matching maximum-box lower and sum-of-boxes upper bounds. Conversely, under one integer-valued coordinate-weight threshold, any prescribed family of exceptional seed sets of cardinality <=d is realized simultaneously by a degree-<=d curve: no winning support admits joint decoding and a winning same-support r-tuple exists exactly when all its seeds lie in one prescribed set. No Johnson inequality or uniqueness promise is required.",
+  "novelty": "The object classified is the entire repeated-challenge failure law, not just the single-seed fraction or an aggregate list moment. Root-set intersections, not only their sizes, determine that law. The converse shows arbitrary overlaps really occur for a single weighted RS instance, even with a single fixed threshold and arbitrary RS dimension; this prevents inferring a repetition law from one-seed failure alone. Rank of the support residuals sharpens the root bound beyond the ordinary degree estimate.",
+  "research_direction": "Summit T5: weighted same-support correlated agreement, exact repetition counts, and matching obstructions beyond Johnson.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory #17, #22, #24, #26, #35, #41 and #42",
+      "relationship": "Johnson-regime CA, extension-field obstructions, pencil list-mass identities, unique-decoding MCA and affine CA, individual exceptional-set realization, interleaved competitor shells, and rational words in the coordinate variable are distinct from a simultaneously prescribed support hypergraph in the challenge variable and its exact repeated-seed law."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #28, #43, #47, #49 and #57",
+      "relationship": "Coset-folding, honest-fold occupancy and gluing, OOD list disambiguation and adaptive RS-IOPP soundness, and punctured-grid query counts are related applications but have different events and quantifiers. No theorem or source from those artifacts is used here."
+    },
+    {
+      "reference": "Proximity Gaps for Reed-Solomon Codes (FOCS 2020); WHIR (EUROCRYPT 2025); On Proximity Gaps for Reed-Solomon Codes (ECCC TR25-169); All Polynomial Generators Preserve Distance with Mutual Correlated Agreement (CCC 2026, article 24)",
+      "relationship": "These works supply the correlated-agreement and weighted/MCA context, including existing Johnson-regime distance-preservation results. This contribution does not claim the first such Johnson theorem. It characterizes a fixed instance and realizes exact shared-support failure families; its dependence on the support family can be exponential."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent proof from interpolation uniqueness, polynomial gcd divisibility and linear independence after removing a common factor. Counting and sharpness are derived by finite inclusion-exclusion and an explicit nodal-polynomial word. Checked against direct enumeration of every RS message over both a prime and an extension field."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-weighted-mca-repetition-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/rs-weighted-mca-repetition-spectrum.json --lean with the pq-theory Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the supportwise obstruction, repetition spectrum and weighted realization, wrote an independent Lean proof, and verified the assembled artifact with the full seed set and all six checkers."
+  },
+  "limitations": "All repetitions must decode on the same eligible support, though the scalar decoders may differ. Fixed words and independently sampled coordinates of the challenge tuple are modeled, not adaptive oracle rounds. The exact sieve can be exponential in the number of supports; it is not an efficient list decoder, a uniform capacity theorem, a Fiat-Shamir reduction, or an implementation of WHIR shift or quotient folding."
+}
