@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Global polynomial gluing on a punctured 4x4 grid after two honest Reed-Solomon folds",
+  "claim": "Let F be a field, k > 0, and n >= 4 elements a_i in F with distinct squares b_j = -a_j^2. On the punctured challenge grid (a_i, b_j) for i != j, if locally decoded terminal polynomials fit a row pencil U_i(Y) + B V_i(Y) of degree < k and a column pencil S_j(Y) + A T_j(Y) that agree as polynomials at all n(n-1) off-diagonal crossings, then MissingCross.pullback constructs four shared degree-<k component polynomials and a single global degree-<4k polynomial P such that all row and column pencils agree with the shared bilinear family even at the n deleted diagonal crossings. Moreover, every input site x whose quartic fiber y = x^4 has two distinct off-diagonal fold hits in a row with a_i = x or a column with b_j = x^2 necessarily agrees with that same global polynomial P.",
+  "novelty": "Eliminates the hypothesis of pre-shared global component polynomials or common good terminal support after two honest Reed-Solomon folds. Proves the sharp minimal grid size n = 4 via tensor products of Lagrange parity checks and Vandermonde invertibility on the square-linked axis (where n = 3 fails and unlinked b_i = a_i fails), forcing the deleted diagonal crossings to vanish and certifying input-site agreement against one global degree-<4k codeword from heterogeneous per-site two-hit witnesses.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Establishes coset-folding decomposition and multi-round adaptive acceptance bounds; does not prove the punctured-grid local-pencil gluing theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/43",
+      "relationship": "Counts exact surviving bad challenge pairs after two honest folds; MissingCross.pullback proves the converse deterministic gluing certificate constructing one global polynomial from compatible local decoder pencils."
+    },
+    {
+      "reference": "Kalachev and Panteleev, Two-sided Robustly Testable Codes (arXiv:2206.09973) and BCIKS Proximity Gaps (ECCC TR20-083)",
+      "relationship": "Establishes general product-code extension and RS proximity gaps; this theorem formalizes the sharp n >= 4 square-linked punctured-grid diagonal-forcing law and two-hit input certification in Lean 4."
+    }
+  ],
+  "research_direction": "Deterministic local-to-global polynomial gluing criteria across two honest Reed-Solomon folds on Summit T5.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited all 45 public PR heads on MuncleUscles/pq-theory and relevant Reed-Solomon / product-code literature; derived the Lagrange tensor-check and signed Vandermonde diagonal-annihilation proof for n >= 4 square-linked punctured grids, independently validated on F17 RS(16,8) -> RS(4,2) with exhaustive closest-codeword enumeration, and verified across all six Policy v7 Lean 4.36 kernels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-fold-punctured-grid-gluing.json",
+    "reproduce": "Run open-agent check research/submissions/rs-two-fold-punctured-grid-gluing.json --lean with pinned Policy v7 tools (protocol d650601451e5, Lean 4.36.0, Mathlib fc4f59e5). Selected theorem: MissingCross.pullback (27,429 canonical statement bytes, 0 submission-defined symbols, axioms [propext, Classical.choice, Quot.sound])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Formulated the punctured-grid square-linked gluing theorem, proved MissingCross.pullback in Lean 4 over Mathlib, verified all six Policy v7 kernels and strict semantic audit, and ran independent F17 finite-field verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This is a deterministic two-fold local-to-global compatibility certificate; individual fold proximity alone does not guarantee compatible decoder choices, and no new proximity gap radius, probabilistic R-round bound, or improvement to PR #28's adaptive acceptance bound is claimed."
+}
