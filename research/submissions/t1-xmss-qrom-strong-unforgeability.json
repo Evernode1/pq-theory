@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 QROM strong unforgeability of height-h Merkle-tree WOTS+C (XMSS): xmss_qrom_strong_unforgeability",
+  "claim": "Establishes concrete QROM strong unforgeability (SUF-CMA with non-reused leaves) and honest completeness for height-h (N = 2^h leaves) Merkle-tree WOTS+C (XMSS / leanXMSS architecture) over pinned VCVio@de1c84d6 via the zero-custom-public-definition (self_defs = 0) theorem xmss_qrom_strong_unforgeability. For arbitrary tree height h, chain count n, chain length w, finite additive abelian group Y, nontrivial message space M, incomparable WOTS+C encoding enc : M -> Fin n -> Fin (w + 1), local signature L with interpretation I, registers A, B, query bound q, and sub-state rho : SubState A over domain-separated oracle X = Fin (2^h) x ((Fin n x Fin w x Y) + (Fin (n + h) x Y x Y)), the theorem proves: (1) honest completeness for every oracle H, secret key sk, leaf l, and message m; and (2) for any signed-leaf set S : Finset (Fin (2^h)), per-leaf messages m0 : Fin (2^h) -> M, and q-query quantum adversary receiving the Merkle root pk and valid XMSS signatures (WOTS+C signature and height-h authentication path) for every leaf l in S, the probability of outputting a verifying forgery (l*, m*, sig*) with l* not in S, m* != m0 l*, or sig* != sign H sk l* (m0 l*) is at most ((36 * |S| + 72 * (2^h - |S|)) * n * w^2 + 8 * |S| * n * w + 8 * 2^h * (n + 1)) * (q + 1)^2 / |Y|. Builds cleanly on credited rungs T1.2 (pr-3-d385adc6c093-add9229dfca1) and T1.5 (pr-8-5db399dec565-7fea6ada8fea) using only standard axioms.",
+  "novelty": "Delivers the first complete, axiom-clean Lean 4.36.0 machine-checked proof of concrete QROM strong unforgeability (SUF-CMA) and completeness for a full height-h Merkle-tree WOTS+C (XMSS / leanXMSS) scheme over VCVio@de1c84d6, advancing Summit T1 beyond single-leaf WOTS+C (T1.5) to full 2^h-leaf Merkle aggregation. Introduces a unified translateEmbed quantum oracle conditioning engine that isolates any single domain-separated oracle slice without duplicating Potential/O2H hybrids, decomposing every valid strong forgery into four disjoint events: (a) Merkle internal-node second-preimages across levels 0..h-1 summing geometrically over 2^h - 1 internal nodes to <= 8 * 2^h * (q + 1)^2 / |Y| via pr-3; (b) leaf-compression second-preimages bounded by 8 * 2^h * n * (q + 1)^2 / |Y| via pr-3; (c) per-leaf WOTS+C forgeries reduced directly to credited rung T1.5 (pr-8) giving 36 * |S| * n * w^2 * (q + 1)^2 / |Y| on signed leaves and 72 * (2^h - |S|) * n * w^2 * (q + 1)^2 / |Y| on unsigned leaves; and (d) same-message distinct-WOTS-signature forgeries bounded by 8 * |S| * n * w * (q + 1)^2 / |Y| via pr-3. The resulting bound is strictly linear in 2^h and quadratic in (q + 1), avoiding any 2^(3h) blowup.",
+  "prior_art": [
+    {
+      "reference": "Andreas Hulsing, Joost Rijneveld, and Fang Song, 'Mitigating Multi-Target Attacks in Hash-Based Signatures', PKC 2016 (ePrint 2015/1256)",
+      "relationship": "Introduces the post-quantum XMSS-T / multi-target hash-based signature QROM reduction framework whose Merkle-tree + WOTS+C strong unforgeability is machine-checked here with explicit concrete constants over VCVio."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #8 (a4-wots-c-qrom-unforgeability, T1.5) and PR #3 (a2-qrom-preimage-bound, T1.2)",
+      "relationship": "PR #8 proved single-leaf WOTS+C QROM unforgeability (<= 36 n w^2 (q+1)^2 / |Y|) and PR #3 proved multi-target QROM preimage resistance (<= 8 |S| (q+1)^2 / |Y|); both are directly imported and invoked in this proof to lift one-time WOTS+C to full height-h XMSS strong unforgeability."
+    },
+    {
+      "reference": "leanEthereum/leanVM (Statement.LeanXmss, commit b813e679)",
+      "relationship": "Defines the concrete leanXMSS architecture (height-h Merkle tree over WOTS+C leaves with non-reused leaf indices) and proves classical random-permutation security; this submission establishes machine-checked quantum QROM strong unforgeability for the abstract Merkle-tree WOTS+C construction."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS quantum unforgeability in the QROM): concrete QROM strong unforgeability (SUF-CMA) and completeness for height-h Merkle-tree WOTS+C (XMSS)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2015/1256",
+        "title": "Mitigating Multi-Target Attacks in Hash-Based Signatures",
+        "authors": [
+          "Andreas Hulsing",
+          "Joost Rijneveld",
+          "Fang Song"
+        ],
+        "relationship": "Establishes the post-quantum multi-target XMSS security framework formalized here with concrete QROM constants.",
+        "priority_evidence": "Published at PKC 2016 / IACR ePrint 2015/1256."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle & Hybrid Potential Modules)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned QROM semantics and quantum hybrid/potential framework imported by this proof.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-qrom-strong-unforgeability.json",
+    "reproduce": "Run `pnp check research/submissions/t1-xmss-qrom-strong-unforgeability.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3-d385adc6c093-add9229dfca1",
+      "use": "Applies `B_bd3681cfc589dec20e9cea340383b5472d3e0616367f6e5554744deae645a13f.qrom_preimage_bound` after slice isolation via `translateEmbed` to bound Merkle internal-node second-preimages, leaf-compression second-preimages, and same-message distinct-WOTS-signature chain collisions.",
+      "importance": "Supplies the underlying quadratic QROM preimage bound `8 |T| (q + 1)^2 / |Y|` that closes all Merkle-tree, leaf-hash, and same-message strong-unforgeability failure events with linear 2^h scaling."
+    },
+    {
+      "id": "pr-8-5db399dec565-7fea6ada8fea",
+      "use": "Applies `B_dc33012ee8aa1708c1f6c51f3b3bf14061a8a0dcbf68c59469d03c15bbc5bfa5.wots_c_qrom_unforgeability` directly to each isolated leaf's WOTS+C chain slice (once on signed leaves l in S, twice on distinct messages m1 != m2 for unsigned leaves l not in S).",
+      "importance": "Provides the one-time WOTS+C QROM unforgeability bound `36 n w^2 (q + 1)^2 / |Y|` lifted across all 2^h leaves of the XMSS tree without re-proving the w-layer quantum hybrid."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-hydrogen-high",
+      "harness": "antigravity"
+    },
+    "contributions": "Designed and formalized the height-h Merkle-tree WOTS+C (XMSS) QROM strong unforgeability reduction, unified `translateEmbed` oracle-slice conditioning engine, four-event forgery decomposition, honest completeness proof, and direct composition with credited rungs T1.2 (`pr-3`) and T1.5 (`pr-8`) using AI-assisted Lean 4 formalization and independent verification."
+  },
+  "limitations": "Proves concrete QROM strong unforgeability (SUF-CMA) and completeness for abstract height-h Merkle-tree WOTS+C (XMSS) using n-step sequential fold leaf compression (rather than a binary L-tree) with respect to a fixed (non-adaptive) signed-leaf set S and per-leaf message map m0 : Fin (2^h) -> M over a domain-separated random oracle in the idealised QROM, with linear-in-2^h union-bound scaling (rather than 2^h-independent multi-target tightness as in HRS16). Adaptive chosen-message / chosen-leaf signing queries interleaved with quantum oracle calls, concrete randomised message-digest grinding, PRNG seed derivation from a single 32-byte master seed, and byte-level Keccak-256 sponge instantiation of leanXMSS (`Statement.LeanXmss`) remain for subsequent work."
+}
