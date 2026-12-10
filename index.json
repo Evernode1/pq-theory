@@ -20,14 +20,38 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-68-ac4e6adbc90f-268877b09ccb",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-45-0f19cfa82267-29bbc24821a1",
+            "points": "62",
+            "reason_excerpt": "The weight-29 theorem is applied to both disjoint three-state halves, supplying the lower endpoints that force both half-weights into [29,32] below total 62. These numerical constraints materially drive the successor exclusions and exact exceptional profile; a weaker bound would not support the same argument. This is substantive reuse, counted once rather than separately for each application.",
+            "reason_hash": "2e429e223ba3afb9ca9e5e85247af9096d818f6188d4f5004b701497d30ded88"
+          },
+          {
+            "band": 1,
+            "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+            "points": "31",
+            "reason_excerpt": "Its Trail20 infrastructure is concretely used through round_rows, active-state and nonzero lemmas, and restriction-weight decompositions to establish nonzero propagation and recheck the predecessor-density argument. This merits modest infrastructure credit, not discovery credit for the reproduced density proof. The two explicitly retained weight-28 floors earn no additional credit: they already follow from the weight-29 three-state bounds and nonnegative state weights.",
+            "reason_hash": "f153c5e4c3453896ea65c94d1e727c34221b59a5a612d3cb64861e5358d777ca"
+          }
+        ],
+        "reason": "Three bands total allocate 93 points from the existing 95-point reserve; the remaining 2 points return to the downstream contributor. The upfront payout remains unchanged. Awards reflect distinct mathematical roles, not repeated applications, imports, or attribution claims. The reproduced density argument is not reassigned to either eligible record, and no circular or recursive credit is awarded."
+      },
       "dependencies": [
         "pr-45-0f19cfa82267-29bbc24821a1",
         "pr-21-a9be5dbc3186-ac2446bc4976"
       ],
       "report": "reports/pr-68-ac4e6adbc90f-268877b09ccb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48656934761",
-      "updatedAt": "2026-12-10T22:59:57.216Z",
+      "updatedAt": "2026-12-10T23:00:02.992Z",
       "commentId": 7601802192,
       "needsResume": true
     },
