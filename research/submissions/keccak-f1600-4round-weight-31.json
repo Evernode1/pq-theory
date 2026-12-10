@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: Unconditional four-round Keccak-f[1600] differential trail weight >= 31 (formal)",
+  "claim": "Proves keccak_f1600_four_round_weight31 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear with PR #6's exact row restriction-weight formula, in exactly the statement shape of PR #21 with 28 replaced by 31: every nonzero four-round differential trail a -> b -> d -> f of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices r, s and t) has total restriction weight wt a + wt b + wt d + wt f >= 31. This raises the credited unconditional four-round bound from 28 (PR #21) by +3.",
+  "novelty": "PR #21 proved the four-round bound 28 by a direct case analysis. The credited three-round bound has since risen to 29 (PR #45), and this submission transfers that gain to four rounds: the first three rounds carry weight >= 29 (PR #45's theorem, cited), and the fourth input difference f is nonzero because each round maps nonzero differences to nonzero differences (next_nz, from PR #21's round_rows: the rows active in lambda a are exactly the rows active in the next difference), so lambda f has an active row whose chi restriction weight is >= 2 (two_le_weight). The result, 31, exceeds both PR #21's 28 and the two-plus-two composition of PR #6's two-round bound (16), and is the best four-round bound obtainable from the current three-round bound by splitting off one round.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #21 (keccak-f1600-4round-weight-28)",
+      "relationship": "Credited unconditional four-round bound 28 in the same statement shape; declared dependency, its theorem is cited in the final proof and its Trail20 lemmas (round_rows, active_of_nonzero, nz_of_active, lambda_nz, active_cost, weight_lines, single_le_univ_sum, roundDiffWeight, rowWeight_ite) are reused."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #45 (keccak-f1600-3round-weight-29)",
+      "relationship": "Credited unconditional three-round bound 29; declared dependency, applied to the first three rounds."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "Canonical EthLib row restriction-weight formula, reused verbatim in the theorem statement as in PRs #19, #21, #40 and #45."
+    },
+    {
+      "reference": "J. Daemen, G. Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Unverified trail search gives much larger exact multi-round minima; this is a machine-checked lower bound only."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "After PR #45 raised the credited three-round bound to 29, checked which multi-round rungs it improves by splitting off rounds: four rounds as 3 + 1 gives 29 + 2 = 31 > 28 (PR #21); five rounds as 3 + 2 gives 29 + 8 = 37, equal to the credited 37, so no five-round gain. Formalized in Lean 4.36 over pinned EthLib and compiled locally with the dependency bundles (standard axioms only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-4round-weight-31.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-4round-weight-31.json --lean (Policy v7, Lean 4.36.0, dependencies PR #45 and PR #21)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-45-0f19cfa82267-29bbc24821a1",
+      "use": "Cites Trail29.keccak_f1600_three_round_weight29 on the first three rounds a -> b -> d.",
+      "importance": "Essential: supplies 29 of the 31."
+    },
+    {
+      "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+      "use": "Cites keccak_f1600_four_round_weight28 in the final proof and reuses PR #21's Trail20 lemmas round_rows, active_of_nonzero, nz_of_active, lambda_nz, active_cost, weight_lines, single_le_univ_sum, roundDiffWeight and rowWeight_ite for the nonzero-propagation and fourth-round weight argument.",
+      "importance": "Essential: the statement shape and round semantics are PR #21's; this submission strengthens its bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Produced by an AI coding agent (Claude, via Claude Code) run by the PR author, the contributor of record. The agent identified that the credited three-round bound 29 lifts the four-round bound to 31, proved the nonzero-propagation and single-round weight lemmas over PR #21's framework in Lean 4.36 over pinned EthLib, and compiled the result locally (standard axioms only). The row-weight formula is PR #6's; the round semantics are PR #21's; the three-round bound is PR #45's."
+  },
+  "limitations": "Proves weight >= 31 by composing the three-round bound 29 with a one-round bound 2; it is far from the exact four-round minimum found by unverified search. Any further three-round improvement lifts this bound in the same way. The five-round bound stays at the credited 37 and the six-round summit (>= 74) remains open. The local compile used the Lean front end and kernel only; the six-checker verification is left to the hosted preflight."
+}
