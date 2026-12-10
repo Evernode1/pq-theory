@@ -15,6 +15,23 @@
       "title": "T1.5 one WOTS+C signature is unforgeable in the QROM (hidden key, grinding signer, adaptive message): Pr <= 20 (vw+K)(q+1)^2/|Y|",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "475",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "475",
+        "problem": "pq-theory",
+        "returned_points": "95",
+        "total_award_budgets": "21600",
+        "total_awarded": "21505",
+        "total_impact_points": "981",
+        "total_initial_points": "20524",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "3544",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-32-d333c95e01f0-a4d565012d0f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48604041166",
-      "updatedAt": "2026-12-10T18:16:25.223Z",
+      "updatedAt": "2026-12-10T18:16:30.384Z",
       "commentId": 7595032589,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-50-306c58393fc9-911281289c95",
