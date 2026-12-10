@@ -13,13 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Exact m-to-1 Reed-Solomon coset-folding proximity gaps, strong folding MCA, and multi-round adaptive RS-IOPP soundness",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-17-1526e4d7ba07-2cb23d08f780",
+        "pr-26-ce8ee34c90b1-164289b88ebe"
+      ],
       "report": "reports/pr-28-5271d17e391a-eaf0844de353.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48498754608",
-      "updatedAt": "2026-12-10T08:02:30.042Z",
+      "updatedAt": "2026-12-10T08:02:34.707Z",
       "commentId": 7579091664,
       "needsResume": true
     },
