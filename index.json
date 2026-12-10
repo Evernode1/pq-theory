@@ -20,14 +20,38 @@
       "impactReserve": "130",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-13-2bfa32baad87-d401ae8544b4",
+        "status": "provisional",
+        "budget": 130,
+        "band_points": 43,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-8-5db399dec565-7fea6ada8fea",
+            "points": "86",
+            "reason_excerpt": "The verified proof body applies wots_c_qrom_unforgeability to each isolated leaf's WOTS+C chain slice. It is used once on signed leaves and twice, on distinct messages, on unsigned leaves. This gives the dominant 36|S| n w^2 and 72(2^h-|S|) n w^2 terms of the final bound, so the single-leaf quantum hybrid is not re-proved. The reuse is substantive, structural and repeated across all 2^h leaves, and it is not citation-only. It is still a direct per-leaf instantiation after slice isolation, not a new use of the idea, so it stops at band 2.",
+            "reason_hash": "ccd6c0ae726e58a47310d89f3f859f75a1ccd0a05f5dc987ea57bd3d5ae1ab2d"
+          },
+          {
+            "band": 1,
+            "id": "pr-3-d385adc6c093-add9229dfca1",
+            "points": "43",
+            "reason_excerpt": "The verified proof body applies qrom_preimage_bound after translateEmbed slice isolation. It bounds Merkle internal-node second-preimages, leaf-compression second-preimages and same-message WOTS chain collisions, which supplies three of the four failure events. The use is real and necessary. However, the lemma is a generic multi-target preimage bound that serves as known, replaceable infrastructure. It is applied in a routine union-bound way, and the novel slice-isolation work is in the downstream result. That earns modest infrastructure credit, not discovery credit.",
+            "reason_hash": "a5785c53f0b3205737aa1086dfaa1ddf4c76dd4d213f6bccf62e122db2262ffa"
+          }
+        ],
+        "reason": "Both dependencies were verified as used in the proof body, with meaningful and non-artificial reuse. pr-8 is the core per-leaf reduction and gets band 2. pr-3 is useful but replaceable preimage infrastructure and gets band 1. That uses two of the three allowed bands. The third is left unspent, because neither dependency shows unusually strong demonstrated impact, and the remaining reserve returns to the downstream contributor. Self-reuse and cross-identity reuse were judged identically, and wallet or account arrangements played no role."
+      },
       "dependencies": [
         "pr-3-d385adc6c093-add9229dfca1",
         "pr-8-5db399dec565-7fea6ada8fea"
       ],
       "report": "reports/pr-13-2bfa32baad87-d401ae8544b4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48443519388",
-      "updatedAt": "2026-12-10T01:30:45.624Z",
+      "updatedAt": "2026-12-10T01:30:51.638Z",
       "commentId": 7571010204,
       "needsResume": true
     },
