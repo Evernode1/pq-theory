@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact surviving challenge pairs after two honest Reed–Solomon folds",
+  "claim": "FoldOccupancy.exact_survival: Over the field of 113 elements the constructed word has at most 15 agreements in 112 positions with degree-below-eight polynomials. After two binary folds, exactly 600 of the 12,769 ordered challenge pairs yield at least five agreements in 28 positions with an affine polynomial: precisely the distinct pairs from a specified 25-element set. More generally the optimal terminal agreement is the clean-core size plus the number of distinct challenge values in the complementary set, under the stated size conditions.",
+  "novelty": "The existing folding bound quantifies adaptive acceptance; this example instead identifies the entire set of honest challenge transcripts meeting a concrete agreement threshold, from an input that misses its scaled threshold. The scalar rational-list and interleaved-word results do not count these transcripts.",
+  "prior_art": [
+    {
+      "reference": "Track PRs #28, #35, #41 and #42; Ben-Sasson et al., Fast Reed-Solomon Interactive Oracle Proofs of Proximity (ICALP 2018).",
+      "relationship": "The existing folding bound quantifies adaptive acceptance; this example instead identifies the entire set of honest challenge transcripts meeting a concrete agreement threshold, from an input that misses its scaled threshold. The scalar rational-list and interleaved-word results do not count these transcripts."
+    }
+  ],
+  "research_direction": "Summit T5.4: explicit finite-field certificates for Reed-Solomon proximity after repeated folding.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Constructed a word whose dirty evaluations acquire a linear factor after each fold. Compared all ordered pairs by direct folding and best-line enumeration over the field of 113 elements."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-fold-occupancy-exact-survival.json",
+    "reproduce": "Run pnp check research/submissions/rs-fold-occupancy-exact-survival.json --lean using the configured Policy v7 checker. The selected declaration is FoldOccupancy.exact_survival."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Constructed a word whose dirty evaluations acquire a linear factor after each fold. Compared all ordered pairs by direct folding and best-line enumeration over the field of 113 elements. Formalized the general result in Lean and checked it under the repository policy."
+  },
+  "limitations": "This is a finite counterexample for proximity under honest folding, not an end-to-end FRI or WHIR verifier acceptance probability, a refutation of Johnson-regime bounds, or a claim for an enrolled bonus."
+}
