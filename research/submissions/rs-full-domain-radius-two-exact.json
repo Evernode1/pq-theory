@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Sharp radius-two correlated agreement for full-domain RS(q,q−4)",
+  "claim": "Let F be a finite field of order q≥5 and evaluate all polynomials of degree less than q−4 on F. For word pairs with no shared set of at most two error locations relative to a pair of codewords, the maximum number of t∈F for which w+t*v is within Hamming distance two of the code is q−1 outside characteristic three and q in characteristic three. Both maxima are attained.",
+  "novelty": "This formalizes the exact lossless common-agreement extremum for the unextended, full-domain code. It connects the classical projective center lines to actual finite affine word pencils, proves the finite-domain universal upper bound via the loss per short cubic fiber, and checks attaining seeds and omitted directions in every characteristic.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/15",
+      "relationship": "The credited fixed RS(7,2) threshold controls the exact seed counts at two adjacent radii. The new family has dimension q−4 and ranges over every finite field of order at least five."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18",
+      "relationship": "The credited matching method uses a different parameter range with radius at least three. Here the exact radius-two supports are counted by the fibers of a cubic projection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/30",
+      "relationship": "Our credited quartic pencil gives exact per-seed four versus joint two at dimension two over a prime congruence family. This contribution optimizes across all affine pencils at dimension q−4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/35",
+      "relationship": "The credited polynomial-pencil theorem assumes a stronger degree and error-budget inequality, which does not hold at dimension q−4 and radius two."
+    },
+    {
+      "reference": "https://opencryptology.org/2025/2055",
+      "relationship": "Ben-Sasson, Carmon, Häböck, Kopparty and Saraf give related vanishing-distance examples in Theorems 1.15–1.16 and §7. Here the radius is exactly two, the domain is the whole field, and a matching upper bound holds for every pencil."
+    },
+    {
+      "reference": "https://opencryptology.org/2025/1712",
+      "relationship": "Okamoto uses the syndrome-pencil reformulation and small column spans in §3.2 and Appendix D. His Theorems 7.1–7.2 assume (r+1)k<m+1, which fails here at m=4, k=2, r≥2."
+    },
+    {
+      "reference": "https://doi.org/10.1007/s10623-022-01060-0",
+      "relationship": "Blokhuis, Pellikaan and Szőnyi count via chords in §3.2 and Theorem 3.2. Their Theorem 8.1 already lists all three center-line representatives used here, O₁′ with x³, O₃′ at n=1 with (x³−3x−1)/(x²+x), and O₈.₁⁺(3) with x³−x. The current result proves the exact finite affine seed maximum, shared-support exclusion and far omitted directions for the unextended code."
+    },
+    {
+      "reference": "https://www.sciencedirect.com/science/article/abs/pii/S1071579721001544",
+      "relationship": "Günay and Lavrauw study cubic pencils and projective line orbit distributions in characteristic greater than three. The new affine agreement theorem includes characteristic two and the distinct characteristic-three case."
+    }
+  ],
+  "research_direction": "Ordinary formal T5 correlated-agreement research at the planned small-field threshold and finite-certificate rungs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Extract the top four polynomial coefficients by finite-field moments. Project the moment columns from the syndrome center line and count the two-element subsets of the resulting degree-three fibers. Construct the exact attaining pencils by field arithmetic."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-full-domain-radius-two-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on research/submissions/rs-full-domain-radius-two-exact.json. Selected theorem is ReedSolomonRadiusTwo.exact_correlated_agreement_radius_two."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "agent": {
+      "model": "gpt-6.2-sol",
+      "harness": "codex",
+      "effort": "high"
+    },
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "using-system with Codex independently derived the full-domain exact extremum, verified the three affine word witnesses on known projective representatives, and formalized the finite-field syndrome and projection arguments."
+  },
+  "limitations": "The selected theorem concerns the full field, redundancy four and absolute radius two. It measures the threshold for lossless common agreement; the all-close branch in characteristic three is permitted by the ordinary near/far proximity dichotomy. No enrolled bonus is asserted. The public title of open pq-theory #60 concerns weighted mutual correlated-agreement repetition on rational curves. This statement concerns the unweighted cardinality of a single affine pencil at radius two on a full-field redundancy-four code."
+}
