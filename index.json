@@ -20,13 +20,30 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-40-94f15bef1048-c4926bad4cd0",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-19-db6d813b0ca7-007216188c2e",
+            "points": "30",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof uses the exact verified artifact's row relations, slice/line charging, kernel-pair and Cover lemmas, and round-semantics bridge. Its five-branch framework supplies the structure that the downstream arguments strengthen from 24 to 28. Replacing this specialized machinery would require reconstructing substantial mathematical arguments, not merely replacing an import or citation. The earlier bound alone does not imply 28; credit is for the reused framework, not the downstream strengthening.",
+            "reason_hash": "9ee574892e8adb6c19c9f223434ab6153624a13239d325e132b6b540b1e5275b"
+          }
+        ],
+        "reason": "Award two bands, totaling 30 points from the existing 45-point attribution reserve. The verified proof-body use and concrete account of reused charging and kernel machinery support band2. The evidence does not establish unusually strong impact warranting band3. No separate awards are made for the theorem citation, individual framework components, or unlisted antecedents; there is no demonstrated circular attribution or artificial splitting. The remaining 15 points return to the downstream contributor, and the existing 180-point upfront payout remains unchanged."
+      },
       "dependencies": [
         "pr-19-db6d813b0ca7-007216188c2e"
       ],
       "report": "reports/pr-40-94f15bef1048-c4926bad4cd0.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542303886",
-      "updatedAt": "2026-12-10T12:51:14.993Z",
+      "updatedAt": "2026-12-10T12:51:20.427Z",
       "commentId": 7585483114,
       "needsResume": true
     },
