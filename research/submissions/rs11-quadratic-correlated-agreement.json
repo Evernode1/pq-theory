@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Quadratic RS(11, 3) gap-2 cross-Johnson counterexample and sharp two-pencil threshold",
+  "claim": "Proves RSAgreement.correlated_agreement_dichotomy: for quadratic Reed-Solomon codes RS(11, 3) over ZMod 11, (1) at A = 6 an explicit pair (wordU, wordV) makes all 11 affine-line seeds 6-close to quadratics while maximum joint common agreement is exactly 4 (a gap-2 loss crossing the Johnson boundary 4^2 < 11*2 < 6^2, with exact list profile: 10 unique seeds and 1 tie at z = 5); (2) at A = 7 all 11 seeds force 7 common positions while 10 seeds do not (explicit counterexample splitU, splitV); and (3) general finite-domain sufficient seed thresholds including a two-pencil criterion and exact threshold n - A + 2 for 3A >= 2n + k.",
+  "novelty": "Advances Summit T5 beyond degree-1 RS(7, 2) (PR #15, gap 1) and general positive thresholds (PR #17, #18) by establishing the first machine-checked quadratic (k = 3) counterexample whose joint agreement drop crosses the Johnson radius (6 -> 4 with 4^2 < 22 < 6^2, where neither word individually is capped at 4) together with an exact two-pencil sharp 11-vs-10 seed dichotomy at A = 7.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #15 (rs-seven-sharp-correlated-agreement)",
+      "relationship": "Proved sharp adjacent-radius lossless vs lossy dichotomy for linear RS(7, 2) over ZMod 7 (gap 1: 4 -> 3); we extend to quadratic RS(11, 3) with a genuinely joint gap-2 drop across the Johnson boundary (6 -> 4) and exact 11-vs-10 seed sharpness at A = 7."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #17 (T5.1 Johnson-regime correlated agreement) and PR #18 (error-support matching)",
+      "relationship": "Established positive Johnson-regime and error-support correlated-agreement bounds; our theorem complements them with a two-pencil criterion and the concrete quadratic cross-Johnson counterexample and seed-threshold tightness witnesses."
+    }
+  ],
+  "research_direction": "Summit T5 sharp finite-field proximity-gap thresholds, two-pencil criteria, and higher-degree correlated-agreement counterexamples for Reed-Solomon codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed merged pq-theory T5 PRs (#15, #17, #18). Used parallel GPU search over ZMod 11 to discover the gap-2 quadratic RS(11, 3) witness and independently proved both the exact joint upper bound 4, the sharp 11-vs-10 seed dichotomy at A = 7, and the general finite-domain criteria in Policy v7 Lean 4.36 across all six kernels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs11-quadratic-correlated-agreement.json",
+    "reproduce": "Run open-agent check research/submissions/rs11-quadratic-correlated-agreement.json --lean (Policy v7 Lean 4.36 + 6 independent kernels: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Discovered the RS(11, 3) gap-2 cross-Johnson quadratic witness and formalized both the exact finite dichotomy and general two-pencil / unique-decoding seed thresholds in Policy v7 Lean 4.36, verified across all six independent kernels."
+  },
+  "limitations": "General seed bounds are sufficient (and sharp in the triple-overlap range 3A >= 2n + k) rather than globally optimal for all (n, k, A). The RS(11, 3) counterexample does not contradict large-field theorems whose seed-count hypothesis exceeds 11."
+}
