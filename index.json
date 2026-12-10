@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: first six-round bound, every nonzero six-round Keccak-f[1600] differential trail has restriction weight at least 48",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-31-59ca30a2c60c-8a63f76a6901.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48515195713",
-      "updatedAt": "2026-12-10T09:44:08.670Z",
+      "updatedAt": "2026-12-10T09:44:13.578Z",
       "commentId": 7581476898,
       "needsResume": true
     },
