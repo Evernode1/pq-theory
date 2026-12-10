@@ -1,6 +1,70 @@
 {
   "entries": [
     {
+      "id": "pr-38-a424c0b70390-f595d60c15e7",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 38,
+      "head": "a424c0b70390d50d07a920b0a67b1d8712bd13d0",
+      "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
+      "protocolCommit": "e1847ff8ad5df9197a143efd536747e5d29e50b3",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T2.3: every nonzero three-round Keccak-f[1600] differential trail has weight at least 26 (formal; previous bound 24)",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "575",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "575",
+        "problem": "pq-theory",
+        "returned_points": "15",
+        "total_award_budgets": "17750",
+        "total_awarded": "17560",
+        "total_impact_points": "640",
+        "total_initial_points": "16920",
+        "total_note_points": "0",
+        "total_reserved_points": "190",
+        "total_returned_points": "3020",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-38-a424c0b70390-f595d60c15e7",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-33-f5882b33e256-ad59fad95f32",
+            "points": "62",
+            "reason_excerpt": "Provides the essential stage-1 foundation and framework (including the out-of-kernel half of the bound and core infrastructure lemmas such as two_outside and k2) that enables pr-38-a424c0b70390-f595d60c15e7 to resolve the in-kernel middle case and complete the unconditional three-round bound of 26.",
+            "reason_hash": "1ec20e2ddf7a5ec0ef413d8f885812cc6bbe8a3b6f89be104b083f3b6454a7ea"
+          }
+        ],
+        "reason": "The downstream artifact successfully establishes the unconditional three-round weight bound of 26 for Keccak-f[1600] by solving the in-kernel middle case. This substantive mathematical advance heavily relies on the foundational stage-1 lemmas and infrastructure from pr-33-f5882b33e256-ad59fad95f32, justifying a band 2 allocation."
+      },
+      "dependencies": [
+        "pr-33-f5882b33e256-ad59fad95f32"
+      ],
+      "report": "reports/pr-38-a424c0b70390-f595d60c15e7.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542303886",
+      "updatedAt": "2026-12-10T12:51:48.459Z",
+      "commentId": 7585409120,
+      "needsResume": true
+    },
+    {
       "id": "pr-40-94f15bef1048-c4926bad4cd0",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -87,70 +151,6 @@
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542303886",
       "updatedAt": "2026-12-10T12:41:40.968Z",
       "commentId": 7585615866,
-      "needsResume": true
-    },
-    {
-      "id": "pr-38-a424c0b70390-f595d60c15e7",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 38,
-      "head": "a424c0b70390d50d07a920b0a67b1d8712bd13d0",
-      "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
-      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
-      "protocolCommit": "e1847ff8ad5df9197a143efd536747e5d29e50b3",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T2.3: every nonzero three-round Keccak-f[1600] differential trail has weight at least 26 (formal; previous bound 24)",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "575",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "575",
-        "problem": "pq-theory",
-        "returned_points": "15",
-        "total_award_budgets": "17750",
-        "total_awarded": "17560",
-        "total_impact_points": "640",
-        "total_initial_points": "16920",
-        "total_note_points": "0",
-        "total_reserved_points": "190",
-        "total_returned_points": "3020",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-38-a424c0b70390-f595d60c15e7",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-33-f5882b33e256-ad59fad95f32",
-            "points": "62",
-            "reason_excerpt": "Provides the essential stage-1 foundation and framework (including the out-of-kernel half of the bound and core infrastructure lemmas such as two_outside and k2) that enables pr-38-a424c0b70390-f595d60c15e7 to resolve the in-kernel middle case and complete the unconditional three-round bound of 26.",
-            "reason_hash": "1ec20e2ddf7a5ec0ef413d8f885812cc6bbe8a3b6f89be104b083f3b6454a7ea"
-          }
-        ],
-        "reason": "The downstream artifact successfully establishes the unconditional three-round weight bound of 26 for Keccak-f[1600] by solving the in-kernel middle case. This substantive mathematical advance heavily relies on the foundational stage-1 lemmas and infrastructure from pr-33-f5882b33e256-ad59fad95f32, justifying a band 2 allocation."
-      },
-      "dependencies": [
-        "pr-33-f5882b33e256-ad59fad95f32"
-      ],
-      "report": "reports/pr-38-a424c0b70390-f595d60c15e7.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48542303886",
-      "updatedAt": "2026-12-10T12:39:55.182Z",
-      "commentId": 7585409120,
       "needsResume": true
     },
     {
