@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact classification and realization of exceptional seed sets for arbitrary-degree Reed-Solomon curves",
+  "claim": "Proves RSCurveSpectrum.exact_exceptional_seed_sets with zero candidate-owned definitions in the 7,527-byte canonical statement: over any field F with decidable equality, any finite evaluation domain D of size n, and parameters k, d, t >= 1 satisfying k + (d + 2)t <= n, a finite seed subset Z subseteq F occurs as the exact set of radius-t decodable seeds of some degree-<=d Reed-Solomon curve having no common radius-t decoding of its coefficient words if and only if |Z| <= d*(t + 1). Explicitly constructs a realizing curve for every prescribed set Z of size at most d*(t + 1).",
+  "novelty": "Upgrades sufficient upper bounds and affine-line examples for Reed-Solomon correlated agreement (#17, #18, #20, #24) to a sharp necessary-and-sufficient classification of the exact family of realizable exceptional seed sets Z for arbitrary seed-curve degree d >= 1 over arbitrary fields, constructing an explicit realizing curve for every prescribed Z with |Z| <= d*(t + 1) and zero candidate-owned definitions.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PRs #15, #17, #18, #20, #22, and #24",
+      "relationship": "PR #17 gives a sufficient Johnson-regime bound; #18 and #20 cover affine-line thresholds (the d=1 upper-bound specialization overlaps #20 and is not claimed separately); #22 gives Frobenius obstructions; #24 counts affine-pencil list mass. None gives the necessary-and-sufficient classification and universal set-by-set realization for arbitrary curve degree d >= 1."
+    }
+  ],
+  "research_direction": "Summit T5 sharp exceptional-seed classification and realization for parameterized polynomial curves in Reed-Solomon codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited all 25 pq-theory PRs. Proved the degree-d Lagrange anchor-interpolation upper bound |Z| <= d*(t + 1) and the explicit bucketed monic-polynomial realization for every prescribed finite set Z with |Z| <= d*(t + 1) in Policy v7 Lean 4.36 with zero candidate-owned definitions across all six independent kernels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-curve-exceptional-seed-sets.json",
+    "reproduce": "Run open-agent check research/submissions/rs-curve-exceptional-seed-sets.json --lean (Policy v7 Lean 4.36 + 6 independent kernels: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Formalized RSCurveSpectrum.exact_exceptional_seed_sets proving the exact iff characterization |Z| <= d*(t + 1) and explicit curve realization for every prescribed exceptional seed set at arbitrary curve degree d >= 1 with zero candidate-owned definitions, verified across all six Policy v7 Lean 4.36 kernels."
+  },
+  "limitations": "Operates in the high-agreement regime k + (d + 2)t <= n; does not settle cross-Johnson correlated agreement or maximal proximity radius beyond this regime."
+}
