@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T1 QROM tweaked multi-target second-preimage bound: 8 m (q+1)^2 / |Y| with m = max targets per tweak",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-9-5eea789d7415-ae3c3da5466b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48434830872",
-      "updatedAt": "2026-12-10T00:16:20.256Z",
+      "updatedAt": "2026-12-10T00:16:26.476Z",
       "commentId": 7569838502,
       "needsResume": true
     },
