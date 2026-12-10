@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Summit T5: Reed-Solomon OOD list disambiguation, OOD-constrained coset-folding CA, and end-to-end RS-IOPP soundness",
       "status": "credited",
-      "points": "520",
+      "points": "521",
       "walletTotalPoints": {
         "impact_points": "578",
         "initial_points": "10020",
@@ -35,15 +35,15 @@
       "awardBudget": "650",
       "initialPaid": "520",
       "impactReserve": "130",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "1",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-49-021c1ef32d1b-023cd785d504",
-        "status": "provisional",
+        "status": "settled",
         "budget": 130,
         "band_points": 43,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "129",
+        "returned_points": "1",
         "allocations": [
           {
             "band": 2,
@@ -69,7 +69,7 @@
       ],
       "report": "reports/pr-49-021c1ef32d1b-023cd785d504.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48601890161",
-      "updatedAt": "2026-12-10T17:56:31.131Z",
+      "updatedAt": "2026-12-10T17:56:38.991Z",
       "commentId": 7594156220,
       "needsResume": true
     },
