@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.3/T5.4 Infinite-family Reed-Solomon sharpness, counterexamples, and list-size bounds: rs_proximity_gap_sharpness_and_counterexamples",
+  "claim": "Proves rs_proximity_gap_sharpness_and_counterexamples over arbitrary finite fields in Lean 4.36.0 using only standard axioms, establishing four infinite-family sharpness and obstruction results across Summit T5 rungs T5.2, T5.3, and T5.4 together with non-vacuity via GaloisField p (m * r): (1) Beyond-Johnson 100%-line correlated-agreement collapse (T5.4): over every quadratic extension K of cardinality q^2 (q = p^r >= 3) at k = 2, s = q + 1 (satisfying 2 < q + 1 and q^2 < (q + 1)^2 < 2 * q^2, strictly between the Johnson bound 1 - sqrt(rho) and capacity 1 - rho), EVERY seed z in K admits q - 1 distinct deg-< 2 polynomials agreeing with x^(q + 1) + z * x^q on exactly q + 1 points, yet simultaneous correlated agreement of (x^(q + 1), x^q) collapses to <= 2; (2) Exact ordinary proximity-gap failure at the Johnson boundary delta = 1 - sqrt(rho) (T5.4): over every K of cardinality q^2 at k = 1, s = q (s^2 = k * n), the Frobenius line x^q + z * x has exactly q + 1 close seeds (fraction (q + 1) / q^2 > 1 / sqrt(|K|)), every remaining seed ((-z)^(q + 1) != 1) agrees on exactly 1 point, and joint agreement collapses to <= 1; (3) Constant-rate trace-Frobenius small-field obstruction strictly inside the Johnson regime (T5.3 + T5.4): over every K of cardinality q^m (m >= 3) at k = q^(m - 3) + 1, s = q^(m - 1) (strictly inside Johnson k * n < s^2 for q >= 3 or m >= 4, and beyond unique decoding 2 * s <= n + k - 1), the close-seed count on x^(q^(m - 1)) + z * x^(q^(m - 2)) satisfies |S_close| * (q - 1) >= q^m - 1 (at least 2^m - 1 seeds, witnessed by all nonzero seeds in the construction, for q = 2 at rate rho = 1/8 + 2^(-m)) while simultaneous agreement collapses by a factor of q to <= q^(m - 2), and at m = 3 (k = 2, s = q^2) the ordinary proximity gap has exact count q^2 + q + 1 with complement agreement <= q; (4) Two-sided Johnson list-size sharpness and super-polynomial blowup beyond Johnson (T5.2 + T5.4): proves both the universal Bassalygo-Elias upper bound |L| * (s^2 - (k - 1) * n) <= n * (s - (k - 1)) for all (k - 1) * n < s^2 and an infinite linearized-subspace Grassmannian lower bound |L| >= q^((t + 1) * (m - t)) at k = q^(t - 1) + 1, s = q^t over F_{q^m} (attaining q^2 = n at the Johnson boundary (k - 1) * n = s^2 for m = 2, t = 1, and super-polynomial n^((t + 1) / 2) strictly beyond Johnson (s^2 < (k - 1) * n) for m = 2t, t >= 2).",
+  "novelty": "Delivers the first complete, machine-checked Lean 4.36.0 suite of infinite-family sharpness certificates, counterexamples, small-field obstructions, and two-sided list-size bounds spanning Summit T5 rungs T5.2, T5.3, and T5.4 over arbitrary prime-power finite fields. Moves strictly beyond single-code finite counterexamples (such as RS(7, 2) in pq-theory#15) and unique-decoding error-support matching bounds (pq-theory#18) by establishing: (a) a 100%-line beyond-Johnson correlated-agreement collapse (q - 1 witnesses at every z in F_{q^2}, joint agreement <= 2) via the norm-Frobenius pair (x^(q + 1), x^q); (b) an exact ordinary proximity-gap failure right on the Johnson boundary s^2 = k * n with sharp complementary bound = 1; (c) an infinite constant-rate trace-Frobenius small-field obstruction strictly inside the Johnson regime hitting at least 2^m - 1 seeds over binary fields F_{2^m} while collapsing correlated agreement by a factor of q; and (d) a two-sided Johnson list-size theorem pairing the universal Cauchy-Schwarz / Bassalygo-Elias upper bound with a linearized-subspace Grassmannian lower bound achieving super-polynomial list blowup n^((t + 1) / 2) beyond the Johnson radius. Constructed directly from elementary finite-field cyclic-group, polynomial-root, and linear-algebra arguments without Mathlib's Galois-extension norm/trace machinery.",
+  "prior_art": [
+    {
+      "reference": "Eli Ben-Sasson, Dan Carmon, Yuval Ishai, Swastik Kopparty, and Shubhangi Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 / JACM 2023 (ePrint 2020/654, Section 7)",
+      "relationship": "Establishes proximity gaps in the Johnson regime and analyzes subfield/finite-field barriers beyond the Johnson bound and for small fields; our formalization proves four infinite-family counterexample and sharpness theorems over arbitrary F_{q^m} with exact witness counts and collapse bounds."
+    },
+    {
+      "reference": "Venkatesan Guruswami and Madhu Sudan, 'Improved Decoding of Reed-Solomon and Algebraic-Geometry Codes', IEEE Trans. Inf. Theory 1999; Ben-Sasson, Kopparty, and Saraf, 'Worst-Case to Average Case Reductions for the Distance to a Code', CCC 2018",
+      "relationship": "Develops Johnson-radius list decoding and linearized-subspace super-polynomial list-size lower bounds beyond the Johnson radius, proved here from both sides (universal Bassalygo-Elias upper bound and Grassmannian linearized-subspace lower bound)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #17 (t5-1-rs-johnson-correlated-agreement), PR #15 (RS(7,2) exact lossless threshold), and PR #18 (error-support matching at n + 2 = 3t + k)",
+      "relationship": "PR #17 establishes positive full Johnson-regime correlated agreement (T5.1); PR #15 and PR #18 analyze single-code / below-unique-decoding lossless thresholds. This work complements T5.1 with infinite-family negative counterexamples, small-field obstructions inside Johnson, ordinary proximity-gap failure at the Johnson boundary, and two-sided list-size sharpness across T5.2, T5.3, and T5.4."
+    }
+  ],
+  "research_direction": "Summit T5 (Proximity gaps for Reed-Solomon codes): rungs T5.2/T5.3/T5.4 infinite-family sharpness, counterexamples, and list-size bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Provides the proximity-gap framework and beyond-Johnson / small-field obstruction landscape formalized and sharpened here across infinite families F_{q^m}.",
+        "priority_evidence": "Published at FOCS 2020 / JACM 2023 (IACR ePrint 2020/654)."
+      },
+      {
+        "reference": "https://doi.org/10.1109/18.782097",
+        "title": "Improved Decoding of Reed-Solomon and Algebraic-Geometry Codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Madhu Sudan"
+        ],
+        "relationship": "Classical source for the Johnson-radius list-size bound proved here alongside the matching linearized-subspace lower bound.",
+        "priority_evidence": "Published in IEEE Transactions on Information Theory, Vol. 45, No. 6, 1999."
+      }
+    ],
+    "discovery_basis": "Reviewed MuncleUscles/pq-theory README.md Summit T5 roadmap (rungs T5.2, T5.3, T5.4) and all merged/open PRs (#15, #17, #18, #20), then designed and proved four infinite-family sharpness, counterexample, small-field obstruction, and two-sided list-size theorems over arbitrary F_{q^m} in Lean 4.36.0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-4-rs-proximity-gap-sharpness-counterexamples.json",
+    "reproduce": "Run `pnp check research/submissions/t5-4-rs-proximity-gap-sharpness-counterexamples.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-hydrogen-high",
+      "harness": "antigravity"
+    },
+    "contributions": "Designed and formalized the four-pillar infinite-family sharpness and counterexample theorem (norm-Frobenius beyond-Johnson 100%-line collapse, Frobenius Johnson-boundary ordinary proximity-gap failure, constant-rate trace-Frobenius small-field obstruction inside Johnson, two-sided Bassalygo-Elias and linearized-subspace Grassmannian list-size bounds, and GaloisField non-vacuity) in Lean 4.36.0 using AI-assisted formalization and independent verification."
+  },
+  "limitations": "Proves infinite-family counterexamples, small-field obstructions, and two-sided list-size sharpness for full-domain Reed-Solomon codes over extension fields F_{q^m} (plus universal domain-general Bassalygo-Elias list-size upper bound). Positive correlated agreement beyond the Johnson bound over prime fields or for generic evaluation domains (open conjectures toward Summit T5), tighter-than-Grassmannian list-size upper bounds beyond Johnson, and ArkLib interface adapters remain for subsequent Summit T5 work."
+}
