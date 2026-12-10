@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Adaptive STIR shift and OOD constraints in every round: punctured virtual oracles, degree correction, and terminal query soundness",
+  "claim": "Over arbitrary fields, finite domains, arities, RS dimensions, and depth, proves adaptive STIR multi-round soundness where every intermediate round folds fresh shift/OOD constraints into a punctured virtual oracle ((g - I_T)/N_T) * sum_{i=0}^{|T|} (d*x)^i, deletes poles T, and restores degree < k. Proves exact per-round continuation count (|S|-choose(|D|,t)*(b-1))*|J|*(|D|^s-L*(t-1)^s)*(|C|-choose(|V|,a)*m), terminal fold/query factor, multiplicative acceptance bound, exact shift/OOD constrained-list criterion, and honest polynomial witnesses.",
+  "novelty": "Applies punctured multipoint quotienting, pole deletion, and random geometric degree restoration at every intermediate round (beyond #61's single pre-fold step), supporting overlapping domains with adaptive hole fills and internal interpolation bounds. Cross-checked on 450,000 honest and 7,434,000 adaptive transcripts (concrete 2^127-1 example < 0.027 error).",
+  "research_direction": "Summit T5: multiround STIR shift/OOD punctured quotient-folding soundness.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory #61, #49, #60; STIR (ePrint 2024/390)",
+      "relationship": "#61 applies one pre-fold constraint step and leaves interleaved dynamic puncturing open; #49/#60 treat coset folds and weighted MCA. Independent Lean derivation with 0 dependencies."
+    }
+  ],
+  "limitations": "Classical finite-transcript algebraic STIR quotient game; excludes WHIR sumcheck, Merkle/Fiat-Shamir compilers, and Johnson/capacity proximity gaps. Requires non-conflicting OOD/shift sites and a > k.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof from Lagrange interpolation, nodal divisibility, finite counting, and tree induction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/stir-adaptive-punctured-shift-quotient-soundness.json",
+    "reproduce": "Run pnp check research/submissions/stir-adaptive-punctured-shift-quotient-soundness.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized recursive punctured STIR quotient/degree-correction soundness across 6 Policy v7 kernels."
+  }
+}
