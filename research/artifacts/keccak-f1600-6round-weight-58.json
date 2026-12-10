@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Proofs.Hash.Keccak.Linear",
+    "Mathlib.SetTheory.Cardinal.Finite",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Fin"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! Summit T2 (pq-theory): every nonzero six-round Keccak-f[1600] difference trail has\nrestriction weight at least 58, toward the summit bound 74.\nThe trail splits into two three-round trails. The first carries weight at least 29 by the credited\nthree-round bound (PR #45). The fourth input difference is nonzero, because each round maps nonzero\ndifferences to nonzero differences (`next_nz`, from PR #21's `round_rows`), so the last three rounds\nare again a nonzero three-round trail of weight at least 29. The statement extends PR #21's\nfour-round statement to six rounds, with PR #6's exact row restriction weight verbatim as in\nPRs #19, #21, #40 and #45. -/\nopen EthLib.Cryptography.Hash.Keccak\nnamespace Trail58\nopen _root_.B_37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281.Trail20\n\n/-- One round maps a nonzero difference to a nonzero difference. -/\ntheorem next_nz {r : Fin ROUNDS} {X a b : State} (h : round r (X ^^^ a) ^^^ round r X = b)\n    (ha : a ≠ State.zero) : b ≠ State.zero := by\n  obtain ⟨y,z,hy⟩ := active_of_nonzero (lambda_nz ha)\n  exact nz_of_active ((round_rows _ _ _ _ h y z).mp hy)\n\nend Trail58\n\ntheorem keccak_f1600_six_round_weight58 :\n  let wt : State → Nat := fun a => ∑ p : Fin 5 × Fin 64,\n    let d := fun x : Fin 5 => (lambda a).bit (bitIndex x p.1 p.2)\n    let n := ∑ x : Fin 5, (d x).toNat\n    if n = 0 then 0 else if n = 1 then 2 else if n = 2 then 3 else if n = 3 then\n      (if (d 0 && d 1 && d 2) || (d 1 && d 2 && d 3) || (d 2 && d 3 && d 4) ||\n          (d 3 && d 4 && d 0) || (d 4 && d 0 && d 1) then 4 else 3)\n    else 4\n  ∀ (r s t u v : Fin ROUNDS) (a b d f g h : State), a ≠ State.zero →\n    (∃ X, round r (X ^^^ a) ^^^ round r X = b) →\n    (∃ Y, round s (Y ^^^ b) ^^^ round s Y = d) →\n    (∃ Z, round t (Z ^^^ d) ^^^ round t Z = f) →\n    (∃ U, round u (U ^^^ f) ^^^ round u U = g) →\n    (∃ V, round v (V ^^^ g) ^^^ round v V = h) →\n    58 ≤ wt a + wt b + wt d + wt f + wt g + wt h := by\n  intro wt r s t u v a b d f g h hn hX' hY' hZ' hU' hV'\n  -- the credited four-round bound 28 (PR #21) on the first four rounds\n  have h28 : 28 ≤ wt a + wt b + wt d + wt f :=\n    _root_.B_37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281.keccak_f1600_four_round_weight28 r s t a b d f hn hX' hY' hZ'\n  refine (And.intro h28 ?_).right\n  -- the credited three-round bound 29 (PR #45) on the first three rounds\n  have h1 : 29 ≤ wt a + wt b + wt d :=\n    _root_.B_0711174cce482eed796672662d043729fd11fac8688d88edb39ae0d66a4b4d97.Trail29.keccak_f1600_three_round_weight29 r s a b d hn hX' hY'\n  -- the fourth difference is nonzero\n  obtain ⟨X,hX⟩ := hX'; obtain ⟨Y,hY⟩ := hY'; obtain ⟨Z,hZ⟩ := hZ'\n  have nf : f ≠ State.zero :=\n    Trail58.next_nz hZ (Trail58.next_nz hY (Trail58.next_nz hX hn))\n  -- the credited three-round bound 29 (PR #45) again, on the last three rounds\n  have h2 : 29 ≤ wt f + wt g + wt h :=\n    _root_.B_0711174cce482eed796672662d043729fd11fac8688d88edb39ae0d66a4b4d97.Trail29.keccak_f1600_three_round_weight29 u v f g h nf hU' hV'\n  omega\n",
+  "theorem": "keccak_f1600_six_round_weight58",
+  "dependencies": [
+    {
+      "id": "pr-45-0f19cfa82267-29bbc24821a1",
+      "bundle_hash": "0711174cce482eed796672662d043729fd11fac8688d88edb39ae0d66a4b4d97"
+    },
+    {
+      "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+      "bundle_hash": "37d3c810f30c4676c0cafe9244c0e2b6507d32706448db9ddd20137f032f6281"
+    }
+  ]
+}

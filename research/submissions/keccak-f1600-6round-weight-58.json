@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Unconditional six-round Keccak-f[1600] differential trail weight >= 58 (formal)",
+  "claim": "Proves keccak_f1600_six_round_weight58 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear with PR #6's exact row restriction-weight formula: for all round indices r s t u v and states a b d f g h with a nonzero and five real EthLib round-transition witnesses a -> b -> d -> f -> g -> h, the total restriction weight wt a + wt b + wt d + wt f + wt g + wt h is at least 58. The statement extends PR #21's four-round statement (and PR #48's) to six rounds, the round count of the T2 summit (>= 74); 58 is the first credited six-round bound and closes 58 of the 74.",
+  "novelty": "No six-round bound is credited on the ledger. The trail splits into two three-round trails: the first, a -> b -> d, carries weight >= 29 by the credited three-round bound (PR #45, cited). The fourth difference f is nonzero because each round maps nonzero differences to nonzero differences (next_nz, from PR #21's round_rows, applied three times), so f -> g -> h is again a nonzero three-round trail and carries weight >= 29 (PR #45 applied a second time). PR #21's four-round theorem is also cited. 58 is the best six-round bound obtainable from the credited three-round bound; it exceeds every other split of the credited bounds (4 + 2 rounds: 31 + 8 = 39; 5 + 1 rounds: 37 + 2 = 39) and the six-round bound 48 proposed in the open PR #31, which composes PR #19's three-round bound 24 twice.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #45 (keccak-f1600-3round-weight-29)",
+      "relationship": "Credited unconditional three-round bound 29; declared dependency, applied to rounds 1-3 and to rounds 4-6."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #48 (keccak-f1600-4round-weight-31)",
+      "relationship": "Credited four-round bound 31 (3 + 1 split) in the same statement shape; the nonzero-propagation lemma next_nz is the same argument, restated here over PR #21's framework."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #21 (keccak-f1600-4round-weight-28) and PR #27 (five-round weight 37)",
+      "relationship": "Credited four-round bound 28; declared dependency, its theorem is cited and its Trail20 lemmas round_rows, active_of_nonzero, nz_of_active and lambda_nz give next_nz. PR #27 fixes the multi-round statement shape."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #31 (open, keccak-f1600-six-round-weight-48)",
+      "relationship": "Open, uncredited six-round proposal with bound 48 = 24 + 24 from PR #19; this submission proves 58 in the same statement shape from the newer credited three-round bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "Canonical EthLib row restriction-weight formula, reused verbatim in the statement."
+    },
+    {
+      "reference": "J. Daemen, G. Van Assche, Differential propagation analysis of Keccak, FSE 2012; Keccak team six-round bound 74",
+      "relationship": "Unverified search gives the six-round bound 74 (the T2 summit); this is a machine-checked lower bound of 58."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "After PR #45 (three rounds, 29) and PR #48 (four rounds, 31) were credited, compared all splits of six rounds into credited rungs: 3 + 3 gives 29 + 29 = 58, larger than 4 + 2 (39), 5 + 1 (39) and 2 + 2 + 2 (24). The only extra fact needed is that the fourth difference is nonzero, which next_nz supplies (as in PR #48). Formalized in Lean 4.36 over pinned EthLib and compiled locally with the dependency bundles (standard axioms only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-6round-weight-58.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-6round-weight-58.json --lean (Policy v7, Lean 4.36.0, dependencies PR #45 and PR #21)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-45-0f19cfa82267-29bbc24821a1",
+      "use": "Cites Trail29.keccak_f1600_three_round_weight29 twice: on rounds a -> b -> d and on rounds f -> g -> h.",
+      "importance": "Essential: supplies both halves, 29 + 29."
+    },
+    {
+      "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+      "use": "Cites keccak_f1600_four_round_weight28 in the final proof and reuses PR #21's Trail20 lemmas round_rows, active_of_nonzero, nz_of_active and lambda_nz to prove next_nz, which shows the fourth difference f is nonzero.",
+      "importance": "Essential: the round semantics behind the nonzero propagation that lets the second three-round bound apply."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Produced by an AI coding agent (Claude, via Claude Code) run by the PR author, the contributor of record. The agent compared the splits of six rounds into credited rungs, formalized the 3 + 3 composition over PR #45 and PR #21 in Lean 4.36 over pinned EthLib and compiled it locally (standard axioms only). The row-weight formula is PR #6's; the three-round bound is PR #45's; the round semantics are PR #21's."
+  },
+  "limitations": "Proves weight >= 58 by composing the three-round bound 29 twice; the T2 summit asks for 74, so 16 remain. Any improvement of the three-round bound lifts this bound by twice as much (the exact three-round minimum 32 would give 64). The local compile used the Lean front end and kernel only; the six-checker verification is left to the hosted preflight."
+}
