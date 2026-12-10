@@ -13,13 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2.4: Unconditional four-round Keccak-f[1600] differential trail weight >= 32 (formal)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-45-0f19cfa82267-29bbc24821a1",
+        "pr-21-a9be5dbc3186-ac2446bc4976"
+      ],
       "report": "reports/pr-55-ea54b6a80d86-466275008364.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48628328963",
-      "updatedAt": "2026-12-10T19:41:11.626Z",
+      "updatedAt": "2026-12-10T19:41:17.480Z",
       "commentId": 7597819054,
       "needsResume": true
     },
