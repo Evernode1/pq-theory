@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Six-round Keccak successor-core classification below weight 62",
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail structure toward the six-round lower-bound frontier.",
+  "claim": "For every nonzero-input six-state Keccak-f[1600] difference trail a -> b -> d -> f -> g -> h over the pinned EthLib round semantics, either its exact restriction weight is at least 62, or both three-state halves have weight in [29,32] and one of two exhaustive successor profiles holds (while both overlapping four-state windows retain the credited weight-28 floor): every successor b,d,f,g,h has weight at least three; or d alone realizes the remaining light-successor case, with wt(d)=2, wt(a)=2, wt(b)=28, prefix weight 32 and suffix weight 29.",
+  "novelty": "This is a structural classification rather than a new unconditional six-round numerical lower bound. It applies the credited three-round 29 theorem to both disjoint halves and the credited PR #55 single-bit theta-output density argument at every transition. Under total <62, arithmetic plus predecessor density excludes light b, g, and h and all light d/f combinations except the exact d=2, (a,b,d)=(2,28,2), half-total=(32,29) profile. Thus any future proof of six-round >=62 need only eliminate the all-successors-heavy band and that one exact light profile.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/45",
+      "relationship": "Credited formal dependency. Its selected theorem supplies weight >=29 independently on a,b,d and f,g,h."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/21",
+      "relationship": "Credited formal dependency. Its selected weight-28 theorem is retained on both overlapping four-state windows, and its Trail20 semantics and row lemmas support nonzero propagation and density."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/55",
+      "relationship": "Credited prior art for the dense28, two_le_weight and next_nz argument. Those supporting lemmas are reproduced transparently inside this artifact and rechecked over PR #21; PR #55's selected four-round theorem is not itself used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory",
+      "relationship": "Prior unconditional six-round floor. The present theorem does not claim to improve 58 unconditionally; it isolates the full sub-62 obstruction band."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/55",
+        "title": "Four-round Keccak-f[1600] differential trail weight at least 32",
+        "authors": [
+          "credited PR #55 contributor"
+        ],
+        "relationship": "The density subproof is reproduced with explicit attribution; the six-round case classification and exact exceptional profile are the present extension.",
+        "priority_evidence": "Credited record pr-55-ea54b6a80d86-466275008364, bundle 8314b00a95271985581095f8b0973340a08a44d1c7a632ab1e4fcc689a541f0c."
+      }
+    ],
+    "discovery_basis": "Composed the two credited three-round windows, propagated nonzero states across all five transitions, instantiated predecessor density at every possible light successor, and used exact natural-number case analysis to derive the unique remaining sub-62 light profile. The theorem and all supporting declarations were compiled locally with trust=0 and checked through six independent kernels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-six-round-successor-core-62.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-six-round-successor-core-62.json --lean on the pinned Policy v7 verifier. Selected theorem: SixRoundSuccessorCore62.successor_core62."
+  },
+  "dependencies": [
+    {
+      "id": "pr-45-0f19cfa82267-29bbc24821a1",
+      "use": "Cites Trail29.keccak_f1600_three_round_weight29 on both three-state halves of the six-round trail.",
+      "importance": "Essential: supplies both lower endpoints 29 and confines each half to [29,32] below total 62."
+    },
+    {
+      "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+      "use": "Cites the selected weight-28 theorem on both overlapping four-state windows; also uses Trail20 round_rows, nonzero/active-state lemmas, exact restriction-weight decompositions and Keccak round semantics to recheck the attributed PR #55 density argument locally.",
+      "importance": "Essential: supplies the two retained four-state floors and supports minimum weight two, nonzero propagation and the predecessor weight-28 conclusion for every light successor."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x9d5f347Cb0105739660A30DF167e93524E2EDb31",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-5",
+      "harness": "codex",
+      "effort": "high"
+    },
+    "contributions": "The contributor, working with Codex, developed the six-round successor-profile reduction, formalized it in Lean 4.36, and ran the local trust-zero and six-kernel verification. PR #55 receives explicit credit for the reproduced density proof; PR #45 and PR #21 are declared formal dependencies."
+  },
+  "limitations": "This is not a proof that every six-round trail has weight >=62 or >=74. Below 62 it leaves two classes: all five successor weights >=3, and one exact light-d profile. It proves no tightness, differential-hull bound, or full-sponge security claim. The PR #55 density proof is reproduced rather than imported because its selected theorem does not expose those support lemmas as a separate formal socket; the reproduction is fully attributed and kernel checked."
+}
