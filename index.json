@@ -15,15 +15,32 @@
       "title": "Summit T1: Adaptive FORS+C-style forest subset resilience in the QROM",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "92",
+        "initial_points": "2669",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2761",
+        "problem": "pq-theory",
+        "returned_points": "509",
+        "total_award_budgets": "17275",
+        "total_awarded": "17180",
+        "total_impact_points": "640",
+        "total_initial_points": "16540",
+        "total_note_points": "0",
+        "total_reserved_points": "95",
+        "total_returned_points": "3020",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [
         "pr-3-d385adc6c093-add9229dfca1"
       ],
       "report": "reports/pr-36-b69b704d5068-5787d83bc4c5.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48538300007",
-      "updatedAt": "2026-12-10T12:13:59.286Z",
+      "updatedAt": "2026-12-10T12:14:05.754Z",
       "commentId": 7584943700,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-37-0196b7096ec5-f5f527b88285",
