@@ -13,13 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Six-round Keccak successor-core classification below weight 62",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-45-0f19cfa82267-29bbc24821a1",
+        "pr-21-a9be5dbc3186-ac2446bc4976"
+      ],
       "report": "reports/pr-68-ac4e6adbc90f-268877b09ccb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48656934761",
-      "updatedAt": "2026-12-10T22:50:45.773Z",
+      "updatedAt": "2026-12-10T22:50:50.149Z",
       "commentId": 7601802192,
       "needsResume": true
     },
