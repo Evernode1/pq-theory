@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: Unconditional three-round Keccak-f[1600] differential trail weight >= 29 (formal)",
+  "claim": "Proves Trail29.keccak_f1600_three_round_weight29 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear with PR #6's exact row restriction-weight formula, in the statement shape of PR #19 and PR #40 with 28 replaced by 29: every nonzero three-round differential trail a -> b -> d of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices r and s) has total restriction weight wt a + wt b + wt d >= 29. This raises the credited unconditional three-round bound from 28 (PR #40) by +1, with no hypothesis on the middle or last difference, and narrows the verified gap to the exact minimum 32 from 4 to 3.",
+  "novelty": "PR #40's case split lands at exactly 28 in 13 places (checked by replacing 28 with 29 and reading the omega counterexamples); each is raised here. (1) New two-round lemma outside21: PR #19's outside20 (w(A) + w(lambda B) >= 20 for B outside the column-parity kernel) is sharpened to 21 when the chi row relation holds. The first slice of an odd parity run always yields one extra unit of line charge: either an odd column whose left neighbour column is even keeps a bit through theta (charge_extra), or all five columns are odd and some active row has an empty affected slot (charge_row) or is full and costs 3 (charge_cost3). This closes PR #40's out-of-kernel cases (nn28, both pair_charge spots and the first-weight >= 8 spot) and the kn28 two-slice spot. (2) kernel6: a kernel difference over two slices has image weight >= 6 (two column pairs through two_pairs6); closes nk28 (four spots), mixed_cb and the both-uncovered kk28 spot. (3) kn branch: three bits of b in one slice force a fourth (no_three_col), giving image weight 8; two bits give 21 for lambda d via one further bit outside the two flipped columns (two_full_cols21). (4) mixed_cd (b in three slices, d covered by two): either b has a fourth slice, or d has three bits in a slice (then four, image weight 8), or both slices of d are single column pairs. In the last case a chi row whose output difference has one active bit has that bit active in its input (single_table, decide over all 2^10 row pairs), so two of the three images of b share a column in each slice of d; a decide over the literal rho-offset table (geom_rt) shows no three column pairs of b can do this on both sides.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #40 (keccak-f1600-3round-weight-28)",
+      "relationship": "Credited unconditional three-round bound 28; declared dependency, its theorem is cited in the final proof and its branch lemmas (forced_set, spreadF, start_bound, two_pairs6, three_bits_slice5, no_three_col, kn_row, run_pair18, iso20 tables) are reused; every branch is re-proved at 29 here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #19 (keccak-f1600-3round-weight-24)",
+      "relationship": "Charging framework (sameRows, rowRel, cost/slice/line, bit_lam, line_charge, collisions, oriented_edges, slice_separate, on_transport); declared dependency. Its outside20 is sharpened to outside21 here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "Canonical EthLib row restriction-weight formula, reused verbatim in the theorem statement as in PR #19 and PR #40."
+    },
+    {
+      "reference": "J. Daemen, G. Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Unverified search gives the exact three-round minimum 32; this machine-checked bound narrows the verified gap from 4 to 3."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Replaced 28 by 29 in PR #40 and compiled it to list the 13 tight spots with their omega counterexamples. Searched small configurations in a Python model of theta, rho, pi and chi to see which relaxations were loose: single- and two-bit out-of-kernel states have w(A) + w(lambda B) of 24 and 28, so outside20 had slack, located at the first slice of an odd run; the mixed_cd tight configurations (26 of them) were enumerated and found to need the chi single-bit rule together with the rho table. No prior machine-checked or published argument for these specific charging refinements was found in the pq-theory PR history (PRs #6-#42) or the cited literature. Formalized in Lean 4.36 over pinned EthLib and compiled locally with only the standard axioms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-3round-weight-29.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-3round-weight-29.json --lean (Policy v7, Lean 4.36.0, dependencies PR #40 and PR #19)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-40-94f15bef1048-c4926bad4cd0",
+      "use": "Cites Trail28.keccak_f1600_three_round_weight28 in the final proof and reuses PR #40's branch lemmas: Trail28Out (forced_set, spreadF, collisions use, start_facts, end_facts, start_bound, nB_sum_le, full_row_cost, odd_false, some_odd, some_even_or_big, four_le_univ_sum), Trail28In (two_pairs6, three_bits_slice5, three_slices, no_three_col, d_nonzero) and Trail28 (kn_single, kn_left, kn_row, run_pair18, adj_table, predZ, off_slice, only_row1, all_active128, slice_of_on).",
+      "importance": "Essential: the branch structure and most branch arguments are PR #40's; the new content lifts each of its 13 tight spots from 28 to 29."
+    },
+    {
+      "id": "pr-19-db6d813b0ca7-007216188c2e",
+      "use": "Reuses PR #19's Trail20 framework directly: state coordinates, sameRows, rowRel, cost/slice/line charging, bit_lam, line_charge, collisions, oriented_edges, boundary_affected, isolated_cols, adjacent_no_collision, slice_separate, on_transport, peer_slice, kernel_slice_cost, eight_of_kernel, cover_or_twelve, round_rows, rel_round.",
+      "importance": "Essential: the round semantics and the charging framework come from PR #19; outside21 refines its pair charge."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Produced by an AI coding agent (Claude, via Claude Code) run by the PR author, the contributor of record. The agent located the tight spots of PR #40, found the sharpened arguments (outside21, kernel6, the kn and mixed_cd refinements, the chi single-bit table and the rho geometry table), formalized them over PR #40 and PR #19 in Lean 4.36 over pinned EthLib, and compiled them locally (standard axioms only). The row-weight formula is PR #6's; coordinates, charging lemmas and round semantics are PR #19's; the branch structure is PR #40's."
+  },
+  "limitations": "Proves weight >= 29 rather than the exact three-round minimum 32 found by unverified search (Daemen and Van Assche). The bound is for consecutive rounds of the real EthLib permutation with arbitrary round indices; four-, five- and six-round (>= 74) bounds remain for later T2 rungs. The local compile used the Lean front end and kernel only; the six-checker verification is left to the hosted preflight."
+}
