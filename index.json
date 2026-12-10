@@ -1,6 +1,70 @@
 {
   "entries": [
     {
+      "id": "pr-12-2babfafcbbc8-65ef511999ea",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 12,
+      "head": "2babfafcbbc862bc3e1c6d2ad48d90869b8517c6",
+      "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
+      "protocolCommit": "e1847ff8ad5df9197a143efd536747e5d29e50b3",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "A query-counted QROM bound for different WOTS+C signatures of the signed message",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "380",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "380",
+        "problem": "pq-theory",
+        "returned_points": "0",
+        "total_award_budgets": "6800",
+        "total_awarded": "6610",
+        "total_impact_points": "111",
+        "total_initial_points": "6499",
+        "total_note_points": "0",
+        "total_reserved_points": "190",
+        "total_returned_points": "1359",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-12-2babfafcbbc8-65ef511999ea",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-2-a44654984c1e-d765d4bf891d",
+            "points": "31",
+            "reason_excerpt": "The earlier artifact supplies the capped QROM collision-probability theorem actually invoked on the downstream composed collision-search program. It provides the cubic probability estimate after honest setup, adversary queries and suffix replay are counted. This is concrete quantitative reuse, not merely a citation or import. However, the generic collision bound is known, replaceable infrastructure; the downstream work supplies the same-message reduction, trace consistency and branch-mass preservation. The evidence supports modest infrastructure impact, not discovery credit or a higher band.",
+            "reason_hash": "39f36482483d68921b2ea950e80d6258b09e73838c183dfb016a560dc15c004f"
+          }
+        ],
+        "reason": "Award one band, paying 31 points from the existing 95-point attribution reserve. The bounded eligible excerpt identifies the general capped collision theorem, and the downstream evidence identifies its substantive application. No artificial splitting, circular attribution or duplicate allocation is evidenced. The remaining 64 points return to the downstream contributor; the existing 380-point upfront payout remains unchanged. No additional bands are justified merely because reserve remains."
+      },
+      "dependencies": [
+        "pr-2-a44654984c1e-d765d4bf891d"
+      ],
+      "report": "reports/pr-12-2babfafcbbc8-65ef511999ea.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48443519388",
+      "updatedAt": "2026-12-10T01:31:18.939Z",
+      "commentId": 7570891423,
+      "needsResume": true
+    },
+    {
       "id": "pr-13-2bfa32baad87-d401ae8544b4",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -70,70 +134,6 @@
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48443519388",
       "updatedAt": "2026-12-10T01:31:08.736Z",
       "commentId": 7571010204,
-      "needsResume": true
-    },
-    {
-      "id": "pr-12-2babfafcbbc8-65ef511999ea",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 12,
-      "head": "2babfafcbbc862bc3e1c6d2ad48d90869b8517c6",
-      "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
-      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
-      "protocolCommit": "e1847ff8ad5df9197a143efd536747e5d29e50b3",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "A query-counted QROM bound for different WOTS+C signatures of the signed message",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "380",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "380",
-        "problem": "pq-theory",
-        "returned_points": "0",
-        "total_award_budgets": "6800",
-        "total_awarded": "6610",
-        "total_impact_points": "111",
-        "total_initial_points": "6499",
-        "total_note_points": "0",
-        "total_reserved_points": "190",
-        "total_returned_points": "1359",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-12-2babfafcbbc8-65ef511999ea",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-2-a44654984c1e-d765d4bf891d",
-            "points": "31",
-            "reason_excerpt": "The earlier artifact supplies the capped QROM collision-probability theorem actually invoked on the downstream composed collision-search program. It provides the cubic probability estimate after honest setup, adversary queries and suffix replay are counted. This is concrete quantitative reuse, not merely a citation or import. However, the generic collision bound is known, replaceable infrastructure; the downstream work supplies the same-message reduction, trace consistency and branch-mass preservation. The evidence supports modest infrastructure impact, not discovery credit or a higher band.",
-            "reason_hash": "39f36482483d68921b2ea950e80d6258b09e73838c183dfb016a560dc15c004f"
-          }
-        ],
-        "reason": "Award one band, paying 31 points from the existing 95-point attribution reserve. The bounded eligible excerpt identifies the general capped collision theorem, and the downstream evidence identifies its substantive application. No artificial splitting, circular attribution or duplicate allocation is evidenced. The remaining 64 points return to the downstream contributor; the existing 380-point upfront payout remains unchanged. No additional bands are justified merely because reserve remains."
-      },
-      "dependencies": [
-        "pr-2-a44654984c1e-d765d4bf891d"
-      ],
-      "report": "reports/pr-12-2babfafcbbc8-65ef511999ea.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48442667597",
-      "updatedAt": "2026-12-10T01:19:55.417Z",
-      "commentId": 7570891423,
       "needsResume": true
     },
     {
