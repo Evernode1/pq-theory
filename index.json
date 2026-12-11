@@ -15,6 +15,23 @@
       "title": "Summit T5: exact affine-space correlated-agreement threshold (t+1)·∏_{i≠m}|S_i| over a product grid, unequal coefficient sets, k + 3t ≤ n",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "150",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "150",
+        "problem": "pq-theory",
+        "returned_points": "30",
+        "total_award_budgets": "30700",
+        "total_awarded": "30370",
+        "total_impact_points": "1621",
+        "total_initial_points": "28749",
+        "total_note_points": "0",
+        "total_reserved_points": "330",
+        "total_returned_points": "4489",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-80-be35913b42fa-5988fd9ef119.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48709772905",
-      "updatedAt": "2026-12-11T05:18:03.310Z",
+      "updatedAt": "2026-12-11T05:18:09.137Z",
       "commentId": 7610036286,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-83-45bfd9ce105c-7eb78ae151b0",
