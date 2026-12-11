@@ -15,6 +15,23 @@
       "title": "Exact extension-degree spectrum, least period and realization for Reed–Solomon correlated agreement",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "213",
+        "initial_points": "7857",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "8070",
+        "problem": "pq-theory",
+        "returned_points": "1377",
+        "total_award_budgets": "31175",
+        "total_awarded": "30940",
+        "total_impact_points": "1714",
+        "total_initial_points": "29226",
+        "total_note_points": "0",
+        "total_reserved_points": "235",
+        "total_returned_points": "4586",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-84-e05b813f2779-6491a90e20ab.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48709772905",
-      "updatedAt": "2026-12-11T05:29:29.609Z",
+      "updatedAt": "2026-12-11T05:29:35.201Z",
       "commentId": 7609540512,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-83-45bfd9ce105c-7eb78ae151b0",
