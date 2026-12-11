@@ -15,13 +15,30 @@
       "title": "T2.1+T2.2 for linear trails: exact correlation weight law of a Keccak-f[1600] round and tight two-round linear trail bound 8",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1595",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1595",
+        "problem": "pq-theory",
+        "returned_points": "195",
+        "total_award_budgets": "31650",
+        "total_awarded": "31415",
+        "total_impact_points": "1714",
+        "total_initial_points": "29701",
+        "total_note_points": "0",
+        "total_reserved_points": "235",
+        "total_returned_points": "4681",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-86-e8a86aa10c6b-7fd18a6a7a2a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48720865586",
-      "updatedAt": "2026-12-11T06:35:18.782Z",
+      "updatedAt": "2026-12-11T06:35:25.493Z",
       "commentId": 7611507704,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-62-90a6233c63db-e9386cecbeef",
