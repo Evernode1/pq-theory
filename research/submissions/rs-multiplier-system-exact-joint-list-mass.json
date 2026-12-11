@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact joint list and mass identity for Reed-Solomon multiplier systems (p*u, u) and triangular multipliers at every threshold, sharp below",
+  "claim": "Theorem RSMultiplierList.rs_multiplier_joint_list_exact (Lean 4.36.0, Mathlib only, no dependency). Let F be any field, D a finite domain in F, u : F -> F an arbitrary word, k a dimension. Agreement agr of h with u is the number of x in D with h(x) = u(x); joint agreement of a tuple is the number of x in D where every row matches its target. Mass at threshold t is the incidence count of pairs (list element, t-subset of its agreement set), i.e. the sum over the list of C(agreement, t). The theorem proves:\n\n1. Two-row, arbitrary multiplier: for any polynomial p of degree d < k and every threshold t >= k+d, pairs (f,g) of degree below k with joint agreement at least t against (p*u, u) are in exact bijection with h of degree below k-d agreeing with u on at least t points, via g = h, f = p*h; agreement sets are equal; the mass identity (joint mass at t equals h-mass at t) is proved in the same artifact as lemma two_mass.\n2. Triangular system: for any multipliers p_0,...,p_m with deg p_i = i (so p_0 is a nonzero constant), m < k, and every threshold t > k, tuples (f_i) of degree below k with joint agreement at least t against (p_i*u) are in exact bijection with h of degree below k-m agreeing with u on at least t points, via f_i = p_i*h; agreement sets are equal, and the mass identity is proved in the same artifact as lemma tri_mass. The monomial system p_i = x^i of credited #41, falling-factorial, shifted-power and every other triangular basis satisfy the same hypothesis deg p_i = i and are covered by the same statement.\n3. Sharpness (lemma sharpS in the same artifact): the two-row threshold cannot be lowered in general. Over F_11 with u = x^4, p = x^2, k = 3, at t = 4 = k+d-1 there is a pair (f,g) of degree below 3 with joint agreement at least 4 (f = 6x^2+7, g = 9x^2+2 on {2,4,7,9}), while every h of degree below 1 agrees with x^4 on fewer than 4 points; the joint mass at t = 4 is 10 against h-mass 0 (enumeration, reproduced before building), and at t = 5 = k+d both masses are 0 as part 1 requires. In particular the naive maximum formula max(k, A_{k-1-d}) is false for d >= 2.\n\nAxioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Differentiators first: not a parameter slice of the credited pencil entries. The word u is arbitrary (not a monomial), the multiplier p is arbitrary of any degree d < k (not x or x+z), the output is the full list and mass spectrum at every threshold t >= k+d (not only the maximum), the threshold is proved sharp at t = k+d-1, and the triangular part covers every basis with deg p_i = i, not only monomial rows. Live searches 2026-12-11: 'multiplier polynomial joint agreement', 'triangular multiplier Reed Solomon list', 'falling factorial interleaved Reed Solomon', 'multiplier system joint list', 'arbitrary multiplier joint agreement', 'two-row joint agreement Reed Solomon', '\"list-mass\" joint' all return nothing; 'joint list pencil Reed Solomon' returns only PR #20 (fixed instance); 'dimension descent interleaved' only credited PR #41; '\"k + d\" joint' only PR #41 and our PR #90; ledger (66) has no multiplier/triangular slug; no open PR on this ground. PR #90 (ours) is the maximum for one pencil pair; PR #41 part 3 is monomial rows support-wise, no mass identity, no two-row arbitrary-multiplier regime; sharp-pencil list-mass counts seed-decoder pairs at k+1, not joint tuples at arbitrary t. Proof: on a joint set |S| >= k+d, f - p*g vanishes with degree at most k-1+d, so f = p*g and deg g < k-d; triangular by induction f_i - p_i*h vanishing on more than k points, never using monomial structure, which is why every triangular basis works.",
+  "limitations": "The mass identity is stated and proved as equality of incidence counts (list element, t-subset of agreement set), which is the sum of C(agreement, t) over the list by double counting; the finite-field sum form over coefficient vectors is not separately formalised. The two-row identity needs t >= k+d and is false below in general (part 3); the triangular identity needs t > k, and at t = k interpolation tuples exist for arbitrary u, so no such identification holds there. The h-side agreement spectrum itself (which h, how large) is identified, not evaluated in closed form for general u. This is an exact structural identity for multiplier systems on the T5 ladder, not a proximity-gap theorem for general interleaved words with unrelated rows.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/41",
+      "relationship": "Credited PR #41 (Lord-Bogdanoff): dimension descent for interleaved Reed-Solomon, part 3 the monomial shifted rows (u, x*u, ..., x^m*u) support-wise. Part 2 here subsumes that system (monomials satisfy deg p_i = i) and extends to every triangular multiplier basis with deg p_i = i plus the exact mass identity; part 1, the two-row arbitrary-multiplier regime at t >= k+d with sharpness, is not in #41."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/90",
+      "relationship": "Credited PR #90 (ours): exact maximum max(k, A_{k-2}) for the pencil x^(n+1)+z*x^n vs x^n at every dimension and domain. Here the word and multiplier are arbitrary and the full list/mass spectrum at every threshold is identified, not only a maximum for one pencil family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/75",
+      "relationship": "Credited PR #75 (PowerVANO): exact agreement and joint agreement max(2, gcd(n, q-1)) for the monomial pencil at k = 2 on the full field. Its anchors (q=7,n=3 joint 3; q=11,n=5 joint 5) reproduce in the pre-build enumeration; the present identity is for arbitrary u and p at every dimension."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/20",
+      "relationship": "Credited fixed RS(11,3) two-pencil threshold returned by joint-list searches; a single instance, different object from the general multiplier identity here."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): exact joint list-decoding identities for multiplier and triangular systems at every threshold",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/41",
+        "title": "Dimension descent for interleaved Reed-Solomon (monomial shifted rows)",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "The monomial-row predecessor subsumed and generalised here to arbitrary triangular multipliers, plus the two-row arbitrary-multiplier identity and sharpness. Nothing is imported from it; the proof is written from the vanishing argument.",
+        "priority_evidence": "Merged and credited on pq-theory; returned as the sole hit for 'dimension descent interleaved' in live searches 2026-12-11."
+      }
+    ],
+    "discovery_basis": "Searched this track live for multiplier/triangular/falling-factorial joint-list filings: none (only #41 monomial descent, #90 pencil maximum, #20 fixed instance). The identity was first checked by subset linear-algebra mass counting independent of the proof: credited anchors reproduce exactly (joint 3/5/6 for #75/#90 parameters; mass 30 = 30 at q=11,n=6,k=3,t=4, 2 = 2 at q=7,n=3,k=2,t=3, 20 = 20 at q=11,n=5,k=2,z=2,t=3), sharpness mass 10 vs 0 at t = k+d-1 with 0 = 0 at t = k+d, and triangular falling-factorial mass 12 = 12 identical to the monomial system. The Lean proof then formalises the bijections, mass identities, monomial part and sharpness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-multiplier-system-exact-joint-list-mass.json",
+    "reproduce": "pnp check research/submissions/rs-multiplier-system-exact-joint-list-mass.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent formulated the arbitrary-multiplier and triangular-basis generalisation of credited PR #41's monomial rows and PR #90's pencil maximum, verified the identity and sharpness against credited anchors by independent enumeration, and wrote the Lean formalization. Nothing is imported from #41 or #90."
+  }
+}
