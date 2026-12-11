@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: multi-user leanXMSS with target-sum grinding and seed-derived keys is strongly unforgeable in the QROM, with no factor of the grinding trials",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-78-260af4d35a1f-db444da86d26.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48706011529",
-      "updatedAt": "2026-12-11T03:49:01.356Z",
+      "updatedAt": "2026-12-11T03:49:07.187Z",
       "commentId": 7608748207,
       "needsResume": true
     },
