@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact coherent extraction of verification relations from bounded-query compressed-oracle states",
+  "claim": "For every branch of a q-query VCVio quantum program and every indexed family of oracle tables, an explicit readout R of the size-at-most-q database reproduces the entire selected purified post-state, including coherences with the held register. For n addresses and m answers, the exact Gram entry is the sum over supports of size at most q of products of 1/m off support and (equality indicator minus 1/m) on support. Each diagonal is the truncated binomial sum of choose(n,j)(m-1)^j divided by m^n.",
+  "novelty": "Off-diagonal entries retain interference between different accepting tables. For a Merkle opening, index the tables that verify it; the readout preserves the held workspace without measuring it.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Recording and tweaked search bounds, not a coherent relation readout with an exact Gram matrix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+      "relationship": "Non-adaptive single-tree grinding and key derivation; no signature theorem or code from that result is reused."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9805006",
+      "relationship": "Oracle interrogation motivates the singleton case; here the result concerns branch states and arbitrary correlated lists."
+    }
+  ],
+  "research_direction": "Summit T1.4: reusable compressed-oracle extraction for verification predicates on addressed random-oracle tables.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Partition the compression rows by their exact occupied addresses, compute each local overlap, and intertwine the cutoff readout with the purified runtime."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-exact-sparse-relation-readout.json",
+    "reproduce": "Run pnp check research/submissions/qrom-exact-sparse-relation-readout.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the support-resolved Gram formula, binomial diagonal and branchwise held-register readout; checked finite instances independently."
+  },
+  "limitations": "Finite ideal additive QROM. Event interpretation requires distinct indexed tables. No efficient enumeration, adaptive signing reduction, byte-level XMSS or optimal adversary is claimed."
+}
