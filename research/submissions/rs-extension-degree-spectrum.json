@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact extension-degree spectrum, least period and realization for Reed–Solomon correlated agreement",
+  "claim": "Fix n evaluation sites over F_q, code dimension k, agreement s >= k and any degree-d curve of words without joint s-agreement. There is one set A of distinct monic irreducibles of degrees <= d such that over every F_(q^m) the exact number of close seeds is the sum of deg(g) over g in A whose degree divides m, even with extension-field decoders. A shift is a period precisely when every represented degree divides it. Conversely any injectively indexed family of monic irreducibles at sites E is realized at threshold |B|+1 by one word on disjoint B and E if k+|E| <= |B|+1.",
+  "novelty": "Compares every extension at once, with an exact least period and converse. The challenge need not descend to the base field.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #35, #60, #73, #76, #80–83.",
+      "relationship": "The support-wise gcd and buffered root construction have same-field antecedents in #60 and #35; #73 gives extension invariance for a power pencil. None gives this divisor-sum law, exact periods and converse for arbitrary polynomial curves. #80–83 concern grids, quotient charts or folds."
+    },
+    {
+      "reference": "Classical finite-field factorization of X^(q^m)-X; Mathlib.FieldTheory.Finite.Extension; Ben-Sasson et al., Proximity Gaps for Reed-Solomon Codes.",
+      "relationship": "Uses the classical irreducible degree-divisibility criterion and Lagrange interpolation. It is the RS seed-count and realization result across extensions, not that factorization identity, which is claimed."
+    }
+  ],
+  "research_direction": "Summit T5.2–T5.4: exact small-field correlated-agreement and proximity-gap obstructions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Classify scalar fits by support residuals, remove repeated factors globally and prescribe independent Frobenius orbits on buffered sites."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-extension-degree-spectrum.json",
+    "reproduce": "Run the pinned Policy v7 verifier on the selected theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Cross-extension counting, exact periods, converse and formal proofs."
+  },
+  "limitations": "Domain and base curve are fixed. No uniform capacity-regime gap, improved Johnson bound or protocol acceptance probability. The converse requires room for the prescribed sites and buffer."
+}
