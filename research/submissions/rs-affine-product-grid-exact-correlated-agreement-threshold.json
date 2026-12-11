@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact affine-space correlated-agreement threshold (t+1)·∏_{i≠m}|S_i| over a product grid, unequal coefficient sets, k + 3t ≤ n",
+  "claim": "Theorem RSAffineProd.rs_affine_product_grid_exact_threshold (Lean 4.36.0, Mathlib only, no dependency). Over any field F, for n evaluation points D, the Reed-Solomon code of polynomials of degree below k, t errors with k + 3t ≤ n, finite coefficient sets S_i in F, one per coordinate and not assumed equal, and a coordinate m whose set is smallest (|S_m| ≤ |S_i| for all i): an r-dimensional affine space of words u_0 + sum_i c_i u_i with c ranging over the product grid S_1 × … × S_r and no correlated agreement has at most (t+1)·∏_{i≠m}|S_i| points within Hamming distance t of the code, and this number is attained.\n\n1. Forcing. If more than (t+1)·∏_{i≠m}|S_i| grid points c give a word within distance t of the code, there are polynomials f_0..f_r of degree below k and one set D' of at least n − t points of D on which every u_j equals f_j. Moreover, for every c in F^r, every polynomial of degree below k within distance t of the word at c is f_0 + sum_i c_i f_i (stated as equal values at every point of F).\n2. Attainment. For t + 1 ≤ |S_m| and k < n there are words u_0..u_r for which exactly (t+1)·∏_{i≠m}|S_i| grid points give a word within distance t of the code, and no polynomials f_j and set D' of n − t points agree as in part 1.\n\nWhen every S_i equals one set S, ∏_{i≠m}|S_i| = |S|^(r−1) and this is exactly the threshold (t+1)·|S|^(r−1) of credited PR #76, whose limitations state the gap removed here: \"All coordinates use the same set S.\" Heterogeneous per-coordinate challenge sets are the realistic case in iterated folding (WHIR/STIR-style), where the challenge domain may change from round to round; the exact constant is governed by the smallest challenge set, the other coordinates contributing their full sizes. The only hypotheses are k + 3t ≤ n, m smallest, and for part 2 the two conditions named there; the condition on n does not depend on r or on the sets.",
+  "novelty": "New on this track (no credited record or open PR has it; searches for product/heterogeneous/unequal coefficient sets on this track return nothing, and the only affine-space records are PR #76 and PR #26):\n1. The exact threshold (t+1)·∏_{i≠m}|S_i| over a product grid with unequal coefficient sets, with attainment. PR #76 is the equal-set case and names the restriction as a limitation; PR #26 has (n+e)·|F|^(r−1) over a finite field in the wider regime k + 2e ≤ n, no attainment, equal sets only.\n2. The counting that makes unequal sets close: forcing is proved in the multiplied form (t+1)·∏_i|S_i| < |S_m|·|Z| (the displayed threshold times |S_m|, so no division). Slicing in any direction p, some slice has |S_p|·|Z'| ≥ |Z| and the slice's smallest set is at least |S_m|, so the multiplied bound passes to the slice by cancelling |S_p|; a nonzero affine function vanishes on a set A with |S_m|·|A| ≤ ∏_i|S_i| by projecting away a coordinate where it is nonzero and using |S_m| ≤ |S_j| there. The equal-set proof's powers |S|^(r−1) do not survive unequal sets; this form does.\n3. Attainment by t+1 parallel hyperplanes in the smallest coordinate m (not a fixed coordinate), giving exactly (t+1)·∏_{i≠m}|S_i|.\n\nAdapted, not new: the definitions, the Reed-Solomon section, the unique-decoding step and the two-slice joining step follow credited PR #76 (pyggie) with attribution; nothing is imported and there is no dependency. The general-linear-code form of forcing was already a lemma inside PR #76 and is not claimed as new here; the product grid is the new axis. Reusable: `forcing` proves part 1 for any linear code with minimum distance above 3t, over any product grid.",
+  "limitations": "The regime k + 3t ≤ n is a third of the minimum distance, not the unique-decoding radius k + 2t ≤ n of PR #26; between the two this result says nothing, and the regime is not proved necessary (PR #76 records 15 > 10 close points without agreement at n = k + 3t − 1 in the equal-set case). Attainment needs t + 1 ≤ |S_m|; if the smallest set has at most t elements the threshold is at least the whole grid size ∏_i|S_i|, so part 1 is empty and no attainment is claimed. Part 2 gives one extremal family per parameter set, not a classification. The threshold is stated for a chosen smallest coordinate m; any smallest coordinate gives the same number. The selected theorem is about Reed-Solomon codes in the Hamming metric only, has no Johnson-regime content, and is not stated over ArkLib's definitions, which the track does not yet pin.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Credited PR #76 (pyggie, another account): exact threshold (t+1)·|S|^(r−1) for r-dimensional affine spaces over one coefficient set S used by every coordinate, k + 3t ≤ n, with attainment and the strong form. Its limitations name the equal-set restriction this submission removes. The definitions, Reed-Solomon section, unique-decoding and joining steps here follow PR #76 adapted to the product grid, with attribution; nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited PR #26 (another account): r-dimensional affine-space correlated agreement with threshold (n+e)·|F|^(r−1) for k + 2e ≤ n over finite fields, equal sets (the whole field), no attainment and no strong form for affine spaces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/35",
+      "relationship": "Credited PR #35 (another account): for curves of degree d over any field, the exact threshold d(t+1) with every exceptional seed set realized, for k + (d+2)t ≤ n. One parameter; no product grid."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 (ePrint 2020/654), Theorem 1.6",
+      "relationship": "Correlated agreement over affine spaces; in the unique-decoding regime the threshold is about n·|F|^(r−1) (formalized by PR #26). The exact constant here covers only a third of the minimum distance, but over arbitrary unequal coefficient sets."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): exact correlated-agreement thresholds for affine spaces over product grids",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+        "title": "Summit T5: exact correlated-agreement threshold (t+1)·|S|^(r-1) for r-dimensional affine spaces of Reed-Solomon words, k + 3t ≤ n",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "The equal-coefficient-set case, credited on this track. This submission generalises it to a product grid S_1 × … × S_r with unequal sets, removing the limitation its record states. Definitions and the joining/unique-decoding architecture are adapted from it with attribution; the multiplied-form counting and smallest-coordinate attainment are new.",
+        "priority_evidence": "Merged and credited on pq-theory 2026-12-11; record rs-affine-space-exact-correlated-agreement-threshold on the research branch."
+      }
+    ],
+    "discovery_basis": "Read the credited affine-space records (PR #76, PR #26) and searched this track live for product, heterogeneous and unequal coefficient-set filings: none. PR #76's own limitations name the equal-set restriction. The formula (t+1)·∏_{i≠m}|S_i| was first checked by enumeration/sampling in the k=1, t=1 model: the equal-set anchors of PR #76 reproduce exactly (3×3 grid, max close without agreement 6 = (t+1)|S|; boundary case outside the regime 15 > 10 as its record states), and unequal constructions attain exactly 10 for 3×5, 8 for 4×3 and 48 for 3×4×6, with random search on 3×5 finding max close without agreement 10, the threshold. The proof then adapts PR #76's induction with the multiplied-form counting described in novelty. Limit of the search: novelty is claimed against this track's formal results; bounds of this kind for interleaved linear codes are known in the literature (Ligero and follow-ups, as PR #76 notes)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-product-grid-exact-correlated-agreement-threshold.json",
+    "reproduce": "pnp check research/submissions/rs-affine-product-grid-exact-correlated-agreement-threshold.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent formulated the product-grid generalisation of credited PR #76 (pyggie), checked the formula against PR #76's anchors and unequal-grid enumerations, adapted its proof architecture to unequal coefficient sets with the multiplied-form counting, and wrote the Lean formalization. PR #76's definitions and joining/unique-decoding steps are adapted with attribution; nothing is imported from it."
+  }
+}
