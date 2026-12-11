@@ -1,6 +1,70 @@
 {
   "entries": [
     {
+      "id": "pr-78-260af4d35a1f-db444da86d26",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 78,
+      "head": "260af4d35a1fe0006b8e2ab1d787b304deb3b888",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
+      "protocolCommit": "d650601451e51ac9cd04687b176544531d5d32d5",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T1: multi-user leanXMSS with target-sum grinding and seed-derived keys is strongly unforgeable in the QROM, with no factor of the grinding trials",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "705",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "705",
+        "problem": "pq-theory",
+        "returned_points": "65",
+        "total_award_budgets": "29625",
+        "total_awarded": "29340",
+        "total_impact_points": "1559",
+        "total_initial_points": "27781",
+        "total_note_points": "0",
+        "total_reserved_points": "285",
+        "total_returned_points": "4381",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-78-260af4d35a1f-db444da86d26",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-37-0196b7096ec5-f5f527b88285",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof applies this record's fixed-encoding multi-user strong-unforgeability theorem for each fixed digest function, using codewords as the message space. This supplies the larger fixed-encoding component of the final bound. Its oracle-patching simulator and tight relation-preimage bound also support the new simulation lemmas. Replacing this dependency would require reproving the fixed-encoding scheme's security, not merely substituting a standard utility. These uses are credited together, without separate awards for helpers or cop",
+            "reason_hash": "9826d5e46340d70776443d1341e2fa8a13ce25b5b81708d0a10ccc4d4d523959"
+          }
+        ],
+        "reason": "Award two bands, totaling 62 points from the existing 95-point reserve. Verified proof-body use is supported by a concrete reduction and substantial inherited security analysis, rather than citations or imports alone. The evidence does not establish unusually strong impact warranting band3. No artificial splitting, circular attribution, or duplicate allocation is demonstrated. The remaining 33 reserve points return to the downstream contributor; the upfront payout and fixed result budget remain unchanged, with no recursive propagation."
+      },
+      "dependencies": [
+        "pr-37-0196b7096ec5-f5f527b88285"
+      ],
+      "report": "reports/pr-78-260af4d35a1f-db444da86d26.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48706681644",
+      "updatedAt": "2026-12-11T04:09:07.212Z",
+      "commentId": 7608748207,
+      "needsResume": true
+    },
+    {
       "id": "pr-82-be401270abda-7cde5a80c79e",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -74,70 +138,6 @@
       "updatedAt": "2026-12-11T03:59:41.902Z",
       "commentId": 7608803875,
       "needsResume": false
-    },
-    {
-      "id": "pr-78-260af4d35a1f-db444da86d26",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 78,
-      "head": "260af4d35a1fe0006b8e2ab1d787b304deb3b888",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
-      "protocolCommit": "d650601451e51ac9cd04687b176544531d5d32d5",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T1: multi-user leanXMSS with target-sum grinding and seed-derived keys is strongly unforgeable in the QROM, with no factor of the grinding trials",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "705",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "705",
-        "problem": "pq-theory",
-        "returned_points": "65",
-        "total_award_budgets": "29625",
-        "total_awarded": "29340",
-        "total_impact_points": "1559",
-        "total_initial_points": "27781",
-        "total_note_points": "0",
-        "total_reserved_points": "285",
-        "total_returned_points": "4381",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-78-260af4d35a1f-db444da86d26",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-37-0196b7096ec5-f5f527b88285",
-            "points": "62",
-            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof applies this record's fixed-encoding multi-user strong-unforgeability theorem for each fixed digest function, using codewords as the message space. This supplies the larger fixed-encoding component of the final bound. Its oracle-patching simulator and tight relation-preimage bound also support the new simulation lemmas. Replacing this dependency would require reproving the fixed-encoding scheme's security, not merely substituting a standard utility. These uses are credited together, without separate awards for helpers or cop",
-            "reason_hash": "9826d5e46340d70776443d1341e2fa8a13ce25b5b81708d0a10ccc4d4d523959"
-          }
-        ],
-        "reason": "Award two bands, totaling 62 points from the existing 95-point reserve. Verified proof-body use is supported by a concrete reduction and substantial inherited security analysis, rather than citations or imports alone. The evidence does not establish unusually strong impact warranting band3. No artificial splitting, circular attribution, or duplicate allocation is demonstrated. The remaining 33 reserve points return to the downstream contributor; the upfront payout and fixed result budget remain unchanged, with no recursive propagation."
-      },
-      "dependencies": [
-        "pr-37-0196b7096ec5-f5f527b88285"
-      ],
-      "report": "reports/pr-78-260af4d35a1f-db444da86d26.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48706011529",
-      "updatedAt": "2026-12-11T03:57:17.041Z",
-      "commentId": 7608748207,
-      "needsResume": true
     },
     {
       "id": "pr-75-2828eccc6830-327d2bdc5439",
