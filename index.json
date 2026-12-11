@@ -15,6 +15,23 @@
       "title": "Summit T5.2: Reed-Solomon codes on generic evaluation points have list size at most 2 up to radius 2(n-k)/3, beyond the Johnson radius",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1595",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1595",
+        "problem": "pq-theory",
+        "returned_points": "195",
+        "total_award_budgets": "31650",
+        "total_awarded": "31415",
+        "total_impact_points": "1714",
+        "total_initial_points": "29701",
+        "total_note_points": "0",
+        "total_reserved_points": "235",
+        "total_returned_points": "4681",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-85-57abdebf0e5f-1b61719a7363.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48718529441",
-      "updatedAt": "2026-12-11T05:44:21.816Z",
+      "updatedAt": "2026-12-11T05:44:27.518Z",
       "commentId": 7610648852,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-84-e05b813f2779-6491a90e20ab",
