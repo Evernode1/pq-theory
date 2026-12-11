@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "No affine seed line has exactly six radius-three hits for full-length RS(8,2) over GF(8)",
+  "claim": "Let C consist of the evaluations of affine polynomials at all eight elements of GF(8). For arbitrary received words u and v, the number of field elements t for which u+t·v has Hamming distance at most three from C is never six. This includes directions in C and does not assume the absence of a common error support. The theorem supplies a forbidden cardinality for every affine line in the syndrome quotient, not just an example with a specified number of close seeds.",
+  "novelty": "We certify an excluded hit count for all lines in a particular small binary-field code. PR #74 gives exact tests for specified pencil families and attainment, not a universal exclusion of six hits. The proof reduces arbitrary lines to two near points, normalizes sparse errors into 303 forms, checks coverage by 25 representatives, and uses a bit-parallel Lean checker to exclude exactly six hits across the full 18-bit syndrome direction space for every representative. The bitmap and its interpretation are proved in Lean; no external search result is trusted by the theorem.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/74",
+      "relationship": "Proves exact radius-three tests and attainment for specified quartic and reciprocal pencils; it does not establish the global exclusion of exactly six for all full-length GF(8) lines."
+    },
+    {
+      "reference": "https://doi.org/10.62056/a0ljbkrz",
+      "relationship": "Diamond and Gruen give eight close seeds in the [8,2,7] example. That attainment already exists; the claim here concerns the impossibility of exactly six, not the existence of eight."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/97",
+      "relationship": "Computes exact agreement spectra for monomial received words over GF(16). The present result instead quantifies over all affine seed lines in the GF(8) syndrome quotient."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/99",
+      "relationship": "Characterizes agreement sets and sharp witnesses for prescribed multiplier pencils rather than excluding a seed-count value over all GF(8) directions."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/1463",
+      "relationship": "Provides broader Reed–Solomon proximity and syndrome-geometric context. We do not claim novelty for the syndrome representation or that the finite GF(8) result is a general MCA threshold."
+    }
+  ],
+  "research_direction": "T5: exact small-field Reed–Solomon proximity profiles at the unique-decoding radius",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Computationally generated the GF(8) syndrome ball and compared independent enumerations, then formalized the universal six-hit exclusion. Checked nearby pq-theory PRs and the public research context listed above. No identical theorem was identified in the materials reviewed; this is not a guarantee of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs8-gf8-radius-three-no-six.json",
+    "reproduce": "Run pnp check research/submissions/rs8-gf8-radius-three-no-six.json --lean under the pinned PQ Theory Policy v7 image. The theorem is Gf8RadiusThree.PublicRS8.result. Synthetic six-hit and seven-hit checks are included as controls."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research, scope and verification requirements. AI assistance implemented the independent computational audit, Lean formalization, orbit reduction, bit-parallel verifier, and private submission packaging."
+  },
+  "limitations": "Applies only to the full-length dimension-two Reed–Solomon code over GF(8) at integer radius three. It does not claim a complete histogram, a universal upper bound smaller than eight, a new proximity threshold for other parameters, a general protocol soundness theorem, or completion of an enrolled T5 milestone."
+}
