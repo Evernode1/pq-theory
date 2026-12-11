@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Summit T5: Reed-Solomon folding correlated agreement along any polynomial map, covering the additive (binary-field) FRI fold that PR #28 excludes",
       "status": "credited",
-      "points": "380",
+      "points": "382",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "1118",
@@ -35,15 +35,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "2",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-83-45bfd9ce105c-7eb78ae151b0",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "93",
+        "returned_points": "2",
         "allocations": [
           {
             "band": 2,
@@ -76,7 +76,7 @@
       ],
       "report": "reports/pr-83-45bfd9ce105c-7eb78ae151b0.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48709772905",
-      "updatedAt": "2026-12-11T05:19:56.149Z",
+      "updatedAt": "2026-12-11T05:20:04.745Z",
       "commentId": 7609311183,
       "needsResume": true
     },
