@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: Unconditional five-round Keccak-f[1600] differential trail weight >= 44 (formal)",
+  "claim": "Proves keccak_f1600_five_round_weight44 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear with PR #6's exact row restriction-weight formula, in exactly the statement shape of the credited five-round theorems (PRs #27, #64 and #77) with the bound replaced by 44: every nonzero five-round differential trail a -> b -> c -> d -> e of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices r, s, t and u) has total restriction weight wt a + wt b + wt c + wt d + wt e >= 44. This raises the credited unconditional five-round bound from 41 (PR #77). The proof uses only credited lemmas from the dependency closure of PR #54.",
+  "novelty": "The credited five-round proofs (PRs #64, #77) split on the weight of the last difference e and stall at 41 because a light e can be preceded by a sparse d. This submission splits instead on the column-parity kernel of e, the way PR #54's four-round proof (Final36) treats its last difference, and combines lemmas already in PR #54's dependency closure: (i) e outside the kernel: PR #45's outside21 gives wt d + wt e >= 21 and PR #45's three-round bound gives 29 on a, b, c, so 50. (ii) e in the kernel and in one slice: PR #54's singleSliceSuffix gives wt c >= 40, so 2 + 2 + 40 + 2 + 2 = 48. (iii) e in the kernel and in two slices: PR #19's eight_of_kernel gives wt d >= 8 and PR #45's kernel6 gives wt e >= 6. If wt e <= 6, PR #54's EndShapes.normalized identifies e (up to translation) with one of its two reference end shapes and PR #54's EndWitness.charge gives wt c >= 24; with the new two-round bound two8 (kernel_left4 + kernel_right4 in the kernel, outside21 outside it) on a, b this is 8 + 24 + 8 + 6 = 46. Otherwise wt e >= 7 and 29 + 8 + 7 = 44. The new observation is that in the two-slice kernel case the eight_of_kernel bound on d adds to the three-round bound on a, b, c, giving 37 + wt e where the four-round route gives only 36 + wt e.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #77 (keccak-f1600-5round-weight-41)",
+      "relationship": "Credited five-round bound 41 in the same statement shape (by the same contributor); superseded here by a different, shorter case split."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #64 (keccak-f1600-5round-weight-40) and PR #27 (keccak-f1600-five-round-weight-at-least-37)",
+      "relationship": "Earlier credited five-round bounds 40 and 37; same statement shape."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #54 (keccak-f1600-four-round-weight-36)",
+      "relationship": "Declared dependency. Its four-round theorem T2Checkpoint.four_round_weight36 is cited; its lemmas SliceConsequences.singleSliceSuffix, EndShapes.normalized, EndWitness.charge and TrailTranslation.shift_step/shift_roundWeight are applied, and its Final36 proof is the model for the split on the last difference."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #45 (keccak-f1600-3round-weight-29)",
+      "relationship": "In PR #54's dependency closure: the three-round bound 29, outside21, kernel6, kernel_left4 and kernel_right4 are applied."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #19 (keccak-f1600-3round-weight-24)",
+      "relationship": "In PR #54's dependency closure: the Trail20 framework (round_rows, rel_round, kernelCP, twoSlices, eight_of_kernel, roundDiffWeight) is reused."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #79 (open, unmerged at the time of writing; not a dependency)",
+      "relationship": "Claims a five-round bound 46 with the same split on the last difference plus new lemmas for a last weight between 7 and 9. This submission does not use it; it relies only on credited lemmas."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "Canonical EthLib row restriction-weight formula, reused verbatim in the statement."
+    },
+    {
+      "reference": "J. Daemen, G. Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Unverified trail search gives much larger exact multi-round minima; the kernel / outside-kernel split is standard there. This is a machine-checked lower bound only."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "After PR #77 (41) was credited, its tight case was a last difference of weight 5 or less. Splitting on the column-parity kernel of e instead of its weight showed that the outside-kernel and one-slice cases are far from tight, and that in the two-slice kernel case PR #19's eight_of_kernel bound on d adds to the three-round bound on a, b, c. Light kernel ends are handled by PR #54's end-shape lemmas exactly as in its Final36. Formalized in Lean 4.36 over pinned EthLib and compiled locally with the dependency bundle (standard axioms only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-5round-weight-44.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-5round-weight-44.json --lean (Policy v7, Lean 4.36.0, dependency PR #54)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-54-4aca405a289e-3e3413dff83b",
+      "use": "Cites T2Checkpoint.four_round_weight36; applies SliceConsequences.singleSliceSuffix (one-slice kernel end), EndShapes.normalized and EndWitness.charge (light two-slice kernel end), and from its dependency closure PR #45's three-round bound, outside21, kernel6, kernel_left4, kernel_right4 and PR #19's eight_of_kernel and round semantics.",
+      "importance": "Essential: every case of the proof is closed by lemmas of PR #54 or its dependency closure."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Produced by an AI coding agent (Claude, via Claude Code) run by the PR author, the contributor of record. The agent found the split on the column-parity kernel of the last difference, the combination of eight_of_kernel with the three-round bound, and the two-round bound two8, and formalized and compiled the result in Lean 4.36 over pinned EthLib (standard axioms only). All other lemmas are credited work of PRs #19, #45 and #54."
+  },
+  "limitations": "Proves weight >= 44. The tight case is e in the column-parity kernel, in two slices, with wt e = 7 and wt d = 8; sharper bounds for kernel ends of weight 7 to 9 (as claimed in the open PR #79) or a better three-round bound lift this result directly. The six-round splits through this bound stay below the credited 58. The local compile used the Lean front end and kernel only; the six-checker verification is left to the hosted preflight."
+}
