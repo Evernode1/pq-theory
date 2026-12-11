@@ -20,13 +20,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-78-260af4d35a1f-db444da86d26",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-37-0196b7096ec5-f5f527b88285",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof applies this record's fixed-encoding multi-user strong-unforgeability theorem for each fixed digest function, using codewords as the message space. This supplies the larger fixed-encoding component of the final bound. Its oracle-patching simulator and tight relation-preimage bound also support the new simulation lemmas. Replacing this dependency would require reproving the fixed-encoding scheme's security, not merely substituting a standard utility. These uses are credited together, without separate awards for helpers or cop",
+            "reason_hash": "9826d5e46340d70776443d1341e2fa8a13ce25b5b81708d0a10ccc4d4d523959"
+          }
+        ],
+        "reason": "Award two bands, totaling 62 points from the existing 95-point reserve. Verified proof-body use is supported by a concrete reduction and substantial inherited security analysis, rather than citations or imports alone. The evidence does not establish unusually strong impact warranting band3. No artificial splitting, circular attribution, or duplicate allocation is demonstrated. The remaining 33 reserve points return to the downstream contributor; the upfront payout and fixed result budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-37-0196b7096ec5-f5f527b88285"
       ],
       "report": "reports/pr-78-260af4d35a1f-db444da86d26.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48706011529",
-      "updatedAt": "2026-12-11T03:56:51.566Z",
+      "updatedAt": "2026-12-11T03:56:57.772Z",
       "commentId": 7608748207,
       "needsResume": true
     },
