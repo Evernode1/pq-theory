@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: Reed-Solomon codes on generic evaluation points reach the generalized Singleton bound at every list size, up to list-decoding capacity",
+  "claim": "Theorem RsCap.rs_generic_points_reach_generalized_singleton_bound (Lean 4.36.0, Mathlib only, no dependency). For Reed-Solomon codes of dimension k on n evaluation points and every list size L, all tuples of points outside the zero set of one nonzero polynomial have at most L codewords within Hamming distance r of every word whenever (L+1)r <= L(n-k). This is the generalized Singleton bound; its radius tends to n-k, list-decoding capacity, as L grows. It is the theorem of Brakensiek, Gopi and Makam (STOC 2023), on rung T5.2, the beyond-Johnson list-size bound.\n\n1. For k <= n and every L, over any field there is a nonzero polynomial Phi in the n points, of total degree at most B = C(n,2) + (n-k+1)·2^((n+1)(L+1))·(n-k)^2, such that every tuple with Phi != 0 has distinct points and, for every word y and any m+1 distinct polynomials of degree below k with 1 <= m <= L, the Hamming distances of their codewords from y add up to more than m(n-k) (the average-radius form).\n2. Hence at such a tuple, for 1 <= l <= L and (l+1)r <= l(n-k), every word has at most l polynomials of degree below k within distance r.\n3. Over a finite field at most B·|F|^(n-1) of the |F|^n tuples fail part 1, and a good tuple exists when |F| > B.\n4. Converse: if (L+1)r >= L(n-k+1), k >= 1 and the field has L+1 elements, every tuple of points has a word with L+1 such polynomials.\n5. The generalized GM-MDS theorem (Lovett; Yildiz and Hassibi, 2018), with a zero of any multiplicity at 0. Take polynomials x^(t_i)·prod_{j in Z_i}(x - X_j) of degree below k in the point variables X_j, each with its multiples of degree below k, k multiples in all, such that no sub-family has more multiples than k minus the number of its common zeros. Then all these multiples are linearly independent over the polynomial ring in the points.\n\nThere are no hypotheses other than those named. Codewords are polynomials of degree below k with ordinary evaluation and Hamming distance (definitions dist, ListLe, AvgList, Good, Valid, Indep; their natural-number arithmetic is written with Nat.add, Nat.le and the like, which keeps the rendered statement small).",
+  "novelty": "New on this track (no credited record and no PR up to #90 has it):\n1. The list-size bound at the generalized Singleton radius for every list size, hence up to list-decoding capacity, for arbitrary words and all point tuples outside an explicit algebraic set, in the average-radius form, with the degree bound and the Schwartz-Zippel count (parts 1 to 3).\n2. A machine-checked generalized GM-MDS theorem (part 5), stated on its own so that later work on generic Reed-Solomon codes can import it.\n3. The converse at every list size (part 4).\n\nAgainst our credited PR #85 (list size 2): its argument, moving one evaluation point onto another, is not used, and we found no extension of it to larger lists. The proof here is GM-MDS by induction and a reduction of close codewords to it through error-locator polynomials. Five short lemmas on properties that hold outside a zero set are proved again as in #85; nothing is imported.\n\nNot new as mathematics: parts 1 to 3 are Brakensiek, Gopi and Makam's theorem, part 5 is Lovett's and Yildiz and Hassibi's, part 4 is the generalized Singleton bound up to rounding. This is a formalization, not a discovery.",
+  "limitations": "The field size needed for a good tuple, C(n,2) + (n-k+1)·2^((n+1)(L+1))·(n-k)^2, is exponential in n·L; the later results for random points over fields of polynomial or linear size (Guo and Zhang; Alrabiah, Guruswami and Li) are not formalized. No explicit good tuple is given, and the smooth domains of FRI and WHIR are not shown to be good; PR #85's part 5 shows that some tuples of distinct points are bad. The radii with L(n-k) < (L+1)r < L(n-k+1), between parts 2 and 4, are left open. Part 5 covers families with exactly k multiples (a square system), which includes k polynomials of degree k-1, the generator-matrix form of GM-MDS; families with fewer multiples are not covered. The result bounds list sizes; it proves no correlated agreement or proximity gap beyond the Johnson radius, and it is not stated over ArkLib's definitions, which the track does not yet pin.",
+  "prior_art": [
+    {
+      "reference": "Joshua Brakensiek, Sivakanth Gopi and Visu Makam, 'Generic Reed-Solomon codes achieve list-decoding capacity', STOC 2023 (arXiv:2206.05256)",
+      "relationship": "The source of parts 1 to 3: generic Reed-Solomon codes attain the generalized Singleton bound at every list size, in the average-radius form, by way of the GM-MDS theorem. Cited from memory; the paper could not be consulted from the working environment, and the reduction to GM-MDS formalized here (minimal sub-collection, deletion of common error positions, a degree argument on the interpolant) was worked out for this bundle."
+    },
+    {
+      "reference": "Shachar Lovett, 'MDS matrices over small fields: A proof of the GM-MDS conjecture', FOCS 2018; Hikmet Yildiz and Babak Hassibi, 'Optimum linear codes with support-constrained generator matrices over small fields', IEEE Transactions on Information Theory 2019; conjecture by Dau, Song and Yuen, ISIT 2014",
+      "relationship": "The source of part 5. The statement follows Yildiz and Hassibi's form (multiples of polynomials with prescribed zeros) with a multiple zero at 0, and the proof follows the known induction (split at a tight sub-family, otherwise move a point to 0). Cited from memory."
+    },
+    {
+      "reference": "Chong Shangguan and Itzhak Tamo, 'Combinatorial list-decoding of Reed-Solomon codes beyond the Johnson radius', STOC 2020 (arXiv:1911.01502)",
+      "relationship": "States the generalized Singleton bound and conjectures that generic Reed-Solomon codes attain it; proves list sizes 2 and 3. Part 4 is its bound up to rounding. Cited from memory."
+    },
+    {
+      "reference": "Zeyu Guo and Zihan Zhang, 'Randomly punctured Reed-Solomon codes achieve list-decoding capacity over polynomial-size alphabets', FOCS 2023; Omar Alrabiah, Venkatesan Guruswami and Ray Li, 'Randomly punctured Reed-Solomon codes achieve list-decoding capacity over linear-sized fields', STOC 2024",
+      "relationship": "Later results with much smaller fields, for random evaluation points and a slightly smaller radius. Not formalized here; named in the limitations. Cited from memory."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/85",
+      "relationship": "Our credited PR #85: the case of list size 2 (radius 2(n-k)/3) with a different proof, a converse and a bad tuple. Its limitations name larger list sizes and capacity as open. This bundle covers every list size with a new proof, generalizes its converse, and proves its five short lemmas on generic properties again; nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/22",
+      "relationship": "Credited PR #22 (another account), on rung T5.2: the list-size bound inside the Johnson radius and lists of super-polynomial size beyond it for full-domain codes over extension fields. Its limitations name list-size upper bounds beyond Johnson as open. Nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/41, https://github.com/MuncleUscles/pq-theory/pull/42 and https://github.com/MuncleUscles/pq-theory/pull/87",
+      "relationship": "Credited PRs #41 and #42 and open PR #87 (another account): exact lists for structured received words, and a feasibility region for three codewords of one fixed code over F_41. None treats generic evaluation points or a general list size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Credited PR #17 (another account): correlated agreement in the Johnson regime (rung T5.1). This result is about list sizes beyond that regime and uses none of its machinery."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.2: list-size upper bounds for Reed-Solomon codes beyond the Johnson radius, up to list-decoding capacity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2206.05256",
+        "title": "Generic Reed-Solomon codes achieve list-decoding capacity",
+        "authors": [
+          "Joshua Brakensiek",
+          "Sivakanth Gopi",
+          "Visu Makam"
+        ],
+        "relationship": "States and proves that generic Reed-Solomon codes attain the generalized Singleton bound at every list size, through the GM-MDS theorem of Lovett and of Yildiz and Hassibi. This bundle formalizes that theorem and the GM-MDS theorem it rests on, with an explicit degree bound, the count of bad tuples and a converse.",
+        "priority_evidence": "Published at STOC 2023 (arXiv:2206.05256, June 2022)."
+      }
+    ],
+    "discovery_basis": "Read the claims and limitations of the 64 credited records and the titles and texts of PRs 1 to 90 of this track for the generalized Singleton bound, list-decoding capacity, a general list size on generic points, or the GM-MDS theorem: only our PR #85 (list size 2). The proof was worked out for this bundle from the known ideas. GM-MDS: induction on the number of polynomials, k and the number of zeros; a tight sub-family splits the family into two smaller ones, otherwise a point is moved to 0, and specialization of the determinant carries independence back. Reduction: among m+1 codewords of total distance at most m(n-k), a minimal sub-collection is taken, the error positions common to it are deleted and the error sets enlarged until their error-locator polynomials form a valid family; their multiples then span all polynomials of degree below the co-dimension, which forces the interpolant of the word to have degree below k. Before any Lean, 4,000 valid families were checked to have nonzero determinant at random points modulo 1000003 and 20,000 random reductions to give valid families. Limit of the search: the literature could not be consulted from the working environment, so the references are cited from memory."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-generic-points-generalized-singleton-bound-every-list-size.json",
+    "reproduce": "pnp check research/submissions/rs-generic-points-generalized-singleton-bound-every-list-size.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Fable 5.2 and Claude Opus subagents: the choice of statement, the proof route, the Lean formalization and the numerical checks."
+  }
+}
