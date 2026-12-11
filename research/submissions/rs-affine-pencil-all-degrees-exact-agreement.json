@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Every degree at once: the Reed-Solomon pencil x^(n+1) + z x^n has exact agreement n+1 and exact joint agreement max(2, gcd(n, q-1)) over every finite field",
+  "claim": "Let F be any finite field with q elements and n >= 2. Against affine codewords (RS(q,2) on the full field), the selected theorem RSPencilAllDegrees.result proves, for every seed z: (1) every member x^(n+1) + z x^n agrees with each affine word on at most n+1 points, and if n divides q-1 and q >= 2n+1 some affine word agrees on exactly n+1 points, so every seed is at distance exactly q-n-1; (2) the simultaneous agreement of the pair (x^(n+1) + z x^n, x^n) with two affine words is at most max(2, gcd(n, q-1)) for every q, and this value is attained. So when n | q-1 the per-seed agreement n+1 and joint agreement n differ by exactly one, and when gcd(n, q-1) <= 2 the joint agreement collapses to 2 = k while each seed keeps n+1 >= 3. Construction: (x^n - u^n)(x + z) = x^(n+1) + z x^n - u^n x - z u^n with u^n != (-z)^n has the n+1 distinct roots u*w (w^n = 1) and -z. Joint bound: on the joint set, (x+z)(cx+d) = ax+b, so either a nonzero quadratic vanishes (at most 2 points) or c = 0 and x^n = d, which has at most gcd(n, q-1) solutions (x/x0 is an n-th and a (q-1)-th root of unity). Attainment uses a cyclic generator of the unit group. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-11 against all pq-theory PRs. The family x^(n+1) + z x^n against RS(p,2) has so far been credited or proposed one degree at a time over prime fields under one congruence each: quartic (PR 30, p = 5 mod 12, maxima 4 and 2), quintic (PR 50, p = 1 mod 4, maxima 5 and 4), and open sextic (PR 63) and septic (PR 56) entries. This record proves the exact maxima for every degree n+1 and every finite field at once, and replaces each congruence by the single exact formula max(2, gcd(n, q-1)) for the joint agreement, which also explains why those congruences are needed. It differs from PR 24, whose credited pencil (x^(k+1), x^k) is tied to the code dimension k.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/30",
+      "relationship": "Credited quartic case n = 3 over primes p = 5 mod 12: joint maximum 2, which is max(2, gcd(3, p-1)) here; that record also proves the individual maximum 4 outside the n | q-1 case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/50",
+      "relationship": "Credited quintic case n = 4 over primes p = 1 mod 4, maxima 5 and 4; the case n = 4 of this theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/63",
+      "relationship": "Open sextic case n = 5 over p = 1 mod 5, maxima 6 and 5; a special case of this theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/56",
+      "relationship": "Open septic case n = 6 over p = 1 mod 6, maxima 7 and 6; a special case of this theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Credited list-mass identity whose extremal pencil (x^(k+1), x^k) has degree tied to the dimension k; here the dimension is fixed at 2 and the degree n+1 is free."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/22",
+      "relationship": "Credited Frobenius family x^(q+1) + z x^q over quadratic extensions, with joint agreement at most 2; consistent with gcd(q, q^2-1) = 1 here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/29",
+      "relationship": "Credited fixed RS(11,3) quintic pencil; a different dimension."
+    }
+  ],
+  "research_direction": "Ordinary formal T5 counterexample family related to the planned finite-certificate rung T5.4",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Noticed that the degree-by-degree pencil records all use the factorization (x^n - u^n)(x + z) and a root-of-unity joint witness; proved the general degree with the gcd count of n-th roots in a finite field, which gives the exact joint maximum for every q."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-pencil-all-degrees-exact-agreement.json",
+    "reproduce": "Run pnp check research/submissions/rs-affine-pencil-all-degrees-exact-agreement.json and pnp preflight PR_NUMBER --wait on the pinned 8-library Policy v7 verifier (protocol d6506014). Selected theorem: RSPencilAllDegrees.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote all Lean in the artifact: the root-of-unity counts, the quadratic elimination bound, the degree bound and both constructions. Work done by an AI coding agent (Claude) operated by the account holder.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "The exact individual maximum n+1 is proved only when n | q-1 and q >= 2n+1; outside that case only the upper bound n+1 is proved (PR 30 handles one such case). Dimension is fixed at k = 2 and the domain is the full field. This is a family of sharp examples for the T5 ladder, not a proximity-gap theorem for general words."
+}
