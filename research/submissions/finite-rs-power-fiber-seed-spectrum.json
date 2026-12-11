@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed–Solomon power-fiber seed spectra, descent along field embeddings, and the threshold-halving query penalty",
+  "claim": "All fields: nodal coefficients classify all seeds giving (i+2)c hits for x^((i+2)c)+z*x^((i+1)c) at degree <=ic. Power fibers lift negative subset sums, and joint agreement has sharp maximum (i+1)c with enough fibers. Under any field embedding the entire close-seed set descends. On seven sites over F43 there are exactly 35 close seeds; their 21-site lifts have 12 hits. For every positive distance through capacity the halved-distance query term is no better than unique decoding and strictly worse than Johnson. The theorem orders real query costs and proves their exact integer ceilings.",
+  "novelty": "Separates the structured construction from all high-gap supports and proves exact descent of their seed set. The query comparison includes the capacity endpoint and integer rounding.",
+  "prior_art": [
+    {
+      "reference": "BCHKS 2025/2055 §7; KKH 2026/782; Chai–Fan, FRI Soundness Above the Johnson Bound via Threshold Halving; iotexproject/rs-proximity-gaps, paper1.",
+      "relationship": "Prior work supplies the power-fiber construction or half-threshold analysis. No priority or end-to-end FRI soundness claim."
+    },
+    {
+      "reference": "pq-theory #22, #24, #28, #30, #49, #50, #56, #60, #61, #63, #69–71.",
+      "relationship": "Adjacent powers and subset-sum interpolation overlap #24; #71 is the list-to-line converse. Neither is the high-gap seed descent theorem."
+    }
+  ],
+  "research_direction": "Summit T5: explicit counterexamples to lossless correlated agreement and comparison of query terms.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent finite spectrum enumeration and formalization of published constructions, with prior work acknowledged above."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/finite-rs-power-fiber-seed-spectrum.json",
+    "reproduce": "Verify the selected theorem with pinned Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Finite coefficient classification, scalar descent, sharp agreement, prime-field certificates, and exact rounding."
+  },
+  "limitations": "No asymptotic prime selection or end-to-end FRI/WHIR claim. At length 21 the formal seed count is at least 35, independently enumerated to be exactly 35. Integer cost inequalities need not be strict."
+}
