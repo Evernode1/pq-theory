@@ -20,13 +20,30 @@
       "impactReserve": "180",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-72-60fc3308aadd-12be48aa142d",
+        "status": "provisional",
+        "budget": 180,
+        "band_points": 60,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-37-0196b7096ec5-f5f527b88285",
+            "points": "120",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof invokes the earlier single-tree security theorem for d = 0 and composes its secret-point O2H reprogramming, oracle-patching, classical verifier-appending, and tight preimage-bound machinery in the arbitrary-depth hypertree argument. The eligible excerpt identifies both the reusable recording library and the tight single-tree result; exact-artifact proof-body use is independently verified. Replacing this dependency would require substantial QROM proof development, not merely replacing an import or citation. These uses form on",
+            "reason_hash": "ab5335980e8115de5b6d4713995d0032bd462f1d5eec9a892f7b034810f9336b"
+          }
+        ],
+        "reason": "Allocate two bands, totaling 120 points, from the downstream result's existing 180-point reserve. The evidence supports meaningful mathematical composition rather than citation-only use, circular attribution, artificial splitting, or duplicate awards. This credits demonstrated downstream reuse, not discovery of known compressed-oracle techniques. The remaining 60 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-37-0196b7096ec5-f5f527b88285"
       ],
       "report": "reports/pr-72-60fc3308aadd-12be48aa142d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48673786871",
-      "updatedAt": "2026-12-11T00:07:54.246Z",
+      "updatedAt": "2026-12-11T00:08:00.753Z",
       "commentId": 7604154611,
       "needsResume": true
     },
