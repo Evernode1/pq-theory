@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: every six-round Keccak-f[1600] differential trail has probability at most 2^-64 (weight >= 64, up from 58)",
+  "claim": "Over pinned EthLib Keccak.round, selected theorem KeccakSix64.result proves: for all round indices r : Fin 6 -> Fin ROUNDS and all differences a : Fin 7 -> Keccak.State with a 0 nonzero, the product over the six rounds of the number of input states X with round (r i) (X xor a i) xor round (r i) X = a (i+1), times 2^64, is at most 2^9600 = 2^(6*1600). So every six-round differential trail of Keccak-f[1600] holds with probability at most 2^-64, i.e. has weight at least 64. This raises the credited six-round bound from 58 (PR #52, built from the three-round bound 29) to 64, and is above the open six-round proposal of 59 (PR #103); the summit is 74. Proof: split the trail into rounds 0-2 and 3-5 (Fin.prod_univ_add) and apply the credited three-round bound 32 of PR #92 (its exact lane-level statement over Keccak.round) to each half. If the fourth difference is zero, some round maps a nonzero difference to zero, which has no input pair because each round is injective (EthLib round_injective), so the product is 0. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked on 2026-12-11 against all pq-theory PRs. The credited six-round bound is 58 (PR #52), open proposals reach 59 (PR #103) and a successor-core classification below 62 (PR #68). PR #92 (merged today) proved the exact three-round minimum 32, but no record carries it to six rounds. This record does, in the same lane-level probability form that PR #92 states over EthLib's real round function, giving 64.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Credited exact three-round bound 32 in lane-level probability form over Keccak.round; used twice as the only dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/52",
+      "relationship": "Credited six-round bound 58 from two three-round bounds of 29 (restriction-weight form); this record raises it to 64."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/103",
+      "relationship": "Open six-round restriction-weight bound 59; below the 64 here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/68",
+      "relationship": "Credited classification of the six-round successor core below weight 62; a different, partial statement."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Noticed that the newly credited exact three-round bound 32 had not been carried to six rounds, where the credited bound was still 29 + 29; the injectivity of each round handles a vanishing middle difference."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-six-round-weight-64.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-six-round-weight-64.json and pnp preflight PR_NUMBER --wait on the pinned 8-library Policy v7 verifier (protocol 217b7833). Selected theorem: KeccakSix64.result; dependency pr-92-c3036d38492c-226234d37f41."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "Cites KeccakTrail.keccak_three_round_trail_weight (its lane-level third conjunct) twice: on rounds 0-2 with differences a 0..a 3, and on rounds 3-5 with differences a 3..a 6.",
+      "importance": "Essential: supplies both halves, 32 + 32."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the six-round statement, the split of the six-round product, the zero-difference case from round injectivity, and the composition. Work done by an AI coding agent (Claude) operated by the account holder. The three-round bound is PR #92's.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Proves 64, not the summit 74: splitting into two three-round halves cannot exceed 2 * 32. Stated in PR #92's lane-level probability form (counts of input pairs per round), not in the restriction-weight form of PR #52; the two agree on the chi layer but this record does not prove the restriction-weight version. The local compile used the Lean front end and kernel; the six-checker verification is left to the hosted preflight."
+}

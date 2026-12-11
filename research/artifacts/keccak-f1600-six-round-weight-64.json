@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Proofs.Hash.Keccak.BitsPermutation",
+    "EthLib.Cryptography.Proofs.Hash.Keccak.StateSpace",
+    "EthLib.Cryptography.Proofs.Hash.Keccak.Permutation",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Tactic"
+  ],
+  "source": "/-!\n# Six-round Keccak-f[1600] differential trails have weight at least 64\n\nSPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\nSummit T2 (pq-theory), over pinned EthLib `Keccak.round`, reusing the credited three-round bound 32 (PR #92).\n-/\n\nnamespace KeccakSix64\n\nopen EthLib.Cryptography.Hash\n\n/-- A round maps a nonzero difference to a nonzero difference: an output difference of zero forces\nthe input difference to be zero, since each round is injective. -/\ntheorem input_zero {r : Fin Keccak.ROUNDS} {X a : Keccak.State}\n    (h : Keccak.round r (X ^^^ a) ^^^ Keccak.round r X = Keccak.State.zero) :\n    a = Keccak.State.zero := by\n  have h1 : Keccak.round r (X ^^^ a) = Keccak.round r X := by\n    have := congrArg (· ^^^ Keccak.round r X) h\n    simpa [Keccak.State.xor_assoc] using this\n  have h2 := Keccak.round_injective r h1\n  have := congrArg (X ^^^ ·) h2\n  simpa [← Keccak.State.xor_assoc] using this\n\n/-- No input pair of a nonzero difference reaches the zero difference. -/\ntheorem card_to_zero (r : Fin Keccak.ROUNDS) {a : Keccak.State} (ha : a ≠ Keccak.State.zero) :\n    Fintype.card {X : Keccak.State //\n      Keccak.round r (X ^^^ a) ^^^ Keccak.round r X = Keccak.State.zero} = 0 := by\n  rw [Fintype.card_eq_zero_iff]\n  exact ⟨fun ⟨_, hX⟩ => ha (input_zero hX)⟩\n\n/-- **Six rounds of Keccak-f[1600]: every differential trail has probability at most `2^-64`.**\nFor any round indices and any six-round sequence of differences starting from a nonzero one, the\nnumber of input pairs following each round, multiplied over the six rounds, is at most\n`2^(6·1600 - 64)`. Equivalently every six-round trail has weight at least 64. The proof splits the\ntrail into two three-round trails and applies the credited three-round bound 32 (PR #92) to each;\nthe fourth difference is nonzero because rounds are injective, or else the product is zero. -/\ntheorem result :\n    ∀ (r : Fin 6 → Fin Keccak.ROUNDS) (a : Fin 7 → Keccak.State), a 0 ≠ Keccak.State.zero →\n      (∏ i : Fin 6, Fintype.card {X : Keccak.State //\n        Keccak.round (r i) (X ^^^ a i.castSucc) ^^^ Keccak.round (r i) X = a i.succ}) * 2 ^ 64 ≤\n        2 ^ 9600 := by\n  intro r a h0\n  have hsplit := Fin.prod_univ_add (a := 3) (b := 3) (fun i : Fin 6 => Fintype.card\n    {X : Keccak.State // Keccak.round (r i) (X ^^^ a i.castSucc) ^^^ Keccak.round (r i) X = a i.succ})\n  rw [hsplit]\n  by_cases h3 : a 3 = Keccak.State.zero\n  · -- some step of the first half maps a nonzero difference to zero\n    have hz : (∏ i : Fin 3, Fintype.card {X : Keccak.State //\n        Keccak.round (r (Fin.castAdd 3 i)) (X ^^^ a (Fin.castAdd 3 i).castSucc) ^^^\n          Keccak.round (r (Fin.castAdd 3 i)) X = a (Fin.castAdd 3 i).succ}) = 0 := by\n      by_cases h1 : a 1 = Keccak.State.zero\n      · apply Finset.prod_eq_zero (Finset.mem_univ 0)\n        have := card_to_zero (r 0) h0\n        rw [← h1] at this\n        exact this\n      · by_cases h2 : a 2 = Keccak.State.zero\n        · apply Finset.prod_eq_zero (Finset.mem_univ 1)\n          have := card_to_zero (r 1) h1\n          rw [← h2] at this\n          exact this\n        · apply Finset.prod_eq_zero (Finset.mem_univ 2)\n          have := card_to_zero (r 2) h2\n          rw [← h3] at this\n          exact this\n    rw [hz, zero_mul, zero_mul]\n    exact Nat.zero_le _\n  · have dep := _root_.B_d48023f7804bad5c53af978e5d45081e5c3893defcf6a959a8e12b23ea797549.KeccakTrail.keccak_three_round_trail_weight\n    have hA := dep.2.2.1 (fun i => r (Fin.castAdd 3 i)) (fun i => a (Fin.castAdd 3 i)) h0\n    have hB := dep.2.2.1 (fun i => r (Fin.natAdd 3 i)) (fun i => a (Fin.natAdd 3 i)) h3\n    set P := ∏ i : Fin 3, Fintype.card {X : Keccak.State //\n        Keccak.round (r (Fin.castAdd 3 i)) (X ^^^ a (Fin.castAdd 3 i).castSucc) ^^^\n          Keccak.round (r (Fin.castAdd 3 i)) X = a (Fin.castAdd 3 i).succ}\n    set Q := ∏ i : Fin 3, Fintype.card {X : Keccak.State //\n        Keccak.round (r (Fin.natAdd 3 i)) (X ^^^ a (Fin.natAdd 3 i).castSucc) ^^^\n          Keccak.round (r (Fin.natAdd 3 i)) X = a (Fin.natAdd 3 i).succ}\n    have hA' : P * 2 ^ 32 ≤ 2 ^ 4800 := hA\n    have hB' : Q * 2 ^ 32 ≤ 2 ^ 4800 := hB\n    calc P * Q * 2 ^ 64 = (P * 2 ^ 32) * (Q * 2 ^ 32) := by ring\n      _ ≤ 2 ^ 4800 * 2 ^ 4800 := Nat.mul_le_mul hA' hB'\n      _ = 2 ^ 9600 := by rw [← pow_add]\n\nend KeccakSix64\n",
+  "theorem": "KeccakSix64.result",
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "bundle_hash": "d48023f7804bad5c53af978e5d45081e5c3893defcf6a959a8e12b23ea797549"
+    }
+  ]
+}
