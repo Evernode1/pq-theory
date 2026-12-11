@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3/T5.4: RS(43,3) full line 8-close below Johnson (64<86), joint agreement exactly 4, gap 4",
+  "claim": "SummitT53RS43.result proves a finite below-Johnson correlated-agreement counterexample certificate for the full-domain Reed-Solomon code RS(43,3) over F_43 (evaluations of degree-at-most-2 polynomials on all 43 coordinates), on Summit rungs T5.3 (below-Johnson small-field thresholds) and T5.4 (finite counterexample certificate). For the two explicit received words wordU and wordV in the statement, every one of the 43 affine-line seeds wordU + z*wordV agrees with some quadratic in at least 8 coordinates, although agreement 8 is strictly below the Johnson threshold for this code: 8^2 = 64 < 86 = 43*2 = n*(k-1), and the theorem includes this inequality. Yet no five distinct coordinates are jointly quadratic for both generators (for any pair of quadratics), and four joint coordinates are attained by an explicit pair of quadratics, so the maximum joint common agreement is exactly 4. The full-line correlated-agreement gap is therefore 8 - 4 = 4 at a below-Johnson radius, with 43 of 43 seeds close. This extends the credited pq-theory PR #101 RS(23,4) gap-3 below-Johnson certificate (agreement 8 with 64 < 69, joint agreement exactly 5) by one full gap unit at the same agreement 8, from gap 3 to gap 4, widening the below-Johnson margin from 64 < 69 to 64 < 86, and it doubles the gap of the credited quadratic RS(11,3) gap-2 certificate of PR #20 (agreement 6 above Johnson, 36 > 22, joint agreement 4) at the same dimension 3. The joint bound is proved through the divided-difference congruence that quadratic agreement on four coordinates forces, plus a kernel decide completeness check over all 123410 increasing four-coordinate sets: exactly 88 sets satisfy both congruences and no two share their first three coordinates.",
+  "novelty": "Checked 2026-12-11 against all 13 open and 90 closed pq-theory PR titles and bodies: zero hits for RS(43, F_43, ZMod 43, gap-4/gap 4, or RS(31; the only gap-3 hit is the credited PR #101 RS(23,4) certificate this extends. Nearest credited records are PR #101 (RS(23,4), gap 3, agreement 8 below Johnson with 64 < 69, joint agreement exactly 5), PR #20 (RS(11,3), gap 2, agreement 6 above Johnson, joint 4), PR #15 (RS(7,2) over F_7 adjacent radii, agreement 4 full line with no common 4-set), PR #22 (infinite-family Frobenius/trace sharpness, including a constant-rate small-field obstruction inside Johnson but only for a fraction of seeds at large dimension), and PR #17 (Johnson-regime correlated agreement with explicit constants). None gives a finite full-line certificate with gap 4, and none has all seeds close below the Johnson threshold with joint agreement four below the close radius. New here: the explicit F_43 word pair, the exact joint maximum 4 against close radius 8 on all 43 seeds, and the divided-difference plus 123410-set completeness proof in self-contained core Lean with imports [].",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #101: Summit T5.3/T5.4: RS(23,4) full line 8-close below Johnson (64<69), joint agreement exactly 5, gap 3",
+      "relationship": "Gap 3 at dimension 4, agreement 8 below Johnson (64 < 69), joint agreement exactly 5, on all 23 seeds. This certificate is gap 4 at dimension 3, agreement 8 below Johnson with the wider margin 64 < 86, joint agreement exactly 4, on all 43 seeds: one full gap unit beyond #101 at the same close radius."
+    },
+    {
+      "reference": "pq-theory credited PR #20: Summit T5: Quadratic RS(11, 3) gap-2 cross-Johnson counterexample and sharp two-pencil threshold",
+      "relationship": "Gap 2 at dimension 3, agreement 6 above the Johnson threshold (36 > 22), joint agreement exactly 4. This certificate doubles that gap to 4 at the same dimension 3 and same joint agreement 4, raising the close radius to 8 and moving it below Johnson (64 < 86)."
+    },
+    {
+      "reference": "pq-theory credited PR #15: Exact lossless correlated agreement at two adjacent radii for RS(7,2) over F7",
+      "relationship": "Dimension-2 adjacent-radii threshold over F_7. This result is a dimension-3 below-Johnson full-line gap-4 certificate over F_43."
+    },
+    {
+      "reference": "pq-theory credited PR #22: Summit T5.2/T5.3/T5.4 Infinite-family Reed-Solomon sharpness, counterexamples, and list-size bounds",
+      "relationship": "Infinite-family Frobenius/trace obstructions, including small-field obstruction inside Johnson for a fraction of seeds. This result is a single finite full-line certificate (43 of 43 seeds) at fixed small dimension 3 with exact joint maximum."
+    },
+    {
+      "reference": "pq-theory credited PR #17: Summit T5.1 Full Johnson-regime correlated agreement for Reed-Solomon codes over arbitrary finite fields",
+      "relationship": "Positive Johnson-regime correlated agreement. This certificate sits strictly below that regime's threshold (64 < 86) and quantifies the failure of lossless correlated agreement there by an exact gap of 4."
+    }
+  ],
+  "research_direction": "Summit T5.3 below-Johnson thresholds and T5.4 counterexample certificate: RS(43,3) full-line agreement 8 (64<86), joint agreement exactly 4, gap 4",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity-gap and correlated-agreement setting, including the Johnson-regime boundary that agreement 8 for RS(43,3) sits strictly below (8^2 = 64 < 86 = 43*2).",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      }
+    ],
+    "discovery_basis": "Found the word pair by simulated annealing over pairs of words in F_43^43, scoring each seed by its maximum agreement over all 79507 quadratics, then screened full-line candidates for joint agreement at most 4 by exhaustive four- and five-coordinate subset checks. Independently verified in Python: seed maximum agreements are at least 8 for all 43 seeds, exactly 88 four-coordinate sets are jointly quadratic, and no five-coordinate set is. Duplication checked 2026-12-11 against 13 open and 90 closed pq-theory PR titles and bodies. Formalized in self-contained core Lean (imports []) and compiled with Lean 4.36.0 --trust=0 -DwarningAsError=true; axioms are exactly propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-3-rs43-below-johnson-full-line-gap-four.json",
+    "reproduce": "pnp check research/submissions/t5-3-rs43-below-johnson-full-line-gap-four.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true in about 2 minutes, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: simulated-annealing search for the F_43 word pair, exhaustive Python verification of seed agreements and joint sets, duplication check against open/closed pq-theory PRs, and authoring of the self-contained Lean formalization and this record."
+  },
+  "limitations": "Scope is one finite instance: full-domain RS(43,3) over F_43 and one explicit affine line. It does not prove a general below-Johnson threshold, a proximity-gap theorem for other rates or fields, or any WHIR/FRI soundness statement. The joint maximum is formalized as no five joint coordinates plus four attained; the seed statement is agreement at least 8 at every seed, not an exact per-seed list profile. The completeness step is a kernel decide check over the 123410 increasing four-coordinate sets."
+}
