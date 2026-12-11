@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: multi-user leanXMSS with target-sum grinding and seed-derived keys is strongly unforgeable in the QROM, with no factor of the grinding trials",
+  "claim": "Theorem `mu_xmss_grinding_seed_keys_qrom_strong_unforgeability` (Lean 4.36.0, VCVio at the commit the track pins, de1c84d6): multi-user leanXMSS whose signer grinds a randomizer until the message digest is a target-sum codeword, and whose chain secrets are derived from one seed per user, is strongly unforgeable in the quantum random-oracle model. A q-query adversary wins with probability at most (2 (4 (2Q+1)^2 + 8 w^2 Q^2 + 2 (2q+1)^2) + 8 q^2) / |Y|, Q = q + n w + n + h. The bound has no factor of the number G of grinding trials, of the users U or of the 2^h leaves.\n\nThe game is that of #37 (same chains, leaf fold, Merkle tree, signed set S and messages m0), extended and stated inline with no definition of our own. One uniform oracle H has #37's chain and tree cells, digest cells (user, leaf, message, randomizer) and key-derivation cells (user, seed, leaf, chain). Each user has a uniform seed in Y; chain secret (u, l, i) is H at (u, seed u, l, i). To sign m at (u, l) the signer tries the randomizers rnd u l m 0, rnd u l m 1, .., fewer than G, and takes the first r whose digest H(u, l, m, r) has digits `dec` summing to T. The signature is r, the chain values at those digits and the path; if no trial succeeds, none is issued. The adversary receives every root and the signatures for S, queries all of H in superposition, and wins with a verifying (u, l, m, r, sig) that is not the signature issued at (u, l): a new leaf, message, randomizer or value counts. The first conjunct states that every issued signature verifies.\n\nHypotheses: `dec` is injective and at least two codewords exist. The trial schedule rnd, G, T, U, h, n, w, the finite types and the adversary are arbitrary. The model follows upstream leanXMSS, formal/Statement/LeanXmss.lean at the leanVM commit the track pins (b813e679): 64 chains, target sum 133 (lines 50-52), at most 2^32 trials (57), `messageDigest` (277-280), `otsSecrets` (333-338), `otsSignFrom` and `otsSign`, which take the first admissible trial R0 + c and put the randomizer in the signature (346-367).",
+  "novelty": "The T1 summit records #13, #37, #58 and #72 name randomizer grinding and seed derivation as open. New here:\n1. The first QROM bound for leanXMSS with the grinding signer inside the multi-user Merkle scheme: the encoding depends on the oracle, strong unforgeability covers the randomizer, and the bound is free of G, U and 2^h.\n2. The same theorem with chain secrets derived from per-user seeds through the oracle.\n3. `XmssGrind.simRestrict`: a program for an oracle on X + Z whose Z part is fixed becomes a program for the oracle on X with the same query count, through a new pullback simulator along any map of oracle domains.\n4. `XmssGrind.qrom_stopping_set_preimage_bound`: hitting a target outside a set of cells that the oracle itself determines (here the trials up to the first success) costs 2 B (2q+1)^2 / |Y|, as for a fixed set.\n5. `XmssGrind.qrom_reprogram_secret_fibres`: reprogramming a whole set of cells per secret costs 2 Pr + 8 Q^2 / |Y|.\n\nReused from #37: its selected theorem, applied for each fixed digest function with the codewords as message space; `simPatch`; `qrom_option_relation_preimage_bound_tight`. Proved again: item 5 follows the proof of #37's `qrom_o2h_reprogram_secret_points` (one cell per secret), whose helpers are private; the copies are marked in the source. #32 has a G-free bound for a grinding signer, but for one signature of one user, a message fixed by the public key, forgeries on a new message only, and a forger not given the randomizer.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Credited multi-user leanXMSS strong unforgeability for a fixed encoding and uniform independent chain secrets, with its compressed-oracle library. Our declared dependency: its theorem is applied for each fixed digest function, and its game is the one extended here. Its limitations name grinding and seed derivation as open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "Credited one-time WOTS+C bound with a grinding signer and no factor of the trial count: one user, one signature, the message a function of the public key, forgeries on a new message only, the randomizer not given to the forger. Not used here; our result is for the multi-user Merkle scheme and covers the randomizer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/72",
+      "relationship": "Credited hypertree version of #37 by the same author; with #13 (single user) and #58 (adaptive signing, looser bound) it lists randomized digest grinding and master-seed derivation as left open. None of them is used."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Upstream leanXMSS at the leanVM commit the track pins: the signing, grinding, digest and key-derivation definitions that the model follows (lines 50-57, 277-280, 333-338, 346-367). Read as the specification; not imported."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/778",
+      "relationship": "Hulsing, Kudinov, Ronen, Yogev, SPHINCS+C: the WOTS+C one-time signature with a fixed target digit sum and a grinding counter in place of the checksum, which leanXMSS uses."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/904",
+      "relationship": "Ambainis, Hamburg, Unruh, Quantum security proofs using semi-classical oracles: the one-way-to-hiding technique behind the reprogramming lemma of #37 that item 5 widens."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+      "relationship": "VCVio at the commit the track pins: quantum programs, the random-oracle runtime and the hybrid query-weight lemmas, imported unchanged."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS strong unforgeability in the QROM with the deployed signer (target-sum grinding) and key derivation from seeds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS statement in leanVM (formal/Statement/LeanXmss.lean)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "The scheme whose signing and key derivation the model follows.",
+        "priority_evidence": "Pinned leanVM commit b813e679 in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/778",
+        "title": "SPHINCS+C: Compressing SPHINCS+ With (Almost) No Cost",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov",
+          "Eyal Ronen",
+          "Eylon Yogev"
+        ],
+        "relationship": "WOTS+C: chains, target digit sum, grinding of a randomizer.",
+        "priority_evidence": "IEEE S&P 2023 (ePrint 2022/778)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+        "title": "VCVio quantum oracle library",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "The QROM semantics and hybrid lemmas the proof imports.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-mu-xmss-grinding-seed-keys-qrom-strong-unforgeability.json",
+    "reproduce": "Run `pnp check research/submissions/t1-mu-xmss-grinding-seed-keys-qrom-strong-unforgeability.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack, or `pnp preflight` on the pull request."
+  },
+  "dependencies": [
+    {
+      "id": "pr-37-0196b7096ec5-f5f527b88285",
+      "use": "The proof applies its selected theorem `mu_xmss_qrom_strong_unforgeability` to the adversary obtained from `simRestrict`, once for each fixed digest function, with the codewords as message space. It also uses `T14MuXmss.simPatch` with `evalDist₂_simPatch`, `qrom_option_relation_preimage_bound_tight` and `mu_xmss_honest_complete`, and its scheme definitions `muXmssSign`, `muXmssVerify` and `muMerkleNode`.",
+      "importance": "It supplies the bound for a fixed encoding with uniform independent chain secrets, which is the larger part of the final bound, and the oracle-patching simulator and relation bound on which the two new simulation lemmas are built. Without it the fixed-encoding scheme would have to be proved again."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the game with the grinding signer and seed-derived secrets on one oracle, the reduction to #37 for a fixed digest function, the restriction and pullback simulators, the stopping-set target bound and the fibre form of the reprogramming lemma, and formalized them in Lean 4 with AI assistance (Claude); checked locally with the six kernels and the staged dependency audit."
+  },
+  "limitations": "The model is the quantum random-oracle model over an abstract hash with values in Y, not the bytes of Keccak-256. Signing is non-adaptive: S and the messages m0 are fixed before the oracle is drawn, as in #37. The leaf is #37's sequential fold of the chain ends; upstream hashes all 64 ends at once. The trial schedule rnd is an arbitrary fixed function, which covers any starting randomizer R0 chosen independently of the oracle; upstream derives R0 from the seed through the same hash, and that is not modelled. Seeds lie in Y and each derivation gives one chain secret; upstream uses a 32-byte seed, takes two secrets from each call and first derives the scheme seed from a master seed. Key derivation costs the factor 2 and the term 8 q^2 / |Y|; for uniform independent chain secrets the bundle proves the bound without them (`XmssGrind.main`, not the selected theorem)."
+}
