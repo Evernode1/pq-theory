@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact joint agreement max(k, A_{k-2}) for the Reed-Solomon pencil x^(n+1) + z x^n vs x^n at every dimension k and on every domain",
+  "claim": "Theorem RSPencilDimDomain.rs_pencil_dimension_domain_exact_joint (Lean 4.36.0, Mathlib only, no dependency). Let F be any field, D a finite domain in F, n >= 2, k >= 2 with k <= |D|, and z any seed. Joint agreement on S means polynomials f, g of degree below k agree with x^(n+1) + z x^n and x^n respectively on all of S; A_{k-2} (monoMax D n (k-1) in the artifact, degree below k-1) is the largest |S|, S in D, on which some polynomial of degree at most k-2 agrees with x^n. The theorem proves, for every seed z:\n\n1. Characterisation: for S in D, joint agreement on S holds if and only if |S| <= k, or some h of degree at most k-2 agrees with x^n on S.\n2. Exact value: every joint set in D has |S| <= max(k, A_{k-2}), and this number is attained by a joint set in D. So the exact joint agreement on any domain at any dimension is max(k, A_{k-2}).\n3. Sharp cap: if k <= n+1, every joint set (anywhere in F) has |S| <= max(k, n), and each single member x^(n+1) + z x^n agrees with any degree-below-k polynomial on at most n+1 points.\n4. Dimension two: joint agreement at k = 2 holds if and only if |S| <= 2 or x^n is constant on S, i.e. the exact value is max(2, largest fiber of x^n on D); on the full finite field this is the max(2, gcd(n, q-1)) of credited PR #75.\n5. The dimension-two formula collapses at k = 3: over F_11 with n = 6, every seed has joint agreement exactly 6 (attained on {0,1,3,4,5,9}, where x^6 = x), not max(3, gcd(6,10)) = 3.\n\nThis removes both restrictions named in PR #75's limitations verbatim: 'Dimension is fixed at k = 2 and the domain is the full field.' Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "New on this track (live searches 2026-12-11: 'pencil dimension k joint agreement' and '\"joint agreement\" dimension' return only the single instances PR #29/#30; 'monomial agreement Reed Solomon dimension' returns nothing; 'pencil arbitrary domain joint agreement' returns only PR #69, a different family; ledger pencil slugs are the six known ones, none a dimension/domain generalisation; no open PR is on this ground):\n1. The exact joint agreement max(k, A_{k-2}) for the pencil x^(n+1) + z x^n vs x^n at every dimension k >= 2 on every domain D, with the if-and-only-if characterisation of joint sets. PR #75 (PowerVANO, credited) is the case k = 2, D = full field, and names both restrictions as limitations; part 4 recovers its joint value in fiber form.\n2. The collapse of the k = 2 formula at k >= 3, proved in the artifact: F_11, n = 6, k = 3 has exact joint agreement 6, twice max(3, gcd(6,10)). The mechanism is visible in the characterisation: at dimension k the second word only needs a degree-(k-2) approximant, and x^6 = x on the quadratic residues plus 0.\n3. The sharp cap max(k, n) for k <= n+1 at every dimension, and the per-seed bound n+1 in the same range (attainment of n+1 stays PR #75's).\n\nProof: on a joint set (x+z)g = f; either (x+z)g - f is nonzero of degree at most k, bounding |S| by k, or g itself has degree at most k-2 and agrees with x^n. Conversely |S| <= k is Lagrange interpolation and h gives g = h, f = (x+z)h. The characterisation is elementary once stated; the contribution is the exact formula on both axes PR #75 left open, its sharpness, and the proved boundary of the old formula.",
+  "limitations": "A_{k-2} is characterised, not evaluated in closed form for general k and D: evaluating the monomial agreement A_{k-2} (for k = 2 the fiber count, gcd(n, q-1) on the full field as in PR #75) is a separate problem per parameter range. Exactness of max(k, A_{k-2}) is stated for k <= |D|; on a smaller domain the joint agreement is at most |D|. The cap max(k, n) needs k <= n+1; for k >= n+2 the approximant h = x^n gives joint agreement |D|. Per-seed attainment of n+1 is not reproved here (PR #75). This is a sharp-example family for the T5 ladder, not a proximity-gap theorem for general words.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/75",
+      "relationship": "Credited PR #75 (PowerVANO, another account): exact agreement n+1 and exact joint agreement max(2, gcd(n, q-1)) for x^(n+1) + z x^n against RS(q,2) on the full field, every degree n. Its limitations name the two restrictions removed here: dimension fixed at k = 2 and domain the full field. Part 4 is its joint value in fiber form; the gcd evaluation and per-seed attainment remain PR #75's."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/29",
+      "relationship": "Credited fixed RS(11,3) quintic pencil, joint agreement exactly 3: the case n = 4, k = 3, D = F_11 of the formula here (max(3, A_1) = 3), reproduced by enumeration before building."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/30",
+      "relationship": "Credited quartic pencil at k = 2 over primes p = 5 mod 12, joint maximum 2 = max(2, gcd(3, p-1)); a special case of part 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Credited list-mass identity whose extremal pencil (x^(k+1), x^k) has degree tied to the dimension; here degree n+1 and dimension k are independent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/69",
+      "relationship": "Credited punctured-RS radius-two / fixed-domain entry returned by domain searches; a different family (close seeds), not joint agreement of this pencil against dimension k."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): exact joint-agreement values for the monomial pencil family at every dimension and domain",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/75",
+        "title": "Every degree at once: RS pencil x^(n+1) + z x^n has exact agreement n+1 and exact joint agreement max(2, gcd(n, q-1)) over every finite field",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "The k = 2, full-field case, credited on this track. This submission generalises it on the two axes its limitations name. Nothing is imported from it; the proof here is written from the characterisation.",
+        "priority_evidence": "Merged and credited on pq-theory 2026-12-11; record rs-affine-pencil-all-degrees-exact-agreement on the research branch."
+      }
+    ],
+    "discovery_basis": "Read credited PR #75's record, whose limitations name dimension k = 2 and the full field, and searched this track live for dimension/domain pencil filings: none. The formula max(k, A_{k-2}) was first checked by brute-force enumeration independent of the proof: PR #75's anchors reproduce exactly (q=7,n=3 joint 3; q=11,n=5 joint 5), PR #29's RS(11,3) joint 3 reproduces, and joint = max(k, A_{k-2}) holds in all six further probes including arbitrary domains, k = 4, and the collapse case q=11,n=6,k=3 joint 6. The Lean proof then formalises the characterisation and its corollaries."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-pencil-dimension-domain-exact-joint-agreement.json",
+    "reproduce": "pnp check research/submissions/rs-pencil-dimension-domain-exact-joint-agreement.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent formulated the dimension-and-domain generalisation of credited PR #75 (PowerVANO), verified the formula against PR #75's and PR #29's anchors and brute-force probes including the F_11 collapse case, and wrote the Lean formalization. Nothing is imported from PR #75."
+  }
+}
