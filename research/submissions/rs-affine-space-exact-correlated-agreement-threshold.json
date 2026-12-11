@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact correlated-agreement threshold (t+1)·|S|^(r-1) for r-dimensional affine spaces of Reed-Solomon words, k + 3t <= n",
+  "claim": "Theorem RSAffine.rs_affine_space_exact_threshold (Lean 4.36.0, Mathlib only, no dependency). Over any field F, for n evaluation points D, the Reed-Solomon code of polynomials of degree below k, t errors with k + 3t <= n, and a finite coefficient set S in F: an r-dimensional affine space of words u_0 + sum_i c_i u_i (c in S^r) with no correlated agreement has at most (t+1)·|S|^(r-1) points within Hamming distance t of the code, and this number is attained.\n\n1. Forcing. If more than (t+1)·|S|^(r-1) points c of S^r give a word within distance t of the code, there are polynomials f_0..f_r of degree below k and one set D' of at least n - t points of D on which every u_j equals f_j. Moreover, for every c in F^r, every polynomial of degree below k within distance t of the word at c is f_0 + sum_i c_i f_i (stated as equal values at every point of F).\n2. Attainment. For r >= 1, t + 1 <= |S| and k < n there are words u_0..u_r for which exactly (t+1)·|S|^(r-1) points of S^r give a word within distance t of the code, and no polynomials f_j and set D' of n - t points agree as in part 1.\n\nThe only hypotheses are k + 3t <= n and, for part 2, the three conditions named there. The condition on n does not depend on r. For a finite field and S = F the points counted are those of credited PR #26 (its affineCloseCard at agreement n - t), whose threshold in this regime is (n+t)·|F|^(r-1). This advances Summit T5 (Reed-Solomon proximity gaps and correlated agreement) with an exact constant for affine spaces of every dimension.",
+  "novelty": "New on this track (no credited record or PR up to #74 has it):\n1. The threshold (t+1)·|S|^(r-1) for affine spaces of every dimension r. PR #26 has (n+e)·|F|^(r-1); ours is smaller by the factor (n+t)/(t+1) and holds over any field and any finite coefficient set, but needs k + 3t <= n where #26 needs k + 2t <= n.\n2. The joining step, which keeps the regime free of r: two non-parallel slices together contain all generators, so their agreements give agreement off 2t points; unique decoding and a covering count over t+1 hyperplanes then give the exact constant.\n3. The attaining family, so the constant is exact (#26 has no lower bound).\n4. The strong form for affine spaces (#26 has it for curves only).\n\nProved again, not new: for r = 1, part 1 is the degree-one case of PR #35's exact curve threshold d(t+1); it is proved again in a few lines, nothing is imported. Part 1 is of the kind of BCIKS20 Theorem 1.6 and of Ligero's interleaved-code test (see prior_art).\n\nReusable: `forcing` proves part 1 for any linear code with minimum distance above 3t.",
+  "limitations": "The regime k + 3t <= n is a third of the minimum distance, not the unique-decoding radius k + 2t <= n of PR #26; between the two this result says nothing. The regime is what the proof uses and is not proved necessary: an enumeration outside Lean found 15 > 10 close points without agreement at |F| = 5, n = 3, k = 1, t = 1, r = 2 (n = k + 3t - 1), while PR #18 keeps t+1 for lines at n = k + 3t - 2 under side conditions. For |S| <= t the threshold is at least |S|^r, so part 1 is empty. Part 2 gives one extremal family per parameter set, not a classification (PR #35 classifies the exceptional sets for curves). All coordinates use the same set S. The selected theorem is about Reed-Solomon codes in the Hamming metric only, has no Johnson-regime content, and is not stated over ArkLib's definitions, which the track does not yet pin.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited PR #26 (another account): r-dimensional affine-space correlated agreement with threshold (n+e)·|F|^(r-1) for k + 2e <= n over finite fields, by a minimal-agreement witness double count; no attainment and no strong form for affine spaces. Our statement uses the same objects (words u : Fin (r+1) -> (D -> F), a common agreement set in D) with its definitions spelled out; nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/35",
+      "relationship": "Credited PR #35 (another account): for curves of degree d over any field, the exact threshold d(t+1) with every exceptional seed set realized, for k + (d+2)t <= n. Its d = 1 case is our r = 1 case. Curves have one parameter; the slicing and joining across dimensions and the count (t+1)·|S|^(r-1) are not there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18",
+      "relationship": "Credited PR #18 (another account): for lines, exactly t+1 exceptional parameters at n + 2 = 3t + k under a side condition. Lines only, and a parameter relation just outside our regime."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 (ePrint 2020/654), Theorem 1.6",
+      "relationship": "Correlated agreement over affine spaces; in the unique-decoding regime the threshold is about n·|F|^(r-1) (formalized by PR #26). Our threshold is exact but covers only a third of the minimum distance."
+    },
+    {
+      "reference": "Ames, Hazay, Ishai, Venkitasubramaniam, 'Ligero: Lightweight Sublinear Arguments Without a Trusted Setup', CCS 2017, interleaved-code testing lemma, and its improvement to one third of the minimum distance attributed to Roth and Zémor",
+      "relationship": "For any linear code, a random combination of words without joint agreement is close to the code with probability at most about (e+1)/|F| at small radius. Cited from memory and not re-read: the forcing bound here is of this kind and may coincide with it for S = F. Our proof was worked out independently; we found no Lean formalization and do not claim the bound is new to the literature."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): exact correlated-agreement thresholds for affine spaces of every dimension",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Theorem 1.6 is correlated agreement over affine spaces. This result sharpens its unique-decoding threshold to the exact value (t+1)·|S|^(r-1) in the smaller regime k + 3t <= n and adds an attaining family. The proof here does not follow the paper.",
+        "priority_evidence": "Published at FOCS 2020 and in the Journal of the ACM, 2023 (IACR ePrint 2020/654)."
+      }
+    ],
+    "discovery_basis": "Read the claims of all 53 credited records and the titles and texts of PRs 1 to 74 of this track for an affine-space threshold of this form: none. The statement was first tested by exhaustive enumeration over fields of 3 and 5 elements and by sampling over 7 elements, which also showed that k + 3t <= n suffices in every dimension tried. The proof (induction on the dimension with two non-parallel slices, then a covering count) was worked out for this bundle. Limit of the search: the literature could not be consulted from the working environment; bounds of this kind for interleaved linear codes are known (Ligero and its follow-ups), so novelty is claimed against this track's formal results only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-space-exact-correlated-agreement-threshold.json",
+    "reproduce": "pnp check research/submissions/rs-affine-space-exact-correlated-agreement-threshold.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Fable 5.2 and Claude Opus subagents: the statement, the proof, the Lean formalization and the brute-force checks."
+  }
+}
