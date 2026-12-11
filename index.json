@@ -20,7 +20,38 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-83-45bfd9ce105c-7eb78ae151b0",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-26-ce8ee34c90b1-164289b88ebe",
+            "points": "62",
+            "reason_excerpt": "Part 1 (unique decoding, with the strong form) is obtained by calling the curve conjunct of rs_unique_decoding_mca_and_affine_space_ca on the fibre-interpolation components, via the `ud` lemma in the proof body. That theorem supplies the l(n'+e) threshold, the common agreement set S', the g_i, and the mutual/strong form behind the coefficient identity fz.coeff d = scalarCurve (g i).coeff d. The downstream proof adds the fibre decomposition, the lift and the unique expansion in powers of q, but the correlated-agreement core is not repeated. This is substantive reuse beyond routine infrastructur",
+            "reason_hash": "1d47ce70f2fb68d7fd3bb993eedc9cc52946f4a6bbb3ad3ecbb0a947c5ff1347"
+          },
+          {
+            "band": 1,
+            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+            "points": "31",
+            "reason_excerpt": "Part 2 (Johnson regime) calls rs_johnson_correlated_agreement on the component curve and states its threshold with JohnsonCA.errorBound. Without it, the list-decoding argument would have to be redone. The use is a direct black-box application confined to one of the theorem's two regimes. It is useful, verified known infrastructure, so it earns a modest band 1.",
+            "reason_hash": "dccb2cebf9237ff440be2087ec5827ab90a0a1c2b859115094520635eef6e3cd"
+          },
+          {
+            "band": 0,
+            "id": "pr-28-5271d17e391a-eaf0844de353",
+            "points": "0",
+            "reason_excerpt": "PR #28 is used mainly for its closeness and agreement predicates (fnAgree, fnClose) and for the comparison in instance 4(c). That comparison uses two conjuncts, |D| = m n' and the reconstruction identity. This is definitional and consistency reuse. The downstream theorem generalizes #28's fold and does not depend on #28's mathematics for its main results (it deliberately avoids the division by m). The evidence therefore shows no substantive mathematical reuse and the award is rejected.",
+            "reason_hash": "f3f53a421b68b2da808c38ee384d0166d633c0eb1f6babb6c9d14c29915c7baf"
+          }
+        ],
+        "reason": "Two of the three verified dependencies are used substantively in the proof body: the PR #26 curve theorem for the unique-decoding part and the PR #17 Johnson theorem for the Johnson part. #26 receives band 2 and #17 band 1, using two of the three bands allowed in total. PR #28 is used for predicates and a special-case comparison, so it gets no award. The remaining reserve is returned to the downstream contributor. Wallet or account arrangements did not affect this judgment."
+      },
       "dependencies": [
         "pr-17-1526e4d7ba07-2cb23d08f780",
         "pr-26-ce8ee34c90b1-164289b88ebe",
@@ -28,7 +59,7 @@
       ],
       "report": "reports/pr-83-45bfd9ce105c-7eb78ae151b0.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48709772905",
-      "updatedAt": "2026-12-11T05:08:28.367Z",
+      "updatedAt": "2026-12-11T05:08:35.939Z",
       "commentId": 7609311183,
       "needsResume": true
     },
