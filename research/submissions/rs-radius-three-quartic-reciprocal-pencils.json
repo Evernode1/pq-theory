@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "construction",
+  "title": "Exact radius-three Reed–Solomon agreement from quartic and reciprocal pencils",
+  "claim": "Fix a finite evaluation domain D of size n ≥ 7 over a field. In the ordinary [n,n−6,7] Reed–Solomon code, a seed is close when its word is at Hamming distance at most three from the code. For each monic quartic φ(X) = X⁴ + AX³ + BX² + CX, one pencil works for every seed t: put m = −A−t. The test is whether the cubic polynomial quotient Q_m(X) = (φ(X)−φ(m))/(X−m) has three distinct roots in D. At m its value is φ′(m), so m itself can count if it lies in D and φ′(m) = 0. A reciprocal pencil on the same D is close exactly when t is nonzero and the three points t, t⁻¹, and −t⁻¹ are distinct and in D. In each pencil a+t·b, the direction b has distance greater than three, and the generator pair (a,b) has no shared discarded set of at most three positions for correction, even to separate codewords. If each fiber of φ meeting D contains four distinct points of D, the close quartic seeds are exactly those with −A−t in D, giving n seeds. For each finite field with q ≡ 3 mod 4 and each 7 ≤ n ≤ q divisible by four, a domain of length n chosen as a union of four-point negation and inversion orbits gives a reciprocal pencil with close seeds exactly D. In the finite-field setting these constructions attain the known n-seed bound under the no-shared-correction condition.",
+  "novelty": "The two exact seed tests are for the constructed pencils on prescribed domains at redundancy six. The reciprocal construction attains the existing n-seed bound at every eligible length in fields of order q ≡ 3 mod 4, which have no primitive fourth root of unity (equivalently, no square root of −1). It uses the classical negation and inversion orbits for this particular radius-three locator and far direction. The proof adapts the weighted-moment method of #69 from redundancy four to six. #69's radius-two length maximum and equality criterion for specified domains and pencils are a different classification. At radius three, Diamond–Gruen already attain eight seeds in their [8,2,7] example; the present attaining family allows the dimension n−6 to grow.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/3614423",
+      "relationship": "Ben-Sasson, Carmon, Ishai, Kopparty and Saraf, Theorem 4.1, supplies the existing n-seed ceiling at unique decoding when the generator pair has no shared correction. The Lean construction supplies attainment."
+    },
+    {
+      "reference": "https://doi.org/10.62056/a0ljbkrz",
+      "relationship": "Diamond and Gruen, Example 1, already attain the bound at dimension two, giving eight close seeds for [8,2,7] at radius three. Remark 3 separately sketches 2r+2 good seeds for more general odd-distance MDS codes under a distinctness assumption, still eight at r=3. Here attainment is n seeds with dimension n−6 growing at fixed radius three."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/1463",
+      "relationship": "Chojecki's Theorem 3.2 and Lemma 9.1 give the syndrome–secant equivalence and the locator recurrence in both directions. Theorem 9.2 gives an exact per-support slope test; Definition 9.14, Lemma 9.15 and Proposition 9.16 use complete polynomial fibers. Omitting a whole quartic fiber leaves n−4 hits; the present quotient test permits n−3 hits. The proof specializes the six moments to two exact seed tests."
+    },
+    {
+      "reference": "https://arxiv.org/html/2610.31460v3#S2",
+      "relationship": "Fan, §2 and Lemma 2.1, gives the inverse-Lagrange parity weights for arbitrary evaluation domains used in both constructions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/69",
+      "relationship": "The credited radius-two result at redundancy four gives a length maximum and an equality criterion for specified domains and pencils. Its weighted-moment setup is adapted to redundancy six; the new iff tests proximity of seeds only in the two constructed pencils."
+    },
+    {
+      "reference": "https://arxiv.org/html/2109.06693v1#S7",
+      "relationship": "Gow and McGuire, §7, give the classical dihedral rational invariant x^h+x^(−h) for scaling by a primitive h-th root and inversion. For h=2 this is x²+x⁻², with the four-point negation and inversion orbits as its free fibers."
+    },
+    {
+      "reference": "https://arxiv.org/html/1710.09638v1",
+      "relationship": "Jin, Ma and Xing, §§3 and 6, use complete rational-function automorphism orbits and the same invariant family in their split dihedral construction of locally recoverable codes. Here such orbits select domains for ordinary Reed–Solomon evaluation."
+    },
+    {
+      "reference": "https://arxiv.org/html/2605.11465v1",
+      "relationship": "Liu, Mesnager, Tang and Zheng, Proposition 5.6, already use a different, cyclic quartic rational map with fully split fibers in fields of order q ≡ 3 mod 4 for locally recoverable codes. The field-order domain geometry has precedent; the contribution here is its reciprocal-orbit use with the exact radius-three seed test and far direction."
+    }
+  ],
+  "research_direction": "T5: exact Reed–Solomon correlated agreement at the unique-decoding endpoint",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/69",
+        "title": "Exact radius-two agreement and equality on punctured Reed–Solomon domains",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Source lineage for the inverse-Lagrange weighted-moment lemmas. The kernel setup is adapted from redundancy four to six and included in the source without a separate bundle dependency. The radius-two extremizer classification is not extended.",
+        "priority_evidence": "Credited pr-69-c3e9c80d26f4-4d28bbe2b50a."
+      }
+    ],
+    "discovery_basis": "Specialize the cubic locator recurrences to two six-moment affine pencils. For attainment, use four domain points in each meeting quartic fiber or select complete negation and inversion orbits in the reciprocal case. The orbit invariant and rational-map precedents are credited in prior_art. The claimed advance is the exact seed tests and attained profiles in this Reed–Solomon regime."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-radius-three-quartic-reciprocal-pencils.json",
+    "reproduce": "Run pnp check research/submissions/rs-radius-three-quartic-reciprocal-pencils.json --lean under pinned PQ Theory Policy v7. The selected theorem is ReedSolomonRadiusThree.combined_radius_three_pencils."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with AI assistance formalized the two radius-three locator criteria, quartic-fiber attainment, and the reciprocal orbit length-existence theorem.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Ordinary unextended Reed–Solomon evaluation at redundancy six and radius three. The exact tests concern the two constructed pencils; the field-order attainment theorem chooses a domain. The Lean theorem proves attainment, with the universal ceiling supplied by prior work. It does not characterize extremizers on all prescribed domains or claim beyond-Johnson or cryptographic protocol security."
+}
