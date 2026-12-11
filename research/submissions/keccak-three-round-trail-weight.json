@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Keccak-f[1600] 3-round differential trails (T2.3): every nontrivial trail has weight at least 32, and a trail of weight 32 exists",
+  "claim": "keccak_three_round_trail_weight, four parts. (1) For every a : Fin 4 -> Diff with IsTrail a and a 0 != 0: 32 <= trailWeight a. (2) Some such trail has trailWeight a = 32. (3) On EthLib's lane implementation, with no weight function: for all round indices r : Fin 3 -> Fin 24 and lane states a 0..a 3 with a 0 != 0, the numbers N_i of states X with round (r i) (X xor a i) xor round (r i) X = a (i+1) satisfy N_0 N_1 N_2 2^32 <= 2^4800, that is, the three differential probabilities N_i / 2^1600 multiply to at most 2^-32. (4) Some a 0..a 3 reach equality for every r. So the minimum weight of a nontrivial 3-round differential trail of Keccak-f[1600] is exactly 32, over all 2^1600 - 1 input differences and all trails, not a sampled family. Lower bound, tight: it implies the credited bounds 13 (#16), 24 (#19) and 29 (#45) and cannot be raised.\n\nDefinitions: those of our T2.1 work (Diff, lam = pi . rho . theta, RowCompatible, rowWeight, IsTrail, trailWeight), with the same text, on EthLib's FIPS 202 bit model; (3) and (4) are on EthLib's Keccak.round, through the exact count of one round (laneRound_count).\n\nProof. An active row weighs at least 2 and chi keeps the active rows (our T2.2 lemmas), so the weight is at least 2 S, S = R(a) + R(lam a) + R(lam c), for a = a 1 != 0 and c = a 2 compatible with lam a, R counting active rows; the claim is S >= 16. K is theta's column-parity kernel. Tools: pi . rho sends two bits of one slice to different slices (the 25 offsets differ); a state outside K contains a minimal state on one run of odd slices, with its bits and theta-bits among the state's (M); a prefix of the column parities of a run bounds the rows of a plus those of lam a whatever follows, because a bit of theta a opens a new row unless its lane position shares a row with an earlier one (P). Five cases; an engine counts the rows of lam c exactly over every c compatible with a concrete lam a. C1, a in K in one column: 75 states. Isolated rows: 155 states. C2, a and c in K: five slice shapes; 202 states, one empty shape, 48 six-cycles. C3, a in K, c outside: c pays 11 - r rows for a run of r rows (L-N: R + R(lam) >= 11 outside K; 1,823 parity nodes) inside 12 slices; 911 states. C4, a outside, c in K: five minimal states, none extends (24,055 nodes; the note's 24,955 counts 1,865 children, the kernel needs the 960 that touch the single-row slice). C5, both outside: L-N and a window bound for a (L-W: 9,600 parity nodes over the 64 positions of a run). Every check is a function on Nat literals evaluated by the kernels (decide), its node count in the statement of the run; no certificate from outside, no native_decide. Witness: a 1 = bits (3,1,0) and (3,4,0), one column; lam a 1 = bits (1,4,55) and (4,3,56); theta makes them 12 bits that pi . rho puts in 12 rows: 2 + 2 + 12 one-bit rows, weight 4 + 4 + 24.",
+  "novelty": "Rung T2.3 of the T2 ladder (3-round differential trail weight bound), with the exact constant. Credited on the track for 3 rounds (evidence index and gh pr list, 2026-12-10): #16 (using-system, at least 13) and #19 (Lord-Bogdanoff, at least 24, credited as a strict improvement of 13); then, merged on 10 Dec, #33 (26 for c outside the kernel), #38 (26), #40 (28) and #45 (29), the strongest; #46 (28) was closed, and #48 (at least 31) is on four rounds, a different statement. This record proves at least 32 and that 32 is attained. It strictly improves #19 by 8 and #45 by 3: no trail has 12 to 15 active rows over the three rounds. With the witness the value is exact, so the 3-round question is closed, not moved one step. It uses nothing of #16 or #19 (we read their descriptions only): it stands on our own trail-weight definitions and 2-round row lemmas, and is stated again on EthLib's Keccak.round, the object #16 and #19 are stated on, as a bound on the product of the three exact round counts. #6 (95xp4qk8y5-code) is the credited row weight formula; our weight is the same quantity, log2 of the number of compatible outputs of a row, from our own count. Not new: the value 32 is Daemen and Van Assche's (FSE 2012, Table 2), from a computer scan with KeccakTools, kept in Mella, Daemen and Van Assche (ToSC 2017, Table 1); the split by theta's kernel, runs of odd columns and affected columns are their notions. New: a proof of the 3-round minimum for every nonzero input difference that six Lean kernels check with no trusted search. The scan is replaced by lemmas (minimal states, the parity-pattern bound, the window bound) whose finite checks are small enough to run inside the kernel; the exact trail of weight 32 with its compatibility; the statement on the lane implementation as exact counts.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen, Van Assche, Differential propagation analysis of Keccak, FSE 2012. Source of the value: Table 2 gives 32 as the minimum weight of a 3-round trail of Keccak-f[1600], from a computer scan (KeccakTools) over trail cores in and outside theta's kernel (Sec. 5 and 6); Sec. 6.3 has the row count before and after lambda and the affected and unaffected columns. This record proves that value in Lean, with the search replaced by checks the kernel runs."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2017/181",
+      "relationship": "Mella, Daemen, Van Assche, New techniques for trail bounds and application to differential trails in Keccak, ToSC 2017: Table 1 keeps 32 for 3 rounds at width 1600; parity patterns and runs of odd columns as the unit of a scan. Our pattern bound walks runs in that sense; the bound and its proof are ours."
+    },
+    {
+      "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+      "relationship": "Bertoni, Daemen, Peeters, Van Assche, The Keccak reference 3.0: lambda, chi, differential trails, restriction weight, the column-parity kernel of theta. Source of the definitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/19",
+      "relationship": "Credited record by another author, Lord-Bogdanoff (pr-19-db6d813b0ca7-007216188c2e): every nontrivial 3-round trail of the pinned EthLib Keccak round has weight at least 24. This record proves at least 32, which implies it, and that 32 is attained. Proved independently; we read its description only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/45",
+      "relationship": "Record by another author, Mojtabaa09, merged 2026-12-10: every nontrivial 3-round trail has weight at least 29. This record proves at least 32, which implies it, and that 32 is attained. Proved independently; we read its title and description only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/16",
+      "relationship": "Credited record by another author, using-system (pr-16-4b6c656cdadc-02897b6cbc4b): the same statement with 13, the bound #19 improved. Implied by this record. We read its description only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+      "relationship": "Credited record by another author, 95xp4qk8y5-code (pr-6-befabeb20561-406d1514f28a): the exact row weight formula and the tight 2-round bound 8, which #16 and #19 inline. Our row weight is the same quantity, defined and proved on our own (the exact count of one round, laneRound_count); we read its description only."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Hash/Keccak/BitsPermutation.lean",
+      "relationship": "EthLib (pinned in Policy v7): the lane implementation Keccak.round and the FIPS 202 bit model with the proof that they agree (round_ofLanes, ofLanes_toLanes); theta_injective. The statement is on both. Used as stated."
+    }
+  ],
+  "research_direction": "T2.3: the 3-round rung of the Keccak-f[1600] differential trail weight ladder (summit: 6 rounds, weight >= 74).",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "J. Daemen",
+          "G. Van Assche"
+        ],
+        "relationship": "The 3-round value 32 (Table 2) and the frame of the proof: trails in and outside theta's kernel, active rows before and after lambda, affected and unaffected columns (Sec. 5, 6).",
+        "priority_evidence": "FSE 2012, LNCS 7549."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2017/181",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "S. Mella",
+          "J. Daemen",
+          "G. Van Assche"
+        ],
+        "relationship": "Parity patterns built from runs of odd columns as the unit of a trail scan; the value 32 for 3 rounds at width 1600 (Table 1).",
+        "priority_evidence": "IACR Transactions on Symmetric Cryptology 2017(1)."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+        "title": "EthLib Keccak bit model, lane implementation and permutation proofs",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "The model of Keccak-f[1600], the lane round the statement is also on, and the proof that they agree.",
+        "priority_evidence": "In the Policy v7 EthLib pin 7e6e4b91."
+      }
+    ],
+    "discovery_basis": "The README's T2.3 rung asks for the 3-round bound; the credited bounds were 13 and 24 while the published minimum is 32, known from a scan too large for a kernel. Three observations made it small: a state outside theta's kernel contains a minimal state on one run of odd slices; the column parities of a prefix of a run already bound the rows before and after lambda; and a state outside the kernel in the middle of the trail pays its 11 rows inside a window of 13 slices, which the state before it must then fill. The searches these leave have 1,823, 9,600 and 24,055 nodes, and the kernel half is closed by an exact extension engine on few concrete states."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-three-round-trail-weight.json",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/keccak-three-round-trail-weight.json --lean (Policy v7 image; no dependencies; six-kernel check of KeccakTrail.keccak_three_round_trail_weight)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb922EF713Eb02f449765Ef7fAc969AF8bB9E32F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "acastellana, with Claude Fable 5.2. The value 32 is Daemen and Van Assche's (FSE 2012, Table 2), found by a scan with KeccakTools; trails, restriction weight, theta's kernel, affected columns and runs of odd columns are the Keccak team's notions (Bertoni, Daemen, Peeters, Van Assche; Mella, Daemen, Van Assche, ToSC 2017). The bit model and lane implementation of Keccak-f[1600], their agreement and the injectivity of theta are EthLib's. The credited 3-round bounds 13 and 24 are #16's (using-system) and #19's (Lord-Bogdanoff), 29 is #45's (Mojtabaa09), and the credited row weight formula is #6's (95xp4qk8y5-code); none of their text is used. The trail and weight definitions and the 2-round row lemmas are our own earlier work (acastellana, with Claude Opus 5.5 and Claude Fable 5.2). The lemmas on minimal states, parity patterns and windows, the five-case proof, its checks and the Lean formalisation are ours. The Lean formalisation was finished with Claude Opus 5.5 (from 10 Dec: the extension engine, C1, L-iso, C2 and C3 on it, the assembly)."
+  },
+  "limitations": "(1) Three rounds only; nothing here bounds 4 or more rounds. (2) A statement about trails, not differentials: several trails can share their end differences. Part (3) bounds the product of the three exact one-round counts along given differences; it is the probability of the trail only under the usual independence of rounds. (3) Differential trails only, not linear ones. (4) The finite checks are computations the kernels evaluate (about 45,000 nodes and table lookups in all); the arguments that reduce the theorem to them are Lean proofs, but a reader cannot follow the checks case by case by hand. (5) The witness's first difference is the preimage of an explicit state under the bijection lambda, not written out bit by bit. (6) The definitions and the 2-round lemmas are our own earlier work included with the same text, not imported: those two records were not filed, the rungs being credited to #6. (7) The row weight is the log2 of the number of compatible outputs of a row; that it equals #6's formula is not proved here, and the statement on EthLib's round avoids any weight function for that reason."
+}
