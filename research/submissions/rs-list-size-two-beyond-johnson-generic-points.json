@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: Reed-Solomon codes on generic evaluation points have list size at most 2 up to radius 2(n-k)/3, beyond the Johnson radius",
+  "claim": "Theorem RsList2.rs_list_two_beyond_johnson_generic_points (Lean 4.36.0, Mathlib only, no dependency). For Reed-Solomon codes of dimension k on n evaluation points and every radius r with 3r <= 2(n-k), all tuples of points outside the zero set of one nonzero polynomial have at most two codewords within Hamming distance r of every word. For rates above 1/4 this radius is beyond the Johnson radius. This is the list-size-two case of Shangguan and Tamo (STOC 2020): a positive result on rung T5.2, the beyond-Johnson list-size bound.\n\n1. Over any field there is a nonzero polynomial Phi in the n points, of total degree at most B = C(n,2) + 8^n·2k(k-1), such that every tuple with Phi != 0 has distinct points and, for every word y, at most two polynomials of degree below k whose codeword agrees with y in n - r positions or more.\n2. Over a finite field at most B·|F|^(n-1) of the |F|^n tuples fail this, and a good tuple exists when |F| > B.\n3. For the largest such r the agreement n - r is below sqrt((k-1)n), the Johnson bound in the convention of PR #22, whenever (n+2k+2)^2 < 9(k-1)n; for example n = 60, k = 30, r = 20.\n4. The radius cannot be raised by more than one unit: if 3r >= 2(n-k) + 2, k >= 1 and the field has an element other than 0 and 1, every tuple of points has a word with three such polynomials.\n5. The excluded set is not empty: for n = 6, k = 3, r = 2 the points 1, -1, 2, -2, 3, -3 (characteristic not 2, 3 or 5) are distinct and have a word within distance 2 of three codewords.\n\nThere are no hypotheses other than those named. Codewords are counted as polynomials of degree below k, with ordinary evaluation and Hamming agreement (definitions agree, ListLe2, Good).",
+  "novelty": "New on this track (no credited record and no PR up to #84 has it):\n1. A list-size upper bound beyond the Johnson radius for arbitrary received words: list size at most 2 up to radius 2(n-k)/3, for every tuple of points outside an explicit proper algebraic set (part 1). PR #22 names this gap; PRs #41 and #42 say they give no worst-case beyond-Johnson bound for arbitrary words.\n2. The explicit degree bound and the Schwartz-Zippel count of bad tuples (part 2).\n3. The converses, parts 4 and 5.\n\nNot new: parts 1 and 2 are, as mathematics, Shangguan and Tamo's theorem for list size two; part 4 is the generalized Singleton bound for list size two up to rounding; the example in part 5 is classical. This is a formalization, not a discovery, with a proof of our own (see provenance). Nothing is imported from a credited record.\n\nReusable: `cfg_poly` with `gen_all` turns 'this linear system in the evaluation points has only the zero solution at one tuple' into a nonzero polynomial with a degree bound.",
+  "limitations": "List size 2 only, so no radius beyond 2(n-k)/3 and nothing near capacity. The radius is beyond the Johnson radius only for rates above 1/4; at the low rates of the large lists in PR #22 this theorem says nothing, so the two results do not meet at common parameters. The existence statement needs a field with more than C(n,2) + 8^n·2k(k-1) elements, exponential in n; no explicit good tuple is given, and the smooth domains of FRI and WHIR (cosets of multiplicative subgroups) are not shown to be good. The case 3r = 2(n-k) + 1, between parts 1 and 4, is left open. Part 3 is an arithmetic comparison with the Johnson bound. The result bounds list sizes; it proves no correlated agreement or proximity gap beyond Johnson, and it is not stated over ArkLib's definitions, which the track does not yet pin.",
+  "prior_art": [
+    {
+      "reference": "Chong Shangguan and Itzhak Tamo, 'Combinatorial list-decoding of Reed-Solomon codes beyond the Johnson radius', STOC 2020 (arXiv:1911.01502)",
+      "relationship": "The source of the statement: Reed-Solomon codes with generic evaluation points attain the generalized Singleton bound for list sizes 2 and 3, over fields of exponential size. Parts 1 and 2 formalize the case of list size 2. Cited from memory; the paper could not be consulted from the working environment, and the proof here does not follow its intersection-matrix argument."
+    },
+    {
+      "reference": "Joshua Brakensiek, Sivakanth Gopi and Visu Makam, 'Generic Reed-Solomon codes achieve list-decoding capacity', STOC 2023 (arXiv:2206.05256)",
+      "relationship": "Proves the generalized Singleton bound for generic Reed-Solomon codes at every list size. Cited from memory. Only list size 2 is formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/22",
+      "relationship": "Credited PR #22 (another account): on rung T5.2, the Bassalygo-Elias list-size upper bound inside the Johnson radius and lists of super-polynomial size beyond it for full-domain codes over extension fields at low rate. Its limitations name list-size upper bounds beyond Johnson and generic evaluation domains as open. Our part 3 uses its convention for the Johnson bound; nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/41 and https://github.com/MuncleUscles/pq-theory/pull/42",
+      "relationship": "Credited PRs #41 and #42 (another account), both on rung T5.2: exact lists for interleaved words with a syndrome condition and for rational received words with prescribed poles. Both state that they prove no worst-case beyond-Johnson bound for arbitrary words; this result is such a bound, for list size 2 and generic points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Credited PR #17 (another account): correlated agreement in the Johnson regime (rung T5.1). It stays inside the Johnson radius; our result is about list sizes beyond it and uses none of its machinery."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.2: list-size upper bounds for Reed-Solomon codes beyond the Johnson radius",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1911.01502",
+        "title": "Combinatorial list-decoding of Reed-Solomon codes beyond the Johnson radius",
+        "authors": [
+          "Chong Shangguan",
+          "Itzhak Tamo"
+        ],
+        "relationship": "States and proves that generic Reed-Solomon codes have list size at most 2 up to radius 2(n-k)/3. This bundle formalizes that case with a different, shorter proof and adds an explicit degree bound, the count of bad tuples and two converse statements.",
+        "priority_evidence": "Published at STOC 2020 (arXiv:1911.01502, November 2019)."
+      }
+    ],
+    "discovery_basis": "Read the claims and limitations of the 56 credited records and the titles and texts of PRs 1 to 84 of this track for a list-size upper bound beyond the Johnson radius or a result on generic evaluation points: none; PR #22 names the gap. The proof was worked out for this bundle: three close codewords give differences g, h and g + h that vanish on three index sets with 2k conditions in all; the determinant of that square linear system is a polynomial in the points, and it is nonzero because moving one point onto another turns the system into one with a larger common zero set, until k common zeros force g + h = 0. Before any Lean, all 6,570 such systems with n <= 6 were checked to have full rank at random points modulo 1000003. Limit of the search: the literature could not be consulted from the working environment, so the references are cited from memory."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-size-two-beyond-johnson-generic-points.json",
+    "reproduce": "pnp check research/submissions/rs-list-size-two-beyond-johnson-generic-points.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Fable 5.2 and Claude Opus subagents: the choice of statement, the proof, the Lean formalization and the numerical checks."
+  }
+}
