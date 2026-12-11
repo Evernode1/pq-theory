@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: Unconditional five-round Keccak-f[1600] differential trail weight >= 41 (formal)",
+  "claim": "Proves keccak_f1600_five_round_weight41 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear with PR #6's exact row restriction-weight formula, in exactly the statement shape of the credited five-round theorems (PRs #27 and #64) with the bound replaced by 41: every nonzero five-round differential trail a -> b -> c -> d -> e of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices r, s, t and u) has total restriction weight wt a + wt b + wt c + wt d + wt e >= 41. This raises the credited unconditional five-round bound from 40 (PR #64). The new lemma low4 classifies every round whose output has weight <= 4, including the column-parity-kernel case.",
+  "novelty": "PR #64 settled a last round of weight <= 3 (one active row of lambda e) and used the four-round bound 36 (PR #54) otherwise. Weight 4 is the first weight that admits two active rows, and in particular the column-parity-kernel output of two bits in one column, where the previous difference can be sparse; so the 4 + 1 split could not pass 40. This submission proves low4: a round d -> e with wt e <= 4 forces either wt d >= 32 or (wt c >= 32 and wt e = 4). lambda e is one active row or two single bits in different rows. Each bit of lambda e pulls back to a bit of theta e determined by it (bit_det, with explicit lane and slice formulas xo and pz). (i) If every slice of theta e has at most one bit (always for one row, by PR #21's offsets_unique; for two bits when their preimages are in different slices), the run argument on column parities (four_gen with helpers all_case and run_case, generalising PR #64's four_slices to any theta output with at most one bit per slice in at most 60 slices) gives four flipped slices and wt d >= 32 (dense_gen). (ii) If the two preimages share a slice z0 and e has an odd column, parity propagates through the 63 bit-free slices (three Fin 5 -> Bool facts fProp, fZero, fFull checked by decide), so the four slices after z0 are flipped and wt d >= 32 (dense_one). (iii) Otherwise e is in the column-parity kernel, so e equals its two theta bits, which lie in one slice; then all bits of lambda d lie in one slice, theta d has at most one bit per slice (again offsets_unique), and dense_gen one round earlier gives wt c >= 32. The theorem follows: wt e >= 5 gives 36 + 5 = 41 (PR #54); cases (i) and (ii) give 29 + 32 + 2 = 63 with the three-round bound (PR #45, in PR #54's dependency closure); case (iii) gives 2 + 2 + 32 + 2 + 4 = 42.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #64 (keccak-f1600-5round-weight-40)",
+      "relationship": "Credited five-round bound 40 in the same statement shape, with the density lemma dense32 for a last round of weight <= 3; this submission generalises its counting lemma (four_gen, dense_gen), adds the one-slice and kernel cases of a weight-4 output (dense_one, low4) and raises the bound to 41."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #27 (keccak-f1600-five-round-weight-at-least-37)",
+      "relationship": "Credited five-round bound 37; same statement shape."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #54 (keccak-f1600-four-round-weight-36)",
+      "relationship": "Credited unconditional four-round bound 36; declared dependency, its theorem T2Checkpoint.four_round_weight36 is applied to the first four rounds. Its dependency closure contains PR #45, whose three-round theorem is also applied."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #45 (keccak-f1600-3round-weight-29)",
+      "relationship": "Credited three-round bound 29, present in the dependency closure of PR #54; applied to the first three rounds in the dense cases."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #21 (keccak-f1600-4round-weight-28)",
+      "relationship": "Credited four-round bound 28; declared dependency, its theorem is cited and its Trail20 framework (round_rows, sameRows, lambda, bit_lam, sy, dz, rhoNat, offsets_unique, colParity, thetaD, active_of_nonzero, nz_of_active, lambda_nz, active_cost, weight_lines, weight_slices, single_le_univ_sum, add_le_univ_sum, roundDiffWeight, rowWeight_ite) is reused for dense32."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #55 (keccak-f1600-4round-weight-32)",
+      "relationship": "Credited density lemma dense28 for a single theta bit; superseded here by the general counting argument."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "Canonical EthLib row restriction-weight formula, reused verbatim in the statement."
+    },
+    {
+      "reference": "J. Daemen, G. Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Unverified trail search gives much larger exact multi-round minima; the observation that low-weight theta outputs have dense theta inputs (outside the column-parity kernel) is standard there. This is a machine-checked lower bound only."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "After PR #64 (five rounds, 40) was credited, the remaining case for 41 was a last round of weight exactly 4. A Python computation of theta^{-1} for every pair of single-bit rows of lambda e showed that when the two preimages share a slice in different columns, all 64 slices of e are flipped, and when they share a column (kernel case) e is sparse but lambda d has all its bits in one slice. This suggested the three-way split of low4: the counting lemma of PR #64 generalised to at most one bit per slice, a parity-propagation argument for one-slice outputs, and a shift of the density argument one round back in the kernel case. Formalized in Lean 4.36 over pinned EthLib and compiled locally with the dependency bundles (standard axioms only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-5round-weight-41.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-5round-weight-41.json --lean (Policy v7, Lean 4.36.0, dependencies PR #54 and PR #21)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-54-4aca405a289e-3e3413dff83b",
+      "use": "Applies T2Checkpoint.four_round_weight36 to the first four rounds a -> b -> c -> d (case wt e >= 5), and Trail29.keccak_f1600_three_round_weight29 from its dependency closure (PR #45) to a -> b -> c.",
+      "importance": "Essential: supplies 36 of the 41 in the case wt e >= 5 and 29 in the dense cases."
+    },
+    {
+      "id": "pr-21-a9be5dbc3186-ac2446bc4976",
+      "use": "Cites keccak_f1600_four_round_weight28 in the final proof and reuses PR #21's Trail20 framework (round_rows and sameRows for the row correspondences between lambda c and d and between lambda d and e, bit_lam and offsets_unique for pulling bits of lambda back to theta, colParity and thetaD for the parity recurrence, slice and line decompositions of the weight) for low4, dense_gen, dense_one and next_nz.",
+      "importance": "Essential: the round semantics, the rho offset table and the weight decompositions behind the case wt e <= 3."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Produced by an AI coding agent (Claude, via Claude Code) run by the PR author, the contributor of record. The agent classified round outputs of weight <= 4, generalised the column-parity run argument, found the parity-propagation argument for one-slice theta outputs and the shift of the density argument one round back in the kernel case, and formalized and compiled the result in Lean 4.36 over pinned EthLib (standard axioms only). The row-weight formula is PR #6's; the round semantics and rho table are PR #21's; the four-round bound 36 is PR #54's and the three-round bound 29 is PR #45's."
+  },
+  "limitations": "Proves weight >= 41. The bottleneck is now a last round of weight 5 (two rows with three bits in all), whose theta preimages can share slices in more ways; a better four-round bound also lifts this result directly. The density lemmas use only four flipped slices with four active rows each, far below the true density. The six-round splits through this bound (41 + 2, 36 + 8) stay below the credited 58. The local compile used the Lean front end and kernel only; the six-checker verification is left to the hosted preflight."
+}
