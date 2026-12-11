@@ -15,6 +15,23 @@
       "title": "Reed–Solomon power-fiber seed spectra, descent along field embeddings, and the threshold-halving query penalty",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "213",
+        "initial_points": "7157",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "7370",
+        "problem": "pq-theory",
+        "returned_points": "1237",
+        "total_award_budgets": "28200",
+        "total_awarded": "28010",
+        "total_impact_points": "1559",
+        "total_initial_points": "26451",
+        "total_note_points": "0",
+        "total_reserved_points": "190",
+        "total_returned_points": "4191",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-73-3793015cf2b2-12c04a26fef8.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48685260669",
-      "updatedAt": "2026-12-11T01:09:33.797Z",
+      "updatedAt": "2026-12-11T01:09:39.621Z",
       "commentId": 7605790398,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-72-60fc3308aadd-12be48aa142d",
