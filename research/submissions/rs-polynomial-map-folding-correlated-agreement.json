@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon folding correlated agreement along any polynomial map, covering the additive (binary-field) FRI fold that PR #28 excludes",
+  "claim": "Theorem PolyFold.rs_poly_map_folding_correlated_agreement (Lean 4.36.0; builds on credited PRs #17, #26, #28): folding soundness for Reed-Solomon codes along any polynomial map, in any characteristic. Over any field F, let q be a polynomial of degree m = l+1 >= 2 and D a finite set on which every fibre of q has exactly m points; D' = q(D), n' = |D'| (`isFoldDomain`). The fold of a word f on D with challenge z is, at y in D', sum_i z^i f_i(y), where the f_i(y) are the coefficients of the polynomial of degree < m interpolating f on the fibre of y.\n\n1. Unique decoding. If k >= 1, k + 2e <= n' and for more than l(n'+e) challenges z the fold agrees with a polynomial of degree < k on n'-e points of D', then there are n'-e points S' of D' and g_0..g_l of degree < k with f_i = g_i on S'; f agrees with sum_i X^i g_i(q(X)), of degree < mk, on m(n'-e) points of D; and for every z, each polynomial that close to the fold is sum_i z^i g_i (strong form).\n2. Johnson regime (finite F; 1 <= k <= n', t <= n', M >= 1): if M t^2 > (M+1) k n' and the fold has agreement t for more than `errorBound n' k t M l` (PR #17) challenges, f agrees with such a lift on m t points.\n3. For every fold domain: |D| = m n'; the fold at z = x, y = q(x) is f(x); every polynomial of degree < mk (k >= 1) is sum_i X^i g_i(q) for exactly one family with deg g_i < k, and its fold is sum_i z^i g_i.\n4. Instances. (a) V a finite additive subgroup of F, |V| >= 2, D closed under adding elements of V, q = prod over v in V of (X - v): a fold domain with m = |V|, and |V| = 0 in F. (b) Characteristic 2: q = X(X + b), b != 0, D closed under x -> x + b. (c) Every coset domain of PR #28 is a fold domain for q = X^m, on which our fold equals #28's `cosetFold`.\n\nThere are no other hypotheses. (a) and (b) are the domains of FRI over binary fields. This advances Summit T5 (Reed-Solomon proximity gaps) at its main application, folding.",
+  "novelty": "New (no credited record or PR up to #76 has it):\n1. Folding correlated agreement along an arbitrary polynomial map. PR #28 has it for q = X^m on a coset closed under a primitive m-th root of unity, which forces (m : F) != 0 (a conclusion of #28's theorem). By 4(a) every additive domain has (m : F) = 0, so FRI over binary fields is outside #28 and inside this theorem.\n2. The decomposition. #28 divides by m (a discrete Fourier transform) and lifts by a coefficient identity for X^m. Here the components are interpolation coefficients on each fibre and unique decomposition is the expansion in powers of q; nothing is divided by m.\n3. The instances 4(a) and 4(b), and 4(c), which makes #28's fold the case q = X^m.\n\nReused, not new: the correlated-agreement step is PR #26's curve theorem (with its strong form) and PR #17's Johnson theorem, called as #28 calls them. The mathematics is the known analysis of FRI; this is its first Lean proof on this track for the general and the additive fold.\n\nReusable: `lift_exists_unique` and `translate_domain`.",
+  "limitations": "One folding round only: #28's multi-round soundness is not redone for towers of polynomial maps; that would also need q(D) to be an additive domain again, which is not proved. The thresholds are those of PRs #26 and #17, and the strong form is proved in the unique-decoding regime only. The domain hypothesis (every fibre of q in D has exactly m points) is proved for the instances 4(a) to 4(c) only. Closeness is #28's `fnClose`; nothing is stated over ArkLib's definitions, and no Fiat-Shamir or Merkle layer is modelled.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Credited PR #28 (another account): single-round folding correlated agreement and multi-round soundness for q = X^m on multiplicative coset domains, where (m : F) != 0. This theorem removes that restriction for the single round, uses #28's closeness predicates, and proves in 4(c) that #28's domains, components and fold are the case q = X^m. The multi-round part is not generalized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited PR #26 (another account): correlated agreement for curves of Reed-Solomon words in the unique-decoding regime, with the strong (mutual) form. Used as a dependency for part 1; its threshold l(n+e) is ours."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Credited PR #17 (another account): correlated agreement for curves in the Johnson regime with the explicit bound `errorBound`. Used as a dependency for part 2."
+    },
+    {
+      "reference": "Ben-Sasson, Bentov, Horesh, Riabzev, 'Fast Reed-Solomon Interactive Oracle Proofs of Proximity', ICALP 2018",
+      "relationship": "Defines FRI. Cited from memory, not re-read: the protocol is presented over binary fields, with affine-subspace domains and q a subspace polynomial, which is instance 4(a). No new mathematics is claimed against it."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 (ePrint 2020/654), Section 8",
+      "relationship": "The soundness analysis of FRI by correlated agreement, which #28 formalizes for coset domains. Parts 1 and 2 are its single-round step with a decomposition that works for any q."
+    },
+    {
+      "reference": "Diamond, Posen, 'Polylogarithmic Proofs for Multilinears over Binary Towers' (ePrint 2024/504), the FRI-Binius fold",
+      "relationship": "Folds over binary fields along additive maps of degree 2; instance 4(b) is the domain condition of one such fold. Cited from memory, not re-read."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Our own credited PR #76 (exact threshold for affine spaces of Reed-Solomon words) is a different result of the same summit; nothing of it is used here."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): folding correlated agreement for any polynomial map, including the additive domains of binary-field FRI",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Section 8 analyses FRI folding by correlated agreement. This bundle proves the single-round step for an arbitrary polynomial map, on credited PRs #17 and #26.",
+        "priority_evidence": "Published at FOCS 2020 and in the Journal of the ACM, 2023 (IACR ePrint 2020/654)."
+      },
+      {
+        "reference": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2018.14",
+        "title": "Fast Reed-Solomon Interactive Oracle Proofs of Proximity",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Iddo Bentov",
+          "Yinon Horesh",
+          "Michael Riabzev"
+        ],
+        "relationship": "Defines the fold along a polynomial map by interpolation on each fibre, which is formalized here.",
+        "priority_evidence": "Published at ICALP 2018 (LIPIcs volume 107)."
+      }
+    ],
+    "discovery_basis": "Searched the claims of the 53 credited records in the repository and the titles and texts of PRs 1 to 76 of this track for folding along a general polynomial map, additive domains or characteristic 2: none. Read the bundle of PR #28 to find where it needs (m : F) != 0. The literature could not be consulted from the working environment: the papers are cited from memory and novelty is claimed against this track's formal results only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-polynomial-map-folding-correlated-agreement.json",
+    "reproduce": "pnp check research/submissions/rs-polynomial-map-folding-correlated-agreement.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+      "use": "Part 2 calls `rs_johnson_correlated_agreement` on the curve formed by the fibre-interpolation components of the word, and states its threshold with `JohnsonCA.errorBound`.",
+      "importance": "Supplies correlated agreement for curves in the Johnson regime with an explicit bound; without it part 2 would need the whole list-decoding argument again."
+    },
+    {
+      "id": "pr-26-ce8ee34c90b1-164289b88ebe",
+      "use": "Part 1 calls the curve conjunct of `rs_unique_decoding_mca_and_affine_space_ca` on the components of the word; the fold is defined with `AffineCA.scalarCurve`.",
+      "importance": "Supplies the threshold l(n'+e) and the strong form in the unique-decoding regime; nothing of its proof is repeated."
+    },
+    {
+      "id": "pr-28-5271d17e391a-eaf0844de353",
+      "use": "The statement uses its `fnAgree` and `fnClose`, and part 4(c) is stated over its `isCosetDomain`, `cosetDecomp` and `cosetFold`. The proof of 4(c) uses two conjuncts of its theorem: |D| = m n' and the reconstruction identity.",
+      "importance": "Makes the comparison with the credited coset folding formal: it is the case q = X^m of this theorem, on the same objects."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Fable 5.2 and Claude Opus subagents: the statement, the proof and the Lean formalization."
+  }
+}
