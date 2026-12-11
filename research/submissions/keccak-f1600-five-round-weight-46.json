@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.4: five-round Keccak-f[1600] differential trail weight at least 46, by a two-slice density lemma for theta and a three-slice kernel lemma",
+  "claim": "One Lean theorem, keccak_f1600_five_round_weight46, over the pinned EthLib module EthLib.Cryptography.Proofs.Hash.Keccak.Linear (ethereum/EthLib commit 7e6e4b91), imported unchanged: every five-round differential trail a -> b -> c -> d -> e of Keccak-f[1600] with a nonzero first difference has total restriction weight wt a + wt b + wt c + wt d + wt e >= 46. This raises the credited five-round record on rung T2.4 (four and five rounds) of the T2 ladder from 44 (PR #89, Mojtabaa09; earlier 41 in PR #77 and 40 in PR #64) to 46, by closing the case that PR #89's limitations name as its tight case.\n\nThe statement has exactly the shape of the credited five-round theorems (PRs #27, #64, #77, #89): four EthLib round-transition witnesses, ∃ X, round r (X ^^^ a) ^^^ round r X = b, with arbitrary round indices, and PR #6's exact row restriction weight of the chi input lambda a, written inline. The only hypothesis is a ≠ 0.\n\nThe proof splits on the last difference e, as PR #89 does:\n1. e outside the column-parity kernel (the differences whose 320 column parities are all even): the last two rounds weigh at least 21 and the first three at least 29 (PR #45), so 50.\n2. e in the kernel, in one slice: c weighs at least 40 (PR #54).\n3. e in the kernel, in two slices: d weighs at least 8 and e at least 6; weight 6 for e gives 24 for c (PR #54), so 46. PR #89 stops at 29 + 8 + 7 = 44 in the rest of this case. Here wt e >= 10 or wt d >= 10 gives 46 at once. Otherwise, with the new lemmas, the rows of lambda d lie in two slices, d is outside the kernel (three_slices10, with PR #19's no_rectangle), c weighs at least 16 (dense_two) and the first three rounds at least 31 (prefix32), so 46.",
+  "novelty": "New against the credited record, 44 (PR #89):\n1. The bound 46, closing PR #89's tight case: e in the kernel, in two slices, with wt e from 7 to 9 and wt d below 10.\n2. dense_two, a density lemma for theta: if the active rows of lambda d lie in two slices and d is outside the kernel, d has at least eight active rows, so the round before weighs at least 16. It generalises PR #64's dense32 from one active row to any rows in two slices.\n3. three_slices10: a kernel difference that does not lie in two slices, before a kernel difference whose rows lie in two slices, weighs at least 10.\n4. prefix32: if the first two differences weigh at most 14, the first three weigh at least 32 or the fourth at least 192; with C_ref, that both end shapes of PR #54 force weight 18 on a successor.\nPR #89 has none of lemmas 2 to 4.\n\nShared with PR #89, which is credited for it (this PR was opened before PR #89 and has the same steps): the split on e, the end-shape step for wt e = 6, and the helpers two8 and tri. Reused through the one dependency, PR #54, and its closure: the three-round bound, outside21 and kernel6 (PR #45); the definitions, cover_or_twelve and no_rectangle (PR #19); PR #54's theorem (for wt e >= 10), cuts and tables. Proved again because private in PR #54: Count35.cover, idOf, sw, two; prefix32's single-slice branch follows ForwardCut.forward. Copied from PR #64: ev, zm, vb, run_start.\n\nUse: lemmas 2 and 3 apply wherever PR #19's cover_or_twelve gives a two-slice cover.",
+  "limitations": "It proves 46, not the minimum; published searches give far larger weights. The method stops at 46 in three places: e of weight 6 after d of weight 8; d of weight 10 before e of weight 7; d of weight 8 before e of weight 7 with the first three rounds at 31. There is no new four-round bound: it stays at 36 (PR #54), and this method does not reach the case that already 37 needs, a last kernel difference of weight 7 in two slices. dense_two proves eight active rows; a difference with one odd column attains eight (computed outside Lean, not proved), and the larger counts seen when lambda d has four or more active rows are not proved. prefix32 says nothing about a first pair heavier than 14.",
+  "prior_art": [
+    {
+      "reference": "ethereum/EthLib at commit 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c, EthLib/Cryptography/Proofs/Hash/Keccak/Linear.lean",
+      "relationship": "The specification, imported and not copied: State, round, lambda and bitIndex in the statement are EthLib's, at the commit the track pins."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #89 (keccak-f1600-5round-weight-44)",
+      "relationship": "The credited five-round record, 44 (Mojtabaa09), in the same statement shape. It splits on the last difference e as this bundle does and has the same helpers two8 and tri; its limitations name as tight the case of e in the kernel, in two slices, with wt e = 7 and wt d = 8, which this bundle closes with dense_two, three_slices10 and prefix32. It is not a dependency."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #64 (keccak-f1600-5round-weight-40)",
+      "relationship": "The earlier credited five-round bound 40, with the density lemma dense32 for a last difference whose chi input has one active row. This bundle has the same statement shape with 46, generalises dense32 to rows in two slices (dense_two) and copies four small lemmas from it (ev, zm, vb, run_start). It is not a dependency: its lemmas are stated over PR #21's copy of the definitions."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #77 (keccak-f1600-5round-weight-41) and PR #27 (keccak-f1600-five-round-weight-at-least-37)",
+      "relationship": "Earlier credited five-round bounds in the same statement shape: 37 (PR #27, the first) and 41 (PR #77, Mojtabaa09, by its lemma low4 for a last difference of weight at most 4). This bundle uses neither."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #54 (keccak-f1600-four-round-weight-36)",
+      "relationship": "The credited four-round bound 36; the declared dependency. Its theorem closes the case wt e >= 10, and its lemmas singleSliceSuffix, EndShapes.normalized, EndWitness.charge, PackedSingleton.singleton, Proof35.table, PackedCharge.stepBound and Edge40Leaf.actual_successor are applied one round later than there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #45 (keccak-f1600-3round-weight-29), with #40 and #19",
+      "relationship": "The credited three-round bound 29 with outside21 and kernel6 (PR #45), and the definitions and kernel lemmas they rest on (PR #19: sameRows, Cover, cover_or_twelve, no_rectangle, eight_of_kernel). All are in the closure of PR #54 and are used by name."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #6 (keccak-f1600-2round-diff-weight)",
+      "relationship": "The exact row restriction weight of chi, written inline in the statement as in every later bound."
+    },
+    {
+      "reference": "J. Daemen, G. Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "The column-parity kernel and the fact that theta inputs of sparse theta outputs outside the kernel are dense are standard there; its trail search, which is not machine-checked, gives much larger minima."
+    }
+  ],
+  "research_direction": "Summit T2: machine-checked lower bounds on multi-round Keccak-f[1600] differential trail weights, rung T2.4 (four and five rounds).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reading the proofs of PR #45, PR #54 and PR #64 showed that a case split on the last difference of a five-round trail leaves only the two-slice kernel case below 50. A Python model of theta, rho and pi was used to test the density claim on random differences and to find the difference that attains eight rows, and to compute the two end-shape charges (40 and 36) before stating C_ref."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-five-round-weight-46.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-five-round-weight-46.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-54-4aca405a289e-3e3413dff83b",
+      "use": "T2Checkpoint.four_round_weight36 closes the case wt e >= 10. Its lemmas give the single-slice cut (singleSliceSuffix), the end-shape cut (EndShapes.normalized, EndWitness.charge) and the tables behind prefix32; through its closure the bundle uses PR #45's three-round bound, outside21 and kernel6 and PR #19's definitions and kernel lemmas.",
+      "importance": "Without it there is no round semantics, no three-round bound and no end cut: every case of the proof except the two new lemmas rests on it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Fable 5.2 and Claude Opus subagents: the case split on the last difference (also in the credited PR #89), dense_two, three_slices10, prefix32 and the Lean proofs. The definitions, the three- and four-round bounds and the tables are those of credited PRs #19, #40, #45 and #54; four small lemmas are copied from PR #64; the weight formula is PR #6's."
+  }
+}
