@@ -15,6 +15,23 @@
       "title": "Every degree at once: the Reed-Solomon pencil x^(n+1) + z x^n has exact agreement n+1 and exact joint agreement max(2, gcd(n, q-1)) over every finite field",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1244",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1244",
+        "problem": "pq-theory",
+        "returned_points": "224",
+        "total_award_budgets": "29150",
+        "total_awarded": "28960",
+        "total_impact_points": "1559",
+        "total_initial_points": "27401",
+        "total_note_points": "0",
+        "total_reserved_points": "190",
+        "total_returned_points": "4381",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-75-2828eccc6830-327d2bdc5439.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48699560189",
-      "updatedAt": "2026-12-11T03:02:23.955Z",
+      "updatedAt": "2026-12-11T03:02:29.781Z",
       "commentId": 7607895517,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-76-5d23825604d7-8f937deff139",
