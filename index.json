@@ -15,6 +15,23 @@
       "title": "Exact coherent extraction of verification relations from bounded-query compressed-oracle states",
       "status": "credited",
       "points": "225",
+      "walletTotalPoints": {
+        "impact_points": "213",
+        "initial_points": "8082",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "8295",
+        "problem": "pq-theory",
+        "returned_points": "1422",
+        "total_award_budgets": "31875",
+        "total_awarded": "31640",
+        "total_impact_points": "1714",
+        "total_initial_points": "29926",
+        "total_note_points": "0",
+        "total_reserved_points": "235",
+        "total_returned_points": "4726",
+        "transferable": false
+      },
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-88-99c81571032c-b81188b44cba.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48720998179",
-      "updatedAt": "2026-12-11T06:44:07.069Z",
+      "updatedAt": "2026-12-11T06:44:12.117Z",
       "commentId": 7611013410,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-86-e8a86aa10c6b-7fd18a6a7a2a",
