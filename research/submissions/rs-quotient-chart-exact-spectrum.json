@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "title": "Exact Reed–Solomon proximity spectrum of polynomial quotient parameter spaces",
+  "kind": "lemma",
+  "claim": "Over any field on any n-point domain D, take positive s ≤ r with 2r+s ≤ n and monic P of degree r+s. Write H=N_D div P for the nodal product N_D. Among all monic degree-s parameters M, MH is within radius r of RS(D,n−2r) exactly for M=P div N_E with |E|=r and deg(P mod N_E)<s. Reversing the division recovers N_E, so this enumerates the close parameters without collisions. For s=r their number is exactly choose(n,r). For s=1 the direction H is far; on any puncturing of complete split fibers a scalar seed survives iff every other point of its fiber survives.",
+  "novelty": "Reversible Euclidean division pairs parameters with error supports at every radius. The square-dimensional family realizes all supports. The scalar rule handles puncturing inside fibers.",
+  "research_direction": "Summit T5.3/T5.4: attained finite-field correlated-agreement thresholds and exact exceptions at unique decoding.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/74",
+      "relationship": "The quartic scalar criterion is the r=3,s=1 antecedent. This extends its polynomial branch, not its reciprocal construction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Proves a forcing threshold for arbitrary affine spaces when k+3r≤n; here the prescribed spaces sit at k+2r=n and are enumerated exactly."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/1463",
+      "relationship": "Earlier syndrome/secant and locator tests and complete-fiber constructions; our argument instead divides nodal polynomials in both directions."
+    }
+  ],
+  "limitations": "Exact for the displayed affine parameter spaces, not all received-word pencils. The puncturing formula assumes complete split fibers in the ambient set. No beyond-Johnson or universal improvement claimed.",
+  "dependencies": [],
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Compare the degrees after multiplying a prospective error locator by the received word; reverse polynomial division on the viable supports.",
+    "sources": []
+  },
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original quotient-space argument, formal proof, and independent small-field distance checks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-quotient-chart-exact-spectrum.json",
+    "reproduce": "Check the attached dependency-free Lean 4.36 bundle using the pinned pq-theory Policy v7 verifier."
+  }
+}
