@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3/T5.4: RS(13,4) full affine 3-space 2197/2197 seeds 6-close below Johnson (36<39), two decoders per seed, joint exactly 4, 3-space gap 2",
+  "claim": "SummitT53RS13Space.result proves a finite below-Johnson correlated-agreement counterexample certificate for an affine 3-space, on Summit rungs T5.3 (below-Johnson small-field thresholds) and T5.4 (finite counterexample certificate), for the full-domain Reed-Solomon code RS(13,4) over F_13 (evaluations of degree-at-most-3 polynomials on all 13 coordinates). For the four explicit generator words wordU = [7, 2, 1, 4, 4, 11, 6, 10, 6, 2, 10, 3, 6], wordV = [9, 12, 3, 7, 3, 11, 11, 5, 11, 2, 7, 5, 2], wordW = [10, 10, 12, 1, 4, 4, 12, 5, 12, 4, 0, 5, 4] and wordZ = [12, 12, 4, 11, 2, 11, 2, 3, 10, 9, 2, 4, 7] (packed four bits per coordinate in the statement), every one of the 2197 seeds (s,t,r) of the affine 3-space wordU + s*wordV + t*wordW + r*wordZ agrees with at least two distinct cubics in at least 6 coordinates each: a decoder-multiplicity floor of 2 at every seed of a 3-dimensional seed space. Agreement 6 is strictly below the Johnson threshold, 6^2 = 36 < 39 = 13*3 = n*(k-1), and the theorem includes this inequality. Yet no five distinct coordinates are jointly cubic for all four generators (for any four cubics), and four joint coordinates are attained by explicit cubics, so the maximum joint common agreement is exactly 4. The full 3-space correlated-agreement gap is therefore 6 - 4 = 2 at a below-Johnson radius, with 2197 of 2197 seeds close and two decoders at each seed. This raises the seed-space dimension of the credited full-plane certificate PR #115 (dimension 2, 361 seeds, one decoder per seed) to dimension 3 with 2197 seeds and a two-decoder floor, a new quantity (seed-space dimension together with decoder multiplicity) rather than a larger gap on the same line or plane shape.",
+  "novelty": "Checked 2026-12-11 against all 147 pq-theory PR titles and bodies (open and closed, #1-#147): zero hits for 'affine 3-space', '3-space', '2197', 'RS(13,4)' or 'decoder multiplicity'. Nearest records are credited PR #115 (full affine plane, dimension 2, 361/361 seeds 7-close below Johnson for RS(19,4), joint agreement exactly 4, one decoder per seed), credited PR #101 (full affine line, dimension 1, 23/23 seeds, gap 3 for RS(23,4)), credited PR #108 (single received word, exact list 13 below Johnson, no seed space), credited PRs #76/#80/#26 (affine-space correlated-agreement thresholds under the unique-decoding hypothesis k + 3t <= n or in the Johnson regime, which fail here: agreement 6 at length 13 is 7 errors against distance 10), and open PR #136 (full-seed line pencils with a unique decoder strictly inside Johnson). None gives a 3-dimensional seed space close below Johnson, and none gives a two-decoder multiplicity floor across a full affine space. New here: the explicit F_13 generator quadruple, all 2197 seeds 6-close with two distinct cubic decoders each, joint agreement exactly 4, and the packed-witness plus divided-difference proof in self-contained core Lean with imports [].",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #115: Summit T5.3/T5.4: RS(19,4) full affine plane 361/361 seeds 7-close below Johnson (49<57), joint agreement exactly 4, plane gap 3",
+      "relationship": "Full affine plane (seed-space dimension 2, 361 seeds) close below Johnson with joint agreement 4 and one decoder per seed. This certificate raises the seed-space dimension to 3 (2197 seeds) for RS(13,4), 6-close below Johnson (36<39) with joint agreement exactly 4 and at least two distinct decoders at every seed."
+    },
+    {
+      "reference": "pq-theory credited PR #101: Summit T5.3/T5.4: RS(23,4) full line 8-close below Johnson (64<69), joint agreement exactly 5, gap 3",
+      "relationship": "Full affine line (dimension 1, 23 seeds) with gap 3. This certificate is dimension 3 with 2197 seeds and a two-decoder floor; the new quantity is seed-space dimension and decoder multiplicity, not gap size."
+    },
+    {
+      "reference": "pq-theory credited PR #108: Summit T5.2/T5.4: RS(19,3) exact list 13 at agreement 6 below Johnson (36<38), agreement-8 list empty",
+      "relationship": "Exact decoder list for one received word below Johnson. This certificate spreads a decoder-multiplicity floor of 2 over all 2197 seeds of an affine 3-space and bounds the joint agreement of its four generators."
+    },
+    {
+      "reference": "pq-theory credited PR #76: Exact correlated-agreement threshold for affine spaces of Reed-Solomon words",
+      "relationship": "Exact affine-space threshold under the unique-decoding hypothesis k + 3t <= n. That hypothesis fails here by a wide margin (7 errors at length 13, distance 10), and this certificate quantifies the below-Johnson failure in dimension 3 with exact joint agreement."
+    },
+    {
+      "reference": "pq-theory open PR #136: T5.3/T5.4: Full-seed Reed-Solomon counterexamples strictly inside Johnson at unbounded radii",
+      "relationship": "Line pencils with a unique decoder strictly inside the Johnson radius. This certificate is a 3-dimensional seed space strictly below Johnson with two decoders per seed."
+    }
+  ],
+  "research_direction": "Summit T5.3/T5.4 RS(13,4) affine 3-space below-Johnson list certificate",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity-gap and correlated-agreement setting, including the Johnson-regime boundary that agreement 6 for RS(13,4) sits strictly below (6^2 = 36 < 39 = 13*3), and the affine-space form of the correlated-agreement question that this 3-space certificate instantiates.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      }
+    ],
+    "discovery_basis": "Found the generator quadruple by random search over word quadruples in F_13^13, scoring each of the 2197 seeds by its number of cubic decoders at agreement at least 6 over all 28561 cubics, and screened for no jointly cubic five-coordinate set. Independently verified in Python (NumPy exhaustive check): every seed has at least two decoders (minimum exactly 2, attained at seed (2,10,8); maximum 12; 13885 seed-decoder incidences in total), and no five-coordinate set is jointly cubic for all four generators. Duplication checked 2026-12-11 against all 147 open/closed pq-theory PR titles and bodies. Formalized in self-contained core Lean (imports []) and compiled with Lean 4.36.0 --trust=0 -DwarningAsError=true in about 91 seconds; canonical statement size 13326 bytes by the local serializer (limit 32768); axioms are exactly propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-3-rs13-full-affine-3space-two-decoders-gap-two.json",
+    "reproduce": "pnp check research/submissions/t5-3-rs13-full-affine-3space-two-decoders-gap-two.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true in about 91 seconds, axioms propext/Classical.choice/Quot.sound, canonical statement size 13326 bytes by the local serializer (limit 32768)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: random search for the F_13 generator quadruple, exhaustive Python verification of per-seed decoder counts and joint sets, duplication check against all 147 open/closed pq-theory PR titles and bodies, and authoring of the self-contained Lean formalization and this record."
+  },
+  "limitations": "Scope is one finite instance: full-domain RS(13,4) over F_13 and one explicit affine 3-space with its 2197 seeds. It does not prove a general below-Johnson affine-space threshold, a maximum 3-space gap over all generator quadruples, or any WHIR/FRI soundness statement. The theorem formalizes at least two distinct decoders per seed and the exact joint maximum 4 (no five joint coordinates plus four attained); exact per-seed decoder counts beyond the floor of 2 are verified in Python but are not part of the formal statement. The seed witnesses are packed into a private table checked by kernel decide, and the joint bound is a kernel decide check over the 1287 increasing five-coordinate sets via the divided-difference congruence."
+}
