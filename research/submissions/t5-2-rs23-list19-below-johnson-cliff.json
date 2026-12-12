@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: RS(23,3) exact list 19 at agreement 6 below Johnson (36<46), agreement-7 list empty, 19-to-0 cliff",
+  "claim": "SummitT52RS23.result proves a finite beyond-Johnson list-size certificate on Summit rungs T5.2 (beyond-Johnson list size) and T5.4 (finite counterexample certificate), for the full-domain Reed-Solomon code RS(23,3) over F_23 (evaluations of degree-at-most-2 polynomials on all 23 coordinates, coefficients normalized in 0..22). For the explicit received word word = [11, 1, 21, 8, 18, 20, 9, 5, 15, 15, 19, 21, 22, 19, 16, 1, 11, 3, 0, 14, 12, 21, 20] (packed five bits per coordinate in the definition), the theorem proves all of: agreement 6 is strictly below the Johnson threshold, 6^2 = 36 < 46 = 23*2 = n*(k-1); listCounts = (19, 0), i.e. exactly 19 normalized quadratics agree with the word in at least 6 coordinates and no normalized quadratic agrees in 7 or more coordinates, so the maximum agreement is exactly 6 and the agreement-7 list is empty; each of the 19 listed coefficient triples [(0, 17, 8), (1, 12, 11), (4, 21, 13), (7, 9, 19), (9, 7, 18), (10, 11, 3), (11, 2, 11), (11, 15, 1), (11, 15, 14), (11, 16, 22), (11, 20, 16), (13, 2, 9), (14, 1, 7), (14, 13, 14), (16, 12, 1), (18, 3, 5), (20, 14, 14), (22, 2, 0), (22, 12, 20)] agrees in exactly 6 coordinates; and the listed triples number 19. The below-Johnson agreement-6 list therefore has 19 members with a one-step 19-to-0 cliff to the empty agreement-7 list. The proof is a kernel decide check over all 23^3 = 12167 normalized coefficient triples. Self-contained core Lean, imports [], and the only definitions are the received word, quadratic agreement counting, and the list counter.",
+  "novelty": "Checked 2026-12-11 against all 147 pq-theory PR titles and bodies (open and closed, #1-#147): zero hits for 'RS(23,3)', 'list 19', 'list-19', '19-to-0' or 'agreement-7 list empty'. The new quantity is the size and sharpness of a below-Johnson list at agreement 6: credited PR #108 has an exact agreement-6 list of 13 for RS(19,3) below Johnson (36<38) with the agreement-8 list empty; this certificate raises the exact below-Johnson agreement-6 list from 13 to 19 (+6) at the larger field F_23 and sharpens the cliff by one step, with the agreement-7 list already empty, so all 19 list members sit exactly at the maximum agreement 6. Credited PR #114 is a list-3 cliff at agreement six beyond Johnson for RS(16,2)/RS(16,3) over GF(16) (36>32), a different regime and list size. The credited correlated-agreement certificates PR #101 (RS(23,4) full line, gap 3) and PR #115 (RS(19,4) full affine plane, gap 3) measure seed-space closeness versus joint agreement and contain no single-word list-size statement. New here: the explicit F_23 received word, its exact agreement-6 list of 19 named quadratics, and the empty agreement-7 list.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #108: Summit T5.2/T5.4: RS(19,3) exact list 13 at agreement 6 below Johnson (36<38), agreement-8 list empty",
+      "relationship": "Closest credited record: exact below-Johnson agreement-6 list of 13 for RS(19,3), empty at agreement 8. This certificate improves both numbers at RS(23,3): exact list 19 at the same below-Johnson agreement 6 (36<46), and empty already at agreement 7, a sharper one-step 19-to-0 cliff."
+    },
+    {
+      "reference": "pq-theory credited PR #114: Summit T5: exact monomial agreement spectra for RS(16,2) and RS(16,3) over GF(16), list-3 cliffs at agreement six",
+      "relationship": "List-3 cliffs at agreement six beyond Johnson (36>32) for monomial words over GF(16). This certificate is below Johnson (36<46) over the prime field F_23 with an exact list of 19, not a monomial spectrum."
+    },
+    {
+      "reference": "pq-theory credited PR #101: Summit T5.3/T5.4: RS(23,4) full line 8-close below Johnson (64<69), joint agreement exactly 5, gap 3",
+      "relationship": "Correlated-agreement line certificate at dimension 4 over the same field F_23. This certificate is dimension 3 and a different quantity: the exact single-word list size at agreement 6 and its cliff to empty at agreement 7, with no seed space or joint agreement."
+    },
+    {
+      "reference": "pq-theory credited PR #115: Summit T5.3/T5.4: RS(19,4) full affine plane 361/361 seeds 7-close below Johnson (49<57), joint agreement exactly 4, plane gap 3",
+      "relationship": "Affine-plane correlated-agreement certificate. This certificate has no affine seed space; it pins the exact below-Johnson list size 19 and the empty agreement-7 list for one explicit word."
+    },
+    {
+      "reference": "pq-theory PR #138: Summit T5: Exact Reed-Solomon lists and the strict-Johnson affine rank obstruction",
+      "relationship": "General exact-list classification for affine Reed-Solomon families in the strict-Johnson regime. This finite certificate is a single explicit word below Johnson (36<46) with exact list 19 at agreement 6 and empty list at agreement 7, outside that affine-family classification."
+    }
+  ],
+  "research_direction": "Summit T5.2 RS(23,4) list-19 below-Johnson cliff certificate",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity-gap, list-decoding, and Johnson-regime setting; agreement 6 for RS(23,3) sits strictly below the Johnson threshold since 6^2 = 36 < 46 = 23*2, and the exact list size there is the T5.2 beyond-Johnson quantity.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      }
+    ],
+    "discovery_basis": "Simulated-annealing search over received words in F_23^23, scoring each word by the number of quadratics agreeing in at least 6 coordinates with a penalty for agreement at least 7; the exhibited word has 19 quadratics at agreement exactly 6 and none at 7 or more. Verified in Python by exhaustive enumeration of all 23^3 = 12167 normalized quadratics (agreement histogram: 4419 at 0, 4447 at 1, 2395 at 2, 745 at 3, 129 at 4, 13 at 5, 19 at 6, 0 at 7 or more) before formalizing. The Lean proof rechecks the exact list sizes and the 19 listed triples by kernel decide."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-2-rs23-list19-below-johnson-cliff.json",
+    "reproduce": "pnp check research/submissions/t5-2-rs23-list19-below-johnson-cliff.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true in about 85 seconds, axioms propext only, canonical statement size 28967 bytes by the local serializer (limit 32768)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: simulated-annealing search for the F_23 received word, exhaustive Python verification over all 12167 normalized quadratics, duplication check against all 147 open/closed pq-theory PR titles and bodies, and authoring of the self-contained Lean formalization and this record."
+  },
+  "limitations": "Scope is one finite instance: full-domain RS(23,3) over F_23 and one explicit received word. It does not prove a general below-Johnson list-size bound, a maximum list size over all received words for these parameters, or any WHIR/FRI soundness statement. The exactness is the kernel decide enumeration over all 12167 normalized coefficient triples; agreement 6 is below Johnson (36<46) while agreement 7 is above it (49>46), so the 19-to-0 cliff straddles the Johnson threshold."
+}
