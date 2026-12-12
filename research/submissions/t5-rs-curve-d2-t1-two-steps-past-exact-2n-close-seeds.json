@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon curves at (d,t)=(2,1) two steps past k+(d+2)t<=n: at most 2n close seeds for all n, two-per-coordinate rigidity, attained exactly",
+  "claim": "SummitT5Curve21.result closes the (d,t) = (2,1) boundary case of the Summit T5 curve ladder: credited #337 proves the exact close-seed count max(d(t+1), floor((n+1)/t)) for Reed-Solomon power-batched curves u0 + z*u1 + ... + z^d*u_d two steps past k + (d+2)t <= n only under d*t >= 3, and shows the formula already fails at (2,1), where its sharpness witness has 8 close seeds at n = 4 against max(4, n+1) = 5. This theorem proves the exact maximum at (2,1) is 2n for every n: a gap of n-1 over the extrapolated #337 formula max(4, n+1), with the n = 4 witness value 8 = 2n now explained as the general extremal value. Three bundled parts. (1) Transferable three-seed interpolation lemma (three_seed_joint_fit, also part 1 of the selected theorem): three distinct close seeds of a quadratic curve u0 + z*u1 + z^2*u2 whose decoders agree off one common coordinate force a joint 1-fit of u0, u1, u2 off that coordinate, by divided differences along the curve. (2) Upper bound with equality rigidity: for every n, every linear code C over Rat (in particular every Reed-Solomon code RS(n,k) over Rat, and the two-steps-past regime n = k+2 of codimension two), and every quadratic curve with no joint 1-fit, any list of distinct 1-close seeds has length at most 2n, because each error coordinate carries at most two seeds by part (1); and if the length equals 2n then under every error-coordinate assignment each of the n coordinates carries exactly two seeds, so the singleton error sets form an exact two-per-coordinate partition of the seed set. (3) Attainment with exact seed set for every n >= 2: the generalized Reed-Solomon parity-check code with columns (1, (i+1)^2) for i = 0..n-1 (the column-scaled RS(n, n-2) code on the square domain {1^2, ..., n^2}), with generators attU0, 0, attU2 of syndromes (1,0), (0,0), (0,1) supported on the first two coordinates, has no joint 1-fit and its close seeds are exactly {+1, -1, ..., +n, -n}, 2n seeds attaining the bound, the pair {+i, -i} sharing error coordinate i-1 as the rigidity part forces. Self-contained core Lean, imports [], no decide on large checks.",
+  "novelty": "Checked 2026-12-12 against all 350 pq-theory PR titles and bodies (#1-#350; fresh GitHub scan of the 100 most recent, #251-#350, combined with the local index of #1-#348): '(2,1)' and 'd*t >= 3' occur only in credited #337, where (2,1) appears solely as the sharpness boundary showing its d*t >= 3 hypothesis cannot be dropped, with no exact count at (2,1); zero hits for '2n close', 'at most 2n', 'quadratic curve', 'degree-2 curve', 'square domain' or 'two seeds per'. The new content is the exact extremal value in the one parameter regime the credited two-steps-past curve theorem excludes: maximum 2n close seeds for all n at (d,t) = (2,1), against the extrapolated #337 formula max(4, n+1) which its own witness violates by 3 at n = 4 and which undercounts the true maximum by n-1 in general. Credited #293 (curves one step past, every d) and #337 (two steps past, d*t >= 3) leave exactly this boundary open; credited line analogues #294 (t >= 3) and #210 (t = 2, at most n) are degree-one curves and give no quadratic-curve count. The mechanism is also new in this ladder: a three-seed divided-difference interpolation lemma bounding seeds per error coordinate by d = 2, plus a square-domain syndrome construction S(z) = (1, z^2) attaining two seeds per coordinate for every n, rather than the polynomial-fiber domains of #184/#293/#337 which attain only floor((n+1)/t) = n+1 seeds at t = 1.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #337: Summit T5: Reed-Solomon curves two steps past k + (d+2)t <= n for all dt >= 3: exact count max(d(t+1), floor((n+1)/t)), disjointness, and sharp (2,1) boundary",
+      "relationship": "Closest credited record and the source of the open case: its exact count requires d*t >= 3, and its (2,1) sharpness witness (8 close seeds at n = 4, k = 2 over ZMod 11) shows the formula max(4, n+1) fails there without giving the true maximum. This theorem determines that maximum as 2n for every n, with equality rigidity and an attaining family, closing the boundary case #337 names."
+    },
+    {
+      "reference": "pq-theory credited PR #293: Reed-Solomon curves one step past k + (d+2)t <= n: at most max(d(t+1), floor(n/t)) close seeds, attained for every d",
+      "relationship": "One step past the curve threshold, where the count max(2d, n) at t = 1 is attained on polynomial-fiber domains. Two steps past at (2,1) the fiber construction gives only n+1 seeds and the true maximum jumps to 2n, so the second step at the boundary is not a continuation of the one-step formula."
+    },
+    {
+      "reference": "pq-theory credited PRs #294 (lines two steps past k + 3t <= n, every t >= 3: at most max(t+1, floor((n+1)/t)), disjoint error sets) and #210 (lines two steps past, t = 2: at most n close seeds, attained by cubic fibers)",
+      "relationship": "Degree-one (line) analogues two steps past the threshold, where error sets are disjoint or form triangles and the count is about n/t or n. The quadratic curve at t = 1 behaves differently: error coordinates are shared by exactly two seeds at extremality, giving 2n, and the forcing ingredient is three-seed interpolation rather than disjointness."
+    },
+    {
+      "reference": "pq-theory credited PR #123: Sharp radius-one correlated agreement for Reed-Solomon affine families on every fixed domain",
+      "relationship": "Radius-one correlated agreement for affine (degree-one in the seed) families. The present result is the quadratic power-batched curve at radius one, where the seed enters as z^2 and extremal seeds come in sign pairs, a regime the affine-family threshold does not count."
+    }
+  ],
+  "research_direction": "Summit T5: RS curves (d,t)=(2,1) two steps past k+(d+2)t<=n, exact 2n close seeds, two-per-coordinate rigidity, attained",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity-gap and correlated-agreement setting: close seeds of a power-batched curve versus joint agreement of its generators is the T5 quantity counted here, at radius t = 1 two steps past k + (d+2)t <= n.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/337",
+        "title": "Reed-Solomon curves two steps past k + (d+2)t <= n for all dt >= 3",
+        "authors": [],
+        "relationship": "Names the open boundary case closed here: at (d,t) = (2,1) its formula max(d(t+1), floor((n+1)/t)) fails, with 8 close seeds at n = 4; this theorem proves the exact maximum is 2n for all n.",
+        "priority_evidence": "Credited pq-theory PR #337, merged 2026-12-12."
+      }
+    ],
+    "discovery_basis": "The #337 witness value 8 at n = 4 suggested the boundary maximum 2n rather than n+1. Upper bound: three close seeds sharing one error coordinate interpolate the quadratic curve by divided differences, forcing a joint 1-fit, so each of the n coordinates carries at most two seeds. Attainment: a codimension-two syndrome curve S(z) = (1, z^2) meets the error line of square-domain coordinate (i+1)^2 exactly at z = +-(i+1), giving two seeds per coordinate and 2n in total, with no joint fit since the syndrome (1,0) of attU0 lies on no error line. Duplication checked against all 350 pq-theory PR titles and bodies before formalizing; the Lean proof is self-contained core Lean over Rat with imports []."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-curve-d2-t1-two-steps-past-exact-2n-close-seeds.json",
+    "reproduce": "pnp check research/submissions/t5-rs-curve-d2-t1-two-steps-past-exact-2n-close-seeds.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true in about 7 seconds, axioms propext, Classical.choice, Quot.sound only, canonical statement size 15207 bytes by the local serializer (limit 32768), imports []."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: identification of the (2,1) boundary case left open by credited #337, the three-seed divided-difference fiber argument and square-domain syndrome attainment, duplication check against all 350 open/closed pq-theory PR titles and bodies, and authoring of the self-contained Lean formalization and this record."
+  },
+  "limitations": "Scope is the boundary regime (d,t) = (2,1) two steps past k + (d+2)t <= n, formalized over Rat: the upper bound and rigidity are stated for every linear code over Rat (hence every RS(n,k) over Rat, in particular n = k+2), and attainment is the explicit square-domain generalized Reed-Solomon parity-check code over Rat for every n >= 2. Finite-field attainment for arbitrary n, the d*t >= 3 regimes already settled by credited #337, mutual correlated agreement, and protocol soundness are outside the statement. The attaining curve has u1 = 0, so extremal seeds come in sign pairs {+i, -i} as the two-per-coordinate rigidity describes."
+}
