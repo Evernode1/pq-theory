@@ -7,23 +7,35 @@
   "novelty": "Checked 2026-12-12 against all 350 pq-theory PR titles and bodies (#1-#350; fresh GitHub scan of the 100 most recent, #251-#350, combined with the local index of #1-#348): '(2,1)' and 'd*t >= 3' occur only in credited #337, where (2,1) appears solely as the sharpness boundary showing its d*t >= 3 hypothesis cannot be dropped, with no exact count at (2,1); zero hits for '2n close', 'at most 2n', 'quadratic curve', 'degree-2 curve', 'square domain' or 'two seeds per'. The new content is the exact extremal value in the one parameter regime the credited two-steps-past curve theorem excludes: maximum 2n close seeds for all n at (d,t) = (2,1), against the extrapolated #337 formula max(4, n+1) which its own witness violates by 3 at n = 4 and which undercounts the true maximum by n-1 in general. Credited #293 (curves one step past, every d) and #337 (two steps past, d*t >= 3) leave exactly this boundary open; credited line analogues #294 (t >= 3) and #210 (t = 2, at most n) are degree-one curves and give no quadratic-curve count. The mechanism is also new in this ladder: a three-seed divided-difference interpolation lemma bounding seeds per error coordinate by d = 2, plus a square-domain syndrome construction S(z) = (1, z^2) attaining two seeds per coordinate for every n, rather than the polynomial-fiber domains of #184/#293/#337 which attain only floor((n+1)/t) = n+1 seeds at t = 1.",
   "prior_art": [
     {
-      "reference": "pq-theory credited PR #337: Summit T5: Reed-Solomon curves two steps past k + (d+2)t <= n for all dt >= 3: exact count max(d(t+1), floor((n+1)/t)), disjointness, and sharp (2,1) boundary",
-      "relationship": "Closest credited record and the source of the open case: its exact count requires d*t >= 3, and its (2,1) sharpness witness (8 close seeds at n = 4, k = 2 over ZMod 11) shows the formula max(4, n+1) fails there without giving the true maximum. This theorem determines that maximum as 2n for every n, with equality rigidity and an attaining family, closing the boundary case #337 names."
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/337",
+      "relationship": "Closest credited record and the source of the open case: its exact count requires d*t >= 3, and its (2,1) sharpness witness (8 close seeds at n = 4, k = 2 over ZMod 11) shows the formula max(4, n+1) fails there without giving the true maximum. This theorem determines that maximum as 2n for every n, with equality rigidity and an attaining family, closing the boundary case #337 names.",
+      "authors": [
+        "pq-theory contributors"
+      ]
     },
     {
-      "reference": "pq-theory credited PR #293: Reed-Solomon curves one step past k + (d+2)t <= n: at most max(d(t+1), floor(n/t)) close seeds, attained for every d",
-      "relationship": "One step past the curve threshold, where the count max(2d, n) at t = 1 is attained on polynomial-fiber domains. Two steps past at (2,1) the fiber construction gives only n+1 seeds and the true maximum jumps to 2n, so the second step at the boundary is not a continuation of the one-step formula."
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "One step past the curve threshold, where the count max(2d, n) at t = 1 is attained on polynomial-fiber domains. Two steps past at (2,1) the fiber construction gives only n+1 seeds and the true maximum jumps to 2n, so the second step at the boundary is not a continuation of the one-step formula.",
+      "authors": [
+        "pq-theory contributors"
+      ]
     },
     {
-      "reference": "pq-theory credited PRs #294 (lines two steps past k + 3t <= n, every t >= 3: at most max(t+1, floor((n+1)/t)), disjoint error sets) and #210 (lines two steps past, t = 2: at most n close seeds, attained by cubic fibers)",
-      "relationship": "Degree-one (line) analogues two steps past the threshold, where error sets are disjoint or form triangles and the count is about n/t or n. The quadratic curve at t = 1 behaves differently: error coordinates are shared by exactly two seeds at extremality, giving 2n, and the forcing ingredient is three-seed interpolation rather than disjointness."
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/294",
+      "relationship": "Degree-one (line) analogues two steps past the threshold, where error sets are disjoint or form triangles and the count is about n/t or n. The quadratic curve at t = 1 behaves differently: error coordinates are shared by exactly two seeds at extremality, giving 2n, and the forcing ingredient is three-seed interpolation rather than disjointness.",
+      "authors": [
+        "pq-theory contributors"
+      ]
     },
     {
-      "reference": "pq-theory credited PR #123: Sharp radius-one correlated agreement for Reed-Solomon affine families on every fixed domain",
-      "relationship": "Radius-one correlated agreement for affine (degree-one in the seed) families. The present result is the quadratic power-batched curve at radius one, where the seed enters as z^2 and extremal seeds come in sign pairs, a regime the affine-family threshold does not count."
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/123",
+      "relationship": "Radius-one correlated agreement for affine (degree-one in the seed) families. The present result is the quadratic power-batched curve at radius one, where the seed enters as z^2 and extremal seeds come in sign pairs, a regime the affine-family threshold does not count.",
+      "authors": [
+        "pq-theory contributors"
+      ]
     }
   ],
-  "research_direction": "Summit T5: RS curves (d,t)=(2,1) two steps past k+(d+2)t<=n, exact 2n close seeds, two-per-coordinate rigidity, attained",
+  "research_direction": "Summit T5: Reed-Solomon curves two steps past k + (d+2)t <= n for all dt >= 3, sharp (2,1) boundary: closes the (d,t) = (2,1) case left open by credited #337 with the exact count 2n for all n, two-per-coordinate equality rigidity, and square-domain attainment",
   "provenance": {
     "mode": "discovery",
     "sources": [
@@ -39,11 +51,9 @@
         "priority_evidence": "ECCC TR20-083, 2020."
       },
       {
-        "reference": "https://github.com/MuncleUscles/pq-theory/pull/337",
+        "reference": "pq-theory credited PR #337 (Summit T5 curves two steps past, d*t >= 3, sharp (2,1) boundary)",
         "title": "Reed-Solomon curves two steps past k + (d+2)t <= n for all dt >= 3",
-        "authors": [
-          "Evernode1"
-        ],
+        "authors": [],
         "relationship": "Names the open boundary case closed here: at (d,t) = (2,1) its formula max(d(t+1), floor((n+1)/t)) fails, with 8 close seeds at n = 4; this theorem proves the exact maximum is 2n for all n.",
         "priority_evidence": "Credited pq-theory PR #337, merged 2026-12-12."
       }
