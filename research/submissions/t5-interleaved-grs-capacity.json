@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved GRS list capacity at agreement k is exactly C(n,k) for all n,k,r, every field, pair-mass bound, partition rigidity, monomial cliff",
+  "claim": "GRSListCapacity.result determines the exact list-decoding capacity of interleaved generalized Reed-Solomon codes at agreement k (radius n-k, one coordinate past the covering-radius boundary in agreement terms), for every length n, dimension k, number r of rows, and every field, with the field given by explicit operations and axioms so finite fields are included. (1) Bound and pair-mass: for any centre W and any duplicate-free list L of tuples each agreeing with W on some k coordinates and determined by any such agreement k-set, |L| <= C(n,k); more strongly any duplicate-free list P of incidence pairs (tuple, k-subset) with the tuple agreeing with W on that subset also has |P| <= C(n,k). This k-subset packing lemma is proved standalone for reuse. (2) Equality rigidity: if |L| = C(n,k) then every k-subset of coordinates is the agreement set of exactly one tuple in L, and for 1<=k no tuple in L agrees with W on k+1 coordinates; equality in the pair count likewise partitions the k-subsets. (3) Determination and attainment: interleaved GRS tuples (row polynomials of degree below k, arbitrary distinct domain points, arbitrary nonzero multipliers) are determined by agreement on any k coordinates, and the monomial centre alpha_row*Lambda_i*x_i^k with some alpha_row nonzero attains the bound exactly: its close tuples are precisely the C(n,k) secant tuples alpha_row*Lambda_i*(x_i^k - prod_{a in A}(x_i-x_a)) over k-subsets A, each agreeing with the centre exactly on A, and no GRS tuple agrees with this centre on k+1 coordinates, an exact C(n,k)-to-0 cliff at agreement k+1 with no field-size or domain restriction.",
+  "novelty": "Checked 2026-12-13 against all 425 pq-theory PRs (#1-#425, fresh GitHub scan, state all, titles and bodies keyword-searched for secant, monomial list, C(q,d), list-decoding capacity, pair-mass, C(n,k), radius n-k, interleaved list): no PR states an arbitrary-centre C(n,k) list bound at agreement k for interleaved GRS codes with multipliers over every field, a pair-mass bound, or equality partition rigidity. Nearest neighbours differ in scope or quantity: #354 counts the monomial list C(q,d) only on the full finite-field domain with no arbitrary centre, multipliers, rows, or rigidity; #419 is the degree-(d+1) centre at agreement d+1 with count C(q,d+1)/q under a characteristic condition; #24 is a pencil mass identity at agreement k+1 with bound C(n,k+1) for seed-decoder pairs; #91 is generic-points generalized Singleton capacity at radii below n-k, not the exact agreement-k maximum; #415 counts close seeds of interleaved lines at redundancy t+1; #94/#105 are multiplier-system joint lists at thresholds at least k+d; #213 is random row batching at agreement k+1 for MDS codes. Here the exact maximum at the capacity boundary agreement k is C(n,k) simultaneously for lists and incidence pairs, over every field and domain, with partition rigidity and secant attainment.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/354",
+      "relationship": "Closest monomial neighbour: list size C(q,d) at agreement d for the monomial word x^d on the full finite-field domain, with secant classification and cliff. The present result adds the arbitrary-centre bound C(n,k), pair-mass bound, equality partition rigidity, interleaved rows, arbitrary domain points and nonzero multipliers, and every field including infinite fields."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+      "relationship": "Degree-(d+1) centres of RS[q,d] have list size C(q,d+1)/q at agreement d+1 when the characteristic does not divide d+1. That is one agreement level higher with a subset-sum count; at agreement k the exact capacity is C(n,k) with no characteristic or field-size condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Pencil list-mass identity and universal C(n,k+1) bound for seed-decoder pairs at agreement at least k+1. The present pair-mass bound is at agreement exactly k for a fixed centre, with bound C(n,k) and partition rigidity at equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Generic Reed-Solomon codes meet the generalized Singleton bound at every list size for radii with (L+1)r <= L(n-k). That approaches capacity from below on generic points; the present theorem gives the exact maximum C(n,k) at radius n-k itself, for every domain and centre."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/415",
+      "relationship": "Interleaved Reed-Solomon lines at redundancy t+1 have at most C(n,t) close seeds with harmonic attainment. That counts seeds of a line family; the present result counts codeword tuples in a list at agreement k, a different T5 quantity with secant rather than harmonic extremals."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/94",
+      "relationship": "Exact joint list and mass identity for multiplier systems (p*u,u) and triangular multipliers at thresholds at least k+d. The present multipliers are arbitrary nonzero column multipliers at agreement k, with the exact list and pair-mass capacity C(n,k)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/213",
+      "relationship": "Sharp common-support exception bound for simultaneous random row batches over interleaved linear MDS codes at agreement k+1, with large-field attainment. The present bound is deterministic for every centre at agreement k over every field, with monomial attainment and no field-size condition."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+      "relationship": "Defines the Reed-Solomon proximity and list-decoding setting whose agreement-k capacity boundary is determined here."
+    }
+  ],
+  "research_direction": "Summit T5 interleaved GRS list capacity at agreement k: exact C(n,k), pair-mass bound, partition rigidity, monomial cliff",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/354",
+        "title": "T5: exact monomial RS list size C(q,d) and C(q,d)-to-0 cliff (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Monomial secant extremals on the full finite-field domain motivated the arbitrary-centre, arbitrary-domain, interleaved capacity theorem with pair-mass bound and partition rigidity.",
+        "priority_evidence": "pq-theory PR #354, open at the 2026-12-13 scan."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+        "title": "Summit T5: Exact Reed-Solomon pencil list-mass identity and universal choose(n, k+1) bound (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Agreement-(k+1) pencil mass identity motivated the fixed-centre incidence pair-mass bound at agreement k.",
+        "priority_evidence": "pq-theory PR #24, merged before the 2026-12-13 scan."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Proximity-gap and list-decoding framework for Reed-Solomon codes; agreement k is the capacity boundary counted here.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      }
+    ],
+    "discovery_basis": "At agreement k each close tuple is determined by any k-subset of its agreement coordinates, so assigning a canonical k-subset to each tuple injects the list, and likewise incidence pairs, into the C(n,k) k-subsets; equality forces every k-subset to occur exactly once and excludes agreement on k+1 coordinates. For attainment the monomial centre alpha_row*Lambda_i*x_i^k has, for each k-subset A, the secant tuple alpha_row*Lambda_i*(x_i^k-prod_{a in A}(x_i-x_a)), a GRS tuple agreeing exactly on A, and a tuple agreeing on k+1 coordinates would give a degree-at-most-k polynomial with k+1 roots and nonzero top coefficient. Duplication checked against all 425 pq-theory PRs before formalizing; the Lean proof is self-contained core Lean with imports []."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-grs-capacity.json",
+    "reproduce": "pnp check research/submissions/t5-interleaved-grs-list-capacity-agreement-k-exact-binom-n-k.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true, #print axioms GRSListCapacity.result gives only propext, Classical.choice, Quot.sound, and the canonical statement size measures 28271 bytes (limit 32768) by serializing the theorem type plus transitively referenced own definitions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: identification of the agreement-k capacity regime for interleaved GRS codes, the k-subset packing lemma with pair-mass bound and partition rigidity, secant attainment for the monomial centre with arbitrary multipliers, the agreement-(k+1) cliff, and the self-contained core-Lean formalization over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is agreement exactly k (radius n-k) for interleaved generalized Reed-Solomon tuples with distinct domain points and nonzero multipliers; the packing bound and rigidity hold for any centre and any tuple family determined by k coordinates, over every field stated with explicit field operations and axioms so finite fields are included. Attainment is for monomial centres alpha_row*Lambda_i*x_i^k with some alpha_row nonzero, where the extremal tuples are the secant family indexed by k-subsets. Agreement k+1 and higher, degree-(k+1) centres with subset-sum counts, and pencil seed counts are separate regimes with their own exact counts in the cited records."
+}
