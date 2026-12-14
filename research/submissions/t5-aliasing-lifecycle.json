@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 complete aliasing lifecycle on coset FRI domains: arbitrary-degree evaluation, inverse recovery, kernel iff, Parseval, attained",
+  "claim": "AliasLifecycle.result closes the complete coefficient-to-evaluation lifecycle on multiplicative and coset FRI domains, for every field (explicit field-axiom bundle, so finite fields are instances), every domain size n>=1, every primitive n-th root of unity omega with n nonzero in the field, every polynomial of arbitrary degree (coefficients c supported below an arbitrary bound B; no degree<n restriction anywhere), every coset representative g and every frequency s. Writing a_r(t) = sum_b c_{r+bn} t^b for the weighted alias sums, the eleven bundled parts are: (1) evaluation identity at an arbitrary point x, ev_c(x) = sum_{r<n} a_r(x^n) x^r; (2) its coset form ev_c(g*omega^i) = sum_{r<n} a_r(g^n) (g*omega^i)^r, so the whole coset word is accounted for by the n alias sums at weight g^n; (3) inverse recovery at every frequency, sum_{i<n} omega^{-is} ev_c(g*omega^i) = n * a_{s mod n}(g^n) * g^{s mod n}; (4) kernel iff on every nonzero coset: ev_c vanishes at all g*omega^i iff every a_r(g^n) = 0, so the alias vector is the exact defect of the degree-<n representative and zero defect is characterized exactly; (5) rigidity: two arbitrary-degree polynomials agree on the domain iff their alias vectors agree; (6) attainment of every alias vector a by an explicit supported coefficient sequence with the stated domain values; (7) attainment of every domain word v (surjectivity onto all words on the domain); (8) block shift: shifting coefficients by one block multiplies alias sums by the weight t and evaluations by x^n, with support tracked exactly; (9) Parseval energy accounting sum_i ev_c(omega^i) ev_d(omega^{-i}) = n * sum_r a_r(1) b_r(1) for two arbitrary-degree polynomials; (10) even/odd FRI fold split ev_c(x) = ev_even(x^2) + x ev_odd(x^2) for every x, with alias sums of the even and odd parts equal to the even and odd alias sums at doubled domain size 2n; (11) exact defect formula a_r(1) = c_r + sum_b c_{r+(b+1)n}, separating the degree-<n coefficient from the total higher-block contribution. The only domain-validity conditions are primitivity of omega and n nonzero in the field; there is no restriction on degree, centre, coset, frequency, or field characteristic beyond those.",
+  "novelty": "Fresh duplication scan 2026-12-14 via GitHub list_pull_requests over all 917 pq-theory PRs (state all, titles keyword-searched): zero hits for alias, discrete Fourier, NTT, or Parseval; the only DFT hit is #793 (spectral characterization / DFT parity checks of the cyclic RS code), a parity-check statement with no alias-sum accounting. No record states an alias-sum accounting identity for arbitrary-degree inputs on a multiplicative or coset domain, an inverse-recovery formula at every frequency, a kernel iff in terms of alias sums, a Parseval identity, or surjectivity onto domain words. Nearest neighbours differ in quantity and regime: #28/#444 prove coset-folding proximity gaps and bad-challenge sets for folding maps, not the exact coefficient accounting of an arbitrary-degree input; #406/#410 give unique-decoding folding constants; #486 reads off one top coefficient from k+1 nodes (divided differences) and annihilates dimension k, whereas here all n alias sums are recovered from the whole domain word at every frequency and coset; #430 characterizes the Lagrange-dual parity checks of RS codes, a syndrome-side statement with no alias vector, Parseval identity, or attainment of arbitrary domain words; #474 folds multilinear extensions on the Boolean grid. The new mechanism is lifecycle closure without a degree bound: the weighted alias vector at weight g^n is simultaneously the complete invariant of the coset word (kernel iff, rigidity), recoverable by the inverse transform at every frequency, multiplicative under block shift, energy-preserving in the Parseval sense, and every value it can take is attained.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Coset-folding proximity gaps and strong folding MCA for Reed-Solomon codes. This result instead gives the exact alias-sum accounting of an arbitrary-degree polynomial on every coset, with inverse recovery, kernel iff, Parseval identity, and attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/444",
+      "relationship": "FRI m-to-1 coset-folding correlated agreement and exact bad-challenge sets. This result is the coefficient-side lifecycle identity that folding inputs satisfy at arbitrary degree, including the even/odd fold split and its alias compatibility at doubled domain size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/406",
+      "relationship": "Exact unique-decoding folding constant for folding along any polynomial map, attained on FRI domains. This result counts no seeds; it determines the complete alias vector of every input and characterizes exactly when the domain word vanishes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/486",
+      "relationship": "Newton divided differences: k+1 nodes read off the X^k coefficient and annihilate dimension k. This result recovers all n alias sums from the full domain word at every frequency and every coset representative, for arbitrary degree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/430",
+      "relationship": "Lagrange-dual parity-check characterization of RS codes with exact dual-test soundness. This result is the evaluation-side counterpart: alias sums as the exact defect, with rigidity, surjectivity onto domain words."
+    },
+    {
+      "reference": "https://doi.org/10.1090/S0025-5718-1965-0178586-1",
+      "relationship": "Classical fast Fourier transform algorithm. This result formalizes the complete aliasing lifecycle over every field with a primitive root, including coset weights, arbitrary degree, kernel iff, Parseval accounting, and attainment, in self-contained core Lean."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+      "relationship": "Proximity gaps for Reed-Solomon codes, the framework in which FRI domain evaluation and folding are analyzed. This result supplies the exact arbitrary-degree alias accounting on multiplicative and coset domains used by that analysis."
+    }
+  ],
+  "research_direction": "Summit T5 FRI domain lifecycle: arbitrary-degree aliasing accounting on coset domains, inverse recovery, kernel iff, Parseval, attainment",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+        "title": "Summit T5: Exact m-to-1 Reed-Solomon coset-folding proximity gaps, strong folding MCA, and multi-round adaptive RS-IOPP soundness",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Coset-folding proximity analysis on FRI domains motivated closing the exact coefficient accounting of arbitrary-degree folding inputs.",
+        "priority_evidence": "pq-theory PR #28, closed before the 2026-12-13 scan."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/444",
+        "title": "Summit T5.1 — Sharp FRI m-to-1 coset-folding correlated agreement and exact (m-1) bad-challenge sets",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "FRI coset-folding correlated agreement motivated the even/odd fold split with alias compatibility at doubled domain size.",
+        "priority_evidence": "pq-theory PR #444, closed before the 2026-12-13 scan."
+      },
+      {
+        "reference": "https://doi.org/10.1090/S0025-5718-1965-0178586-1",
+        "title": "An algorithm for the machine calculation of complex Fourier series",
+        "authors": [
+          "James W. Cooley",
+          "John W. Tukey"
+        ],
+        "relationship": "Classical Fourier transform on roots of unity; here the transform is formalized over every field as a complete aliasing lifecycle with coset weights and arbitrary degree.",
+        "priority_evidence": "Mathematics of Computation 19 (1965), 297-301."
+      }
+    ],
+    "discovery_basis": "Grouping the coefficient sum by residue class modulo n shows evaluation at x depends only on the weighted alias sums a_r(x^n); character orthogonality on the primitive-root domain then inverts the transform at every frequency, which yields the kernel iff, rigidity, attainment, and Parseval parts, while list aggregation, block shift, and the even/odd split are the same grouping applied to sums, shifts, and parity classes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-aliasing-lifecycle.json",
+    "reproduce": "pnp check research/submissions/t5-aliasing-lifecycle.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true, #print axioms AliasLifecycle.result gives only propext, Classical.choice, Quot.sound, and the canonical statement size measures 21065 bytes (limit 32768) by serializing the theorem type plus transitively referenced own definitions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: identification of the arbitrary-degree aliasing lifecycle on multiplicative and coset FRI domains, the weighted alias-sum invariant with inverse recovery at every frequency, kernel iff and rigidity, attainment, block shift, Parseval accounting, even/odd fold compatibility, exact defect formula, and the self-contained core-Lean formalization over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is evaluation on a multiplicative domain generated by a primitive n-th root of unity and its cosets, in fields where n is nonzero (equivalently characteristic not dividing n), which is exactly where the domain has n distinct points and the inverse transform exists; finite fields with a primitive n-th root are included. The statement is the exact algebraic lifecycle of alias sums; proximity-gap soundness, list-decoding radii, and query complexity of FRI/STIR protocols built on these domains are separate quantities treated in the cited records."
+}
