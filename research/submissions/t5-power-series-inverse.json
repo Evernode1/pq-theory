@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 formal power-series inverse lifecycle, every field: unit iff constant term nonzero, unique quotients, truncation bijection, sharp Newton doubling",
+  "claim": "Contribution.result closes the core formal power-series inverse lifecycle that Summit T5 quotient, rational-reconstruction, and FRI arguments use, for every field (explicit field-axiom bundle, so finite fields are instances), every coefficient sequence of arbitrary (possibly infinite) support, every truncation order, and every Newton depth. Series are coefficient sequences under the convolution product defined by peeling the first factor; Agree n is equality of the first n coefficients (modulo X^n) and Van n is vanishing of the first n coefficients (divisibility by X^n). The bundled parts are: (1) vanishing orders add under products, Van n and Van k giving Van (n+k); (2) agreement modulo X^n is preserved by products, sums, and differences; (3) the unit criterion is an exact iff: a series has an inverse iff its constant term is nonzero, with no support or degree hypothesis; (4) inverses are unique; (5) every quotient by a unit-constant-term series exists and is unique, for every numerator; (6) multiplication by such a series is a bijection on every truncation: every target word modulo X^n is attained and the attaining series is unique modulo X^n, at every n; (7) one Newton step g + g(1 - fg) exactly doubles the agreement order from n to n+n and is stable below the old order; (8) Newton doubling is sharp at every n: some pair agrees to order n but its Newton step does not agree to order n+n+1; (9) Newton iteration from the constant inverse reaches agreement 2^k at every depth k; (10) a unit constant term reflects vanishing exactly at every order; (11) cancellation by a unit-constant-term factor. The inverse is constructed coefficient by coefficient, each new coefficient forced by the convolution equation at its index, so genuinely infinite inverses are included, not only polynomial quotients.",
+  "novelty": "Fresh duplication scan 2026-12-14 via GitHub list_pull_requests over all 716 pq-theory PRs (#1-#716, state all, titles and bodies keyword-searched): zero hits for power series, formal power, formal inverse, series inverse, inverse series, reciprocal series, Newton iteration, geometric series, rational reconstruction, partial fraction, continued fraction, discriminant, or Newton identities; Hensel occurs only inside #17's body and generating function only inside #461's body. No record states a formal power-series product lifecycle for arbitrary support, a constant-term unit iff, uniqueness of series quotients, a truncation bijection at every order, or a Newton agreement-doubling law with sharpness. Quantified deltas against nearest neighbours: #715 proves multiplication and exact division for finitely supported polynomials, where division needs an exact-degree divisor and quotients are polynomials; here support is arbitrary, the unit criterion is exactly a nonzero constant term, and inverses are genuinely infinite series with a bijection on every truncation modulo X^n. #421 proves the Welch-Berlekamp agreement budget for polynomial decoder pairs; here the quotient itself exists and is unique for every numerator and every unit denominator, with approximate quotients unique modulo X^n at every n. #409 computes the dimension of the Schur power span of Reed-Solomon codewords; here vanishing orders add under arbitrary series products. #487 gives the composition degree budget for polynomials; here Newton iteration reaches agreement 2^k at every depth, with the doubling bound attained as a cliff at n+n+1. The new mechanism is lifecycle closure around the agreement/vanishing order calculus: one peeling convolution simultaneously carries the algebra, the unit iff, quotient and truncation bijections, order additivity with monomial attainment, and sharp Newton doubling, over every field.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/715",
+      "relationship": "Complete polynomial multiplication and exact-division lifecycle for finitely supported coefficient sequences, with exact-degree divisors. This result is the arbitrary-support counterpart: formal power series whose unit criterion is exactly a nonzero constant term, with unique quotients, a bijection on every truncation, and sharp Newton doubling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+      "relationship": "Welch-Berlekamp key-equation agreement budget for polynomial decoder pairs. This result supplies the series quotient underneath rational reconstruction: existence and uniqueness for every numerator and unit denominator, and uniqueness of approximate quotients modulo X^n at every order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/409",
+      "relationship": "Schur powers of Reed-Solomon codes are exactly Reed-Solomon: dimension of the span of r-fold products. This result gives the order calculus underneath products of arbitrary series: vanishing orders add, monomials attain the bound, and unit factors reflect vanishing exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/487",
+      "relationship": "Polynomial composition degree budget deg(f o g) = d*e with exact top coefficient. This result is the series-inverse counterpart: the geometric series inverts 1-aX for every a and Newton iteration doubles agreement order sharply at every depth."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/116",
+      "relationship": "Hasse-jet multiplicity budget for Reed-Solomon agreement, with ordinary-derivative collapse. This result accounts for the complementary order notion for series: agreement and vanishing modulo X^n are preserved by products and doubled by one Newton step, with monomial sharpness at every order."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Formal_power_series",
+      "relationship": "Classical formal power series over a ring, including invertibility when the constant term is a unit. This result formalizes the complete inverse lifecycle over every field in self-contained core Lean, including quotient and truncation bijections and sharp Newton agreement doubling."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0108018",
+      "relationship": "Reed-Solomon codes, whose quotient and rational-reconstruction computations in Summit T5 arguments are the objects accounted for here at every truncation order and Newton depth."
+    }
+  ],
+  "research_direction": "Summit T5 formal power series: exact inverse lifecycle over every field, truncation bijection and sharp Newton doubling",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/715",
+        "title": "Summit T5 complete multiplication and exact-division lifecycle, every field: exact degree, cancellation, Schur two-product attainment, unique quotient-remainder",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The finitely supported polynomial division lifecycle motivated closing the arbitrary-support series counterpart, where the divisor condition collapses to a nonzero constant term.",
+        "priority_evidence": "pq-theory PR #715, open at the 2026-12-14 scan."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+        "title": "Summit T5 exact Welch-Berlekamp key-equation agreement budget: k+e agreements force N = E*f, k+e-1 do not, sharp at n = k+2e",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Rational-reconstruction quotients in the Welch-Berlekamp setting motivated the exact quotient existence, uniqueness, and truncation bijection for series.",
+        "priority_evidence": "pq-theory PR #421, open at the 2026-12-14 scan."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Formal_power_series",
+        "title": "Formal power series",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Classical formal power series invertibility criterion, formalized here as a complete lifecycle with Newton doubling sharpness over every field.",
+        "priority_evidence": "Wikipedia article, accessed 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Peeling the first convolution factor makes associativity, distributivity, and coefficient dependence inductions on the coefficient index; the inverse is built stage by stage, each coefficient forced by the convolution equation at its index against the inverse constant term; the Newton defect squares, so agreement order doubles, and the monomial defect shows the doubling is sharp; vanishing-order additivity and unit reflection give cancellation, quotient uniqueness, and the truncation bijection."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-power-series-inverse.json",
+    "reproduce": "pnp check research/submissions/t5-power-series-inverse.json --lean; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true, #print axioms Contribution.result gives only propext, Classical.choice, Quot.sound, and the canonical statement size measures 13498 bytes (limit 32768) by serializing the theorem type plus transitively referenced own definitions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: identification of the complete formal power-series inverse lifecycle over every field, the constant-term unit iff with stage-by-stage inverse construction, unique quotients and the truncation bijection at every order, vanishing-order additivity with monomial attainment, sharp Newton agreement doubling and iteration to 2^k, the geometric series inverse, and the self-contained core-Lean formalization over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is formal power series over a field: coefficient sequences of arbitrary support with the convolution product, which is exactly the regime of series quotients, rational reconstruction approximants modulo X^n, and Newton iteration in Reed-Solomon/FRI arguments; finite fields of every characteristic are included, and the only unit condition is a nonzero constant term. The statement is the exact algebraic lifecycle of series inverses and agreement orders; analytic convergence and protocol soundness built on these quotients are separate quantities."
+}
