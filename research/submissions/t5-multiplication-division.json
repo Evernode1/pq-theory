@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 complete multiplication and exact-division lifecycle, every field: exact degree, cancellation, Schur two-product attainment, unique quotient-remainder",
+  "claim": "PolyLifecycle.result closes the complete coefficient-level multiplication and division lifecycle that Summit T5 Reed-Solomon/FRI arguments use, for every field (explicit field-axiom bundle, so finite fields are instances), every support bound, every degree, and every nonzero divisor. Polynomials are coefficient sequences c with Supp c B (coefficients vanish at indices >= B); the product is the convolution (c*d)_m = sum_{j<=m} c_j d_{m-j}. The eight bundled parts are: (1) exact degree accounting: Supp (c*d) (B1+B2), the sharp bound Supp (c*d) (B1+B2-1) for B1,B2>=1, top-coefficient formula (c*d)_{m1+m2} = c_{m1} d_{m2} whenever c,d vanish above m1,m2 (no cancellation at the top degree), and the zero-product iff: some product coefficient is nonzero iff both factors have a nonzero coefficient; (2) the full algebra: commutativity, associativity for every finitely supported first factor, distributivity on both sides, scalar compatibility, and X^0 identity; (3) evaluation lifecycle: ev_{c*d} = ev_c * ev_d at every point, evaluation bound irrelevance, additivity, and ev_{X^m}(x) = x^m; (4) cancellation rigidity: c1*d = c2*d coefficientwise with d nonzero and all factors finitely supported forces c1 = c2 coefficientwise; (5) sharp Schur-product accounting at every k1,k2>=1: products of degree-<k1 and degree-<k2 factors are supported below k1+k2-1 with pointwise evaluation product, the bound is attained (X^{k1-1} * X^{k2-1} has top coefficient exactly 1 at index k1+k2-2), and every p supported below k1+k2-1 is a sum of at most two such products with explicit factors, quantifying the span statement of #409 at the level of individual products; (6) exact division by every divisor g of every exact degree n (g_n nonzero, Supp g (n+1)), for every dividend bound B: existence of quotient q with Supp q (B-n) and remainder r with Supp r n satisfying f = q*g + r coefficientwise, and uniqueness of the pair among all finitely supported quotients and remainders supported below n -- the coefficient-division statement #421 explicitly does not formalize; (7) divisibility kernel iff (the remainder of f vanishes iff f = q'*g for some finitely supported q'), attainment of every quotient-remainder pair (q,r) with Supp r n by an explicit dividend supported below Bq+n+1, exact quotient top coefficient q_t * g_n = f_{n+t} with q_t nonzero whenever f is supported below n+t+1 with f_{n+t} nonzero; (8) evaluation form ev_f = ev_q * ev_g + ev_r at every point, hence ev_f(a) = ev_r(a) at every root a of the divisor, and the factor theorem for X-a: every f splits as q*(X-a) plus the constant ev_f(a), and ev_f(a) = 0 iff X-a divides f coefficientwise.",
+  "novelty": "Fresh duplication scan 2026-12-13 via GitHub list_pull_requests over all 629 pq-theory PRs (#1-#629, state all, titles and bodies keyword-searched): zero hits for convolution, polynomial division, long division, discriminant, or Newton identities in titles or bodies; remainder occurs only in bodies of #538/#532, synthetic division only as an ingredient inside #597/#497/#226, monic division only as an ingredient inside #393/#356, Schur only in #409, Welch-Berlekamp only in #421. No record states the convolution product lifecycle (exact degree, zero-product iff, cancellation) or the general quotient-remainder existence/uniqueness theorem for arbitrary exact-degree divisors. Quantified deltas against nearest neighbours: #409 computes only the dimension of the Schur power span; here every individual product has exact degree accounting and every element of the span is attained by at most two explicit products at every k1,k2. #421 proves the Welch-Berlekamp agreement budget and states it does not formalize coefficient-list division; part (6) is exactly that missing division theorem at every degree and dividend bound, with uniqueness and the divisibility kernel iff. #487 gives the composition degree budget deg(f o g) = d*e; here the product degree budget is exact with the top coefficient, zero-product iff, and cancellation for arbitrary supported factors. #486 reads one top coefficient from k+1 nodes; here the quotient top coefficient is read off exactly for every divisor degree n and quotient degree t. #430 characterizes Lagrange-dual parity checks; here the evaluation form of division identifies the remainder as the exact defect of f on the root set of any divisor. The new mechanism is lifecycle closure: one convolution definition simultaneously carries exact degree, evaluation, cancellation, sharp Schur support with two-product attainment, and division with unique quotient-remainder, over every field.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/409",
+      "relationship": "Schur powers of RS are exactly RS: dimension of the span of r-fold products. This result gives the per-product lifecycle underneath it: exact degree and top coefficient of every product, cancellation, and attainment of every span element by at most two explicit products at every k1,k2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+      "relationship": "Welch-Berlekamp key-equation agreement budget; its body states it does not formalize coefficient-list division. This result supplies that division theorem: existence and uniqueness of quotient and remainder for every exact-degree divisor and every dividend bound, with divisibility kernel iff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/487",
+      "relationship": "Polynomial composition degree budget deg(f o g) = d*e with exact top coefficient. This result is the multiplication counterpart: exact product degree, zero-product iff, associativity, aggregation, and cancellation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/486",
+      "relationship": "Newton divided differences: k+1 nodes read off the X^k coefficient. This result reads off the exact quotient top coefficient q_t * g_n = f_{n+t} for every divisor degree n and quotient degree t, inside a complete division lifecycle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/430",
+      "relationship": "Lagrange-dual parity-check characterization of RS codes. This result is the quotient-side counterpart: the remainder is the exact defect of f on the root set of any divisor, via the evaluation form of division."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/356",
+      "relationship": "Rank of common agreement for rational Reed-Solomon words, using monic division as an ingredient. This result proves the general division theorem for every nonzero exact-degree divisor, not only monic ones, with uniqueness, attainment, and aggregation."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0108018",
+      "relationship": "Reed-Solomon codes, whose codeword products (Schur products) and quotient computations are the Summit T5 objects accounted for here at every dimension pair k1,k2 and every divisor degree."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Polynomial_long_division",
+      "relationship": "Classical polynomial long division algorithm. This result formalizes the complete multiplication and division lifecycle over every field in self-contained core Lean, including exact degree, cancellation, Schur two-product attainment, uniqueness, and the factor theorem."
+    }
+  ],
+  "research_direction": "Complete multiplication and exact-division lifecycle over every field: degree, cancellation, Schur attainment.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/409",
+        "title": "Schur powers of RS are exactly RS: dimension min q (r(k-1)+1) (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Schur span dimension motivated the per-product exact degree accounting and two-product attainment at every k1,k2.",
+        "priority_evidence": "pq-theory PR #409, open at the 2026-12-13 scan."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+        "title": "Summit T5 exact Welch-Berlekamp key-equation agreement budget: k+e agreements force N = E*f, k+e-1 do not, sharp at n = k+2e",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Its stated omission of coefficient-list division is the gap closed by the general quotient-remainder theorem here.",
+        "priority_evidence": "pq-theory PR #421, open at the 2026-12-13 scan."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Reed-Solomon codes are the Summit T5 setting for the Schur product and quotient accounting.",
+        "priority_evidence": "Journal of the Society for Industrial and Applied Mathematics 8 (1960), 300-304."
+      }
+    ],
+    "discovery_basis": "Peeling the top coefficient of a finitely supported factor reduces convolution associativity and the evaluation homomorphism to monomial shifts; maximal-index top-coefficient extraction gives exact degree, zero-product iff, cancellation, and division uniqueness; peeling the top dividend coefficient against the inverse leading coefficient of the divisor gives division existence with quotient supported below B-n; splitting a Schur-span element at index k1-1 gives the two-product attainment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-multiplication-division.json",
+    "reproduce": "pnp check research/submissions/t5-multiplication-division.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true, #print axioms PolyLifecycle.result gives only propext, Classical.choice, Quot.sound, and the canonical statement size measures 23342 bytes (limit 32768) by serializing the theorem type plus transitively referenced own definitions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: identification of the complete multiplication and exact-division lifecycle over every field, exact degree and zero-product accounting, cancellation rigidity, sharp Schur support with two-product attainment, quotient-remainder existence and uniqueness for every exact-degree divisor, divisibility kernel iff, quotient top coefficient, list aggregation, evaluation form, factor theorem, and the self-contained core-Lean formalization over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is finitely supported coefficient sequences over a field, which is exactly the polynomial regime of Reed-Solomon codewords, FRI quotients, and Welch-Berlekamp numerators and error locators; finite fields of every characteristic are included, and the only divisor condition is the exact-degree condition g_n nonzero with support below n+1. The statement is the exact algebraic lifecycle of products and quotients; list-decoding radii, proximity gaps, and query complexity of protocols built on these operations are separate quantities treated in the cited records."
+}

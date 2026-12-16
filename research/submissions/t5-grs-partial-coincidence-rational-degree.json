@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact partial coincidence of two GRS codes: q^(k-d) common codewords, d the rational degree of the multiplier ratio, forced sharing at n=2k-1",
+  "claim": "Summit T5 (Reed-Solomon structure) partial-coincidence frontier, Lean 4.36 with Mathlib imports. For two generalized Reed-Solomon codes GRS_k(a,v) and GRS_k(a,w) on a common set of n distinct evaluation points over a finite field with q elements, nowhere-zero multipliers, 1 <= k and 2k-1 <= n, let r_i = w_i/v_i be the multiplier ratio and call (P,Q) a weak rational representation of r if P(a_i) = r_i Q(a_i) at every coordinate. Jointly: (1) if a degree-minimal weak representation (P0,Q0) has degree d = max(deg P0, deg Q0) < k, the common codewords are exactly the evaluations of P0*h for h of degree < k-d, so the intersection has exactly q^(k-d) codewords; (2) if no weak representation of degree < k exists, the two codes meet only in the zero codeword; (3) at n = 2k-1 the two codes always share a nonzero codeword, for every choice of multipliers; (4) sharpness: if the ratio is given by a coprime rational function P/Q of degree d < k with Q(a_i) nonzero everywhere, the intersection has exactly q^(k-d) codewords. The rational degree of the multiplier ratio thus interpolates exactly between full coincidence (d = 0) and disjointness, with a forced-sharing threshold at n = 2k-1. The obstacle is the common factor of a degree-minimal weak representation: minimality forces it to be, up to a scalar, exactly the product of the linear factors at the coordinates where the coprime reduction fails to represent the ratio.",
+  "novelty": "No credited or open pq-theory submission determines the partial intersection of two GRS codes on a common evaluation set. Neighbours classify full coincidence (Mobius equivalence of point sets, multiplier rigidity on a fixed set), joint lists for a prescribed multiplier polynomial, and hulls (intersection with the dual on special domains). None defines the rational degree of an arbitrary multiplier ratio, proves the exact intersection size q^(k-d) from a degree-minimal weak rational representation, the disjointness dichotomy when no weak representation of degree < k exists, or the forced-sharing threshold at n = 2k-1.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/510",
+      "relationship": "Credited full-coincidence classification: two GRS codes on possibly different point sets coincide iff the points differ by a Mobius map. It does not address partial intersection on a common point set or its exact size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/490",
+      "relationship": "Open multiplier rigidity on a fixed evaluation set: full coincidence iff multipliers differ by one scalar, the d = 0 endpoint. It does not determine partial intersections for nonconstant multiplier ratios."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/94",
+      "relationship": "Credited joint-list identity for a prescribed multiplier polynomial p of degree d at agreement thresholds t >= k+d. Here the ratio sequence is arbitrary, d is its minimal weak rational degree, and the conclusion is the exact full-agreement intersection size with a disjointness dichotomy and forced-sharing threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/105",
+      "relationship": "Open joint list for multiplier families with a common factor. It assumes the multiplier polynomials are given; it does not define or use the rational degree of an arbitrary multiplier ratio or count common codewords of two GRS codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/502",
+      "relationship": "Open exact RS hulls (intersection with the dual) on the full field and multiplicative group. A special self-intersection on special domains, not the intersection of two arbitrary multiplier twists on a common evaluation set."
+    }
+  ],
+  "research_direction": "Summit T5: exact partial coincidence of two GRS codes via the rational degree of the multiplier ratio; forced sharing at n = 2k-1.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Generalized_Reed%E2%80%93Solomon_code",
+        "title": "Generalized Reed-Solomon code",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Defines GRS codes by evaluation points and column multipliers; this submission formalizes the exact partial-intersection frontier for two multiplier twists on a common evaluation set.",
+        "priority_evidence": "Classical GRS code definition; no discovery claimed for the code family."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Pad%C3%A9_approximant",
+        "title": "Pade approximant",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Rational approximation by numerator/denominator pairs of bounded degree; the weak rational representation and its minimal degree here are the finite-field interpolation analogue governing the intersection size.",
+        "priority_evidence": "Classical Pade approximation theory; no discovery claimed for the underlying concept."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-13: all open/closed/merged pq-theory PR titles scanned for GRS/multiplier topics plus title-concept searches (GRS intersection, share a codeword, common codeword, multiplier ratio, rational degree, Pade, partial coincidence, two GRS), zero hits for partial coincidence; near neighbours #510/#490/#94/#105/#502 read at statement level, none stating the rational-degree intersection formula, disjointness dichotomy, or forced-sharing threshold. Classical GRS and Pade concepts formalized as an exact joint frontier; no discovery claimed for the underlying concepts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-grs-partial-coincidence-rational-degree.json",
+    "reproduce": "Run the pinned Policy v7 verifier on GRSPartial.grs_partial_coincidence; local Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Common evaluation set and equal dimension k for both codes, in the regime 2k-1 <= n; below that regime the intersection is larger than q^(k-d) in general (dimension count gives at least 2k-n) and is not determined here. The rational degree is defined through weak representations P(a_i) = r_i Q(a_i), which allow common zeros at evaluation points; the minimal-degree structure theorem is what makes the count exact."
+}

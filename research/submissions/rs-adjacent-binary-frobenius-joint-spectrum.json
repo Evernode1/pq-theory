@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact joint agreement of consecutive binary Frobenius centres in Reed–Solomon",
+  "claim": "For full-length dimension-two Reed–Solomon over any finite field F of characteristic two, compare received words x^(2^a) and x^(2^(a+1)). For every ordered slope pair, all nonempty joint agreement supports have size one or all have size two. The latter case occurs exactly when both slopes m,n are nonzero and h=n/m^2 satisfies h^(2^a)=m*h. There are |F|-1 such slope pairs and the only diagonal one is (1,1). The two cases have exactly |F| and |F|/2 compatible intercept pairs, respectively.",
+  "novelty": "Solves the joint intercept-pair census at every pair of independently chosen slopes by an exact kernel criterion. Unlike separate marginal list spectra or just a sharp upper bound on intersections, it predicts which slope pairs have two-point joint agreement, and counts both the exceptional slope pairs and the compatible intercept pairs.",
+  "research_direction": "Summit T5: exact correlated agreement for binary Frobenius words in full-length dimension-two Reed–Solomon.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/849",
+      "relationship": "Single-centre Frobenius list spectrum; no joint-support census for pairs of slopes and intercepts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/643",
+      "relationship": "Joint upper bound in a cubic-extension pencil; the new theorem counts compatibility and classifies every independently chosen slope pair."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/535",
+      "relationship": "Shifted norm-fibre overlap over quadratic extensions, rather than the exact additive joint spectrum for consecutive Frobenius powers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1612",
+      "relationship": "Single-word counts for subfield perturbations. This result counts shared agreement sites across two words and two decoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1626",
+      "relationship": "Counts common codewords in two equal-radius Hamming balls. This result counts common agreement sites for independently chosen decoder words."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Eliminated the two additive kernel constraints by squaring the first relation, then counted exceptional slopes and compatible intercepts via their fibres."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-adjacent-binary-frobenius-joint-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/rs-adjacent-binary-frobenius-joint-spectrum.json --lean; the checked root is Spectrum.contribution."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcBE38ec1268b44bBC2f84aDe008Cf0dB7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 commissioned the contribution; Codex assisted with derivation, formalization and independent replay.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Full evaluation domain, affine decoders, finite fields of characteristic two, and consecutive Frobenius exponents. Does not claim a general proximity-gap theorem or faster decoding. The GF(64) marginal histograms are independently replayed, not asserted as additional Lean theorems."
+}

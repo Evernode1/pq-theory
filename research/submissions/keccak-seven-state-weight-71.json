@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: seven Keccak-f[1600] differential trail states weigh at least 71 by a parity-kernel return bound",
+  "claim": "Seven.result proves that for arbitrary EthLib Keccak round indices, a nonzero initial difference and six individually witnessed compatible transitions a -> b -> c -> d -> e -> f -> g, the sum of the explicit chi restriction weights of all seven differences is at least 71. Each weight is measured on the rows after lambda. More generally 3m+7 consecutive states weigh at least 32m+71 for all natural m, equivalently 3k+1 states weigh at least 32k+7 for k >= 2. No parity, sparsity or common-message hypothesis is imposed.\n\nSuppose the total is at most 70. The two outer triples each weigh at least 32, leaving at most 6 for d. If lambda(d) is confined to one slice, d must be outside the column-parity kernel, so c weighs at least 32 by #140; a+b already costs 8. Otherwise e meets two slices. If e is in the kernel those slices charge at least 8 to d, impossible. Thus e is outside and d+e costs at least 22. If g is outside, f+g also costs at least 22. If g is in the kernel in one slice, e costs at least 32 by the same one-slice argument applied to f. In the remaining case g is in the kernel in at least two slices: f costs at least 8 and g at least 6. If f is in the kernel the return e -> f forces d+e >= 28. If not, the return f -> g forces e+f >= 28; combined with the four-state prefix bound 37 and g >= 6 this gives 71. The longer law follows by peeling triples.",
+  "novelty": "A disjoint partition into the credited 37 and 32 blocks gives only 69; even the proposed 38 in #292 plus 32 gives 70. Closed PR #139 proposed a four-state bound of 39, which combined with #92 would also imply 71, but its hosted preflight timed out and it was not credited. The present proof does not assume #139 or #292: it derives 71 directly from the credited 37 and 32 bounds by identifying where a return to the theta kernel must occur, not from rounding or adding the minimum cost of an extra state. The two outer triples control the joint d, forcing e outside the kernel in any counterexample. Then #92's internal eleven-row window and fourteen-row no-singleton estimate apply to different pairs depending on f and g. In particular a return at g charges 28 to e+f while retaining the separate two-slice charge on g. This uses information absent from the scalar block bounds. The row estimates and the two-slice bound themselves are prior art. The seven-state argument is the new step; the residue law is its corollary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Credited exact three-state 32 and internal active-row estimates. Used directly, including wWindow, c4_14, no_single_of_kernel and the compatible-row transport."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Credited four-state 37, lane-weight bridge, oneSlice32 and the Trail20 parity and slice framework. The critical case uses its selected 37 on the prefix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/45",
+      "relationship": "Earlier kernel6 gives the two-slice image bound. Here it is reproved using slice costs and two transported pairs within #140's framework rather than importing the superseded three-state 29 theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/110",
+      "relationship": "The six-transition count bound 64 charges the six input differences only. This theorem sums seven weights, including the terminal difference."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/177",
+      "relationship": "Credited restriction-weight laws for 3k and 3k+2 states. This submission treats the 3k+1 residue for k >= 2 in explicit row weights."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/190",
+      "relationship": "The proposed 66 for seven states and 32k+2 for 3k+1 follow by charging a singleton. The present proof instead couples the outer blocks across their joint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "Proposes a four-state bound of 38 by a finer last-round density analysis. Not imported; even its disjoint composition with 32 is one short here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/139",
+      "relationship": "Closed uncredited PR proposing a four-state bound of 39 (hosted preflight timed out in lean4lean), which combined with #92 would also yield 71. Not used here; our proof derives 71 directly from credited #92 and #140."
+    }
+  ],
+  "research_direction": "Summit T2: coupling adjacent Keccak-f[1600] differential trail blocks via theta column parity and active-row bounds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Reviewed the pq-theory research artifacts, ledger entries and open PRs for Keccak differential trail weights. Comparing the two possible placements of a four-state block with #92's row-count proof suggested isolating the fourth state, then testing the remaining pair charges by kernel membership. A small integer relaxation checked the case split before formalization. This is an extension of the cited machine-checked bounds, not a claim of priority over unverified numerical searches."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-seven-state-weight-71.json",
+    "reproduce": "Run pnp check research/submissions/keccak-seven-state-weight-71.json --lean in the pinned Policy v7 environment. Selected theorem: Seven.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "The first conjunct of KeccakTrail.keccak_three_round_trail_weight supplies triple. laneRound_count recovers bit compatibility. charges converts wWindow and c4_14 into pair weights 22 and 28 using rowsOf_compatible, no_single_of_kernel and two_mul_card_le_chiWeight.",
+      "importance": "The two outer 32 bounds force a light joint. The 28 charge for a return to the parity kernel is essential to the final 37+28+6 inequality."
+    },
+    {
+      "id": "pr-140-d777f971c78a-0b5b5824db6b",
+      "use": "Apply keccak_f1600_four_round_weight37 to the first four states. Reuse Four37's laneWeight_eq, card_mul, nz, two8 and oneSlice32, and Trail20's row, parity and transport lemmas.",
+      "importance": "Its one-slice argument excludes concentration at d and before g. The four-state bound pays for the entire prefix in the critical return case, while the bridge lets the row estimates and slice costs use a single weight."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the seven-state kernel-return case split, the pair-charge interface, the transported-pair proof of the known two-slice estimate and the residue extension with AI assistance. The three- and four-state bounds and underlying active-row and slice lemmas are credited to the cited authors."
+  },
+  "limitations": "This is a lower bound, not an exact minimum or a witness of weight 71. It charges seven states, not the six factors in a six-round probability product, and does not settle the T2 six-round target of 74. Compatibility is per transition; the result does not bound the sum of probabilities of trails sharing endpoints or the security of a concrete hash."
+}

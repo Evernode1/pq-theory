@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: Simultaneous all-order multicollision barriers in the compressed QROM",
+  "claim": "For q compressed queries with N answers choose any depth d and positive thresholds m(0)=q+1,m(1),...,m(d). Let C(r) count answer values recorded at least r times. The final mass of the union of C(i+2)>=m(i+1) for i<d is at most initial mass times the square of the sum over i<d of choose(q,m(i+1))*(sqrt(6*(m(i)-1)/N))^m(i+1). This holds for arbitrary finite workspaces and database-preserving contractions. Taking d=k-1 and m(d)=1 bounds recorded k-collision success for every k>=2. For normalized input and success p, any profile with sum below sqrt(p) rules out that query budget.",
+  "novelty": "One surviving vector avoids every barrier simultaneously. Its population tails obey Pascal recurrences with the previous level capped. Each discarded component is charged only on first exit: its old threshold sector vanishes, so summing the increments gives a single binomial per level, not a repeated query loss. No independence or monotonicity of the database is assumed.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #148, Coupled double- and triple-collision bounds",
+      "relationship": "Reuses the local fiber, Fourier crossing, projector and truncation proofs and adapts the one-edit argument. Replaces the two-level trajectory analysis with simultaneous stopped evolution at arbitrary depth."
+    },
+    {
+      "reference": "On Finding Quantum Multi-collisions (CRYPTO 2019)",
+      "relationship": "Studies multicollision query complexity; here the formal conclusion is a finite profile bound for the whole union."
+    }
+  ],
+  "research_direction": "Summit T1.1: quantum multicollision query lower bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "New stopped-vector induction over the compressed oracle, building on the local estimates of #148 included in the bundle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-all-order-barriers.json",
+    "reproduce": "Replay CollisionFiltration.all_order_recording under Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized simultaneous threshold control and the first-exit estimate."
+  },
+  "limitations": "Recorded database events only. No unrecorded output transfer or closed-form asymptotic optimization."
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1 tightness: a q-query QROM collision finder with success at least q^3/(4096|Y|), matching the cubic bound up to a constant",
+  "claim": "Selected theorem BHTTight.bht_collision_tight, stated with library definitions only and in the vocabulary of the T1.1 statement (PR #2's qrom_collision_bound_capped: same QuantumComp₂ adversary type over qromSpec X Y, same IsQueryBound, same event and same qromEvalDistMap₂ average over a uniform H : X -> Y). For all finite X, Y with Y an additive commutative group and all q with 1 <= q, 4 q^2 <= |X| and q^3 <= |Y|, there are registers A, B and a program x : QuantumComp₂ LocalSig.instruments (qromSpec X Y) A B (X × X) with x.IsQueryBound (fun _ => q) such that for every input state rho of trace 1, (4096)^-1 * q^3 / |Y| <= qromEvalDistMap₂ LocalSig.Interp.instruments x rho (fun H a => a.1 ≠ a.2 ∧ H a.1 = H a.2) {True}. Together with PR #2 this brackets the optimal q-query collision probability in this model between q^3/(4096|Y|) and 4(q+2)^3/|Y| on the stated range. The program is the Brassard-Hoyer-Tapp collision finder: for q >= 4 put k = floor(q/4); query k fixed distinct points classically into a table; prepare the uniform superposition over X with a zero Y register; run k Grover iterations, each being an oracle query, a gate that flips the phase when x is outside the table and y is a table value and negates y, a second query that uncomputes, and the uniform diffusion on X; make one more query, measure (x, y) and output x with the table point whose value is y. This uses k + 2k + 1 <= q queries and no ancilla. For q <= 3 a zero-query fixed pair already succeeds with probability 1/|Y|. The input register A is the one-point register, so the hypothesis trace rho = 1 is satisfiable and fixes the input.",
+  "novelty": "Checked on 2026-12-12 against all pq-theory PRs (titles of all open and closed PRs and the records on the research branch): the track has the upper bound (PR #2, C = 4, the enrolled milestone T1.1) and no record or open PR proving that any quantum algorithm attains order q^3/|Y| collision probability in this model. The nearest records are PR #147 (exact Grover optimum for preimage-type search, in its own circuit model, with a binary oracle whose marked set is the oracle) and the open PR #146 (exact one-query collision optimum). New here: (1) the first lower bound on the T1.1 quantity for general q, so the cubic law is now two-sided in the track's own model; (2) a bridge from the VCVio QuantumComp₂ semantics with the additive oracle runtime to function-level operators on amplitudes X × Y -> ℂ (rank-one joint state tracking through query, gate and loop), reusable for any concrete query algorithm; (3) a trigonometry-free Grover analysis: an exact two-term recurrence for the marked and unmarked amplitudes giving marked mass at least k^2 m/|X| while 4k(k+1)m <= |X|, for an arbitrary marked set defined through the oracle; (4) the average over H: first and second moment of the number of marked points by pair counting with a one-point resampling bijection, and a truncation step that discards functions with too many marked points.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2",
+      "relationship": "Credited T1.1 upper bound C(q+2)^3/|Y| with C = 4. Not a dependency (nothing from its proof is used); its statement form is mirrored so the two results bracket the same quantity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/147",
+      "relationship": "Credited Grover search optimum in a separate pure-state circuit model with a binary oracle. Not used: different model, and its rotation formula is private. The Grover analysis here is independent and for a marked set computed from an additive oracle with uncomputation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/146",
+      "relationship": "Open PR by another author: exact one-query collision optimum with a matching strategy. Read by title only. It concerns q = 1; this record is for general q."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9705002",
+      "relationship": "Brassard, Hoyer and Tapp, Quantum cryptanalysis of hash and claw-free functions (LATIN 1998): the algorithm formalized here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9605043",
+      "relationship": "Grover, A fast quantum mechanical algorithm for database search (STOC 1996): the amplitude amplification step."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1312.1027",
+      "relationship": "Zhandry, A note on the quantum collision and set equality problems: states that the q^3/|Y| law is tight for random functions; no machine-checked proof of the attack side is known to us."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/276",
+      "relationship": "Zhandry, How to record quantum queries: source of the upper bound that this record matches."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS quantum unforgeability in the QROM): tightness of the T1.1 cubic collision bound up to a constant",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9705002",
+        "title": "Quantum cryptanalysis of hash and claw-free functions",
+        "authors": [
+          "Gilles Brassard",
+          "Peter Hoyer",
+          "Alain Tapp"
+        ],
+        "relationship": "The collision-finding algorithm (classical table followed by Grover search for a second preimage of a table value) and its q^3/|Y| success law. The paper gives the algorithm and a heuristic analysis for r-to-one functions; the proof here is for uniformly random functions with explicit constants and range.",
+        "priority_evidence": "arXiv quant-ph/9705002 (May 1997); published in LATIN 1998, LNCS 1380, pages 163-169."
+      },
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9605043",
+        "title": "A fast quantum mechanical algorithm for database search",
+        "authors": [
+          "Lov K. Grover"
+        ],
+        "relationship": "The iteration analysed in the algebra part; here replaced by an explicit amplitude recurrence without angles.",
+        "priority_evidence": "Proceedings of STOC 1996, pages 212-219; arXiv quant-ph/9605043 (1996)."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-collision-bht-tightness.json",
+    "reproduce": "pnp check research/submissions/qrom-collision-bht-tightness.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem BHTTight.bht_collision_tight; no dependencies. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace BHTTight; structural recursion only. A numpy model of the exact gates and parameters (not part of the evidence) confirmed the bound for q = 1..16 at and above the range boundary."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The Lean development: definitions of the program (table phase, Grover loop, final lookup), the semantic bridge groverQ_branch, the amplitude recurrence grovAB_lower and grovState_marked, the per-function success bound bht_perH, the query bound, the average avg_marked and the assembly. Work done by AI coding agents (Claude) operated by the account holder. The algorithm is Brassard, Hoyer and Tapp's; the model and the statement vocabulary are VCVio's and PR #2's.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "A formalization of a known algorithm, not a new attack. The constants are loose: the lower bound q^3/(4096|Y|) and PR #2's upper bound 4(q+2)^3/|Y| differ by a factor of about 16384 for large q. The range 4q^2 <= |X| and q^3 <= |Y| is required (the domain must be large enough for the table and the search, and the bound is only claimed below constant success probability). The program is built over the fixed local signature LocalSig.instruments with its standard interpretation, not for an arbitrary signature. Only query complexity is counted: the table is classical control of size about q/4 and no time or memory bound is claimed, so this does not address the memory-efficient variants. The statement is about uniformly random functions, not about a concrete hash. Tightness of T1.1 is not an enrolled milestone of the track."
+}

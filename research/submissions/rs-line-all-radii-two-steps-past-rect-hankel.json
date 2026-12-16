@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lines two steps past k + 3t <= n for all t >= 3 (n = k + 3t - 2): rectangular Hankel pencil bound and exact seed count",
+  "claim": "Selected theorem RSLineAllRadiiTwoPast.result (three parts, Mathlib only, zero dependencies) settling the exact Reed-Solomon affine-line close-seed count two steps past k + 3t <= n (at n = k + 3t - 2) for ALL error radii t >= 3 over every field F via a general Rectangular Hankel Singular Pencil Minimal-Degree Theorem (rect_hankel_min_ker). (1) Exact all-radii upper bound and disjointness rigidity (upper_bound_and_disjointness_all_radii): for every field F, k >= 1, t >= 3, domain D of size n = k + 3t - 2, and affine line u + z v with no joint t-fit, the number of t-close seeds is at most max(t + 1, floor((n + 1) / t)), and whenever |Z| >= t + 2 all unique t-error sets are pairwise disjoint. To prove this uniformly across all t >= 3 and all characteristics, we establish in Lean the Rectangular Hankel Singular Pencil Bound (rect_hankel_min_ker: every m x n Hankel pencil H_0 + X H_1 with 1 <= n <= m admitting a nonzero polynomial kernel vector over F[X] has minimal kernel degree r = 0 or 2r + m + 1 <= 2n, i.e. 2r + 1 <= 2n - m, with linearly independent coefficient vectors, proved via a Cauchy-Davenport polynomial shift-step rigidity theorem in F[X] showing dim(W + X W) <= dim W + 1 forces W = G * F[X]_{< dim W}). Applying rect_hankel_min_ker to the rectangular (2t - 2) x (t + 1) syndrome Hankel pencil (using all 3t - 2 vanishing syndromes 0..3t - 3, where 2(t + 1) - (2t - 2) = 4 for every t >= 3) forces a z-degree <= 1 locator pencil for EVERY t >= 3, closing the entire floor(t / 2) length gap of PR #18 to the exact sharp threshold n < t^2 + 2t - 1. (2) Sharp degree-t fiber attainment (poly_fiber_attainment_all_radii): for every t >= 3, degree-t polynomial P, and target set Lambda of size m >= t + 1 on domains D with t m - 1 <= |D| <= t m and fiber sizes <= t, explicit words u = P^(m-1) - s P^(m-2), v = P^(m-2) have no joint t-fit and make all m = floor((|D| + 1) / t) seeds t-close (exceeding t + 1 starting at n = t^2 + 2t - 1). (3) Non-vacuity witness at the t = 4 sharp threshold (witness_f29): over ZMod 29 with P = X^4, (n, k, t) = (23, 13, 4) attains 6 > 5 close seeds with no joint 4-fit (two steps past PR #18's n < 21 bound). Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked against all merged and open pq-theory PRs on 2026-12-12. Credited PR #18 proved |Z| <= t + 1 at n = k + 3t - 2 (t >= 3) only under the combinatorial matching bound n < (t + 2)t - floor((t + 2)/2) = t^2 + 2t - floor(t/2) - 1, leaving an unsettled gap of floor(t/2) code lengths for every t >= 3 and giving no bound once n exceeds that threshold. Credited PR #184 settled k + 3t = n + 1, credited PR #210 settled k + 3t = n + 2 at t = 2, and credited PR #228 settled k + 3t = n + 2 ONLY at t = 3 via a square 4 x 4 symmetric pencil bound (2r + 1 <= m), explicitly stating in its limitations: \"For t >= 4 at n = k + 3t - 2, the symmetric pencil bound 2r + 1 <= t + 1 permits z-degree r >= 2, so larger radii remain open.\" We identify why square (t + 1) x (t + 1) Hankel matrices stall at t >= 4 — they discard t - 3 of the 3t - 2 vanishing syndromes available at n = k + 3t - 2 — and prove the general characteristic-free Rectangular Hankel Singular Pencil Bound 2r + 1 <= 2n - m via Cauchy-Davenport shift growth in F[X]. On the full (2t - 2) x (t + 1) rectangular syndrome Hankel pencil, 2(t + 1) - (2t - 2) = 4 is independent of t, forcing z-degree r <= 1 for EVERY t >= 3 simultaneously. Together with an all-radii overlapping-pair triple disjointness theorem and degree-t polynomial fiber attainment (including a partial fiber of size t - 1), this completely resolves k + 3t = n + 2 for all radii t >= 3, closes PR #18's floor(t/2) threshold gap for every t >= 3 to the exact sharp threshold n < t^2 + 2t - 1, and exhibits an explicit ZMod 29 witness at (n, k, t) = (23, 13, 4).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/228",
+      "relationship": "Settled k + 3t = n + 2 only at t = 3 via square 4 x 4 symmetric pencils (2r + 1 <= t + 1) and explicitly left all t >= 4 open because 2r + 1 <= t + 1 allows r >= 2; we prove the rectangular Hankel pencil bound 2r + 1 <= 2n - m, which gives 2(t + 1) - (2t - 2) = 4 and forces r <= 1 for ALL t >= 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18",
+      "relationship": "Proved |Z| <= t + 1 at n = k + 3t - 2 (t >= 3) under n < (t + 2)t - floor((t + 2)/2); we close the entire floor(t/2) gap for every t >= 3 to the exact sharp threshold n < t^2 + 2t - 1, establish the unrestricted bound max(t + 1, floor((n + 1)/t)), and prove sharpness from n = t^2 + 2t - 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/210",
+      "relationship": "Settled k + 3t = n + 2 at radius t = 2 (where overlapping error pairs form triangles giving n or n - 1 seeds); combined with #210, the exact maximum close-seed count two steps past k + 3t <= n is now known for all radii t >= 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Established max(t + 1, floor(n/t)) one step past k + 3t <= n (at k + 3t = n + 1); we extend polynomial fiber attainment to n = k + 3t - 2 for all t >= 3 with one partial fiber of size t - 1 (attaining floor((n + 1)/t) at n = t m - 1)."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2025/169/",
+      "relationship": "Ben-Sasson et al. (ECCC TR25-169) study Reed-Solomon proximity gaps and correlated agreement beyond k + 3t <= n; this work determines the exact affine-line close-seed threshold two steps past k + 3t <= n for all t >= 3."
+    }
+  ],
+  "research_direction": "Summit T5: exact below-Johnson Reed-Solomon line correlated-agreement thresholds two steps past k + 3t <= n for all radii t >= 3 (T5.3/T5.4)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Observing that at n = k + 3t - 2 there are 3t - 2 vanishing syndromes (indices 0..3t - 3) whereas a square (t + 1) x (t + 1) Hankel matrix only uses 2t + 1 of them led to forming the rectangular (2t - 2) x (t + 1) syndrome Hankel pencil. Exhaustive verification over GF(2) on all 2^20 = 1,048,576 6 x 5 Hankel pencils confirmed the sharp minimal-kernel bound 2r + 1 <= 2n - m, which we proved over arbitrary fields via Cauchy-Davenport polynomial shift growth in F[X] and combined with all-radii triple disjointness to settle every t >= 3."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-all-radii-two-steps-past-rect-hankel.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-all-radii-two-steps-past-rect-hankel.json and pnp preflight PR_NUMBER --wait on the pinned pq-theory Policy v7 verifier (Lean 4.36.0, Mathlib only). Selected theorem: RSLineAllRadiiTwoPast.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcEb9F1cadD4031AaeB0722FB37747B29770535CD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-3.1-pro",
+      "harness": "antigravity"
+    },
+    "contributions": "Discovered the rectangular (2t - 2) x (t + 1) syndrome Hankel pencil mechanism for all t >= 3 at n = k + 3t - 2, proved the Cauchy-Davenport shift-step theorem in F[X] and the characteristic-free Rectangular Hankel Singular Pencil Bound (2r + 1 <= 2n - m), established the all-radii max(t + 1, floor((n + 1)/t)) upper bound, disjointness rigidity, degree-t fiber attainment, and ZMod 29 (23, 13, 4) threshold witness, and formalized the complete 2,600-line proof in Lean 4.36.0."
+  },
+  "limitations": "Treats ordinary lossless correlated agreement for scalar affine lines two steps past k + 3t <= n (at n = k + 3t - 2) for all error radii t >= 3 (radius t = 2 was treated in PR #210). Exact attainment is proved on degree-t polynomial fiber domains with t m - 1 <= n <= t m (m >= t + 1); for intermediate lengths t m - (t - 1) <= n <= t m - 2 or non-fiber domains only the upper bound max(t + 1, floor((n + 1)/t)) is proved. Deeper regimes n <= k + 3t - 3 (three or more steps past k + 3t <= n, where 2(t + 1) - (2t - 3) = 5 permits z-degree r = 2) and multi-round IOPP soundness reductions are not addressed."
+}

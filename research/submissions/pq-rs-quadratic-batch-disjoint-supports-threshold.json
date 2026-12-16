@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: exact correlated-agreement threshold |A|+e|B| for RS(D,k) quadratic batches u + tv + t^2 w with disjoint direction supports",
+  "research_direction": "T5.1 Johnson-regime correlated agreement with explicit constants",
+  "claim": "Split.threshold: for RS(D,k) of dimension k >= 2 over any finite field, n = |D|, radius r, and u + t v + t^2 w with v, w supported on disjoint sets A, B of D, assume n >= k + 2r + |A u B|. Let e = 1 in characteristic 2 and e = 2 otherwise. If more than |A| + e|B| seeds t give a word within distance r of the code, then there is a common set of at least n - r sites on which u agrees with one polynomial of degree < k and v and w both vanish (so the zero polynomial is a simultaneous decoder for the directions). The artifact also proves Split.sharp: when 1 <= |A u B| <= r+1, n >= k + 2r + 1 and the supports avoid opposite pairs as stated, an explicit u, v, w has exactly |A| + e|B| close seeds (those in A u B u (-B)) and no simultaneous correlated agreement, so the threshold is exact.",
+  "novelty": "#640 prices distinct shifted decoders via average-radius assumptions; here a single forced decoder on a fixed domain and a cancellation count give a support-specific exact bound. #477 gives a general power-batching budget, #483 and #504 anchor lines, #452 radius-one curves, #442 exact returns. The bound |A| + e|B| depends on the direction supports and the characteristic and can be smaller than the unrestricted quadratic budget at the same radius; a matching witness shows it is exact.",
+  "limitations": "Disjoint sparse direction supports only, dimension k >= 2, and the room condition n >= k + 2r + |A u B| (which implies the Johnson-regime inequality). Attainment needs the stated support placement (A disjoint from B and -B; in odd characteristic B disjoint from -B), 1 <= |A u B| <= r+1 and room for E.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/640",
+      "relationship": "Average-radius pricing of shifted decoders; here a single forced decoder with an exact, support-dependent threshold and matching witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/477",
+      "relationship": "General power-batching budget; this is a sharper support-specific bound for quadratic batches."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/483",
+      "relationship": "Anchored lines; different batch shape."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked how many close seeds of a quadratic batch with disjoint sparse directions force correlated agreement; proved the cancellation-count threshold and a matching witness in Lean, and screened pq-theory T5 PR titles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the threshold and its sharpness in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-quadratic-batch-disjoint-supports-threshold.json",
+    "reproduce": "pnp check research/submissions/pq-rs-quadratic-batch-disjoint-supports-threshold.json --lean"
+  }
+}

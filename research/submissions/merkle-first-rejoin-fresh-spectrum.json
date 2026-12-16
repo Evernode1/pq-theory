@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact first-rejoin spectrum for two prescribed Merkle leaves under coherent fresh phase queries",
+  "claim": "For height h, output group size M and budget q, fix injectively tagged child-pair addresses, siblings and two pointwise distinct digest traces. Record the full first path and a second path that follows its own trace until it joins the first at an internal node. Over coherent schedules retaining their branch register, each using at most q nontrivial fresh compressed phase cells, the greatest joint recording mass is the sum of M^(-h-k) over 1 <= k <= h with h+k <= q. This holds for any normalized branch amplitudes given a nontrivial character.",
+  "novelty": "The first joining level partitions leaf inclusion and internal second-preimage recording into disjoint events with nested address requirements. One support attains every affordable term simultaneously. This gives a budget staircase rather than a generic collision or forest direct-product upper bound.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses the pinned empty-column phaseCell identities. The cylinder calculation and nested-support optimization are proved here."
+    },
+    {
+      "reference": "tagged-merkle-recording-product",
+      "relationship": "That result treats adaptive forest double openings. This exact optimum concerns prescribed traces along one route in a restricted fresh-query model."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-first-rejoin-fresh-spectrum.json",
+    "reproduce": "Check Fork.merkle with the pinned Lean 4.36 full-Lean verifier."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Partition the two-leaf event by the first common parent digest. Disjointness removes overlap and nested supports allow a simultaneous optimizer for the truncated geometric sum."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean formalization and verification."
+  },
+  "limitations": "Joint database mass, not conditional forgery probability. The two leaves, path labels and siblings are fixed. The tensor of fresh phase columns does not cover adaptive interleaving or unrestricted repeated-address algorithms.",
+  "research_direction": "Compressed QROM recording bounds and sharp extremal spectra"
+}

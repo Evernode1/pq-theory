@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Compute the exact near-seed set from three Reed–Solomon decodings at distance 3r",
+  "claim": "For an affine received line u+zv on ordinary RS(D,k) at minimum distance 3r, three non-affine decodings at seeds 0,1,t determine the exact set of radius-r near seeds. Noncollinear anchor locators force exactly the three original seeds. In the collinear case a linear-fractional label per domain point determines the near seeds by exactly r votes. Both directions hold over every field.",
+  "novelty": "The theorem takes a fixed line and only three observed decodings, not four or more prescribed supports. It proves a sharp stop condition and a constructive converse for every seed, replacing seed-by-seed decoding with two locator evaluations per domain point and a histogram. A GF(11) exhaustive syndrome comparison covers 249,480 decisions; the separately published PR #158 instance yields exactly seeds 4,5,6,10 from anchors 4,5,6.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+      "relationship": "Existential realizability of at least four prescribed disjoint supports. Reuses its elementary polynomial support lemmas with attribution; the exact census on a fixed received line, including the converse and nonextendibility, is new to this proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/158",
+      "relationship": "An explicit witness with four close seeds at the same distance boundary. Serves as a positive control, not a new witness or threshold claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/123",
+      "relationship": "A different ridge at radius one and redundancy two, counting incidence on affine families; not the three-decoder completion formula at distance 3r."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/104",
+      "relationship": "A sharp dimension-two maximum at best distance strictly below the target radius; not the exact fixed-line census in the present hypotheses."
+    }
+  ],
+  "research_direction": "T5: exact Reed–Solomon correlated agreement at the minimum-distance boundary",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+        "title": "Characterize disjoint Reed–Solomon error supports at distance 3r",
+        "authors": [
+          "mieayam9 (with disclosed AI assistance)"
+        ],
+        "relationship": "Reuses its elementary locator and support proof lemmas. Extends the scope from the existence of four prescribed disjoint supports to exact completion from three known decodings of a fixed received line.",
+        "priority_evidence": "Earlier formal contribution accepted and merged into research, commit 8472743. That theorem does not assert that there are no additional near seeds."
+      }
+    ],
+    "discovery_basis": "Extended the earlier locator method to a fixed received line and derived a seed-to-locator map, then verified the reverse reconstruction. Reviewed nearby PR bodies and public research; no identical statement identified in screened sources."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-three-decoding-seed-completion.json",
+    "reproduce": "Run pnp check research/submissions/rs-three-decoding-seed-completion.json --lean with the pinned Policy v7 image. Selected theorem: ThreeAnchors.exact_finite_census."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research scope and verification. AI assistance developed the proof, Lean implementation and cross-check; supporting polynomial lemmas are from the same contributor’s PR #113."
+  },
+  "limitations": "Requires distance exactly 3r and three non-affine radius-r decodings; no claim about finding the anchoring decodings, larger radii, security against attacks, a numerical summit bound, or an enrolled milestone."
+}

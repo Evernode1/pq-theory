@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: sponge reseeding with two or more fresh blocks never attains the capacity cap c*r^s of #1125; every fiber is at most c*r^(s+1) - r^s",
+  "claim": "Theorem Heal.result (Lean 4.36.0, Mathlib only, no dependencies), in the post-compromise reseeding model of credited #1125: state R x C with R an additive group (r = |R|, c = |C|), public permutation P, known compromised state x, fresh blocks a absorbed by x := P(x.1 + a_i, x.2), next squeezed rate = first component of the final state. For every P, x, output v and s >= 0, if c >= 2 then with s + 2 fresh blocks the fiber #{a : Fin (s+2) -> R | (run P x (s+2) a).1 = v} satisfies fiber + r^s <= c * r^(s+1), hence fiber < c * r^(s+1). #1125 proves fiber <= min(r^(s+1), c*r^s) for s+1 blocks and that the cap min(r, c) is attained with one block. So for 2 <= c <= r the capacity cap c*r^s is attained exactly when one fresh block is absorbed and never with two or more, and every extra block strictly lowers the worst-case guessing ratio below c/r (by at least 1/r^2). Key lemma row_bad: for every prefix q some last block b leaves fewer than c completions to v.",
+  "novelty": "New argument (row-chain injectivity): if all r successors of a reached state kept the full c completions to v, the whole preimage of the rate-v column would lie in the single capacity row W that those r successors fill, so the reached state would itself sit in row W, P would map row W into row W while also covering the column through W, and a second capacity value y1 != W gives a state of row W mapped to capacity y1, a contradiction. Summing this per-prefix deficit over the r^s prefixes gives the r^s gap. #1125's limitations say the worst case over the public permutation is all it prices, and its novelty claims the cap is 'attained already at one block' and 'extra blocks never beat the capacity/rate cap'; it does not decide whether the cap is still attained with more blocks. This record decides it: never, for c >= 2. It is not the next case of #1125: its pigeonhole fiber counts give the cap, while the strict deficit needs the injectivity argument above. Exhaustive search (outside Lean, all permutations, (r,c) in {(2,2),(3,2),(4,2),(2,3)}, up to five blocks) gives worst-case fiber r^(s+1) + (r-2)^(s+1) with s+2 blocks for c = 2 (e.g. 4 vs cap 6 at r = 3, two blocks), so the cap is far from tight with more blocks. Searched open pq-theory PRs for 'reseed healing', 'sponge compromise': none.",
+  "limitations": "Worst case over the public permutation, as in #1125; nothing is claimed for Keccak-f. The r^s deficit is not tight (exhaustive search for c = 2 and r <= 4 suggests r^(s+1) + (r-2)^(s+1) with s+2 blocks); the exact worst-case fiber with two or more blocks is not determined. For c > r the cap c*r^s exceeds the trivial r^(s+1) and the statement adds nothing there; the regime of interest is 2 <= c <= r. Fresh blocks uniform and unknown, compromised state known exactly; no partial leakage or quantum queries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1125",
+      "relationship": "Credited reseed-healing frontier: fiber <= min(r^(s+1), c*r^s), attained at one block, capacity-one exact face. Same model (run, fiber); this record proves the cap is never attained with two or more blocks when c >= 2, by a new argument, without using its theorem."
+    }
+  ],
+  "research_direction": "T2.5 sponge security after state compromise: exact worst-case healing per fresh block",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Exhaustive search over all permutations for r, c <= 4 showed #1125's cap is attained only at one block; the obstruction is that a capacity row cannot both be the image of a full row and contain the whole preimage of a rate column."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/reseed-healing-multiblock-strict.json",
+    "reproduce": "Run pnp check research/submissions/reseed-healing-multiblock-strict.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: Heal.result (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the row-chain obstruction by exhaustive search and proved cell_le, fiber_eq, row_bad and Heal.result. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

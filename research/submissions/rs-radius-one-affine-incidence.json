@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp radius-one correlated agreement for Reed–Solomon affine families on every fixed domain",
+  "claim": "For every finite field of order q and every fixed set D of n≥3 evaluation nodes, use RS(D,n−2), consisting of evaluations of polynomials of degree <n−2. Take m≥1 independent uniform challenge scalars and an arbitrary parametrization w(c)=u+Σ cᵢvᵢ. Assume no single deleted coordinate lets u and every vᵢ agree with codewords on all remaining nodes. Let H be the number of challenges at Hamming distance ≤1 from the code, Z the number exactly in the code, and A the number of coordinates at which at least one direction cannot be decoded after that coordinate is deleted. Then H+(n−1)Z=A q^(m−1). In particular H≤n q^(m−1), and the bound is attained on every D and for every m. When m≤n−1 the attaining map is injective on D; it samples q^m distinct received words.",
+  "novelty": "The general n/q ceiling is prior art. Here the exact deficit for a fixed arbitrary family is (n−A)q^(m−1)+(n−1)Z, including dependent and constant directions. The proof derives the punctured parity check from actual degree-bounded polynomial evaluations, and constructs extremizers on the prescribed domain with distinct challenge outputs when m≤n−1. For example, on a full field (n=q) even an injective (n−1)-dimensional family can be entirely one-close without a common erasure.",
+  "prior_art": [
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2020/083/",
+      "relationship": "The classical affine-space correlated-agreement framework and linear-in-n probability ceiling precede this work. Our statement specializes to redundancy two and counts each family exactly; the ceiling alone is not claimed as new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/3bd6717/research/submissions/t5-rs-unique-decoding-mca-affine-space-ca.json",
+      "relationship": "Gives a general forcing threshold. The present theorem accounts for each codeword and each possible erased coordinate and proves sharpness on a specified domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/3bd6717/research/submissions/rs-affine-space-exact-correlated-agreement-threshold.json",
+      "relationship": "Its k+3t<=n hypothesis misses k=n-2, t=1 by one coordinate. The guarantee and extremizers differ at that boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/3bd6717/research/submissions/rs-radius-two-punctured-fiber-criterion.json",
+      "relationship": "Uses inverse Lagrange weights and projective geometry for pencils at redundancy four. Our distinct redundancy-two proof double-counts affine parameter hyperplanes and corrects for exact codewords."
+    }
+  ],
+  "research_direction": "Summit T5, finite-field correlated-agreement thresholds for Reed–Solomon affine spaces.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2020/083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "The classical affine-space correlated-agreement framework and linear-in-n probability ceiling precede this work. Our statement specializes to redundancy two and counts each family exactly; the ceiling alone is not claimed as new.",
+        "priority_evidence": "Public reference at the cited paper, pinned Mathlib file, or credited theory-track revision predates this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/3bd6717/research/submissions/t5-rs-unique-decoding-mca-affine-space-ca.json",
+        "title": "T5 unique-decoding and Johnson affine-space agreement",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Gives a general forcing threshold. The present theorem accounts for each codeword and each possible erased coordinate and proves sharpness on a specified domain.",
+        "priority_evidence": "Public reference at the cited paper, pinned Mathlib file, or credited theory-track revision predates this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/3bd6717/research/submissions/rs-radius-two-punctured-fiber-criterion.json",
+        "title": "Punctured radius-two exact agreement",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Uses inverse Lagrange weights and projective geometry for pencils at redundancy four. Our distinct redundancy-two proof double-counts affine parameter hyperplanes and corrects for exact codewords.",
+        "priority_evidence": "Public reference at the cited paper, pinned Mathlib file, or credited theory-track revision predates this submission."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Lagrange.lean",
+        "title": "Mathlib Lagrange interpolation",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "The proof uses the evaluation, degree, and leading coefficient theorems for interpolation on punctured domains.",
+        "priority_evidence": "Public reference at the cited paper, pinned Mathlib file, or credited theory-track revision predates this submission."
+      }
+    ],
+    "discovery_basis": "Surveyed the live T5 queue and credited polynomial-pencil, affine-space and punctured-domain results. Re-derived the erasure test from Mathlib interpolation. The new part is the fixed-family exact incidence identity and its attainable bound with an injective affine witness."
+  },
+  "limitations": "Only ordinary Reed–Solomon codes of redundancy two and Hamming radius one. The identity counts challenge parameters; image multiplicities can occur for a general parametrization. The sharp example guarantees injectivity up to n−1 challenge dimensions. This is a unique-decoding-boundary result, not a proof of general proximity gaps beyond Johnson or a concrete WHIR soundness bound. T5 has no enrolled bonus for this result.",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-radius-one-affine-incidence.json",
+    "reproduce": "pnp check research/submissions/rs-radius-one-affine-incidence.json --lean"
+  },
+  "attribution": {
+    "wallet": "0x8562799a4d8AC66F732fd47aF5c20018FF509f8F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Edgars Nemše directed the research. Codex derived and formalized the counting identity and injective extremizers. Mathlib supplies interpolation and finite-field tools. The cited works supply the prior correlated-agreement setting and bounds."
+  }
+}

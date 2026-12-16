@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: Chebyshev T4 centre 8x^4-8x^2+1 vs RS(q,2), odd q>=11: exact spectrum {0,1,2,3,4}, agreement-3 census",
+  "claim": "For a finite field F with (2:F)!=0 and q=|F|>=11, the Chebyshev centre w(x)=8x^4-8x^2+1 (T_4) against the dimension-two Reed-Solomon code of affine lines aX+b on all of F has exact agreement spectrum {0,1,2,3,4}: every line agrees in at most 4 points and each of 0,1,2,3,4 is attained, with agreement 4 strictly below the Johnson threshold sqrt(2q) since 16<2q. Agreement exactly 3 holds iff the line is the tangent line at some t (slope 32t^3-16t, intercept w(t)-(32t^3-16t)t) with 1-2t^2 a nonzero square and 6t^2!=1. The exact agreement-3 census is 2*lines_3 + #{t:2t^2=1} + #{t:2t^2=-1} + 2*#{t:6t^2=1} = q+1, where lines_i counts lines agreeing in exactly i points, and the first two agreement moments give lines_0 = lines_2+2*lines_3+3*lines_4 and lines_1 = q+3*lines_3+8*lines_4. Proof: tangent factorisation (x-t)^2*8*((x+t)^2-(1-2t^2)), the fourth-root/secant argument for the converse, stereographic counting of the conics s^2+2t^2=1 and s^2+t^2=1 for the census and agreement 4, a constant-line construction for agreement 2, and agreement moments for levels 0 and 1.",
+  "novelty": "Fresh dedupe 2026-12-14: GitHub PR search for Chebyshev in MuncleUscles/pq-theory returns 0 PRs in any state, and none of the 775 open research PR titles mentions Chebyshev, T4, or 8x^4. Nearest work is the open Dickson centre x^3-3x #1108 (cubic, different spectrum and census), the open Joukowski centre x+1/x #1176, and the credited quartic monomial centre x^4 #669 and inverse centre x^-1 #665. The T4 centre spectrum {0,1,2,3,4} for every odd q>=11, the tangent-line classification of agreement 3, and the exact census 2*lines_3+#{2t^2=1}+#{2t^2=-1}+2*#{6t^2=1}=q+1 are formalized from scratch with no dependencies; this is a general family theorem over all odd finite fields, not a single-instance parameter step.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1108 (open): Dickson centre x^3-3x exact agreement spectrum vs RS(q,2)",
+      "relationship": "Nearest named-polynomial centre, but cubic: max agreement 3 and a different census. The Chebyshev T4 centre is quartic with spectrum {0,1,2,3,4}, tangent classification of agreement 3, and census involving #{2t^2=1}, #{2t^2=-1}, #{6t^2=1}; no shared proof or dependency."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #669 (merged/credited): quartic centre x^4 vs RS(q,2) exact spectrum, agreement-4 list by -2 squareness",
+      "relationship": "Same degree and code, different centre: monomial x^4 has an agreement-3 gap iff -2 is nonsquare and a quadratic-size agreement-4 list. For T4 every level 0..4 is attained for odd q>=11 and agreement 3 is classified by tangent parameters with 1-2t^2 a nonzero square; different proof via tangent factorisation and conic counting."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #665 (merged/credited): inverse centre x^-1 vs RS(q,2) exact spectrum in every characteristic",
+      "relationship": "Rational centre with max agreement 3. The polynomial T4 centre attains agreement 4 below Johnson for q>=11 and has the tangent census above; different centre, spectrum, and proof."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1176 (open): Joukowski centre x+1/x vs RS(p,2), max agreement 3, exactly (p-1)/2 maximizers",
+      "relationship": "Related to Chebyshev/Dickson theory through x+1/x but a rational centre over prime fields with max agreement 3. This candidate is the polynomial T4 centre over every odd finite field q>=11 with full spectrum {0,1,2,3,4} and exact agreement-3 census."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding: exact centre spectra, tangent classifications, and list censuses below the Johnson radius for dimension-two codes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched MuncleUscles/pq-theory on 2026-12-14: GitHub PR search for Chebyshev returned 0 PRs in any state; all 775 open research PR titles were searched for Chebyshev/T4/8x^4/centre/agreement-spectrum terms (nearest: Dickson x^3-3x #1108, Joukowski #1176, quartic x^4 #819 open and #669 credited, inverse #665 credited, Frobenius #849 credited). No T4-centre claim exists. Formalized from scratch via tangent factorisation, secant/fourth-root converse, conic stereographic counting, and agreement moments."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chebyshev-t4-centre-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/chebyshev-t4-centre-spectrum.json --lean, or hosted preflight on the PR. Local Lean 4.36.0 compile clean with warningAsError against pinned Mathlib fc4f59e5, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, no dependencies, imports declared in the artifact imports field only (source contains no import lines)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609dAF597B4424d78D8AeF8CE7A9A4f3773AE00",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing Chebyshev T4 centre in the T5 exact-spectrum ledger (0 Chebyshev PRs in any state); proved the exact spectrum {0,1,2,3,4} for odd q>=11, the tangent-line classification of agreement 3, the exact census 2*lines_3+#{2t^2=1}+#{2t^2=-1}+2*#{6t^2=1}=q+1 via conic stereographic counting, agreement-4 and agreement-2 constructions, and the moment census relations for lines_0 and lines_1; formalized self-contained in Lean 4.36 with Mathlib only and no credited dependencies."
+  },
+  "limitations": "Dimension-two codes, odd characteristic, and q>=11 only; the agreement-4 list size is proved nonempty (below Johnson) but not counted exactly, and the mathematics is elementary finite-field algebra. The contribution is the exact T4 spectrum, tangent classification, and agreement-3 census formalized from scratch, none of which appears in the credited ledger or open PRs. Higher-dimensional RS(q,k) Chebyshev-centre spectra are not classified."
+}

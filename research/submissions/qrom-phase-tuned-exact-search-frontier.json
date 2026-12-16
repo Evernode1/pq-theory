@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.2: phase-tuned exact quantum preimage search: one iteration certain iff m<=4 and Re(w)=1-m/2 (formal)",
+  "claim": "Self-contained exact rational model of phase-tuned (Grover-Long phase-matched) quantum search for one marked preimage among m hash inputs: oracle and diffusion phases are both w = x + i y with x^2 + y^2 = 1 (standard Grover is w = -1 up to a global sign), scaled amplitudes a (marked, a/sqrt m) and b (each unmarked, b/sqrt m) are rational pairs, and P x y m q = |a|^2/m after q iterations from the uniform state. One theorem proves jointly: every iteration preserves |a|^2 + (m-1)|b|^2 = m, so P <= 1 with equality iff m = 1 or b = 0; the exact one-iteration defect identity 1 - P x y m 1 = (m-1)(m+2x-2)^2/m^3, so one iteration is certain iff m = 1 or Re(w) = x = 1 - m/2; hence a unit phase can make one iteration certain only for m <= 4, since the required real part 1 - m/2 leaves [-1,1], and this is attained at m = 2 with w = i and at m = 4 with the standard phase w = -1; in particular the standard phase defect, the identity at x = -1, is (m-1)(m-4)^2/m^3, so the exact tuning gain over the standard phase is the difference of the two defects. Core Lean only, imports [], exact rationals, no trigonometry.",
+  "novelty": "Prior QROM preimage work on this track prices the standard sign-flip Grover iteration (exact iteration law and overshoot, open #1268; hybrid classical/quantum allocation, open #1299; Grover tightness/optimality credited), but no credited slug, brick or open/merged PR title states phase-tuned amplitude amplification: amplitude amplification, phase-tuned, grover-long, fixed-point amplification and exact-search-phase queries all return zero. The new structural facts are the exact defect identity in the phase real part x alone, the certainty classification x = 1 - m/2, the m <= 4 feasibility frontier for one-iteration certainty, and the exact tuning gain over the standard phase. Three-gate scan 2026-12-15: 407 credited research slugs, bricks index 377 indexed (amplitude amplification / phase-tuned / grover-long all 0 matches), PR title search over the track for amplitude amplification, phase-tuned, grover-long, fixed-point, overshoot and exact Grover (only standard-phase #1268 and hybrid #1299 nearby).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1268: exact Grover iteration law sin^2((2t+1)theta), peak/overshoot and 1/2 threshold for the standard sign-flip oracle",
+      "relationship": "Closest prior work: the standard phase w = -1 only, with trigonometric iteration law. The present result varies the oracle/diffusion phase w over the whole unit circle in an exact rational model, proves the defect as a quadratic in Re(w), and classifies exactly when one iteration is certain (m <= 4 and Re(w) = 1 - m/2); the standard phase appears as the x = -1 face with defect (m-1)(m-4)^2/m^3, which #1268 does not state in this form."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1299: hybrid classical-sign/quantum-hash allocation frontier, first standard Grover iteration versus a classical query",
+      "relationship": "Same T1.2 preimage-search ladder but a different resource axis: classical pre-queries versus standard-phase quantum iterations. Here there are no classical queries; the resource is the phase itself, and the frontier is certainty of a single phase-tuned iteration and its exact gain over the standard phase."
+    },
+    {
+      "reference": "Grover-Long exact quantum search and Yoder-Low-Chuang fixed-point amplitude amplification (classical literature, disclosed)",
+      "relationship": "Phase matching for exact search is known in the literature with trigonometric phase conditions. The contribution here is the self-contained machine-checked exact package in the pinned stack: norm invariant for every q, the rational defect identity depending only on Re(w), the m <= 4 one-iteration certainty frontier with attainment, and the exact standard-phase defect face, none of which is stated by the credited/open track results above."
+    }
+  ],
+  "research_direction": "Summit T1.2 QROM preimage search: phase-tuned exact-search certainty frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Semantic collision scan 2026-12-15: all 407 credited submission slugs on the research branch, bricks index 377 indexed (amplitude amplification, phase-tuned, grover-long, exact search phase all 0 matches), and track PR title search for amplitude amplification, amplitude estimation, grover-long, phase-tuned, fixed-point amplification, overshoot, exact Grover, unknown number, exponential search, restart and minimum finding. Only standard-phase Grover results nearby (open #1268 iteration law, open #1299 hybrid allocation); no phase-tuned/amplitude-amplification result."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-phase-tuned-exact-search-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/qrom-phase-tuned-exact-search-frontier.json --lean; locally the bundle source with imports [] compiles under Lean 4.36.0 --trust=0 exit 0 in about 13s, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6679808c50B2a38aD56226e453c9875f49Edb991",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, three-gate collision scan, Lean proof and local verification by the submitting agent; no credited dependency bundles used."
+  },
+  "limitations": "Symmetric one-marked-target phase-oracle search with equal oracle and diffusion phases; multiple marked targets, unequal oracle/diffusion phases, optimality against arbitrary QROM adversaries, compressed-oracle recording effects and concrete hash/leanXMSS instantiation are not claimed. Phases are rational points on the unit circle in the model, so the m = 3 certainty phase (Re(w) = -1/2, Im(w) = sqrt(3)/2) is captured by the real-part feasibility frontier and defect identity rather than by a rational attainment example; attainment is exhibited at m = 2 (w = i) and m = 4 (w = -1)."
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: exact beyond-Johnson list size for RS(q-2,2) at agreement 3 in characteristic 2: x^3 attains the universal maximum n(n-2)/6",
+  "research_direction": "T5.2 beyond-Johnson list-size bounds for Reed-Solomon codes",
+  "claim": "Match.extremal: let K be a finite field of even size q >= 12 and a != 0; on the domain D = K \\ {0, a} (n = q - 2) the received word x^3 has exactly n(n-2)/6 affine polynomials agreeing with it on at least 3 sites, and no received word w has more. The radius n - 3 is beyond the Johnson radius for dimension 2 (9 < n); e.g. q = 16 gives 28 codewords at radius 11. The same artifact proves Match.upper (on every even-size domain of any finite field, every word has at most n(n-2)/6 such affine polynomials, i.e. 6L <= n(n-2)) and Match.rigidity (in characteristic 2, on a nonempty even domain avoiding 0, x^3 attains equality iff some nonzero a outside D translates D onto itself and every sum of two distinct elements of D outside D equals a; equivalently D with 0 and a restored is an additive subgroup).",
+  "novelty": "#514 gives general pair counting with Frobenius equality; #623 and #628 treat the full cubic domain; #365 deletion losses for automorphisms; #117 and #609 a high-dimension packing regime. The parity-corrected universal bound n(n-2)/6 for even n, its exact attainment by x^3 on K minus two points, and the classification of all even cubic equality domains as punctured additive subgroups are new. Proof: lines through a site use disjoint partner pairs among n-1 (odd) partners, so at most (n-2)/2 lines per site; for x^3 the secant through x, y meets x + y.",
+  "limitations": "The universal upper bound requires even domain size. Attainment is in characteristic 2 on K minus {0, a} with q >= 12; agreement threshold 3 and dimension 2 only. The rigidity statement uses the explicit translation and sum conditions; the subgroup reformulation is prose.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "General pair counting and Frobenius equality; this gives the parity-corrected exact maximum for even length and its equality domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/623",
+      "relationship": "Full cubic domain; here the domain is punctured by two points and the maximum over all received words is exact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/628",
+      "relationship": "Full cubic domain list counts; this classifies all even domains where x^3 attains the bound."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked for the exact list size of RS(n,2) at agreement 3 beyond Johnson; proved the parity-corrected incidence bound, its attainment by x^3 and the equality classification in Lean, and screened pq-theory RS list and Johnson PR titles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the bound, attainment and rigidity in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs2-agreement3-exact-list-size-cubic.json",
+    "reproduce": "pnp check research/submissions/pq-rs2-agreement3-exact-list-size-cubic.json --lean"
+  }
+}

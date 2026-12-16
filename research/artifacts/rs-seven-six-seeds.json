@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Tactic.NormNum"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nnamespace SixSeeds\nabbrev F := Fin 7\ndef u (x : F) : F := [0,0,1,0,2,3,0][x.val]!\ndef v (x : F) : F := [0,0,0,1,5,4,4][x.val]!\ndef agree (t a b : F) : Nat :=\n  ((List.finRange 7).filter fun x => u x + t * v x == a * x + b).length\ndef joint (a b c d : F) : Nat :=\n  ((List.finRange 7).filter fun x => (u x == a*x+b) && (v x == c*x+d)).length\ndef slope (t : F) : F := [0,0,1,1,4,4,4][t.val]!\ndef offset (t : F) : F := [0,0,6,6,6,0,0][t.val]!\ntheorem six_seeds :\n    (∀ t : F, t ≠ 5 → agree t (slope t) (offset t) = 4) ∧\n    (∀ a b : F, agree 5 a b ≤ 3) ∧\n    (∀ a b c d : F, joint a b c d ≤ 2) ∧ joint 0 0 0 0 = 2 := by\n  refine ⟨?_, ?_, ?_, ?_⟩\n  · decide\n  · decide\n  · decide\n  · decide\nend SixSeeds\n",
+  "theorem": "SixSeeds.six_seeds",
+  "dependencies": []
+}

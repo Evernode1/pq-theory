@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: norm centre x^(r+1) vs RS(r^2,2) exact agreement spectrum, list r-1 at r+1 above Johnson, cliff 3..r empty",
+  "claim": "NormCentreSpectrum.norm_centre_exact_spectrum. Let F be a finite field of characteristic p with |F| = r^2, r = p^m, m >= 1, and let w(x) = x^(r+1) be the norm word (relative norm to the quadratic subfield). For the dimension-two Reed-Solomon code of affine lines a + bX on all of F against w, with agree a b = #{x : w(x) = a + b x} and lines i = #{(a,b) : agree a b = i}: every line has agreement in {0, 1, 2, r+1}; exactly r-1 lines attain r+1, namely the nonzero r-fixed constants; 2*lines 2 = r(r-1)(r^2-1); lines 1 = r(r^2-1)+1; 2*lines 0 = r(r-1)(r^2-1) + 2(r^2-r); and lines i = 0 for every other i. In particular the list at agreement r+1, strictly above the Johnson threshold sqrt(|F|) = r, has exact size r-1, and no line has agreement in 3..r: the spectrum drops from r+1 directly to 2. The nonconstant bound agree <= 2 is proved by the pair identity b^r*b = b^r*t^r + b*x forced on any two distinct agreement points x, t, and the exact counts follow from the first two factorial moments of agreement over all lines.",
+  "novelty": "Checked 2026-12-14 against all 725 pq-theory PR titles (233 open, 303 merged), the 290 credited research-branch submissions, and bodies of same-family PRs. No norm-centre or norm-word agreement spectrum exists in credited or open work. The closest neighbour, open PR 535, treats the pencil x^(p+1) + t x^p over prime fields and determines only the decoders agreeing in more than p points; it does not give the full spectrum, the exact 0/1/2 counts, the emptiness of agreements 3..r, or prime-power r = p^m. Monomial, cubic, quartic and inverse centres and the Frobenius and trace words have different agreement equations and different level sets ({0,1,p} for x^p, {0,1,p,q/p} for trace); the norm centre is the multiplicative counterpart, with top level r+1 attained only by r-1 constants and second level 2. Spectrum formulas were brute-force verified over GF(9), GF(16), GF(25), GF(49) before formalizing.",
+  "prior_art": [
+    {
+      "reference": "Open PR 535: exact large lists for quadratic norm pencil x^(p+1)+t x^p over F_(p^2)",
+      "relationship": "Determines decoders agreeing in more than p points for the pencil (prime r only). This result is the t=0 norm centre at prime-power r with the complete spectrum: exact counts at 0, 1, 2, emptiness of 3..r, and list size r-1 at r+1; none of the below-top spectrum is in PR 535."
+    },
+    {
+      "reference": "Credited PR 514: sharp RS line lists, equality at t=p for x^p; open PR 706: trace centre spectrum",
+      "relationship": "Additive/Frobenius centres with levels {0,1,p} and {0,1,p,q/p}. The norm centre is multiplicative, levels {0,1,2,r+1}, with a different pair identity and moment count."
+    },
+    {
+      "reference": "Credited PR 665 inverse centre, PR 628 cubic centre, PR 556 quartic centre spectra vs RS(q,2)",
+      "relationship": "Monomial/inverse centres with different agreement equations; the norm word x^(r+1) on F_(r^2) is not a monomial centre over its own field in their sense and its spectrum is not covered."
+    },
+    {
+      "reference": "Credited PR 357: exact factorial moments of RS agreement to any centre",
+      "relationship": "General moment identities alone do not determine the four levels, the agree<=2 nonconstant bound, or the 3..r cliff proved here."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding above Johnson, exact agreement spectrum of the norm centre",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 725 pq-theory PR titles (233 open, 303 merged), the 290 credited research-branch slugs, and GitHub issue search for norm centre, norm word, norm map agreement, Hermitian centre; read bodies of same-family PRs 535 (norm pencil), 339 (Sidon norm fibers), 261 (norm-trace curves), 518 (extension-valued centres), 643 (cubic Frobenius line), 632 (subfield centre). No norm-centre spectrum found. Spectrum computed by brute force over GF(9), GF(16), GF(25), GF(49), GF(121), GF(169) matching the closed forms, then formalized in Lean 4.36.0 against pinned Mathlib; typechecks locally with axioms propext/Classical.choice/Quot.sound only, no sorry."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/norm-centre-rs2-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/norm-centre-rs2-spectrum.json under Policy v7. Select NormCentreSpectrum.norm_centre_exact_spectrum; its conjuncts are the four agreement levels {0,1,2,r+1}, lines (r+1) = r-1, exact counts 2*lines 2, lines 1, 2*lines 0, and emptiness of every other level."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The norm-centre exact agreement spectrum over RS(r^2,2), including the nonconstant agree<=2 pair identity and the 3..r cliff, is new; neighbouring norm-pencil, Frobenius, trace and monomial centre results are cited in prior art and no dependency is reused."
+  },
+  "limitations": "Dimension-two code on the full quadratic field F_(r^2) only, r = p^m with m >= 1. It does not treat the norm pencil x^(r+1)+t x^r for t != 0 (open PR 535, prime case), higher-dimensional RS codes, or norm centres from extensions of degree >= 3, where nonconstant agreement up to the degree occurs and exact counts are not determined here."
+}

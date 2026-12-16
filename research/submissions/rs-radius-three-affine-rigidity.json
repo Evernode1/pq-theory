@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp radius-three Reed-Solomon packing and affine-domain rigidity",
+  "claim": "For any n-point evaluation set D, n >= 5, every radius-three list of RS(D,n-4) is finite and has 3L <= choose(n,2). For a monic degree-(n-3) center whose next coefficient is s minus the sum of D, its list size is exactly the number of distinct error triples in D summing to s. In characteristic three this center attains the universal packing bound if and only if s = 0 and D is a translate of an additive subgroup. Thus every such affine domain has exact worst-case list size n(n-1)/6, including at radius three beyond the Johnson radius for n > 9.",
+  "novelty": "The worst-case bound is exact on affine domains, including proper subsets of the field. The converse classifies all saturating domains and labels in the stated center family. Padded error triples pack pairs. Saturation covers every pair; after translation, nonzero-label completion contradicts closure, and zero-label completion gives a subgroup.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2105.12845v3",
+      "relationship": "Prescribed leading coefficients and linear factors give the classical list-count correspondence. Our rigidity and all-center packing bound are separate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "The classical center slice overlaps the credited polynomial-pencil incidence identity after complementing the agreeing set. The theorem here classifies packing saturation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/69",
+      "relationship": "Counts close seeds on a radius-two pencil at redundancy four; here the object is the radius-three decoder list of a single word."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: sharp beyond-Johnson list size and rigidity on prescribed domains",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof via pair packing, nodal products and affine closure; classical overlap is credited in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-radius-three-affine-rigidity.json",
+    "reproduce": "Run the pinned Policy v7 verifier on rs_radius_three_packing_and_affine_attainment."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and local kernel replay, with AI assistance."
+  },
+  "limitations": "The equality classification concerns the displayed centers in characteristic three, not arbitrary received words."
+}

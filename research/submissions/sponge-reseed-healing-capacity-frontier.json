@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge reseeding after state compromise heals at most c/r, exact cap for any fresh blocks (formal)",
+  "claim": "Self-contained sponge model: state R x C with rate alphabet R an additive group (r = |R|) and capacity alphabet C (c = |C|), public permutation P, adversary knows the compromised state x exactly, and s+1 fresh uniform absorb blocks a : Fin (s+1) -> R are absorbed by x := P (x.1 + a_i, x.2) in order; the next squeezed rate block is the final first component. One theorem proves: every output value has at most min (r^(s+1)) (c * r^s) preimage input functions, so the optimal guessing ratio for the next rate block is at most min 1 (c/r) no matter how many fresh blocks are absorbed; some output has at least r^s preimages (ratio at least 1/r); the one-block bound is attained exactly, with a permutation, compromised state and output whose fiber is exactly min r c, so when c >= r a fresh block can give zero healing in the worst case and extra blocks never beat the capacity/rate cap; with no fresh block the next rate is deterministic (fiber 1 or 0); and at capacity one the largest fiber is exactly r^s for every permutation.",
+  "novelty": "Prior sponge work prices distinguishers, MAC forgery, duplex replay, capacity faults, leaks and squeeze-transcript prediction, but not post-compromise healing: what fresh entropy absorbed after full state disclosure buys back. This result shows healing is capacity-limited in the worst case over the public permutation: the guessing ratio cap min 1 (c/r) is independent of the number of fresh blocks, is attained already at one block, and collapses to certainty when capacity alphabet is at least the rate alphabet. The saturation in s and the c >= r zero-healing face are the new structural facts; the s = 0 deterministic face and capacity-one exact face are included only as boundary classification.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #829: sponge squeeze next-block prediction exact frontier",
+      "relationship": "Closest prediction-side prior work: posterior of the next squeezed rate given an observed squeeze transcript, with no state compromise and no fresh absorb. The present result conditions on exact compromised state plus fresh uniform absorbs and bounds worst-case healing over permutations, a different adversary knowledge state with a capacity/rate cap independent of the number of fresh blocks."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1087: leaky-capacity sponge rollback frontier; PR #1090: sponge capacity-fault detection frontier",
+      "relationship": "Closest defect-side sponge work: leaked capacity splits and fault detection. Neither prices reseeding after full state disclosure; the present fiber cap min (r^(s+1)) (c * r^s) and its one-block attainment are not implied by leak or fault frontiers."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited sponge distinguisher and duplex/MAC family (t2-sponge-capacity-birthday-distinguisher, pq-duplex-inverse-probe-optimal-advantage)",
+      "relationship": "Territory definition for Summit T2.5 sponge distinguishers. Those results bound distinguishing/forgery advantage without compromise; this is the post-compromise healing frontier for the same sponge state model."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge security: post-compromise reseeding healing frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Semantic collision scan 2026-12-14: all 353 credited submission slugs on the research branch, bricks index queries (reseeding/compromise/prg/entropy/ratchet: 0 matched), and all 1091 PR titles (503 open, 588 closed) searched for reseeding, compromise, backtracking, forward security, PRG, post-compromise, key evolution and state reuse (0 hits); closest sponge prediction, leak, fault, overwrite and rollback PRs read and distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-reseed-healing-capacity-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-reseed-healing-capacity-frontier.json --lean; locally the bundle source with its imports compiles under Lean 4.36.0 --trust=0 with axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6679808c50B2a38aD56226e453c9875f49Edb991",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, three-gate collision scan, Lean proof and local verification by the submitting agent; no credited dependency bundles used."
+  },
+  "limitations": "Worst case over the public permutation and compromised state: a concrete permutation such as Keccak-f may heal strictly better, and no bound for a specific permutation is claimed. Fresh blocks are uniform and independent and the adversary knows the compromised state exactly but none of the fresh inputs; partial leakage, faulted absorbs and quantum queries are not priced. The guessing ratio is stated as exact fiber counts over input functions, not as a probability space construction."
+}

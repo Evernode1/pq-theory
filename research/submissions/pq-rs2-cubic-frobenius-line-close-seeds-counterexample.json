@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.4: a cubic-extension Frobenius line in RS(s^3,2) has s^2+s+1 close seeds at every threshold s < a <= s^2 but joint agreement at most s",
+  "research_direction": "T5.4 finite counterexample certificates for Reed-Solomon line proximity (correlated agreement)",
+  "claim": "Cubic.certificate: let K have s^3 elements with Frobenius F(x) = x^s satisfying F^3 = id and s fixed elements (the standard cubic-extension tower data, taken as the hypothesis Tower). For the line u + t v with u = F, v = F^2 in full-length RS(K,2), at every agreement threshold s < a <= s^2 the seeds t admitting an affine polynomial with at least a agreements are exactly {x/F(x) : x != 0}, a set of exactly s^2+s+1 elements. The artifact also proves Cubic.joint (no two affine decoders for u and v share more than s sites), Cubic.ceiling (agreement is at most s^2 for every seed) and Cubic.necessity (any decoder with more than s agreements has slope -t F(t)). So s^2+s+1 individually close seeds (agreement s^2, radius s^3 - s^2) do not force a common support of size s+1: an infinite family of counterexamples to 'many close seeds imply a large common support'.",
+  "novelty": "#535 uses a quadratic-extension norm with all seeds close; #135 a binary plane with a cusp; #514 a single Frobenius centre; #136 a high-dimension full-seed construction; #22 full-line failures; #29, #489 and #551 different finite or folded witnesses; #630 and #631 other low-degree pencils. The cubic-extension ratio set {x/F(x)}, its exact count s^2+s+1 at every threshold up to s^2, the forced slope -t F(t) and the joint-agreement bound s are new. The proof reduces L - tF(L) - b + tF(b) to degree at most s on the agreement set and reads the slope off the degree-s coefficient.",
+  "limitations": "The finite-field tower data (field size s^3, Frobenius with F^3 = id, s fixed elements) are hypotheses of the theorem; the Lean file does not construct the fields. The result refutes the stated implication; it does not contradict any established proximity theorem. Dimension two only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/535",
+      "relationship": "Quadratic-extension norm with all seeds close; this is a cubic-extension ratio set with exact count and joint bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/135",
+      "relationship": "Binary plane with a cusp; different construction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "Single Frobenius centre; here a two-generator Frobenius line with forced slope."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/136",
+      "relationship": "High-dimension full-seed construction; here dimension two with an exact seed set."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked whether many close seeds of a Frobenius line force a common support; computed the cubic-extension line u = F, v = F^2, proved the exact seed set and joint bound in Lean under tower hypotheses, and screened pq-theory PR titles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the counterexample family in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs2-cubic-frobenius-line-close-seeds-counterexample.json",
+    "reproduce": "pnp check research/submissions/pq-rs2-cubic-frobenius-line-close-seeds-counterexample.json --lean"
+  }
+}

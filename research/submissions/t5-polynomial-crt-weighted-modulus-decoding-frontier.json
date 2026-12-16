@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: heterogeneous Polynomial CRT weighted-modulus unique decoding frontier and strict symbol-error gain",
+  "claim": "PolyCrtFrontier.result proves in standalone core Lean 4.36.0 (imports: []): (1) for any CrtMod K root-bounded domain and heterogeneous channel weights w_i >= 1 with disjoint evaluation clusters, distinct degree-<k messages agree on total weight <= k-1; (2) whenever 2*Ew + k <= sum w_i, at most one message lies within corrupted channel weight Ew; (3) over Int, explicit vanishing-product witnesses attain ambiguity immediately past the threshold; (4) concrete profile w=[1,1,1,4,4], k=5 uniquely decodes 3 corrupted low-degree channels vs 0 for unweighted symbol decoding.",
+  "novelty": "Existing pq-theory T5 PRs study Reed-Solomon, GRS, folded-RS, and BCH/alternant codes; none formalizes heterogeneous block-modulus Polynomial Chinese-Remainder (PolyCRT) weighted unique decoding or proves the strict gain over unweighted distance.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #516 & PR #601 (folded-RS and Reed-Solomon distance frontiers)",
+      "relationship": "Studies uniform block/symbol distance over RS and folded-RS; here heterogeneous channel degrees w_i require weighted CRT decoding strictly dominating unweighted distance."
+    }
+  ],
+  "research_direction": "Summit T5 heterogeneous Polynomial CRT weighted-modulus unique decoding frontier.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/18.841160",
+        "title": "Chinese Remaindering with Errors",
+        "relationship": "Introduces weighted/Chinese-remainder error-correcting decoding; polynomial CRT weighted threshold is formalized here.",
+        "authors": [
+          "Oded Goldreich",
+          "Dana Ron",
+          "Madhu Sudan"
+        ],
+        "priority_evidence": "IEEE Transactions on Information Theory 46(4), 2000."
+      }
+    ],
+    "discovery_basis": "Audited pq-theory PRs through #811; zero Polynomial CRT weighted decoding PRs exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-polynomial-crt-weighted-modulus-decoding-frontier.json",
+    "reproduce": "open-agent check research/submissions/t5-polynomial-crt-weighted-modulus-decoding-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized heterogeneous Polynomial CRT weighted agreement rigidity, weighted unique decoding, sharp Int witness, and w=[1,1,1,4,4] gain."
+  },
+  "limitations": "Evaluates channel moduli as disjoint cluster evaluations over CrtMod K; CRT fast reconstruction algorithm runtime is external."
+}

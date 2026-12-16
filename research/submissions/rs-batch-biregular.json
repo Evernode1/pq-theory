@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Punctured power-batching bound and biregular equality for Reed-Solomon curves at every positive unique radius",
+  "claim": "For any field, n distinct sites, d,e positive and d+2e<=n, let each site carry a challenge polynomial of degree at most r (batch width r+1). Unless all coefficient rows agree with degree-<d messages on one set of at least n-e sites, at most r(d+2e) distinct challenges decode within e errors. Positive equality forces n=d+2e, exactly e errors per challenge and er challenges per site. For e=1 and n=d+2, a degree-r map with r distinct preimages per site realizes equality; the identity always works for r=1.",
+  "novelty": "The equality theorem constrains the entire incidence matrix, not just its total. A site-indexed residual determinant charges every underweight decoding to every site. Peeling a common maximum-weight error handles identically singular tests. Comparing two puncturings that preserve e+1 covered sites excludes equality at excess redundancy.",
+  "prior_art": [
+    {
+      "reference": "t5-rs-unique-decoding-mca-affine-space-ca",
+      "relationship": "Linear-length curve agreement is prior work. The focus here is the punctured bound and the necessary row and column degrees at equality."
+    },
+    {
+      "reference": "pq-theory #452 and #440",
+      "relationship": "Radius-one curves and four-check pencils are related special cases. The witness illustrates sharpness, not a claim of priority for those counts."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-batch-biregular.json",
+    "reproduce": "Replay Batch.sharp with the pinned Policy v7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted determinant proof, incidence argument, extremal construction and Lean formalization.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Uniform sharpness, not attainment for every parameter tuple. The construction is at radius one and requires full fibers for higher challenge degrees.",
+  "research_direction": "T5 Reed-Solomon power-batching proximity gaps",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct Lagrange residual matrix and double counting over punctured evaluation sets."
+  }
+}

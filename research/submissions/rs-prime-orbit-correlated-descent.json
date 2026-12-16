@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Sharp Johnson-regime Reed–Solomon descent along odd-prime fibers",
+  "claim": "Take n distinct m-th powers with m an odd prime subgroup order, and lift a tuple of words by freezing each m-point fiber. If 2 a m t > a(a+1)n+(m−1)(mk−2) for some natural a, every joint degree-<mk decoder at agreement mt is the lift Q(X^m) of a unique joint degree-<k decoder at agreement t, and conversely. This includes scalar lists. At cubic fibers, for every t≥3 and n=3t−1, a word has a quadratic decoder upstairs with at least 3t hits, but every base constant has at most two hits. Here t²>n and 2t≤n, inside Johnson but outside unique decoding.",
+  "novelty": "Exact reverse transfer of every close decoder from the original domain, not a bound on random fold seeds. Count ordered hits inside each fiber by their nontrivial multiplicative displacement. Any displacement fixing the decoder forces its exponents to be multiples of m; otherwise its difference polynomial loses one root to the excluded zero site. An integer lower envelope for the pair count yields the cutoff, and a two-root quadratic attains the obstruction at equality on every eligible cubic-fiber domain.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #28, #83 and rs-quadratic-pullback-boundary",
+      "relationship": "The first two are forward folding bounds; the latter treats fibers of size two. This theorem concerns odd primes only, using off-diagonal occupancy and a cubic witness."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-list transfer, with a matching proximity obstruction inside the Johnson regime.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derive the off-diagonal fiber count by a displacement bijection, prove algebraic invariance, and construct the boundary quadratic independently."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-prime-orbit-correlated-descent.json",
+    "reproduce": "Replay with Policy v7; inspect RSOrbit.prime_orbit_correlated_agreement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized exact tuple descent, the integer threshold, and the sharp cubic proximity obstruction."
+  },
+  "limitations": "Only complete prime-order multiplicative fibers and fiber-constant words. Does not claim general Johnson-seed improvements or protocol soundness."
+}

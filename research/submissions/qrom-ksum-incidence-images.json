@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact k-sum recording by incidence images for all overlapping supports in a fresh compressed phase batch",
+  "claim": "For any finite abelian output group, target t and q,k, take q distinct empty cells and nontrivial phase characters per retained branch. Each branch tests a subfamily of the k-subsets, with one branch testing all. The greatest recorded hit mass over normalized complex branch amplitudes is one minus the sum over subfamilies S of the complete k-uniform hypergraph of (-1)^|S| / |im L_S|, omitting inconsistent S. Here L_S maps labels to their sums on each edge, and consistency means the constant t vector lies in its image. This includes XOR groups.",
+  "novelty": "The formula retains dependencies of every order, including inconsistent cycles and redundant equations. It needs neither private pivots nor an independence assumption. Translation identifies each nonempty fiber mass; a product expansion assembles the exact optimum.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #279 and #290",
+      "relationship": "Related overlap-corrected birthday and private-pivot subset-sum results. The present proof uses all incidence images, not a truncated correction or a pivot condition."
+    },
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed",
+      "relationship": "Uses phaseCell_some_none and norm_cellAmp_sq to compute the squared amplitudes of fresh records."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from finite inclusion-exclusion and translation of additive fibers. Compared against the supplied queue digest and pinned APIs, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-ksum-incidence-images.json",
+    "reproduce": "Check SumSpectrum.sharp in the version 2 bundle under the pinned Lean 4.36 policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted derivation, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "One fresh nonadaptive batch with orthogonal branch labels, not arbitrary adaptive queries or a sponge indifferentiability result. The alternating sum can be expensive."
+}

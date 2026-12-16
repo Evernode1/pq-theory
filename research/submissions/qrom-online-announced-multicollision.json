@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Sharp online-announced multicollision recording with a coherent Fourier decoder in the compressed QROM",
+  "claim": "Fix a finite abelian output group of size N, d distinct nonzero characters with d positive, and k further fresh cells. Query the anchor in any normalized superposition of these modes, decode by any isometry into an announcement y, then select k phase characters as functions of y. The joint mass that the anchor and all k further records equal the announcement is at most d/N^(k+1). Uniform amplitudes and the adjoint Fourier columns achieve equality for every nowhere-zero continuation. For example, with two modes one can query the first on announcement zero and the second otherwise at every later step.",
+  "novelty": "A collision without an announced value does not test the ability to read a compressed record. Here the algorithm must commit to its value before continuing, without seeing the database. The proof optimizes interference across anchor modes against the decoder's column budget and gives the exact gain as a function of spectral support.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase and CommutatorBound",
+      "relationship": "Uses the fresh-cell amplitude, character orthogonality and cell normalization. The optimized announcement and joint continuation event are additional."
+    }
+  ],
+  "research_direction": "Summit T1 online compressed-oracle recording",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from a rowwise Cauchy bound and equality by Fourier phase cancellation. Comparison limited to the supplied digest and pinned library, not a global priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-online-announced-multicollision.json",
+    "reproduce": "Check OnlineRecord.sharp with the policy v7 Lean 4.36 full verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted game design, formal proof and verification."
+  },
+  "limitations": "The game uses fresh phase-cell amplitudes with a single adaptive announcement and deterministic conditional phase schedule, not arbitrary interleaved queries, revisits, or sponge indifferentiability. The event includes correct announcement; it is not the unrestricted collision probability."
+}

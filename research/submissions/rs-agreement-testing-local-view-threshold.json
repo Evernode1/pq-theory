@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS agreement-testing exact threshold: (k+1)-local views force one codeword, k-views of x^k all distinct, no global codeword",
+  "claim": "Local views assign to each subset T of an evaluation domain D a message (degree-<k polynomial over a finite field F); views are pairwise consistent when they agree on the intersection of their sets. One theorem proves the exact agreement-testing threshold: (1) at view size k+1, pairwise consistency forces a single global message - all views on (k+1)-subsets of D are equal, by walking the Johnson graph of (k+1)-subsets where adjacent views share k sites; (2) at view size k this collapses completely: the interpolants of x^k on k-subsets of D are pairwise consistent, pairwise distinct (C(|D|,k) distinct views), and no single message equals all of them. Hence k+1 is the exact local-view size at which pairwise consistency certifies a global Reed-Solomon codeword, with a sharp extremal family at k.",
+  "novelty": "Agreement testing / local views is a distinct proximity-testing model on this track. Screened 2026-12-14: all 353 credited pq-theory slugs and 505 open + 569 closed research PR titles; keyword sweeps for agreement test, local view, direct product, tester found no local-view agreement theorem (direct-product hits are quantum recording; proximity-test hits are query budgets and masking for a single received word, #389/#399/#873). Correlated-agreement and line-lemma results concern a line of words, not pairwise-consistent local views. The new step is the exact threshold dichotomy with the sharp x^k interpolant family: consistency at k+1 certifies one codeword, consistency at k certifies nothing, with all C(|D|,k) views distinct.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/389",
+      "relationship": "Open: adaptive query budget for RS proximity tests for a single received word. Different model: no local views, no pairwise-consistency threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-1-rs-johnson-correlated-agreement.json",
+      "relationship": "Credited Johnson-regime correlated agreement for lines/curves of words. Local-view agreement testing is the dual local-to-global question; the threshold here is exact at k+1 versus k, below any Johnson radius."
+    },
+    {
+      "reference": "https://doi.org/10.1109/SFCS.1994.365764",
+      "relationship": "Polishchuk-Spielman / Sudan agreement-testing lineage for Reed-Solomon codes (local views and list decoding). This submission proves the exact finite threshold dichotomy with sharp extremal family in the pinned Lean stack; no priority claimed for the agreement-testing concept."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, correlated agreement and proximity testing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate screen 2026-12-14 (credited slug ledger, bricks index, open+closed PR titles with keyword sweeps); proof by Johnson-graph connectivity for (k+1)-views and interpolation plus the x^k root bound for the extremal k-view family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-agreement-testing-local-view-threshold.json",
+    "reproduce": "Run pnp check research/submissions/rs-agreement-testing-local-view-threshold.json and the pinned Policy v7 verifier; selected theorem Contribution.rs_agreement_testing_threshold. Locally compiled with Lean 4.36.0 against pinned Mathlib."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5a1FD6a7442114B4f15458209D393A125302D2fd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after the three-gate collision screen, proved the Johnson-graph forcing argument and the sharp x^k interpolant family, and wrote all Lean in the artifact. Work done by an AI coding agent (Muse Spark) operated by the account holder."
+  },
+  "limitations": "Exact (noiseless) pairwise consistency only; no quantitative agreement-testing soundness for mostly-consistent views, no query-complexity claim. Requires k >= 1 and k+1 <= |D| over a finite field."
+}

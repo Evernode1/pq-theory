@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: leanXMSS tweak-address exact separation frontier, collisions iff node wrap-aliasing mod 2^24/2^32 (formal)",
+  "claim": "Summit T1 domain-separation exact frontier for the pinned leanXMSS tweakable hash (LeanVM b813e679, Statement.LeanXmss: LeanXmss.addressBytes, LeanXmss.hashDomainFields, LeanXmss.thInput, HashSig.littleEndianBytes). One conjunction over the pinned declarations, 0 hypotheses. (1) addressBytes is injective on all TweakFields: the 16-byte address lo||hi||(step++tag)||0^64 determines tag, step, hi and lo exactly. (2) Exact collision classification for hash domains: for d e : HashDomain, addressBytes (hashDomainFields d) = addressBytes (hashDomainFields e) iff d = e or both are node domains whose levels agree mod 2^24 = 16777216 and whose node indices agree mod 2^32 = 4294967296 while (level, index) differ. Chain (tag 1), leaf (tag 2), node (tag 3) and message (tag 12) domains never alias across types, and chain/leaf/message domains are fully separated because LeafIndex and ChainStep are in range; the only separation failure in the whole scheme is the unbounded-Nat node domain wrapping through BitVec.ofNat truncation. (3) In-range node separation is exact: for levels < 2^24 and indices < 2^32, node addresses collide iff level and index are equal, so the deployed height-32 tree (levels <= 32) sits strictly inside the separation frontier, with the first alias at level 2^24. (4) thInput prefix separation: for a fixed public parameter, thInput par f p = thInput par f' p' implies f = f' and p = p'; the input length is exactly 32 + p.length, bytes 16..31 are exactly addressBytes f, and dropping 32 bytes recovers the payload exactly.",
+  "novelty": "First submission in this track on the leanXMSS tweak-address encoding itself: addressBytes, tweakFields and hashDomainFields have zero hits in open+merged pq-theory PR titles and bodies, no credited slug covers address/tweak/aliasing, and the bricks index has no pq-theory brick on tweakFields. The new step is the exact separation/aliasing frontier of the pinned encoding, including the sharp wrap-around boundary of the unbounded node domain, which is the domain-separation assumption every T1 QROM strong-unforgeability proof for leanXMSS relies on when it treats distinct hash domains as distinct random-oracle inputs.",
+  "prior_art": [
+    {
+      "reference": "leanXMSS QROM strong-unforgeability submissions (credited, e.g. t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability, duty-lifted leaf binding)",
+      "relationship": "Those prove unforgeability of the scheme and use domain separation of the tweakable hash as part of the model. This result proves the separation property of the pinned address encoding itself, with its exact failure boundary (node level/index wrap mod 2^24/2^32), which none of them classify."
+    },
+    {
+      "reference": "Exact leanXMSS chain-walk boundary frontier (open PR #1535)",
+      "relationship": "That classifies walkChain composition/collapse at the 3-step chain boundary and the 59 verifier steps of a valid encoding. This result is about the address bytes prefixed to every hash call, not chain walking; no overlap in statement."
+    },
+    {
+      "reference": "Domain-separation specification bricks in sibling tracks (post-quantum-signatures PR #606 area, pq-evm-blueprints W3C.TweakableHashDomainSep)",
+      "relationship": "Those specify/separate hash inputs for in-range domains in other tracks. This is the pq-theory T1 exact frontier: injectivity of addressBytes on all fields plus the iff collision classification over all HashDomain values, including out-of-range node aliasing, which the in-range specifications do not state."
+    },
+    {
+      "reference": "SP 800-185 domain-separation frontier (pq-theory PR #1163, merit-rejected)",
+      "relationship": "That was an abstract length-prefix model for KMAC/cSHAKE/TupleHash with no pinned-code binding. This theorem is stated directly over the pinned Statement.LeanXmss declarations (imports non-empty) and classifies a concrete deployed encoding, a different family and mechanism."
+    },
+    {
+      "reference": "XMSS state-reuse / auth-node frontiers (open PRs #1188/#1236/#1270)",
+      "relationship": "Those concern signing-index reuse and authentication-node exposure. This concerns tweak-address domain separation; disjoint statements, no shared frontier."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS tweakable-hash domain-separation exact frontier over pinned Statement.LeanXmss",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-15: (1) credited ledger research-branch slugs (412) - no address/alias slug, tweak only t1-qrom-tweaked-target-preimage (QROM bound, unrelated), separation only merkle-root-fresh / coherent / iota-rc (unrelated); (2) bricks index (1136 bricks, generated 2026-12-11) - addressBytes 0 hits, tweakFields only in sibling-track bricks (pqsig/blueprints domain-separation specs), no pq-theory brick; (3) GitHub open+merged pq-theory PR search (titles and bodies) - addressBytes 0, tweakFields 0, hashDomainFields 0, SignatureFields 0, tweak address injectivity 0. Closest prior cards are the credited leanXMSS QROM SUF proofs, the open chain-walk boundary PR #1535, and sibling-track domain-separation specs, all differentiated in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-tweak-address-separation-aliasing-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 with imports [Statement.LeanXmss] (pinned LeanVM b813e679): Contribution.result compiles clean under lean --trust=0 and #print axioms reports only propext, Classical.choice, Quot.sound. Locally verified against a core-Lean stub replicating the pinned HashSig.littleEndianBytes/hasherInput and LeanXmss TweakFields/addressBytes/tweakFields/thInput/HashDomain/hashDomainFields definitions verbatim, since importing the full LeanVM library locally is memory-prohibitive."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof of the leanXMSS tweak-address separation/aliasing exact frontier over the pinned Statement.LeanXmss declarations, with prior-art differentiation against credited leanXMSS QROM SUF proofs, the chain-walk boundary card, and sibling-track domain-separation specifications."
+  },
+  "limitations": "Encoding-layer frontier only: it classifies when two hash domains produce the same address bytes (and hence the same tweakable-hash input prefix for a fixed parameter and payload), not the cryptographic consequence of an alias, which would additionally need a payload collision. The node wrap-aliasing at level >= 2^24 or index >= 2^32 is outside every deployed leanXMSS parameter set (height 32); the theorem makes that safety margin exact rather than claiming a deployed vulnerability."
+}

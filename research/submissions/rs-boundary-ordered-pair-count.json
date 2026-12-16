@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact ordered mixed-decoder pair count at the Reed–Solomon boundary",
+  "claim": "Let C be the Reed–Solomon polynomial evaluation code of dimension parameter k on n distinct points of F_q. Fix a nonzero direction w of weight s and assume d=n+1-k=2r+s. Normalize each parallel affine line at one nonzero direction coordinate. Across all normalized lines, the number of ordered distinct seed pairs whose radius-r codewords are distinct equals (q-1) * |C| * N_w * choose(2r,r), where N_w counts weight-d codewords agreeing with w on its support.",
+  "novelty": "The theorem gives an exact distribution aggregate conditioned on the values of the direction, not only its support size. The proof bijects all mixed-decoder ordered pairs with a nonzero seed difference, a first codeword, a normalized minimum-weight word, and a size-r subset of its remaining 2r positions. For RS(7,2), two directions with the same support yield 1764 versus zero ordered pairs; the formula was checked independently over 354197 lines. The normalized-root computation of N_w is experimental support, not an additional Lean claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+      "relationship": "This is a realization criterion for prescribed supports on one line. It does not count ordered distinct-decoder pairs over all lines in a fixed direction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Counts weighted seed–decoder incidence within a pencil at agreement k+1. Here the observable is a pair of distinct seeds with different radius-r codewords over parallel lines at d=2r+s."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/775",
+      "relationship": "Shared sparse-direction setting, but #775 works beyond unique decoding and bounds a maximum, not the exact fixed-direction aggregate at the critical radius."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "Treats worst-case seed thresholds without conditioning on the direction values. We do not claim the general uniqueness or threshold mechanisms as new."
+    }
+  ],
+  "research_direction": "Summit T5.1: exact Reed–Solomon affine-line correlated decoding structure at the unique-decoding boundary",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+        "title": "Characterize disjoint Reed–Solomon error supports at distance 3r",
+        "authors": [
+          "mieayam9"
+        ],
+        "relationship": "This is a realization criterion for prescribed supports on one line. It does not count ordered distinct-decoder pairs over all lines in a fixed direction.",
+        "priority_evidence": "Public PQ Theory PR #113 described this distinct result before this submission; see its dated pull request and theorem."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/775",
+        "title": "Sharp sparse-direction bad-seed maximum at agreement k+1",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Shared sparse-direction setting, but #775 works beyond unique decoding and bounds a maximum, not the exact fixed-direction aggregate at the critical radius.",
+        "priority_evidence": "Public PQ Theory PR #775 described this distinct result before this submission; see its dated pull request and theorem."
+      }
+    ],
+    "discovery_basis": "We derived the fixed-direction count from equality in the Hamming triangle inequality and a coordinate-normalized bijection, then cross-checked exhaustive finite-field examples. The prior-art screen reviewed related public pull requests, but does not establish global priority. No proof source was copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-boundary-ordered-pair-count.json",
+    "reproduce": "Run pnp check research/submissions/rs-boundary-ordered-pair-count.json --lean. The selected theorem is SparseLine.rs_boundary_pair_count. It uses Lean 4.36.0, pinned Mathlib, and the standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research and approved this contribution. Codex assisted with the derivation, Lean implementation, verification and independent exhaustive tests."
+  },
+  "limitations": "This counts ordered pairs, not distinct lines with mixed decoders. It assumes a fixed nonzero direction and the exact distance relation d=2r+s. It neither resolves the general correlated-agreement problem nor estimates any deployed protocol. Not an enrolled milestone."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: QROM inversion of a tagged Winternitz chain without a length factor in the query term",
+  "claim": "For a t-link domain-separated chain in the planted-endpoint QROM, write p=1/N for the inverse response-alphabet size. A q-query coherent adversary returning a candidate start has endpoint-verification probability at most (2q sqrt(1-(1-p)^2) + sqrt(1-(1-p)^(t+1)))^2. The zero-query probability is exact. The success predicate is equivalent to the pinned leanXMSS chain walk after re-encoding the digest alphabet.",
+  "novelty": "A punctured final-step table removes ambient endpoint hits, then independent Bernoulli marks restore them in the planted game. The first edited address on the blind verification path makes the real verifier reach the endpoint. The resulting exact blind term is separate from the query term, whose coefficient is independent of chain length; no quantum verifier-replay queries are charged.",
+  "prior_art": [
+    {
+      "reference": "DOI:10.4230/LIPIcs.ITC.2021.21",
+      "relationship": "Independent-then-programmed Winternitz chains and quantum blind unforgeability. Here step tags isolate the endpoint-inversion problem, a terminal mask accounts for all alternate preimages, and the blind success is counted exactly."
+    }
+  ],
+  "research_direction": "Summit T1.5: tighten the multi-step chain-inversion component of hash-signature QROM reductions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Finite-product counting of the first path hit and a root-mean-square query hybrid over one fixed blind oracle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tagged-winternitz-qrom-chain-inversion.json",
+    "reproduce": "Replay TaggedWinternitz.chain_inversion with the six Policy v7 kernels and unmodified semantic auditor."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chain inversion bound, exact baseline, and Lean formalization."
+  },
+  "limitations": "Single tagged planted chain with an explicit independent-mask coupling. No end-to-end XMSS/WOTS+C signing game, concrete hash security or bridge for seed-derived keys; the exact baseline is not a claim of optimality for q>0."
+}

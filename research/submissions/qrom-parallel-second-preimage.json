@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.3: Parallel-depth QROM second-preimage bound with exact batch occupancy",
+  "claim": "For a fixed disclosed oracle table on T, write p for the distinct target digests divided by the alphabet size, and r=min(batch width, number of untouched addresses). For every pinned VCVio quantum program with d adaptive oracle layers of that width, the probability of finding a fresh second preimage is at most min(1,(sqrt(p)+2d sqrt(1-(1-p)^r))^2). Queries within each layer can be entangled and repeat addresses. The program and substate can depend on the disclosed table.",
+  "novelty": "Charges the exact probability of hitting any new marked cell in a query tuple, not one charge per lane. An involutive coupling to a miss-only oracle and a square-root hybrid give a bound that separates depth and width. The sparse depth-squared term is bounded by 4d^2 r p, instead of scaling quadratically in total queries. The baseline output term uses one-address density p, not batch density.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5",
+      "relationship": "The credited serial second-preimage bound does not exploit batch depth, exact occupancy, or the distinct digests of a disclosed table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/commit/7e00562ea7f85f7da3657ed26205e92cbd813c7e",
+      "relationship": "Serial marked search uses a single address marginal. Here an independent proof separates output density from the tuple-hit density and counts the latter exactly."
+    }
+  ],
+  "research_direction": "Summit T1.3: Concrete second-preimage security with parallel query layers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Pinned VCVio square-root hybrid, selective Gram bound, finite-sum Cauchy-Schwarz, and an exact product count for distinct untouched addresses."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-parallel-second-preimage.json",
+    "reproduce": "Replay Lean 4.36.0 with the six Policy v7 kernels and unmodified statement audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Parallel-layer statement, occupancy argument, and Lean formalization with AI assistance."
+  },
+  "limitations": "Ideal additive random oracle conditioned on a fixed target table. Does not handle adaptively selected targets or claim exact optimal success at positive depth."
+}

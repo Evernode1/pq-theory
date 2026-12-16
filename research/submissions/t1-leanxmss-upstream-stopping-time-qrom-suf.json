@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Stopping-time adaptive QROM strong unforgeability of upstream leanXMSS with zero signing-slot loss",
+  "claim": "Lean theorem leanxmss_upstream_stopping_time_qrom_suf proves, for the same adaptive chosen-leaf, chosen-message strong forgery game as #576,\nPr[win] ≤ (6(2Q+1)^2 + 27Q^2)/2^128 + 12q^2/N, Q=q+226, N=2431602111493789746437827710854208.\nFor any Lb ≥ 1056, additive commutative group on HashOutput, LocalSig, interpretation, register, initial substate and signing-slot budget, the adversary has q total quantum queries to a uniform hash on byte strings of length ≤ Lb. Signing requests are classical. A fresh leaf returns msign, reuse returns none, and the output must verify without being a message/signature pair returned in the transcript. No slots or leaf-count factor.\n\nThe same conjunction establishes all three upstream Keccak bridge equalities and honest completeness; counts Digest values satisfying LeanXmss.Codeword.Valid exactly; and gives the exact truncated stopping law. For independent uniform digests, T=2^32, U=2^128, F=(1−N/U)^T, the number L of trials made (including success, capped at T) has E[L]/U=(1−F)/N ≤ 1/N. Failure has probability F < 2^(-16384), also for actual msign under a uniform oracle for every fixed secret key, leaf and message.\n\nFor every positive q the new grinding term is <13q^2/2^111 and multiplying it by 30,691 still gives strictly less than #576's 12q^2/2^96. The full new bound is <2^(-7) through q=2^50 and <2^(-11) through q=2^48. The old grinding term alone exceeds 1 at 2^47; the old total exceeds 12 at 2^48.",
+  "novelty": "A swap stopped according to the auxiliary row is not generally an involution. Nor may one use an independent-row expectation to bound query weights computed under an oracle that already contains the row. We populate every leaf-message request with its own independent base and row, exchanging the prefix through first success. The inverse recovers the cutoff from the populated oracle. A one-sided hybrid charges changes only on the comparison side, which opens just the first requested page per leaf. A transcript-indexed refresh of all unopened (base,row) pairs gives the expected-prefix cell weight, even for other messages at used leaves.\n\nVerification is not charged as an adversary query: branch locality shows that an accepting change at an unopened request requires its unique terminal cell, costing at most 2^(-128), absorbed in the original non-grinding term. Only after fixing a branch do we collapse opened pages to one row per leaf. The dummy-message patch still resamples whole rows, but the coherent input map and output remapper now use only the prefix inferred from the shifted signature (full row on failure). Thus we keep the original q budget. A no-carry radix evaluation of the 64-factor generating function and an exact finite survival recursion supply the concrete denominator rather than a deterministic timeout or an assumed success rate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+      "relationship": "PR #576 (playfaculty): direct dependency and starting proof. We retain its exact single-user adaptive game, key decoupling, history runtime and pullback tools. Its 2^32-cell window estimate and projected swap are replaced, not used to infer the new bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-spec-qrom-strong-unforgeability-fixed-msgs.json",
+      "relationship": "PR #239 (pyggie), inherited via #576: upstream codec, fixed-message QROM reduction, fibre and stopping-set tools, digit injectivity and first-success locality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-mu-xmss-grinding-seed-keys-qrom-strong-unforgeability.json",
+      "relationship": "PR #78 (pyggie), inherited via #239: stopping-set preimages and static ancilla pullback, precursors of the simulator used here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Upstream leanXMSS specification (`leanVM@b813e679`), imported unchanged via `Statement.LeanXmss`."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/904",
+      "relationship": "Ambainis, Hamburg, Unruh (CRYPTO 2019), Quantum security proofs using semi-classical oracles: one-way-to-hiding / semi-classical projective-oracle hybrid technique underlying the dynamic lazy-sampling Phase B bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+      "relationship": "Pinned VCVio quantum oracle model, hybrid lemma, and `TotalQueryBound` framework."
+    }
+  ],
+  "research_direction": "Summit T1: concrete adaptive QROM strong unforgeability of upstream leanXMSS via stopping-time grinding",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+        "title": "Summit T1: Adaptive chosen-leaf, chosen-message QROM strong unforgeability of upstream leanXMSS (Statement.LeanXmss) with zero slots loss",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "PR #576 (playfaculty): direct dependency and starting proof. We retain its exact single-user adaptive game, key decoupling, history runtime and pullback tools. Its 2^32-cell window estimate and projected swap are replaced, not used to infer the new bound.",
+        "priority_evidence": "Merged in pq-theory as pr-576-7178b9053949-fe2603bb8aac, before this extension."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/239",
+        "title": "Upstream Statement.LeanXmss fixed-message QROM strong unforgeability (PR #239)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Inherited through #576: upstream byte model, digit and stopping lemmas, fixed-message reduction and reprogramming tools.",
+        "priority_evidence": "Merged in pq-theory as PR #239 before #576."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+        "title": "Seed-derived grinding and randomized-hash QROM strong unforgeability (#78)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Transitive source of the pullback simulator technique and stopping-set preimage framework.",
+        "priority_evidence": "Merged as pq-theory PR #78 before #239."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS specification in leanVM (formal/Statement/LeanXmss.lean)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned upstream scheme, parameters, and hash-input byte layout, imported unchanged.",
+        "priority_evidence": "Pinned leanVM commit b813e679 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Extension of the explicit worst-case grinding-window limitation in our #576. Code for the tagged query induction, simulator, final reductions and game is adapted from that proof. Unlike the multi-user and disclosure direction in #750, this is a single-user quantitative improvement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-upstream-stopping-time-qrom-suf.json",
+    "reproduce": "Run pnp check research/submissions/t1-leanxmss-upstream-stopping-time-qrom-suf.json --lean with the pinned pq-theory Policy v7 configuration and trusted Lean 4.36.0 image."
+  },
+  "dependencies": [
+    {
+      "id": "pr-576-7178b9053949-fe2603bb8aac",
+      "use": "Uses #576's main theorem for the bridges and completeness; XmssUpAdapt's LSU, Req, Out, Hist, toB32, toB32_mM, mM_toB32, fReq, fReq_is/cs/cn, hSp, tp, goRun, goT, itqb_goT, hRt, ed2_c_goT, simHP, iqb_simHP, ed2_simHP, ennreal_sq_three, rpow_le_sq, avg_rpow, CS, RM, ax0_c, rlv_c, pk_c, sg_c, pkc_cg, winEv, card_B32_eq, phaseA_rpow, AM, winIdx, winIdx_add, winIdx_eq_some_iff, oAux, sgI, histU, hRt_br, dW, kw_sl, tsum_qw_le, ed2_eWM, mM_inj, fields_toSignature, toBS, mS_toBS, shS, shS_f, bv_sa, shS_inv, pkc_par, VH, ed2_val, wNe, Hp, IsM0, Hp_nM, pkc_Hp, sgI_Hp, aver_cg2, sum_M0_dW, stepC1a_rpow, auxOf, auxOf_Hp, sgI_sh, res_Hp, x0b, avg_Sl, pfChLf, res_cl, di_chlf and hop_none_chlf. Inherited #239/#78 interfaces include XmssUp's mverify/mkeygen/msign and codec, fg_dig_inj, lc_find_*, card_D/Y, rd_eq, cx_view/view_cx, hop_av*, fb_* fibre tools, mixv, mix_sum, mix_bpk/bsg, base_le, XmssGrind.isQueryBound_map and evalDist₂_map_mono.",
+      "importance": "Provides the exact adaptive game, history-indexed runtime, seed decoupling and fixed-message reduction infrastructure. The new proof replaces the Phase B comparison, changes routing and freshness in C1, and specializes C2 to the resulting simulator."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Extended our PR #576 with AI assistance. Designed and formalized the stopped coupling, hidden request-page induction, terminal verification estimate, branchwise reindexing, signature-derived routing, exact count, failure law and concrete security comparison. Adapted #576 proof blocks using pyggie’s #239 and #78 and the pinned upstream specification."
+  },
+  "limitations": "This is a single-user ideal QROM result, not a concrete Keccak security proof, a multi-user or key-disclosure theorem, or a proof of the original upstream game predicate. The Keccak equalities identify the algorithms only. As in #576, byte strings longer than Lb hash to zero, repeat requests return none even after failed grinding, and challenger hashing is outside the adversary's global worst-case q budget. Signing is not a superposition oracle. The honest failure formula is for one fixed key, leaf and message under uniform H, not a conditional guarantee after adversarial selection. The stopping-time identity counts the successful trial, not its zero-based index. The security upper bound drops the factor 1−F and need not be optimal. The factor N/2^96 ≈ 30,691.13 compares grinding terms, not total bounds or query complexity; there is no matching lower bound. The small absolute bounds hold only in the indicated query ranges."
+}

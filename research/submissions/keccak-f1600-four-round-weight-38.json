@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: every four-round Keccak-f[1600] differential trail has weight at least 38 (up from 37), with a parity-pattern density lemma",
+  "claim": "Selected theorem keccak_f1600_four_round_weight38, in the statement form of PR #140's keccak_f1600_four_round_weight37 (pinned EthLib Keccak round and lambda, PR #6's exact row restriction weight written out): for all round indices r s t and all states a b c d with a nonzero and real round-transition witnesses a -> b -> c -> d, 38 <= wt a + wt b + wt c + wt d. Proof, assuming a total of at most 37: PR #92's three-round bound gives wt a + wt b + wt c >= 32, so the last round weighs at most 5; then all bits of lambda(d) except at most one lie in a single row (few5). If d is in theta's kernel over two slices, each active slice sends a bit outside that row, a contradiction. If d is in the kernel inside one slice, PR #140's oneSlice32 gives 40. If d is outside the kernel, the lemma dens shows that the column parities of d have at least four affected slices, or are one explicit pattern with three affected slices (odd columns {0,4} in slice z and {3} in slice z+1); the previous round then weighs at least 30, respectively 28, and the total is at least 40, respectively 38.",
+  "novelty": "Checked on 2026-12-12 against all pq-theory PRs: the credited four-round bound is 37 (PR #140); the only attempt above it, PR #139 (39), failed the six-kernel preflight by timeout and was closed; no open PR claims more than 37 for four rounds. PR #140's record names the open case exactly (last round of weight 5, theta(d) with up to four bits, where its run argument leaves two affected slices) and reports a numerical 14 active rows there, not proved. This record proves that case. New: few5 (shape of a last round of weight at most 5), hyp_few (it constrains every odd column after theta to hold a bit of one row or the single outside bit), two small tables on the rho offsets (two bits of one row after lambda come from slices at distance 1 only for lanes x = 1, 2 and at distance 2 only for two lane pairs), and dens, which classifies the parity patterns under these constraints and replaces PR #140's three_affected and four_affected with a stronger statement (four affected slices or one explicit pattern). The measured minimum in the exceptional pattern is 14 active rows, so the bound 28 for the previous round is tight for this case.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Dependency: credited four-round bound 37. Its theorem, statement form, bridge tri32, two8, oneSlice32 and inlined Trail20 framework are used; its three_affected, four_affected, few_of_weight and charge26 are replaced by dens, chargeN and few5."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Dependency: exact three-round bound 32, used once through PR #140's bridge to force the last round to weight at most 5."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/54",
+      "relationship": "Credited four-round bound 36 and the statement form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/139",
+      "relationship": "Closed attempt at 39 by another author; failed the hosted preflight (full verifier timed out). Not read beyond its title and preflight comment."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen and Van Assche, Differential propagation analysis of Keccak (FSE 2012): column-parity kernel, affected columns and runs of odd columns."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "PR #140's limitations name the case blocking 38. A Python model of theta, rho and pi enumerated the parity patterns with at most three affected slices and at most four odd columns after theta (8 types up to rotation, all inside four consecutive slices) and, for lambda(d) equal to k bits in one row plus one bit elsewhere, the minimum number of active rows of d by number of affected slices: k = 1 and k = 3 always have at least five affected slices; k = 2 has a single three-slice pattern with 14 rows, 19 rows with four slices and 24 with five or more. The classification was then proved by a walk from the first odd slice after an even one, with slice-local case checks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-four-round-weight-38.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-four-round-weight-38.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem keccak_f1600_four_round_weight38; dependencies pr-92-c3036d38492c-226234d37f41 and pr-140-d777f971c78a-0b5b5824db6b. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "KeccakTrail.keccak_three_round_trail_weight appears in the final proof term and is applied once, through PR #140's bridge tri32, to a, b, c.",
+      "importance": "Essential: it forces the last round to weight at most 5, the hypothesis of few5 and of every case."
+    },
+    {
+      "id": "pr-140-d777f971c78a-0b5b5824db6b",
+      "use": "keccak_f1600_four_round_weight37 appears in the final proof term; its lemmas tri32, two8, nz, two_of_nz, oneSlice32, lam_bit, the slice parity vocabulary (par, Eff, Qf, s_back, step_exists) and its inlined Trail20 framework are reused.",
+      "importance": "Essential: the previous record, the bridge to PR #92 and the one-slice kernel case come from it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The lemmas few5, hyp_few, the rho tables tab1 and tab2, dens, chargeN, bits5, out_bit and the assembly four38. Work done by AI coding agents (Claude) operated by the account holder. The three-round bound is PR #92's (acastellana); the previous four-round bound, its bridge and framework are PR #140's (filipmm), which inlines PR #19's Trail20 framework (Lord-Bogdanoff); the statement form is PR #54's.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Proves 38, one above the record; the exact four-round minimum is far higher and unknown. 39 is not reached: a last round of weight 6 allows three single bits in three rows, where d can have as few as 8 or 9 active rows, and closing it needs a density lemma for c that is not proved here. A statement about trails, not differentials."
+}

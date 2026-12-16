@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: Multi-user XMSS^MT strong unforgeability with adaptive key disclosure and bidirectional quantum ideal Keccak permutation queries",
+  "claim": "Ladder.t1_mu_xmss_mt_adaptive_corr_qrpm_suf proves pointwise correctness and a multi-user strong-unforgeability bound for a stateful WOTS+C hypertree in the ideal bidirectional permutation model. Each of U users has independent uniform 256-bit chain starts. All users share one uniform permutation of KeccakState. Each hop, leaf-fold step, leaf finalization and binary parent calls the pinned Keccak-256 sponge with that permutation on an injective 128-byte encoding of its tagged input. The rate is 1088 bits and capacity 512. For every permutation, key table, user, path and message, the deterministic signature verifies.\n\nThere are d+1 layers of height h, n chains per leaf and w steps per chain. Message and child-root codes obey the strict antichain condition. The public keys are the top roots. For any finite number of classical requests, a VCVio adversary may choose users, full leaf paths and messages, request any user's complete key, retain its quantum register and stop early. A repeated signing path returns none. The oracle adds either P(x) or P.symm(x) under coherent Boolean control. The budget q bounds the entire adversary for every public-key and reply function. Success means acceptance for an undisclosed user with a message/signature pair not previously issued at that path, including a changed signature on an issued message.\n\nFor at most 2^512 tagged chain steps in the full allocated address space, put V=(d+1)(nw+n+1+h), W=(d+1)(nw+1+h). The win probability is at most (4V+32q²+4W+16q²)/2^256 + 16q²/2^512. Neither user count nor request count multiplies the search loss. At U=2^20, d=4, h=10, n=128, w=15 and q=2^32 this is at most 2^-185. The theorem proves existence of a suitable block encoding and 256-bit antichain and checks the step limit. A separate basis-state identity exhibits one-query inversion when the full output is disclosed.",
+  "novelty": "A joint change of variables replaces all honest chain edges, across users, paths, layers and digits, with swaps to distinct off-domain inputs. Its counting loss is at most two. The base permutation and tips then determine the entire canopy, while the table of chain predecessors and unused output bits can be averaged independently. The comparison oracle reinstates only the suffixes exposed by the evolving request log. Resampling all still-hidden coordinates preserves each answer after the corresponding state transition, even for a full-key disclosure. The same per-query argument handles the inverse orientation: the source address identifies at most one chain coordinate, and the free partner costs at most the number of steps divided by 2^1344, absorbed into 2^-512.\n\nSeparately, a stable finite read set for the actual verifier and a paired permutation switch charge all off-record mergers together. The proof handles changes inside the leaf fold, not just chain or authentication-path collisions. Backward extraction forces an exact replay or a prediction of an unrevealed word. The proof never guesses the forged user or the signing request.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1037",
+      "relationship": "Merged t1-mu-xmss-mt-adaptive-corr-qrom-suf.json supplies the hypertree, exposure rule and adaptive averaging strategy. Its patched random function has no consistent inverse; here each user shares a single permutation with all other users."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/412",
+      "relationship": "Merged t1-qrpm-adaptive-wotsc-xmss.json supplies paired query loads, a list switch and single-chain swapping. That single-tree result schedules leaves and sums over chain coordinates. Here one injection simultaneously hides every chain, with arbitrary interleaving of signatures and full user disclosures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1692",
+      "relationship": "The upstream single-key signature proof supplies the state/byte bridge to the pinned Keccak functions. We use that bridge for a different, directly encoded hypertree with 256-bit words and tagged leaf folds, not its upstream signing algorithm."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1477",
+      "relationship": "Related general multi-block sponge analysis. The present argument needs only fixed-length padded inputs and proves a signature game bound directly rather than transferring a generic sponge guarantee."
+    },
+    {
+      "reference": "Czajkowski et al., Post-quantum Security of the Sponge Construction, PQCrypto 2018. https://eprint.iacr.org/2017/771 DOI 10.1007/978-3-319-79063-3_9",
+      "relationship": "Background on quantum sponge security. Our adversary can coherently select either orientation of the permutation underlying every signature hash."
+    },
+    {
+      "reference": "Zhandry, How to Record Quantum Queries, and Applications to Quantum Indifferentiability, CRYPTO 2019. https://eprint.iacr.org/2018/276 DOI 10.1007/978-3-030-26951-7_9",
+      "relationship": "Background on quantum oracle reasoning. The finite read sets here describe only deterministic verification, not recorded measurements of the adversary."
+    }
+  ],
+  "research_direction": "Summit T1: concrete adaptive multi-user signature security under coherent forward and inverse ideal-permutation access",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1037",
+        "title": "Multi-user XMSS^MT with adaptive key disclosure in the QROM",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Merged t1-mu-xmss-mt-adaptive-corr-qrom-suf.json supplies the hypertree, exposure rule and adaptive averaging strategy. Its patched random function has no consistent inverse; here each user shares a single permutation with all other users.",
+        "priority_evidence": "Merged pq-theory PR #1037, t1-mu-xmss-mt-adaptive-corr-qrom-suf.json."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/412",
+        "title": "Adaptive strong unforgeability of multi-step WOTS+C and Merkle signatures in the bidirectional QRPM",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Merged t1-qrpm-adaptive-wotsc-xmss.json supplies paired query loads, a list switch and single-chain swapping. That single-tree result schedules leaves and sums over chain coordinates. Here one injection simultaneously hides every chain, with arbitrary interleaving of signatures and full user disclosures.",
+        "priority_evidence": "Merged pq-theory PR #412, t1-qrpm-adaptive-wotsc-xmss.json."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1692",
+        "title": "Adaptive strong unforgeability of upstream leanXMSS with bidirectional quantum access to an ideal Keccak permutation",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "The upstream single-key signature proof supplies the state/byte bridge to the pinned Keccak functions. We use that bridge for a different, directly encoded hypertree with 256-bit words and tagged leaf folds, not its upstream signing algorithm.",
+        "priority_evidence": "Open pq-theory PR #1692, head 82e697d91ad462c30851ca909d7da9bee74cb646."
+      }
+    ],
+    "discovery_basis": "Adapts the earlier proof techniques in a self-contained file. The new simultaneous permutation switch, two-sided conditional loads and tagged fold reduction connect adaptive multi-user disclosure to the pinned sponge. No prior security theorem is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-mu-xmss-mt-adaptive-corr-qrpm-suf.json",
+    "reproduce": "Run pnp check research/submissions/t1-mu-xmss-mt-adaptive-corr-qrpm-suf.json --lean with the pinned pq-theory Policy v7 configuration and isolated Lean 4.36.0 image."
+  },
+  "dependencies": [],
+  "limitations": "The theorem models an ideal uniform permutation, not Keccak-f security. The scheme is an XMSS^MT-style construction, not a proof of equivalence to a standardized serialization or the complete upstream leanXMSS signer. It uses independent expanded starts, direct antichain encoding rather than randomized hashing or grinding, and one padded sponge block per primitive call. The 128-byte codec is arbitrary and injective; the concrete existence proof is not a deployed codec. Only prefixes of the allocated address space are used by canonical trees, but the size condition counts the entire allocation. Key correlations arise from the common permutation and child-root certificates, not from an arbitrary correlated secret distribution. Signing and disclosure are classical; no rollback, coherent signing or signing the same path twice. The query allowance excludes honest computation. The conservative capacity term bounds the hidden-partner load; it is not a generic multi-block indifferentiability estimate. The inverse witness is for full-state output, not the truncated sponge and not a matching lower bound on forgery.",
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and integrated the simultaneous table switch, disclosure-aware two-sided hybrid and folded hypertree reduction with AI assistance. Adapted the earlier playfaculty proofs and their CellHybrid toolkit credited to acastellana."
+  }
+}

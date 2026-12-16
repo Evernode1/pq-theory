@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: square-root fibre list recovery for RS codes, agreement <=2k-2 and exact line spectrum (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps and list-size bounds), algebraic list recovery below Johnson: the input list at each position x is the fibre {y | y^2 = x} of the squaring map (two symbols at a nonzero square, one at 0, empty at a nonsquare), and a codeword is a polynomial p of natDegree < k evaluated on a finite domain D. (1) For every k >= 2, every p and every D, p meets the square-root lists in at most 2k-2 positions of D, since agreement points are roots of the nonzero polynomial p^2 - X. (2) For lines a*x+b over a finite field F of odd order q (the RS(q,2) code on the full domain), agreement is classified exactly by the discriminant 1-4ab: agreement 2 iff a != 0, 1-4ab != 0 and 1-4ab is a square; agreement 1 iff a = 0 or 1-4ab = 0; agreement 0 iff a != 0 and 1-4ab is a nonsquare. (3) Exact spectrum: 2*L2 = (q-1)^2 and L1 = 2q-1, where Li counts lines with agreement exactly i; agreement 2 is below the Johnson threshold sqrt(2q) for q > 2, yet the agreement-2 list has (q-1)^2/2 lines (at q=5: L2=8, L1=9, L0=8). The root statement is stated over Mathlib Polynomial (natDegree, eval), Finset and IsSquare notions, with no custom definitions or wrapper structures.",
+  "novelty": "New received-object family for T5 list recovery: the input lists are fibres of the squaring map, not options presented by codewords and not a single centre word. Closest credited/open work: open pq-theory #109 treats list recovery where each coordinate's options are l codewords (collapse above l(k-1)); here the two options are the two square roots of x, which no pair of polynomials presents, and lists are empty at nonsquares. Open #937 is unknown-sign recovery from a centre (lists {c,-c}); here the list is determined by the position x itself through y^2=x. Credited #876 bounds agreement with a few-valued centre function and credited #874/#665 give spectra for character/inverse centre words against lines; none counts decoders for fibre input lists or gives the discriminant classification 1-4ab. Open #1096 is a generic list-recovery packing bound. The new step is the exact decoder classification and full spectrum for this algebraic fibre family, plus the general 2k-2 agreement cap.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PR #109: exact list-recovery dichotomy for Reed-Solomon codeword options, extremal mixer classification",
+      "relationship": "Options there are l codewords a_i and agreement above l(k-1) collapses to an option. Here options are square roots of the position, not codewords; there is no collapse option, lists are empty at nonsquares, and the exact line spectrum is counted by discriminant."
+    },
+    {
+      "reference": "pq-theory open PR #937: unknown-sign RS centre list collapses to {P,-P} at agreement 2k-1",
+      "relationship": "Lists {c(x),-c(x)} from an unknown-sign centre. Here lists {y: y^2=x} depend on the position through the squaring fibre, agreement cap is 2k-2 for a single decoder, and lines are classified exactly rather than a two-element collapse."
+    },
+    {
+      "reference": "pq-theory credited PR #876: few-valued RS centre proximity frontier, nonconstant agreement at most m(k-1)",
+      "relationship": "A centre function taking m values. Square-root fibre lists are not a centre function: at nonsquare positions the list is empty and at square positions it has two symbols, so no single received word encodes the instance."
+    },
+    {
+      "reference": "pq-theory credited PR #874: multiplicative character centre vs RS(q,2) exact spectrum; credited PR #665: inverse centre x^-1 vs lines exact spectrum",
+      "relationship": "Both are single centre words against dimension-two lines. This result is list recovery from two-valued algebraic input lists, with discriminant 1-4ab governing agreement 0/1/2 and spectrum (q-1)^2/2, 2q-1, (q-1)^2/2, distinct from character/inverse centre spectra."
+    },
+    {
+      "reference": "pq-theory open PR #1096: list-recovery packing bound sum C(a_i,s) <= C(n,s) t^s; open PR #847: list-recovery boundary with unequal budgets",
+      "relationship": "Generic packing/budget bounds for arbitrary input lists. Neither identifies the square-root fibre family, its 2k-2 cap via p^2-X, nor the exact discriminant spectrum of its decoders."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list recovery below Johnson: algebraic square-root fibre input lists, exact decoder spectrum",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by viewing square-root input lists as fibres of the squaring map: agreement points of a degree-<k polynomial are roots of p^2-X, and for lines the equation (ax+b)^2=x has discriminant 1-4ab. Prior-art check 2026-12-14: full pq-theory credited ledger (pnp list, 577 items, 352 credited) searched for sqrt/square-root/squaring/fibre/list-recovery terms with no square-root fibre result; bricks index searched with no sqrt/list-recovery brick; GitHub open+closed PR titles searched for list-recovery, square-root list, squaring fibre, algebraic list recovery and discriminant spectrum, closest items #109/#937/#1096/#847 cited in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-sqrt-fibre-list-recovery.json",
+    "reproduce": "Check Contribution.rs_sqrt_fibre_list_recovery in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally with lake env lean --trust=0 (exit 0); #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide or bv_decide; decide only on the ZMod 7 and ZMod 11 sharpness counts."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified square-root fibre list recovery as a new T5 received-object family, derived the 2k-2 agreement cap from roots of p^2-X and the exact discriminant classification and spectrum for lines, and formalised all parts in Lean including ZMod 7/11 sharpness witnesses."
+  },
+  "limitations": "The exact spectrum is for dimension two (lines) over odd-order finite fields; in characteristic two the discriminant argument degenerates and the spectrum differs. For general k the theorem gives the 2k-2 agreement cap (for arbitrary degree-<k polynomials), not a full spectrum or a sharpness construction for every k and field. Input lists are empty at nonsquare positions, so this is algebraic list recovery rather than the classical nonempty-list setting."
+}

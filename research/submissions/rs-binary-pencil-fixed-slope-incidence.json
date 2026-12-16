@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Fixed-slope incidence for a characteristic-two Reed–Solomon pencil",
+  "claim": "For a finite field F of size q and characteristic two, let C(a) count all center/intercept pairs (s,b) such that a*x+b agrees at at least three positions with x^4+s*x^2 on F. For every nonzero a, 12*C(a) = q times the number of nonzero u for which a/u^3 belongs to the image of t ↦ t^2+t. A kernel-checked 16-element field has nonzero slopes with counts 4 and 12, so nonzero slopes need not give equal incidence.",
+  "novelty": "An exact fixed-slope reed–solomon incidence identity over every finite binary field and an explicit nonuniformity witness. The score conditions on a codeword coefficient rather than two observation sites as in #635; the result counts both centers and intercepts. We do not claim the pencil, four-point completion or cubic character-sum evaluations as new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/635",
+      "relationship": "Same characteristic-two quartic pencil, anchored by two sites. Its four-agreement completion is prior art; fixing a codeword slope and counting center/intercept incidence is a different statistic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/556",
+      "relationship": "Quartic center agreement gap in characteristics other than two and three; not a fixed-slope pencil count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/864",
+      "relationship": "The finite-field model foundation was reused for our F16 witness. Its minimum-length list result is distinct."
+    },
+    {
+      "reference": "https://www.sciencedirect.com/science/article/pii/S1071579703000698",
+      "relationship": "Classical related polynomial root counts; the root-count background is not claimed as new."
+    },
+    {
+      "reference": "https://www-rocq.inria.fr/secret/PUBLICATIONS/RESUMES/ChHeZi08.pdf",
+      "relationship": "Classical cubic character sums underlie the trace distribution. The present evidence formalizes the RS incidence reduction, not a new sum evaluation."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.3: structured Reed–Solomon lists and affine-family incidence at a low agreement threshold",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/635",
+        "relationship": "Same characteristic-two quartic pencil, anchored by two sites. Its four-agreement completion is prior art; fixing a codeword slope and counting center/intercept incidence is a different statistic.",
+        "authors": [
+          "PowerVANO"
+        ],
+        "title": "T5.3: the x^4 + t x^2 pencil on RS(q,2) in characteristic 2 has exactly (q-2)/2 seeds with three agreements through two fixed sites",
+        "priority_evidence": "Merged public theorem about the same pencil predates this draft."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/864",
+        "relationship": "The finite-field model foundation was reused for our F16 witness. Its minimum-length list result is distinct.",
+        "authors": [
+          "mieayam9"
+        ],
+        "title": "Minimum-length rigidity and exact small-field lists for dimension-two Reed–Solomon",
+        "priority_evidence": "The finite-field basis model from contributor’s earlier merged PR was explicitly reused."
+      }
+    ],
+    "discovery_basis": "Organized the kernel of the quartic residual by ordered nonzero root pairs; fixed a slope and counted the pairs by Artin–Schreier fibers instead of conditioning on two fixed positions. Recomputed all directly for fields of size 4, 8, 16, 32 and 64."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-binary-pencil-fixed-slope-incidence.json",
+    "reproduce": "Run pnp check research/submissions/rs-binary-pencil-fixed-slope-incidence.json --lean. Selected theorem: BinaryFibers.exact_fixed_slope_lists."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research; Codex assisted with derivation, Lean formalization, and independent reproducibility checks.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Full-field evaluations, degree below two and this specified pencil only. The identity reduces to an image-membership count, not a numeric closed form for every even extension degree. It is not a general maximum-list theorem or an enrolled milestone."
+}

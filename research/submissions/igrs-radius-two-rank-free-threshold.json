@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Radius-two interleaved GRS (three checks): the sharp n-seed correlated-agreement threshold of #723 holds without its rank-minor hypothesis",
+  "claim": "Theorem IGRSFree.result (Lean 4.36.0, Mathlib, one dependency: credited #723; axioms propext, Classical.choice, Quot.sound). Setting and definitions of #723 (Locator): the two-row interleaved GRS code of length n and dimension n - 3 in parity-check form (columns (1, x, x^2) at the n distinct sites of D), words represented by syndrome triples. A pair of sites x != y corrects a row when S2 - (x+y) S1 + xy S0 = 0. A seed t of the affine family U + tV is close if one pair of sites of D corrects both rows; common means one pair corrects all four rows of U and V; rank is the 2x2 minor of the first two syndrome columns.\n\n1. For any field, any domain D of n sites, and any U, V such that rank(U + tV) is nonzero for at least one t: if more than n seeds are close, U and V have a common correction pair. #723 proved this only when every counted seed has nonzero rank.\n2. Sharpness (#723's construction): on every nonzero domain stable under multiplication by g outside {1, -1}, a family has exactly the n seeds of D close and no common pair. So n is exact under the weaker hypothesis.\n\nProof of 1. If all counted seeds have nonzero rank, apply #723. Otherwise assume no common pair. (a) n <= 2: distinct seeds use distinct ordered site pairs (#723's two), so there are at most n(n-1) <= n seeds. (b) n >= 3: double counting gives a site z that is a locator zero of three seeds, hence of every seed (#723's vanish). rank(U + tV) is quadratic in t and not identically zero, so at most two counted seeds have rank zero. Each full-rank close seed is corrected by {z, y_t}, with y_t injective, so there are at most n - 1 such seeds. Exceeding n therefore needs two rank-zero seeds and two full-rank seeds s1, s2. A rank-zero close seed has locator rank*(w-x)(w-y) = 0 for every w. So w = y_(s2) is a locator zero of three seeds, hence of s1. That contradicts rank(s1)(w - z)(w - y_(s1)) != 0.",
+  "novelty": "Checked 2026-12-14 against open and credited pq-theory PRs (search: interleaved, rank minor, locator threshold, two-row, radius two). Credited #723's limitations name its nonzero rank-minor hypothesis at every counted seed. This record removes it: the only condition left is that the rank of the family is not identically zero in t, a condition on (U, V) alone. The new argument charges the at most two rank-zero seeds (the rank is quadratic in t) against the partner map of the rich site. A rank-zero close seed makes every site a locator zero, which produces a second rich site, which is impossible. The threshold stays exactly n. Without some condition the threshold is not linear in n (see limitations), so the hypothesis kept here is close to necessary. #415's unrestricted binomial count covers the degenerate regime; #761 (open) treats planes for single-row RS(n, n-3), a different family.",
+  "limitations": "The rank of U + tV must not vanish identically in t. When it does, the threshold is not linear in n. For example, with second rows zero over F_7, D = {0,1,2,3}, U = (0,1,2), V = (1,1,0), there are 6 > n close seeds and no common pair. That example was checked by computation, not in Lean, and the degenerate regime is not treated here (see #415). Two-row interleaving, three parity checks (dimension n - 3), radius two only. Syndrome model of #723; the column rescaling to evaluation RS is standard and not formalized. Sharpness is #723's construction (nonzero domains stable under g), not new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/723",
+      "relationship": "Credited sharp n-seed threshold under the nonzero rank-minor hypothesis at every counted seed; its definitions, its threshold (used when all counted seeds have nonzero rank), vanish, factor, two and its sharpness construction are used. This record removes the per-seed hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/415",
+      "relationship": "Credited unrestricted binomial support count for pairs, the relevant regime when the rank vanishes identically along the line, which this record does not treat."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/761",
+      "relationship": "Open: radius-two plane batching for single-row RS(n, n-3). Different family (planes, one row); no rank-minor threshold for interleaved lines."
+    }
+  ],
+  "research_direction": "Summit T5: sharp correlated-agreement thresholds for interleaved Reed-Solomon codes beyond unique decoding",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Starting from #723's limitation, the counted seeds were split by rank. Random search over F_7 with n = 4, 5 found at most n close seeds without a common pair whenever the rank was not identically zero, including families with a rank-zero close seed. The proof followed from the observation that rank-zero close seeds have identically vanishing locators."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/igrs-radius-two-rank-free-threshold.json",
+    "reproduce": "Run pnp check research/submissions/igrs-radius-two-rank-free-threshold.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: IGRSFree.result (dependency pr-723)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-723-23b65d465dc5-22f953da6334",
+      "use": "Locator.threshold settles the case where every counted seed has nonzero rank. The definitions (line, fits, close, common, rank, loc) and the lemmas factor, vanish, two and sharp are used: factor and vanish for the rich-site argument, two for injectivity, sharp for part 2.",
+      "importance": "Supplies the setting, the full-rank case and sharpness. The rank-zero analysis, the n <= 2 case, quad_vanish, rank_quad and free_threshold are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the rank-zero charging argument and proved quad_vanish, rank_quad, fits_symm, shared, free_threshold and the combined theorem; the double-counting block is adapted from credited #723 (CC0). Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 truncated-differential frontier of the Keccak chi row: lossless joint attainability iff known zeros form one cyclic interval after a known 1",
+  "claim": "keccak_chi_truncated_differential_frontier proves in core Lean 4.36.0 with imports [] the exact truncated-differential frontier of the Keccak chi row (Summit T2). The input difference is a pattern in {0,1,*}^5 (known zero, known one, unknown per coordinate). Two packaged results: the forced-bit law for output difference coordinates, and the joint-attainability classification: the truncated abstraction is lossless (every output tuple matching all forced bits is realised by some consistent input pair) iff the pattern is all-unknown, all-zero, or its known-zero positions form a single cyclic interval of length at least 2 immediately preceded by a known 1 with no forbidden extra zeros. Exactly 37 of 243 patterns are lossless. This is the exact frontier for when a truncated differential trail abstraction over a chi row loses no joint information, which is what differential-trail search over Keccak-f[1600] assumes when it propagates patterns instead of exact differences.",
+  "novelty": "Prior chi differential work on this track fixes exact input differences (joint spectrum, differential uniformity), conditions on state bits, or classifies impossible exact pairs and boomerang quartets; open PRs #1162/#1165 price inactive-position budgets and the truncated spectrum (counts of inputs with vanishing output difference on a mask). Here the input difference itself is partially unknown and the classified quantity is joint attainability of the whole output tuple under the pattern: a lossless-versus-lossy dichotomy with an exact structural iff (37/243 patterns), not a spectrum census, inactive budget, or parameter variant. The forced-bit law alone is the per-coordinate shadow; joint attainability is not implied by per-bit propagation, and the interval-after-a-1 structure is the new content. Deduplication: credited slugs, bricks index, PR titles searched 2026-12-14 (truncated: zero credited hits); GitHub re-checked 2026-12-15, adjacent open PRs distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1162",
+      "relationship": "Open PR truncated-differential inactive-position budget frontier: for a fixed nonzero exact input difference and inactive mask S, bounds and attainment classification for the count of inputs whose output difference vanishes on S. Exact difference plus mask counts; no partially-unknown pattern and no joint-attainability classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1165",
+      "relationship": "Open PR truncated differential spectrum of the chi row: spectrum/fiber counts and deterministic transitions by mask weight. A census of transition counts, not the lossless joint-attainability iff over {0,1,*}^5 patterns."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential cryptanalysis; truncated differential trail abstraction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Credited ledger slugs, bricks index, and GitHub open+merged PR titles searched 2026-12-14 for truncated-differential terms (zero credited hits at search time); own brute-force script over all 243 patterns verified the forced-bit law and the 37/243 lossless count before formalizing. GitHub search re-checked 2026-12-15: adjacent open PRs #1162/#1165 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-truncated-differential-frontier.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 (imports []); theorem keccak_chi_truncated_differential_frontier. Then run pnp format and pnp check on research/submissions/keccak-chi-truncated-differential-frontier.json with the track main-branch .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-ledger, bricks-index, and open+merged PR deduplication; derived the proof, formalized it in core Lean with imports [], and verified locally with Lean 4.36.0 --trust=0 (axioms propext, Classical.choice, Quot.sound only)."
+  },
+  "limitations": "Single chi row (5 bits) only; composition across rounds, theta linear layer interaction, and trail probability/weight bounds are not claimed. Patterns are over the input difference only, with the base input universally quantified; conditional patterns fixing state bits are a different model. The proof uses a Bool reflection check over the 243 patterns mirrored to the Prop statement; no native_decide."
+}

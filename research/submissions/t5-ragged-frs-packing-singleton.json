@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: Weighted overlapping folded RS agreement and exact beyond-Johnson lists at unbounded dimension and list size",
+  "claim": "FoldBudget.packing_and_sharp_lists proves the following over every finite field F. Use geometric blocks (a,ag,...,ag^(m_a-1)) of nonzero sites with 1,g,...,g^D distinct. The received symbols y(a,i) are arbitrary, even at overlapping sites. Give block a integer load u_a >= 0 and suppose each field point has total incident load <= c. For L <= D, m_a <= D and any set S of at most L+1 distinct polynomials of degree <= D, let h_a count the members matching the entire block. Then sum_a u_a (m_a+1-L)_+ (h_a-1)_+ <= c (|S|-1)_+ (D+1-L). Here x_+ is the positive part. In particular on n disjoint width-m blocks the total hits of L+1 messages are at most n + floor(L(D+1-L)/(m+1-L)) for L <= m <= D.\n\nExact lists: let b,L>0, L<=m<=D, dm<=D<mn<|F|, d+Lb<=n<d+(L+1)b and L(D+1-L)<(Ld+1)(m+1-L). Then layouts exist, and on EVERY such disjoint layout the maximum complete list at agreement d+b is exactly L. The upper bound is for arbitrary centers; a constructed center has precisely L qualifying polynomials with an iff for membership. In particular for positive d,b,L with 2d+b<dL take n=d+Lb, m=L+L(L-1)(d-1), D=dm, |F|>mn. Now (d+b)^2<nd, strictly past even the distance-based block Johnson radius. This scales, for example, with d=aL for fixed positive a,b and growing L, at limiting rate a/(a+b). The statement includes n=64, m=400, D=3200, agreement 15, maximum list 8 over every field of size >25600.",
+  "novelty": "The contribution emphasizes variable-width geometric block congestion, simultaneous reweighting from rank r to L across differing block widths and repeated site loads, and an exact integer beyond-Johnson list regime over explicit fields (here fractional packing means integer block loads u_a with denominators cleared under a site-load cap c). Building on published folded-Wronskian and common-core methods rather than claiming priority for them, the proof expands a folded Wronskian over all exponent choices so distinct exponents cost a staircase at both ends, leaving a budget of at most r(D+1-r) nonzero roots counted with multiplicity in dimension r. Local bases adapted by pivot degrees charge each full window of a matching block, and a recursive partition by maximal proper flats pays for affine dependencies without assuming independent messages. The numerator matters: as a specialization of the general theorem at n=70, m=400, D=3200, t=15 over any finite field with |F|>28000, nine messages need excess 65 and 65*393=25545 exceeds 8*3193=25544 (though not 8*3200), forcing exact maximum list size eight. Unlike pair counting or the degree-equals-width cut case, the proof allows growing D/m, arbitrary n within field capacity, and unbounded lists on explicit disjoint layouts without a genericity assumption.",
+  "prior_art": [
+    {
+      "reference": "Chen and Zhang, Explicit Folded Reed-Solomon and Multiplicity Codes Achieve Relaxed Generalized Singleton Bounds, https://arxiv.org/abs/2408.15925 (and Google DeepMind Lean formalization of Chen-Zhang)",
+      "relationship": "Geometric agreement hypergraphs, local affine ranks and flat partitions for explicit folded RS, including prior Lean formalization by DeepMind. Here the sharp nonzero-root budget is combined with variable widths, weighted site congestion and a matching integer list construction."
+    },
+    {
+      "reference": "Forbes and Guruswami, Dimension Expanders via Rank Condensers, https://arxiv.org/abs/1411.7455",
+      "relationship": "Folded Wronskian rank condensers and the sharpened rank-loss budget are antecedents. The Lean proof derives the determinant bounds, then controls excess hits including dependent sublists."
+    },
+    {
+      "reference": "Guruswami and Kopparty, Explicit subspace designs, Combinatorica 36 (2016), 161-185 (and ArkLib Lean formalization ecosystem)",
+      "relationship": "Source of the subspace-design approach to bounding intersections by polynomial multiplicities, alongside ongoing coding-theory formalizations in ArkLib. No design property or determinant nonvanishing is assumed in the submission."
+    },
+    {
+      "reference": "Brakensiek, Chen, Dhar and Zhang, Generalized Singleton Bounds and List Decoding of Folded / Algebraic Codes (2024-2025)",
+      "relationship": "Closely related mathematical literature on relaxed generalized Singleton bounds and beyond-Johnson folded RS list-decoding limits; this submission formalizes a self-contained weighted nonuniform extension with an explicit finite-length exact-list regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/221",
+      "relationship": "Geometric blocks at D=m and n<=m+1, with a cut criterion and common-block examples. Our d=1, D=m specialization recovers #221's maximum (without adding an artificial proof dependency); the present all-rank proof also covers D>m including unbounded D/m, and does not attempt #221's cut classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/192",
+      "relationship": "Arbitrary injective grouping, pairwise excess bound and special pair-sum fiber constructions. The new bound uses geometric structure for linear rather than quadratic list dependence in wide blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Generic evaluation points and ordinary RS generalized Singleton bounds. Our lower-bound witness adapts #91's common-core converse construction (without adding an artificial proof dependency) to explicit finite fields and disjoint geometric layouts under whole-block agreement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/410",
+      "relationship": "Counts random folding challenges forcing correlated agreement in unique decoding. This proof instead bounds simultaneous competing messages for a fixed folded word beyond unique decoding."
+    }
+  ],
+  "research_direction": "T5.2: sharp beyond-Johnson list decoding of Reed-Solomon evaluations under grouped geometric queries",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2408.15925",
+        "title": "Explicit Folded Reed-Solomon and Multiplicity Codes Achieve Relaxed Generalized Singleton Bounds",
+        "authors": [
+          "Yeyuan Chen",
+          "Zihan Zhang"
+        ],
+        "relationship": "Affine rank charging, recursive partitions and the folded RS average-radius framework, especially Section 2 and Appendix B.",
+        "priority_evidence": "arXiv:2408.15925, first posted in August 2024."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1411.7455",
+        "title": "Dimension Expanders via Rank Condensers",
+        "authors": [
+          "Michael A. Forbes",
+          "Venkatesan Guruswami"
+        ],
+        "relationship": "Folded Wronskian nonzero-root and rank-loss bounds. Proved here using an explicit expansion and basis changes over the polynomial ring.",
+        "priority_evidence": "arXiv:1411.7455, APPROX/RANDOM 2015."
+      }
+    ],
+    "discovery_basis": "Reviewed the T5 brief, local submissions, ledger list, all-state PR titles and descriptions and the claims of the nearest grouped RS list submissions. Integrates published methods with a weighted nonuniform extension and sharp finite-length regime; no global firstness assertion."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-ragged-frs-packing-singleton.json",
+    "reproduce": "Run pnp check research/submissions/t5-ragged-frs-packing-singleton.json --lean under the pinned Policy v7 verifier. Select FoldBudget.packing_and_sharp_lists. All inputs, the integer threshold, the family and the concrete instance are in that theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the weighted variable-width argument and exact parameter family, wrote the self-contained Lean formalization and checked the artifact with AI assistance."
+  },
+  "limitations": "Agreement requires all entries of a geometric block, not individual-symbol proximity in an arbitrary ordinary RS word. The required power injectivity excludes ordinary order-m multiplicative FRI cosets when m <= D. No transfer to single-symbol RS agreement or correlated-agreement soundness is proved. The weighted upper bound allows overlaps; equality and the maximum-list formula are asserted for disjoint equal-width blocks only in the specified integer regime. No claim that the width is minimal. This is a combinatorial bound, not an efficient decoder, a complete FRI or WHIR soundness theorem, or a cryptographic security estimate."
+}

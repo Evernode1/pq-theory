@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Gilbert bound exact finite q-ary form: maximal greedy code covers q^n, ball volume sum C(n,i)(q-1)^i",
+  "claim": "Proves gilbert_bound_qary: for every length n, alphabet size q and distance d >= 1 there exists a code C of length n over a q-letter alphabet with pairwise Hamming distance at least d whose radius-d Hamming balls cover the whole space, and therefore the exact division-free bound q^n <= |C| * sum_{i<d} C(n,i)*(q-1)^i holds. The code is a maximum-cardinality separated set; maximality gives covering, and the ball volume is computed exactly by the support-and-letters bijection (choose the support, then a non-center letter at each support coordinate).",
+  "novelty": "Screening of pq-theory PRs (2026-12-14) found the binary Gilbert covering bound but no q-ary form; the exact q-ary ball volume C(n,i)*(q-1)^i census and covering statement over a general alphabet are not in credited/open T5 work. The theorem is classical (Gilbert 1952); the contribution is the machine-checked exact finite q-ary form in the pinned Policy v7 stack.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited and open T5 bound results (screened 2026-12-14)",
+      "relationship": "The binary Gilbert bound covers alphabet size 2 only; no q-ary ball-volume census or covering bound over a general alphabet was found."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Gilbert%E2%80%93Varshamov_bound",
+      "relationship": "Classical Gilbert-Varshamov bound; here the greedy maximal-code form is proved for a general q-letter alphabet with the covering property stated explicitly and the bound kept division-free over the naturals."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and list decoding: classical coding bounds (existence side) dual to Johnson/Delsarte list-size estimates.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4",
+        "title": "Mathlib mathematical library",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Proof uses pinned Mathlib finset counting, powersetCard census and (for the linear form) finrank rank-nullity.",
+        "priority_evidence": "Mathlib pinned at fc4f59e5 in pq-theory Policy v7; local verification compiled against that pin."
+      }
+    ],
+    "discovery_basis": "Screened pq-theory PRs for Varshamov, Gilbert, Hamming, Singleton, Griesmer and related bounds before proving (2026-12-14); proof written independently."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gilbert-bound-qary.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gilbert-bound-qary.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the complete Lean proof: maximum-cardinality separated code via exists_max_image, covering from maximality, exact distance-i census C(n,i)*(q-1)^i by the support/letters sigma bijection, ball volume sum, and the covering count q^n <= |C| * ball volume."
+  },
+  "limitations": "Nonlinear greedy form only (the linear q-ary Varshamov form is separate); existence statement, not an explicit construction. Alphabet is Fin q with Hamming distance."
+}

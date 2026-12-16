@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 exact FRI fold-consistency query budget: a wrong fold passes at most m-1 representative queries, m passing queries force the fold, sharp for every challenge",
+  "claim": "Summit T5 Reed-Solomon proximity / FRI folding, query-budget form, with the polynomial structure inside the theorem. Self-contained core-only Lean 4.36 model (imports []): polynomials are coefficient lists over Rat (low degree first), ev p x is evaluation, and length <= d is the degree bound deg < d. For f of length <= 2m the even/odd split f(x) = E(x^2) + x*O(x^2) defines the FRI fold fold alpha f = E + alpha*O, of length <= m. pass f g alpha x is the verifier's fold-consistency check for a claimed fold g at query point x: x*g(x^2) = (x/2)(f(x)+f(-x)) + (alpha/2)(f(x)-f(-x)). Main theorem FC.main, quantified over all m, proves jointly: (1) the check at x = 0 is vacuous for every f, g, alpha, and queries come in +- pairs: pass at x iff pass at -x, so representative queries with distinct squares are the right unit; (2) completeness: if g agrees with fold alpha f as a function, every query passes; (3) budget: if f has length <= 2m, g has length <= m, and g differs from fold alpha f somewhere, then among any representative query list X (nodup, distinct squares, 0 not in X) at most m-1 queries pass -- the passing squares are roots of the nonzero difference polynomial fold alpha f - g of length <= m, and the root bound (proved in-file via the difference quotient) caps them below m; (4) exact threshold: m passing representative queries force g to equal fold alpha f as a function; (5) sharpness for every m >= 1, simultaneously for every challenge alpha: explicit f, g, X with X of size m-1 representative queries all passing while g differs from fold alpha f (f = 0, g = -prod_{i=1}^{m-1} (Y - i^2), X = {1,...,m-1}), so the m-1 budget and the m threshold cannot be improved, and no choice of alpha helps the verifier below m queries. The obstruction is genuinely polynomial: the degree halving of the even/odd split sets the difference polynomial's length, its root bound sets the query budget, and the squaring map's fiber structure (+- pairs and the exceptional 0) sets the representative-query accounting.",
+  "novelty": "Credited T5 folding results treat correlated agreement / proximity of folded words (polynomial-map folding CA, coset-folding multi-round IOPP soundness, WHIR/STIR quotient folding), challenge-pair survival after honest folds, and punctured-grid gluing; open items checked 2026-12-13 treat close-challenge counts for folding CA and exception sets after an honest fold. None gives the verifier-side consistency-check budget: how many query points a wrong claimed fold can pass, as an exact function of the folded degree bound m, with the exceptional query x = 0, the +- pair structure, and attainment. The new content is the exact threshold law (m-1 passable, m forcing, sharp for all alpha at once) driven by the even/odd degree halving and the root bound on the difference polynomial, not an agreement-cap or counting hypothesis: the decoders here are actual polynomials and the intersection bound is proved from degree.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-rs-coset-folding-multiround-iopp-soundness.json",
+      "relationship": "Credited T5: exact m-to-1 coset-folding proximity gaps, strong folding MCA, multi-round adaptive RS-IOPP soundness. Proximity/MCA of folded words over coset domains; does not isolate the single-round consistency-check query budget, its m-1/m threshold, or the vacuous zero query."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-polynomial-map-folding-correlated-agreement.json",
+      "relationship": "Credited T5: folding correlated agreement along any polynomial map, including additive binary-field folds. Correlated-agreement form; no verifier query budget for a claimed fold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-fold-occupancy-exact-survival.json",
+      "relationship": "Credited T5: exact surviving challenge pairs after two honest folds. Counts challenges surviving honest folding; the present law bounds query points passing a dishonest (wrong) claimed fold in one round."
+    }
+  ],
+  "research_direction": "Summit T5: exact query budget and threshold for FRI fold-consistency checking, driven by even/odd degree halving and the polynomial root bound.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (research tree, 159 submissions) and open PR titles on 2026-12-13: credited folding work is proximity/MCA, occupancy and gluing; open folding items are close-challenge counts and honest-fold exception sets; none is the wrong-fold consistency query budget. The m-1/m threshold and the attainment family were verified by direct computation for small m before formalization; independent core-only construction (own coefficient-list polynomials, even/odd split, difference-quotient root bound), no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-fri-fold-consistency-query-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on FC.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: polynomials are coefficient lists over Rat with length as the degree bound (trailing zero coefficients allowed, so length <= d means deg < d); the field is Rat, not a finite field, and query points are abstract representatives with distinct nonzero squares, not samples from a multiplicative coset FRI domain -- the budget is a deterministic worst-case count, with no probability, proximity, correlated-agreement, or multi-round composition claim. Single fold round only: iterating the budget over rounds, domain shrinkage, and proximity preservation are outside the model (see credited coset-folding IOPP work). Equality of g with the fold is as functions (evaluation at every point), not as coefficient lists. The attainment family uses f = 0; it shows the threshold is sharp as a function of m and alpha, not that every f admits a maximally-passing wrong fold."
+}

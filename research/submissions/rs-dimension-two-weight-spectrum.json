@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact weight spectrum of dimension-two Reed-Solomon codes, n(q-1) minimum-weight codewords",
+  "claim": "ReedSolomonWeightSpectrum.rs_dimension_two_weight_spectrum. Over a finite field F with q elements and an evaluation domain D of size n>=2, consider the dimension-two Reed-Solomon code of evaluations of a+bx on D. The theorem proves the complete weight spectrum: every nonzero codeword has weight n or n-1 (minimum distance n-1, the MDS bound, attained); exactly n(q-1) codewords have minimum weight n-1, parametrized bijectively by (root in D, nonzero slope), i.e. precisely the scalar multiples of the locator lines x-r; and exactly q^2-1-n(q-1) codewords have full weight n. In proximity terms, the list around the zero word at agreement 1 is exactly the n(q-1) minimum-weight codewords, and no nonzero codeword agrees with zero on two or more positions. This is the exact base case of the T5 proximity-gap ladder at dimension two, for every finite field and every domain.",
+  "novelty": "Credited dimension-two work counts close seeds at fixed best distance for pencils; the codeword weight spectrum itself does not appear in credited artifacts or open PR titles. The count is exact and sharp in both weight classes with an explicit bijection for the minimum-weight codewords, over every finite field and domain, rather than a bound or a single-parameter computation.",
+  "prior_art": [
+    {
+      "reference": "MacWilliams and Sloane, The Theory of Error-Correcting Codes, MDS weight distribution",
+      "relationship": "The general MDS weight-distribution formula is classical; the dimension-two specialization is elementary. No priority for the mathematics is claimed; the contribution is the exact machine-checked spectrum with the root/slope parametrization in the track's Lean setting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory (rs-dimension-two-best-distance)",
+      "relationship": "Credited exact close-seed counts at fixed best distance for dimension-two RS pencils. That counts seeds near a received pencil; this counts codeword weights of the code itself. No source or result is reused."
+    }
+  ],
+  "research_direction": "T5: exact proximity/list structure of Reed-Solomon codes at dimension two (complete weight spectrum)",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "The Theory of Error-Correcting Codes",
+        "authors": [
+          "F. J. MacWilliams",
+          "N. J. A. Sloane"
+        ],
+        "relationship": "Classical MDS weight distribution; dimension-two case formalized here from first principles.",
+        "priority_evidence": "Standard textbook result, long published."
+      }
+    ],
+    "discovery_basis": "Checked credited artifact list on the research branch and merged/open PR titles for weight spectrum/enumerator/minimum-weight topics; dimension-two close-seed work found, no weight spectrum found. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dimension-two-weight-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/rs-dimension-two-weight-spectrum.json --lean under Policy v7. Select ReedSolomonWeightSpectrum.rs_dimension_two_weight_spectrum; weight dichotomy and both exact counts are conjuncts of that theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the weight dichotomy, the root/slope bijection for minimum-weight codewords, and the exact full-weight count, checked locally with AI assistance."
+  },
+  "limitations": "Dimension two only; the general-dimension MDS weight distribution and proximity gaps beyond the zero-word list are not treated. The domain is an arbitrary finite subset of a finite field; no claim about list decoding around nonzero received words."
+}

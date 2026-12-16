@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 logUp lookup multiplicity challenge budget: m good challenges pin table multiplicities, m-1 never suffice, pole masking exact",
+  "claim": "Summit T5 exact challenge budget for the logUp inverse-sum lookup argument, with the polynomial structure inside the theorem. Core-only Lean 4.36 (imports []): t is a duplicate-free table list over Rat of length m, u and v are natural multiplicity lists of length m, and LU.S u t x = sum_i u_i/(x+t_i) is the logUp inverse sum at challenge x; a challenge is good when x+t_i is nonzero for every table entry. LU.main proves jointly for every m >= 1: (1) m distinct good challenges pin the multiplicities: if S u t and S v t agree on a duplicate-free list of m good challenges then u = v, because the cleared-denominator numerator LU.N of the signed difference has length at most m (degree at most m-1) and vanishes at all m challenges, and its value at each pole -t_i isolates the i-th multiplicity difference; (2) m-1 challenges never suffice: for every duplicate-free table of length m and every prescribed duplicate-free list of m-1 good challenges there are natural multiplicity lists u, v of length m whose inverse sums agree on all those challenges yet differ at some point, by realizing the prescribed numerator prod_r (x-r) as an inverse-sum numerator, scaling the signed weights to integers and offsetting to naturals; (3) pole masking is exact: the cleared-denominator check at the pole of the head table entry vanishes iff the head multiplicity difference is zero, and a nonzero signed difference supported off the head entry passes that cleared pole check while its inverse sum takes the value 1 at an explicit point. Hence exactly m good challenges are necessary and sufficient to pin logUp table multiplicities, and a pole challenge, even cleared of denominators, sees only its own entry.",
+  "novelty": "Checked the credited pq-theory submissions on the research branch (302 entries) and open PR titles (259 open, base research) on 2026-12-14: keyword checks for lookup, logUp, inverse sum and multiplicity give no lookup-argument item; multiplicity items are Reed-Solomon Hermite/Hasse-jet agreement results. That a nonzero polynomial of degree at most m-1 has at most m-1 roots, and partial-fraction uniqueness for distinct poles, are standard algebra and are disclosed as such. The new content claimed here is the exact necessary-and-sufficient good-challenge budget m for logUp table multiplicities formalized core-only: sufficiency via the recursive numerator operator whose length bound m records the degree drop, necessity for every prescribed set of m-1 good challenges and every distinct table with genuine natural multiplicity witnesses (signed weights scaled to integers and offset), and the exact pole-masking law showing a cleared pole check isolates only its own entry. This is a challenge-count budget for the lookup argument itself, distinct from counting exceptional challenges where a batched opening cancels and from the grand-product permutation identity, where masked challenges still count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/718",
+      "relationship": "Open: grand-product permutation challenge budget, m distinct challenges force the product identity and zero-factor masking is exact. Multiplicative permutation argument where a masked challenge is blind to all entries; no inverse-sum lookup, no pole exclusion, and no multiplicity pinning."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/661",
+      "relationship": "Open: batched Reed-Solomon opening exceptional-challenge budget, at most k-1 bad challenges for k claimed words. Counts challenges where a random linear combination cancels; no lookup table, multiplicities, or necessary-and-sufficient challenge count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-basefold-folding-sumcheck-soundness.json",
+      "relationship": "Credited: BaseFold folding, multilinear encoding equivalence and coupled sumcheck soundness. Protocol soundness for the coupled system; no lookup argument or multiplicity challenge budget."
+    }
+  ],
+  "research_direction": "Summit T5: exact logUp lookup multiplicity challenge budget, m good challenges pin multiplicities, m-1 never suffice, pole masking exact.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (302 on the research branch) and open PR titles (259, base research) on 2026-12-14: keyword checks for lookup/logUp/inverse sum/multiplicity give no lookup-argument item, only Reed-Solomon multiplicity agreement results and the open grand-product and batched-opening challenge budgets. Partial-fraction uniqueness and the root bound are standard and disclosed in the novelty field; the exact m versus m-1 good-challenge budget with natural multiplicity witnesses for arbitrary prescribed challenges, the pole-masking law, and the core-only formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/logup-lookup-multiplicity-challenge-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on LU.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: table entries and challenges are rationals, not a finite field, so characteristic-p multiplicity collapse (p copies of one entry contributing zero to the inverse sum) is outside the model and no finite-field soundness probability is claimed. The table is duplicate-free with multiplicities carried separately, matching the logUp form sum_i u_i/(x+t_i); the witness side of a full lookup (values f_j with sum_j 1/(x+f_j)) is not modeled, only the multiplicity-pinning budget on the table side. Pole challenges are excluded from the good-challenge count; the masking clauses price exactly what a cleared-denominator pole check can and cannot see. No Fiat-Shamir grinding, commitment-binding, or proximity claim is made."
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: exact transcript law and optimal advantage of a two-block squeeze from a hidden start state",
+  "research_direction": "T2.5 tightness of the sponge bound: explicit optimal distinguishers",
+  "claim": "Hidden.optimal: draw a start x = start(i) in R x C from a finite sampler (i uniform in a set of size M, so any rational prior), independently draw a uniform permutation p of R x C (N = rc), and reveal only a = rate p(x), b = rate p(p(x)); the ideal world gives two independent uniform rates. With E(a) = r m(a) - M, m(a) the multiplicity of start rate a, the transcript law is derived in Lean by counting permutations: Pr[a,b] - 1/r^2 = E(a)(r[a=b] - 1)/(M r^2 (N-1)). Every Boolean test D has advantage at most that of the explicit rule (guess real on a repeat iff E(a) > 0), whose integer-scaled advantage is |Perm| (r-1) sum_a |E(a)|; as a probability the optimum is (r-1) sum_a |E(a)| / (M r^2 (N-1)). Hidden.perfect: for r >= 2 the advantage is zero for every test iff the start rate is uniform, whatever the hidden capacity's dependence on it.",
+  "novelty": "#500 uses a public adaptive plan, #503 a fixed-state long squeeze, #513 an aligned random-function model. #584 observes public forward probes, #592 an interleaved inverse query, #598 two users of one random function; #594 studies switching. Here the start is secret and mixed before the test is optimized, so opposite cell biases of different starts cancel, and the exact optimum depends only on the rate marginal of the prior. The law is derived from the sum over all permutations (swap reindexing for the first and second images), not taken as a hypothesis.",
+  "limitations": "One two-block squeeze from one start drawn independently of the permutation; no primitive oracle and no conditioning on earlier uses. Division of the integer-scaled statements into probabilities is arithmetic outside Lean.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/500",
+      "relationship": "Public adaptive plan; here the start is hidden and mixed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/503",
+      "relationship": "Fixed-state long squeeze; here an arbitrary hidden prior."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/584",
+      "relationship": "Public forward probes; no primitive oracle here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/592",
+      "relationship": "Interleaved inverse query; different query pattern."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/598",
+      "relationship": "Two users of a random function; this is one user of a random permutation with a hidden start."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked what a two-block squeeze reveals when the absorbed state is secret with a public prior; derived the cell law by counting permutations in Lean, proved the optimal test and the zero-advantage criterion, and screened pq-theory PR titles through #633."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, derived the law and proved the optimum in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-hidden-start-two-block-squeeze-optimal.json",
+    "reproduce": "pnp check research/submissions/pq-hidden-start-two-block-squeeze-optimal.json --lean"
+  }
+}

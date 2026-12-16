@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp joint fixed-point and two-cycle recording for arbitrary pair sets in fresh compressed phase batches",
+  "claim": "For normalized coherent branches with q distinct fresh addresses per branch over a finite abelian group Y, let E be any set of ordered slot pairs. A record occurs when some (i,j) in E has both H(x_i)=x_j and H(x_j)=x_i. Its squared mass is at most one minus the sum over S contained in E of (-1)^|S| times the product of local weights. At each slot count distinct neighbors in either direction, counting a loop once: zero, one or more than one neighbors give weights 1, 1/|Y| or 0 respectively. Equality holds whenever every character is nonzero. Diagonal E tests fixed points; all pairs test H(H(x))=x with both steps recorded.",
+  "novelty": "The targets depend reciprocally on the two addresses. Distinct partners force incompatible assignments, whereas reversed pairs impose identical constraints. The exact formula handles both effects and competition with loops without a union bound.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses the pinned phaseCell empty-column identities. The masked uniform coupling and reciprocal constraint count are proved here."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the pair-set formula by expanding the avoidance product and grouping all incident output constraints at each slot. The underlying inclusion-exclusion principle is standard."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-reciprocal-cycle-recording.json",
+    "reproduce": "Replay Main.shortCycles with the pinned Lean 4.36 policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted derivation, Lean formalization and verifier replay.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "One nonadaptive fresh batch with retained orthogonal branch labels. Not a bound for arbitrary adaptive algorithms or for an unrecorded second step. Attainment requires available nontrivial characters for positive q."
+}

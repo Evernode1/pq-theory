@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: a sharp q-3 versus half-field gap for four agreements on two-coordinate quadratic RS pencils",
+  "claim": "Over any finite field K of size q >= 5 fix b outside {0,1}. For seed t use t at 0, (1+a)t+b at 1 and x^2 elsewhere. Let N count seeds with at least four matches to some affine polynomial. Then N=q-3 iff 1+ab=0, and otherwise 2N <= q-2. The direction a=-1/b attains q-3. For every pair of distinct seeds and every pair of affine decoders their agreement sets intersect in at most three coordinates. Thus even at the peak no two successful seeds admit a common four-set. For q>16 the target agreement is below sqrt(q), the degree-one Johnson benchmark.\n\nFour hits force both edited coordinates, so the decoder must be (at+b)x+t. A regular hit x therefore satisfies x^2-bx=(1+ax)t. Sharing x forces x=b and 1+ab=0. Away from that locus successful seeds consume disjoint pairs among q-2 regular positions. On it, b is a persistent root and the other root y parametrizes all successful seeds by t=-by, excluding 0,1,b. The proof bounds joint agreement even when the proposed decoders are chosen independently.",
+  "novelty": "A sharp extremal classification within a pencil family, including the entire exceptional locus and a uniform drop off it. The obstruction is a persistent regular root, which changes a disjoint packing into a family with a common coordinate. This quantifies a failure of shared agreement for a line with only two varying coordinates over arbitrarily large fields, rather than a single small-field example. The lower bound constructs all the exceptional seeds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/54743b65f86d5701252439110a45eb2eb3e1b102/research/submissions/rs-seven-sharp-correlated-agreement.json",
+      "relationship": "The seven-point result gives a full line at four agreements. We study the seed count for a constrained two-coordinate pencil in every characteristic, with a strict gap separating exceptional directions and an intersection bound for every pair of seeds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/365",
+      "relationship": "Our previous proof concerned losses under deletion of coordinates from one automorphism word. Here the domain stays fixed, two symbols vary together and we count decodable parameters and bound agreement shared by arbitrary pairs of decoders."
+    }
+  ],
+  "research_direction": "T5.3. Quantify when many seeds admit four agreements without any two seeds sharing four positions in full-length RS(q,2).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/54743b65f86d5701252439110a45eb2eb3e1b102/research/submissions/rs-seven-sharp-correlated-agreement.json",
+        "title": "Exact lossless correlated agreement at two adjacent radii for RS(7,2) over F7",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The seven-point result gives a full line at four agreements. We study the seed count for a constrained two-coordinate pencil in every characteristic, with a strict gap separating exceptional directions and an intersection bound for every pair of seeds.",
+        "priority_evidence": "Public record at linked research commit."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/365",
+        "title": "Summit T5.2: Exact worst and second-worst puncture losses for Reed–Solomon automorphism words below Johnson",
+        "authors": [
+          "pavan20006"
+        ],
+        "relationship": "Our previous proof concerned losses under deletion of coordinates from one automorphism word. Here the domain stays fixed, two symbols vary together and we count decodable parameters and bound agreement shared by arbitrary pairs of decoders.",
+        "priority_evidence": "Merged submission in the same repository."
+      }
+    ],
+    "discovery_basis": "Reviewed public pq-theory research submissions and open PR titles concerning quadratic centres and correlated agreement. Derived the persistent-root criterion independently. No exhaustive priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-twin-edit.json",
+    "reproduce": "Run pnp check research/submissions/rs-twin-edit.json --lean in the pinned Policy v7 environment. The selected theorem is Twin.dichotomy."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xff6f52997390911a1c387da2782593e6fe29e2ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex derived the parameter classification, wrote the Lean proof, enumerated small prime fields and prepared this record for pavan20006."
+  },
+  "limitations": "Restricted to the displayed normalized pencil, b outside {0,1}, dimension two and target four. The upper bound off the exceptional locus need not be attained for every direction. This does not classify arbitrary received lines or settle the general T5 summit. The parameter a=-1 allows only one site to vary. The maximizing direction varies both sites."
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lines three steps past k + 3t <= n: exact close-seed count max(t+1, floor((n-1)/(t-1))) for t >= 5 at every length, sharp at t = 4",
+  "claim": "Selected theorem RSLineThreePast.result (Lean 4.36.0, Mathlib, dependencies: credited #293 and #295; axioms propext, Classical.choice, Quot.sound), six parts. Setting: a domain D of n = k + 3t - 3 points in a field (three steps past k + 3t <= n), k >= 1, a line u + z v of words on D with no joint t-fit; a seed z is close when u + z v agrees with a polynomial of degree < k off at most t points. (1) Upper bound, every field, every t >= 5: at most max(t + 1, floor((n - 1)/(t - 1))) seeds are close. (2) Sunflower attainment, every field, t >= 3: let P have degree t - 1, Lambda a set of M >= 3 values, D a domain of (t - 1)M + 1 points all of which except one point x_0 map into Lambda, with at most t - 1 points over each value. Then u = P^(M-1) - s P^(M-2), v = P^(M-2) (s the sum of Lambda) have every value of Lambda as a close seed (error set: the fibre plus x_0) and no joint fit. (3) For every t >= 3 and every length n with floor((n - 1)/(t - 1)) >= 3, some prime field carries a domain of exactly n points and such a line with floor((n - 1)/(t - 1)) close seeds (the configuration of (2) padded as in #431, reproved here). (4) Consequently, for t >= 5 the maximum number of close seeds is exactly floor((n - 1)/(t - 1)) at every length with floor((n - 1)/(t - 1)) >= t + 1. (5) Non-vacuity at t = 5 over ZMod 29, (n, k) = (29, 17): seven close seeds, more than t + 1 = 6. (6) The hypothesis t >= 5 is necessary: over ZMod 23 with (n, k, t) = (16, 7, 4) an explicit line has no joint fit and seven close seeds, more than max(t + 1, floor((n - 1)/(t - 1))) = 5. Proof of (1): the syndromes give a (2t - 3) x (t + 1) Hankel pencil; with more than t + 1 seeds it is singular and #295's rect_hankel_min_ker gives a kernel of z-degree r <= 2 with independent coefficient vectors, hence polynomials Lambda(z) = P_0 + z P_1 + z^2 P_2 of degree <= t that are nonzero and vanish on the error set of every seed. Three seeds always cover at least 3t - 2 points (otherwise all decoders lie on one line and there is a joint fit; t >= 5 is used here). Let K be the common zero set of P_0, P_1, P_2. If |K| >= 2 three seeds cover at most 3t - 4 points. If |K| = 1 the error sets minus K are disjoint of size t - 1, so (t - 1)N <= n - 1. If K is empty and r <= 1, the error sets are disjoint and at most two are not full, so Nt <= n + 4 and (t - 1)N <= n - 1. If K is empty and r = 2, some two full error sets E_1, E_2 are disjoint, and the kernel equations become moment identities on the 2t points of E_1 u E_2: two weights whose first 2t - 3 moments vanish, hence (moment_quad) Lagrange weights times quadratics f, g. Comparing with the locators L_1, L_2 gives h_1 g = alpha f (f - g) and h_2 (f - g) = beta f g with quadratics h_1, h_2 (t >= 5 makes the degree-4 brackets vanish), so f and g are proportional (prop_of_eqs), P_2 lies in span(L_1, L_2), then so do P_1 and P_0, contradicting the independence of the kernel vectors.",
+  "novelty": "Checked on 2026-12-13 against all pq-theory records and the open PRs up to #504. The credited line results reach two steps past k + 3t <= n: #184 one step, #210 (t = 2) and #295 (all t >= 3) two steps, #377 tensors and interleaved lines two steps; #431 makes those counts exact at every length. #295 and #377 both list three or more steps past (n <= k + 3t - 3, where the rectangular Hankel pencil permits a quadratic z-kernel) as open, and no record or open PR treats it. This record gives the first bound three steps past and shows it is exact: the quadratic kernel case, which the earlier arguments cannot handle, is excluded for t >= 5 by a new moment-and-locator argument (moment_quad, prop_of_eqs, fg_dep). The extremal family is new too: the fibres of a polynomial of degree t - 1 plus one extra point, so that every error set is a fibre plus a common point; this beats t + 1 exactly when floor((n - 1)/(t - 1)) > t + 1. The t = 4 counterexample shows the threshold t >= 5 cannot be lowered: there the count exceeds the formula.",
+  "limitations": "The upper bound needs t >= 5; t = 4 is proved to be an exception (seven seeds where the formula gives five), and the exact maximum for t = 3 and t = 4 three steps past is not determined (at t = 3, n = k + 2t is the unique-decoding boundary). Exactness is proved at lengths with floor((n - 1)/(t - 1)) >= t + 1; where t + 1 dominates, only the upper bound is claimed. Witnesses are over prime fields given by Dirichlet's theorem (fibre domains from #293; the spare fibre domains of #431 are reproved in this bundle), not over a prescribed field. Four or more steps past, mutual correlated agreement, curves and protocol soundness are not addressed. Ordinary correlated agreement only.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/295",
+      "relationship": "Credited lines two steps past for all t >= 3, bound max(t + 1, floor((n + 1)/t)) via a (2t - 2) x (t + 1) Hankel pencil with kernel degree r <= 1. Its limitations name three steps past (r = 2 possible) as open. Its rect_hankel_min_ker and definitions are used here; the r = 2 exclusion, the core analysis and the sunflower family are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/431",
+      "relationship": "Credited padding lemma (same contributor): multiplying words by the vanishing polynomial of extra points keeps close seeds and the absence of a joint fit. Its padding lemma, spare fibre domains and line/curve dictionary are reproved in this bundle (self-contained copies) and used to extend the sunflower family to every length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Credited curves one step past, used as a dependency: its prime-field fibre domains (fibres) give the domains of the every-length witnesses. Its close-seed and joint-fit predicates are restated here for lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Credited tensor and interleaved lines up to two steps past; lists three or more steps past as open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/210",
+      "relationship": "Credited lines two steps past for t = 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited lines one step past k + 3t <= n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/504",
+      "relationship": "Open, later PR on lines with an anchor decoder at best distance d in the band n + 2 = k + 2t + d; it cites this PR for the unconditioned bound at n = k + 3t - 3. Its bound d + 1 needs the anchor hypothesis and a restricted range of n; no overlap with the unconditioned count, the sunflower family or the t = 4 exception proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines correlated agreement for Reed-Solomon lines, whose exact close-seed counts the credited records and this record study.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "A randomized search over small prime fields of admissible degree-two kernel pencils three steps past found none at t = 5 beyond max(t + 1, floor((n - 1)/(t - 1))), but found seven seeds at t = 4 over GF(23) (n = 16), where pairwise intersecting error sets form triangles; the moment argument rules these out once the degree-4 brackets are smaller than t. The extremal sunflower (all error sets share one point) came from forcing the common zero set K to be a single point."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-three-steps-past-exact-seed-count.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-three-steps-past-exact-seed-count.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: RSLineThreePast.result (dependencies pr-293 and pr-295)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-293-03f669a2f16e-7493ce9adf4e",
+      "use": "Its theorem fibres (for every t and m, a prime field ZMod p with m nonzero t-th powers whose X^t-fibres have exactly t points) supplies the fibre domains of spare, which attain_every_length pads to reach every length. Its selected theorem curve_one_step_past is referenced in the proof of result.",
+      "importance": "Supplies the prime-field fibre domains for the every-length witnesses; the upper bound, the sunflower attainment, the padding and the t = 4 exception are proved in this bundle."
+    },
+    {
+      "id": "pr-295-83af5db18b00-40729107addb",
+      "use": "Its definitions IsClose, HasJointFit, errSet, hankelMat and rectPencilMat state the theorem and build the syndrome pencil; its rect_hankel_min_ker (minimal kernel degree of a rectangular Hankel pencil) is applied to the (2t - 3) x (t + 1) pencil in upper_bound_three_past, giving the kernel of degree r <= 2. Its selected theorem result (the two-steps-past bound) is referenced in the proof of result.",
+      "importance": "Supplies the pencil machinery that the three-steps-past bound starts from; the r = 2 exclusion, the core analysis, the attainment and the t = 4 exception are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the regime's behaviour by computer search (including the t = 4 counterexample), and proved the upper bound (triple lemma, core counting, moment lemma, proportionality lemma and the r = 2 exclusion), the sunflower attainment, the every-length corollary via padding, the t = 5 witness and the t = 4 exception. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

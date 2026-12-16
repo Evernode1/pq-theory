@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: 1,600-bit Keccak-256 sponge QROM adaptive strong unforgeability of verbatim upstream leanXMSS over a random function F",
+  "claim": "Theorem `leanxmss_upstream_keccak_sponge_qrom_suf` (Lean 4.36.0) proves SUF-CMA in the forward-only random-function sponge model directly on verbatim upstream `Statement.LeanXmss` (`leanVM@b813e679`): calling `keygen (m := Id) F`, `sign (m := Id) F`, and `Verification.verify (m := Id) F` directly over `keccakHash F` (`r = 1088`-bit rate, `c = 512`-bit capacity) driven by a uniform forward-only quantum random function `F : KeccakState -> KeccakState`. Over any `AddCommGroup KeccakState`, `LocalSig L`, `I : L.Interp`, quantum register `R`, initial sub-state `rho`, query budget `q : Nat`, and arbitrary signing-slot budget `slots : Nat`, the theorem establishes two conjuncts directly on upstream `Statement.LeanXmss`:\n(1) Honest completeness for every `F : KeccakState -> KeccakState`, secret key, leaf index, and message: `sign (m := Id) F sk e M = some sig -> Verification.verify (m := Id) F (keygen (m := Id) F sk) M sig = true`.\n(2) Adaptive chosen-leaf, chosen-message quantum strong unforgeability (`SUF-CMA`) with zero signing-slot (`slots`) loss: every quantum adversary making at most `q` total quantum superposition queries to `F` (and adaptive classical signing requests returning `none` on leaf reuse and `sign (m := Id) F` on fresh leaves) wins with probability at most\n`(6 (2Q+1)^2 + 12 q^2) / 2^96 + (6 (2Q+1)^2 + 27 Q^2) / 2^128 + 1 / 2^136 + (6 (7 * 2^32 + 1) (2Q+1)^2 + 256 * 2^64) / 2^512`, where `Q = q + 233` (`1` message hash + `192` worst-case OTS chain steps + `8` Keccak blocks for the `1,056`-byte `leafHash` + `32` Merkle auth-path hashes).\n\nEvery term directly reflects the concrete 1,600-bit sponge instantiation: `2^-512` carries the explicit 512-bit capacity ledger (zero-capacity hits and multi-block capacity collisions across all `7 * 2^32` intermediate states of the 8-block `1,056`-byte `leafHash` across `2^32` leaves); `1 / 2^136` excludes a potential block-0 input coincidence between untweaked `seedHash` and block 0 of 8-block `leafHash` in pinned `Statement.LeanXmss@b813e679` via the necessary condition `BadSeed` (`P = LE16(seedTag||sk[0..8))` and `sk[15] = 2`, probability <= `2^-136`); and the `2^-128` and `2^-96` terms cover single-target preimage, the adaptive `2^32`-trial grinding window, and a `2^32`-leaf Merkle stopping-set union. The bound has no `slots` factor, but unlike #576 it carries a `2^32` leaf-count factor in `6(2Q+1)^2/2^96`.",
+  "novelty": "Prior merged leanXMSS results on verbatim `Statement.LeanXmss` (#239, #576, #750, #804) use a monolithic byte-string random oracle `H`. Merged sponge-level QROM work in pq-theory is generic: forward random-function sponge lemmas (#208, #333, #797) and our bidirectional-QRPM WOTS+C/XMSS results (#364, #412). None instantiates upstream leanXMSS's Keccak codec, padding, and 8-block `leafHash`. This submission gives the first such proof directly on verbatim `Statement.LeanXmss@b813e679` over `keccakHash F` with a forward-only random function `F`, `self_defs = 0`, and zero `slots` loss:\n1. 1,600-bit sponge algebra & 8-domain separation: Formalizes `keccakHash F` (`r=1088, c=512`) across all 8 leanXMSS domains (7 single-block + 8-block `1,056`-B `leafHash`), proves zero-capacity separation (`view1`/`enc1`), and excludes a potential block-0 input coincidence between untweaked `seedHash` and block 0 of `leafHash` via the necessary condition `BadSeed` (`P = LE16(seedTag||sk[0..8))` and `sk[15] = 2`, prob <= `2^-136`).\n2. 512-bit capacity ledger (`GoodCap`/`rdNz`): Proves via 8-round induction (`prob_not_goodCap`) that all `8*2^32` leaf-sponge outputs have non-zero capacity and each of the `7*2^32` intermediate outputs has capacity distinct from every other output except with prob `64*2^64/2^512`.\n3. Sponge-level 4-phase adaptive QROM reduction: Phases A-C1 re-instantiate #576's proof skeleton over `F`; the new mathematics is the sponge layer, `BadSeed`, `GoodCap`/`rdNz`, `capsK`, and `tvF`, tracking digest fibres (`2^1472`, `2^32*2^1472`) and the `7*2^32+1` forbidden 512-bit capacity fibres (`capsK`, yielding the explicit `2^-512` term).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+      "relationship": "PR #576 (`pr-576-7178b9053949-fe2603bb8aac`): direct dependency providing the adaptive chosen-leaf/chosen-message game infrastructure, history-tagged runtime helpers, Keccak bridge equalities, and honest completeness over an abstract byte-string random oracle `H`. This submission replaces `H` with the actual 1,600-bit Keccak-256 sponge `keccakHash F` directly on `Statement.LeanXmss`."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/804",
+      "relationship": "PR #804 (`t1-leanxmss-upstream-stopping-time-qrom-suf`): sharpens #576's grinding denominator in the abstract byte-string QROM, while still treating the hash as a monolithic byte-string random oracle rather than the 1,600-bit Keccak-256 sponge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/412",
+      "relationship": "Our bidirectional-QRPM adaptive SUF of multi-step WOTS+C/Merkle signatures (P and P^-1, generic tags, no upstream codec, padding, or grinding). That is a stronger idealization on a non-upstream scheme; this submission is upstream-verbatim on Statement.LeanXmss@b813e679 but forward-only (see also #364, #390)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-spec-qrom-strong-unforgeability-fixed-msgs.json",
+      "relationship": "PR #239 (`pr-239-623a3350c4e1-45630a45858c`, transitive dependency via #576): upstream `Statement.LeanXmss` byte-level codec, Keccak bridge equalities, fibre reprogramming (`fb_reprogram_fibres_rpow`), and fixed-message stopping-set machinery in the abstract byte-string QROM."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-mu-xmss-grinding-seed-keys-qrom-strong-unforgeability.json",
+      "relationship": "PR #78 (transitive dependency via #239 and #576): stopping-set preimage and pullback simulator techniques extended here to the 1,600-bit Keccak sponge state space."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned upstream leanXMSS specification (`leanVM@b813e679`), imported unchanged via `Statement.LeanXmss`, whose `keygen`, `sign`, `Verification.verify`, and `keccakHash` appear verbatim in the theorem statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/797",
+      "relationship": "Lord-Bogdanoff: forward random-function multi-block sponge preimage bound (generic; not used as a dependency; see also #208, #333, #739 for generic random-function sponge recording lemmas)."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2019/428",
+      "relationship": "Czajkowski, Majenz, Schaffner, Zur (ePrint 2019/428): quantum indifferentiability of the sponge with a random internal function (the same forward-only idealization used here); this submission is a machine-checked, scheme-specific SUF-CMA reduction on verbatim Statement.LeanXmss rather than a generic indifferentiability/composition argument."
+    }
+  ],
+  "research_direction": "Summit T1: 1,600-bit Keccak-256 sponge QROM adaptive strong unforgeability of verbatim upstream leanXMSS (Statement.LeanXmss)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+        "title": "Summit T1: Adaptive chosen-leaf, chosen-message QROM strong unforgeability of upstream leanXMSS (Statement.LeanXmss) with zero slots loss",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Direct dependency providing the adaptive game interface, history-tagged runtime/pullback primitives, Keccak bridge equalities, and honest completeness over an abstract byte-string oracle; extended here by replacing the abstract byte-string oracle with the concrete 1,600-bit Keccak-256 sponge `keccakHash F`.",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory as pr-576-7178b9053949-fe2603bb8aac prior to this sponge-QROM work."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/239",
+        "title": "Upstream Statement.LeanXmss fixed-message QROM strong unforgeability (PR #239)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Transitive dependency via #576 supplying the byte-level upstream codec, Keccak bridges, `fb_reprogram_fibres_rpow`, `mixv`, and stopping-set tools.",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory (#239) before #576."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+        "title": "Seed-derived grinding and randomized-hash QROM strong unforgeability (PR #78)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Transitive dependency via #239/#576 supplying `XmssGrind.qrom_stopping_set_preimage_bound` and `evalDist₂_map_mono` (while `T14MuXmss.ClassicalProg`/`bindClassical`/`toInstr` come from our own transitive dependency #37, `t1-4-compressed-oracle-mu-xmss`).",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory (#78) before #239."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS specification in leanVM (formal/Statement/LeanXmss.lean)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned upstream scheme, 1,600-bit Keccak-256 sponge `keccakHash`, and hash-input byte layout, imported unchanged.",
+        "priority_evidence": "Pinned leanVM commit b813e679 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Directly addresses the monolithic byte-string RO limitation of #239, #576, #750, and #804 on verbatim `Statement.LeanXmss@b813e679` by formalizing the multi-block sponge absorption/padding algebra, excluding a potential block-0 input coincidence between untweaked `seedHash` and block 0 of `leafHash` via the necessary condition `BadSeed` (`P = LE16(seedTag||sk[0..8))` and `sk[15] = 2`, probability <= `2^-136`), proving a 512-bit capacity ledger across all `8*2^32` leaf-sponge outputs (`GoodCap`), and lifting the 4-phase adaptive QROM reduction and 233-query sponge stopping-set bound onto forward-only `F : KeccakState -> KeccakState`."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-upstream-keccak-sponge-qrom-suf.json",
+    "reproduce": "TRUSTED_LEAN_IMAGE=ghcr.io/muncleuscles/open-math-full-lean-v7@sha256:ba418ed153df7860f7e42dd2d1bac0f94513c6b27a8518174c01b3e24521de2b OPEN_MATH_PROBLEM_DIR=/path/to/pq-theory-config node /path/to/pnp/bin/pnp.mjs check research/submissions/t1-leanxmss-upstream-keccak-sponge-qrom-suf.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-576-7178b9053949-fe2603bb8aac",
+      "use": "Uses `#576` (`leanxmss_upstream_adaptive_qrom_strong_unforgeability`) for the three upstream Keccak bridge equalities, `honest_complete`, and adaptive game/history/pullback helpers (`Req`, `Out`, `Hist`, `goRun`, `goT`, `simHP`, `hRt`, `winEv`, `winIdx`, `dW`, `kw_sl`, `mM_inj`, `toBS`, `shS`, `VH`, `aver_cg2`, `avg_Sl`), plus inherited transitive interfaces from `#239` (byte codec `enc`/`Cv`/`Sl`/`Kp`/`PS`/`TG`/`mixv`, `mverify_eq`/`mkeygen_eq`/`msign_eq`, `fb_*` fibre tools), `#78` (`XmssGrind.qrom_stopping_set_preimage_bound`, `evalDist₂_map_mono`), and `#37` (`T14MuXmss.ClassicalProg`, `bindClassical`, `toInstr`).",
+      "importance": "Supplies the adaptive game, byte codec, Keccak bridge equalities, and fibre/pullback primitives so this submission can focus on the 1,600-bit Keccak-256 sponge algebra, 8-domain separation, 512-bit capacity ledger, and sponge-level QROM reduction directly on `F : KeccakState -> KeccakState`."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the 1,600-bit Keccak-256 sponge QROM adaptive SUF-CMA reduction on verbatim `Statement.LeanXmss` — including multi-block sponge absorption and 8-domain separation, the `2^-136` block-0 `seed`/`leaf` overlap exclusion (`BadSeed`), the 512-bit capacity ledger (`GoodCap`/`rdNz`), and the sponge-level 4-phase adaptive reduction and 233-query stopping-set bound — in Lean 4.36.0 with AI assistance, extending our PR #576 and transitive primitives from pyggie's #239/#78 and our #37."
+  },
+  "limitations": "1. Pinned upstream `leanVM` commit disclosure: Policy v7 pins `Statement.LeanXmss` at `leanVM@b813e679` (`16`-byte digests, `v = 64`, `T = 133`, `1,056`-byte 8-block `leafHash`), whereas live upstream `leanVM` (PR #1076, commits `ae8153db` / `ea9bd41f`) subsequently migrated to `18`-byte digests (`v = 72`, `T = 147`, `1,336`-byte 10-block `leafHash`); this theorem provides the sponge-QROM reduction on pinned `b813e679`. Live upstream also moved key derivation to SHAKE256, messages and public keys to 36 bytes, and messages to FIPS 205 framing; the `BadSeed` and domain-separation analysis is specific to `b813e679`.\n2. Forward-only random function `F` vs. bidirectional permutation: The sponge primitive `F : KeccakState -> KeccakState` is modeled as a uniform forward-only quantum random function (giving the adversary quantum access to `F` only, not `F⁻¹`, and not restricting `F` to a bijection/permutation `Equiv.Perm KeccakState` as in upstream `leanXmss_rpm_security` or concrete `Keccak-f[1600]`).\n3. Game and query-model scope: This is a single-user game with classical signing queries (quantum superposition access is to `F` only), where duplicate leaf requests return `none` (including after failed grinding) rather than aborting, and the worst-case query budget `q` bounds adversary oracle queries globally without charging challenger keygen/signing/verification hashes.\n4. Quantitative tightness: Both `2^-96` terms (`12 q^2 / 2^96` from the `2^32`-trial grinding window as in #576, and `6 (2Q+1)^2 / 2^96` from the `2^32`-leaf Merkle union in `targetK`) are reduction artifacts and are not shown tight (no matching lower bound is proved; combining with #804's stopping-time grinding analysis or tighter leaf-set amortization is left to future work). The leading term is approx 36q^2/2^96 (about 3x #576's 12q^2/2^96 and 2^16x #804's); `6(2Q+1)^2/2^96` is a leaf-count factor absent from #576's leaf-independent bound."
+}

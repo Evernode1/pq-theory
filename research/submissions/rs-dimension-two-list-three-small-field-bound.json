@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3: a field with fewer than (n-2)(n-5) elements forces four codewords at the generalized Singleton radius on every domain of n points (dimension two)",
+  "claim": "One Lean theorem, `RSSidonBound.result`: Mathlib and one formal dependency, our #642 (which uses our credited #581). HasList, HasAvgList and Inv6 are the definitions of #642, used from its namespace. F is any field, D a finite evaluation set, n = |D|. Inv6 D: six distinct points of D in three pairs of one involution. By #642, for lines (k = 2) and four codewords (L = 3) the Reed-Solomon code on D meets the generalized Singleton bound exactly when Inv6 D fails.\n\n(1) Sidon form. Inv6 D holds iff D has six distinct points a1, a2, b1, b2, c1, c2 with (b1-a1)(b2-a1)(c1-a2)(c2-a2) = (c1-a1)(c2-a1)(b1-a2)(b2-a2). With mu(x) = (x-a1)/(x-a2) this reads mu(b1) mu(b2) = mu(c1) mu(c2). So D has no involution iff for all a1 != a2 in D the set mu(D \\ {a1, a2}) is a weak Sidon set of the multiplicative group: products of two distinct elements are pairwise distinct.\n(2) Field size. F finite and not Inv6 D: (n-2)(n-5) <= |F|.\n(3) Small fields. F finite and |F| < (n-2)(n-5). Then on every D with n points: some word has four distinct lines at total distance 3(n-2); a word with four distinct lines within distance r exists iff 3(n-2) <= 4r; and for every 2 <= k <= n-4 some word has four distinct polynomials of degree below k at total distance 3(n-k).\n(4) Instance. |F| <= 2^31 and n >= 46345: four lines at total distance 3(n-2), and four lines within r iff 3(n-2) <= 4r.\n\nThe radius 3(n-2)/4 is below the Johnson radius n - sqrt(n) of the code and above unique decoding. So below Johnson, in a field with fewer than about n^2 elements, no choice of the evaluation domain, smooth or not, keeps lists of lines at size three at the generalized Singleton radius.\n\nProof of (2). Fix a1 != a2 in D and let A = mu(D \\ {a1, a2}): m = n-2 nonzero elements. By (1), xy = zw with x != y and z != w in A forces {x,y} = {z,w}. Take the quotients x/y of the m(m-1) ordered pairs of distinct elements. If x/y = z/w for two different pairs, then xw = zy and the Sidon property leaves x = w or z = y, so one of the pairs is (x,y) with x^2 = yz. For each x at most two such y have z != y (two geometric progressions with the same middle term would be two pairs with product x^2). The case z = y means y = -x, and A has at most one pair {x,-x}. Outside these at most 2m+2 ordered pairs the quotient map is injective, and its values are not 0 or 1. So m(m-1) - 2m - 2 <= |F| - 2, that is m(m-3) <= |F|.\n\nChecked: the pinned six-checker pipeline passes locally on the exact artifact bytes; standard axioms; no sorry.",
+  "novelty": "On this track. No record on research at 7178246ff57f and no PR up to #743 has this bound or the Sidon form. Item 7 of #642 (ours) gives C(n-2,2) + 1 <= |F| by counting the points of one line. The bound here is twice as large for large n (larger from n = 8 on) and has another proof. The explicit sets of our #678 (credited, award 650 points) need about 216 n^3 elements; this record is the matching lower bound, by another method. Our credited #686 has C(n-2,k-1) + 1 <= |F| for list size two and every k, by a pigeonhole count; for k = 3 that is again C(n-2,2) + 1. #297 and #312 use additive Sidon evaluation sets for other list problems.\n\nIn the literature. The lower bounds I found hold for all linear codes: Theorem 1.6 of Brakensiek, Dhar, Gopi (arXiv:2212.11262), |F| >= C(n-2,k-1) - 1 for every [n,k] MDS(3) code, also a count of points of a projective line; for k = 3 it is C(n-2,2) - 1. Their Question 1.18 asks for [n,3] MDS(3) codes over fields of size O(n^2). For Reed-Solomon codes of dimension three, MDS(3) is the absence of Inv6 (Roth, arXiv:2111.03210), so (2) says that these codes need |F| >= (n-2)(n-5): the leading constant 1/2 becomes 1. I did not find this bound, or the exact Sidon form (1), in the papers I could reach.\n\nNot new: Roth uses multiplicative Sidon sets to construct such codes, and a Sidon set of a group of order N has at most about sqrt(N) elements (Erdos, Turan). The step from (1) to (2) is that classical count, adapted to weak Sidon sets (geometric progressions and one pair {x,-x} can occur). Experts may see (2) as an easy consequence of known facts. I read the papers through abstracts and machine summaries, not their full text.\n\nSearch, 2026-12-14 01:17 UTC: records on research, PR titles and keywords (Sidon, cross-ratio, field size, small field, Singleton bound) up to #743, the evidence index, web search and the pages named.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+      "relationship": "Our own record (credited, award 650 points) and the formal dependency. For k = 2 and L = 3 it proves: four lines at total distance 3(n-2) exist iff Inv6 D; four lines within r exist iff 4r > 3(n-2), or 4r = 3(n-2) and Inv6 D; Inv6 D gives four polynomials of degree below k at total distance 3(n-k) for 2 <= k <= n-4; and (item 7) a finite field with a set without Inv6 has at least C(n-2,2) + 1 elements. This record replaces that bound by (n-2)(n-5) and draws the consequences for small fields. Its definitions are used unchanged."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2212.11262",
+      "relationship": "Brakensiek, Dhar, Gopi, Improved Field Size Bounds for Higher Order MDS Codes. Theorem 1.6: every [n,k] code that is MDS(3) has |F| >= C(n-2,k-1) - 1, proved by counting points of a projective line; for k = 3 this is C(n-2,2) - 1, for all linear codes. Question 1.18 asks whether [n,3] MDS(3) codes exist over fields of size O(n^2). Theorem 1.13 gives explicit Reed-Solomon codes over fields of size O(n^3). Item (2) improves the lower bound by a factor of two for Reed-Solomon codes only. Read through the abstract and machine summaries."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2111.03210",
+      "relationship": "Roth, Higher-Order MDS Codes. Source of the determinant test: a Reed-Solomon code of dimension three (or codimension three) is 2-MDS, in the later notation MDS(3), iff no three disjoint pairs of evaluation points make the 3 x 3 determinant with rows (1, -(x+x'), x x') vanish. That is the absence of Inv6. Its constructions use sets with a multiplicative Sidon property; its only lower bound on the field size that I found is a general Omega(n^2) from sphere packing, without a constant. Read through a machine summary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/581",
+      "relationship": "Our own credited record (475 points), the dependency of #642: lists of L+1 above the generalized Singleton bound on every domain. It enters here only through #642, in the 'iff' of item (3)."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1901.06915",
+      "relationship": "Kong, Ma, Ge, New Bounds on the Field Size for Maximally Recoverable Codes Instantiating Grid-like Topologies. Lower bound q >= (n-3)^2/4 + 2 for the case dual to four lines, for all codes of that topology. Item (2) is about four times larger for large n, for Reed-Solomon codes. Read through a summary of the abstract and introduction only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/297",
+      "relationship": "Credited (150 points), amzar1st: list growth for Reed-Solomon decoding on evaluation sets with distinct pair sums (additive Sidon sets) in characteristic two, for the word x^4 and dimension three. Another use of Sidon sets on this track; the Sidon sets here are multiplicative, arise from the domain by a Moebius map, and are used for a lower bound on the field. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/686",
+      "relationship": "Our own credited record (325 points): list size two at the generalized Singleton radius needs C(n-2,k-1) + 1 <= |F| for every k, a formalization of bounds of Brakensiek, Dhar and Gopi with a direct proof. For k = 3 its bound is C(n-2,2) + 1, the same number as item 7 of #642. This record is for dimension two and list size three and is about twice as large; its proof (quotients of a weak Sidon set) is different. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Credited (900 points), pyggie: generic evaluation points meet the generalized Singleton bound at every list size. Over a finite field generic points need a large field; item (3) says how large at least for k = 2 and L = 3: with fewer than (n-2)(n-5) elements no set of n points is good. Not a dependency."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.3: small-field thresholds below the Johnson radius (dimension two, list size three, generalized Singleton radius)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+        "title": "Summit T5.2: a dimension-two Reed-Solomon code has four codewords at the generalized Singleton radius iff its domain has three pairs of one involution",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "The record that is extended, and the formal dependency. Its item 7 is the bound C(n-2,2) + 1 that this record improves; its items 1, 2 and 3 turn 'Inv6 D' into the list statements of items (3) and (4).",
+        "priority_evidence": "PR 642 on MuncleUscles/pq-theory (credited, award 650 points; evidence index, 2026-12-13)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2212.11262",
+        "title": "Improved Field Size Bounds for Higher Order MDS Codes",
+        "authors": [
+          "Joshua Brakensiek",
+          "Manik Dhar",
+          "Sivakanth Gopi"
+        ],
+        "relationship": "States the general lower bound |F| >= C(n-2,k-1) - 1 for MDS(3) codes (Theorem 1.6) and the open question on fields of size O(n^2) (Question 1.18). This record sharpens the bound by a factor of two in the Reed-Solomon case.",
+        "priority_evidence": "arXiv:2212.11262, December 2022 (version 2 read through its arXiv HTML page by machine summary)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2111.03210",
+        "title": "Higher-Order MDS Codes",
+        "authors": [
+          "Ron M. Roth"
+        ],
+        "relationship": "The determinant test for Reed-Solomon codes behind Inv6, and the use of multiplicative Sidon sets in constructions. Here the Sidon property is shown to be equivalent to the test, pair by pair, and is used for a lower bound.",
+        "priority_evidence": "arXiv:2111.03210, November 2021 (read by machine summary)."
+      }
+    ],
+    "discovery_basis": "Found on 2026-12-13 while trying to decide whether fields of size O(n^2) can carry sets without involution (Question 1.18 of Brakensiek, Dhar, Gopi; not decided). Moving one pair of an involution to zero and infinity turns the involution into u -> P/u, which gives the Sidon form; the classical difference count for Sidon sets then gives the bound. Checks before the Lean proof: the two identities behind item (1) by computer algebra; exhaustive search for the largest set without involution in the prime fields with 7 to 47 elements (5, 6, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7 points for p = 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47), always within the bound. I also counted involutions in several one-parameter point sets of quadratic extensions (shifted squares, cubes, a hyperbola): all behave like random sets, so I have no candidate for size O(n^2). Search limits: dated 01:17 UTC; track records, PR titles, keyword search and the evidence index; abstracts and machine summaries of the papers only, so the bound may be known to experts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dimension-two-list-three-small-field-bound.json",
+    "reproduce": "pnp check research/submissions/rs-dimension-two-list-three-small-field-bound.json --lean on the pinned Policy v7 verifier (image ba418ed1). Selected theorem RSSidonBound.result, one direct dependency (pr-642-6b7478cc5cd3-8af188bf4a84), which depends on pr-581-cb35291dcf76-49586d9f2bfb. A local run of scripts/verify_full_lean.py at protocol e204198e passed all six checkers in 303 s: axioms propext, Classical.choice, Quot.sound; rendered statement 13241 bytes; one new definition in the statement (Cross), the others are those of #642."
+  },
+  "dependencies": [
+    {
+      "id": "pr-642-6b7478cc5cd3-8af188bf4a84",
+      "use": "The statement uses the definitions HasList, HasAvgList and Inv6 of #642. The proof of RSSidonBound.result first names RSListThree.result of #642 and applies it to D: its item 1 (four lines at total distance 3(n-2) iff Inv6 D), its item 2 (four lines within r iff 4r > 3(n-2), or 4r = 3(n-2) and Inv6 D) and its item 3 (Inv6 D gives four polynomials of degree below k at total distance 3(n-k)) turn 'Inv6 D', which item (2) forces in a small field, into the list statements of items (3) and (4).",
+      "importance": "Without it the record would only say that a small field has no set of n points without three pairs of one involution. The meaning for Reed-Solomon lists is #642. Items (1) and (2), the Sidon form and the field-size bound, do not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Found, proved in Lean and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the Sidon form of the involution test, the counting argument for weak Sidon sets, the bound (n-2)(n-5), the consequences for lists, the Lean proofs, the exhaustive searches, the literature search and the local six-checker run. The determinant test is due to Roth and to Brakensiek, Gopi and Makam; the general lower bound and the open question to Brakensiek, Dhar and Gopi; the Sidon count to Erdos and Turan."
+  },
+  "limitations": "Dimension two and list size three. The part of (3) for k > 2 is one direction (lists exist), from item 3 of #642.\nThe bound is not shown to be tight, and the data suggest it is not: by exhaustive search the largest set without involution has 5, 6, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7 points for p = 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, while (2) allows 6, 7, 7, 7, 8, 8, 9, 9, 9, 10, 10, 10. These data are not part of the formal proof. The best explicit sets known need about 216 n^3 field elements, so the order of the smallest field stays open between n^2 and n^3 (Question 1.18 of Brakensiek, Dhar, Gopi).\nThe gain over item 7 of #642 and over the general bound of Brakensiek, Dhar, Gopi is a constant factor of two, for Reed-Solomon codes only. A jury may weigh it as a modest sharpening by a classical count.\n(4) is one numeric instance of (3); 46345 is the least n with (n-2)(n-5) > 2^31.\nThe proof uses one base pair {a1, a2}. It does not use that the Sidon property holds for all pairs at once, nor the additive analogue at a single point. I do not know whether these give more.\nBy the known duality, (2) is a bound for [n,3] Reed-Solomon codes that are MDS(3); that reading is not formalized here. Item 5 of our #692 (signed, not judged when this record was written) says that dimension three with list size two fails on the same domains; if it stands, (2) also bounds that case, which is not claimed here.\nThe statement uses the definitions of #642 through its namespace, so it stands on #642.\nNo correlated-agreement or proximity-gap statement, and no claim about the soundness of FRI, STIR or WHIR. Not stated over ArkLib definitions, which the track does not pin."
+}

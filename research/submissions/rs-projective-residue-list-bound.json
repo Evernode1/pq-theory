@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: A constant list bound beyond Johnson for Reed–Solomon words with projective residues",
+  "claim": "Let F be any field, D a set of n distinct evaluation points, w a received word, and T a finite set of labels in F. Suppose the distinct polynomials P_i (i in T) have degree at most d and each agrees with w in at least A positions, d < A <= n. Fix s pairwise coprime polynomial moduli E_j with no roots in D. For each j there are four fixed polynomials a_j,b_j,c_j,e_j and a scalar tag z_j(i) for each candidate such that P_i(c_j z_j(i)+e_j) = a_j z_j(i)+b_j modulo E_j and the denominator is a unit modulo E_j. Put L = sum_j deg E_j. For every integer q >= 2 with q(n+d) < 2qA+(q-1)L, ProjectiveRS.multimark_bound proves |T|(A-d)^s <= s! [n(q-1)]^s. No independence or general position of the tag tuples is required. Multiplicities in the moduli are allowed.\n\nIn particular, the same checked statement gives |T| <= 750 for n=10k, d=5k, A=7k, s=3, L>2k. Here A^2=49k^2 < nd=50k^2. The bound is independent of k and of the field. Even three moduli of degree k suffice, while one or two cannot meet this theorem's strict gap in that example. In that example the combined modulus has degree 3k, strictly below d.\n\nFor a concrete witness, over F_13 on 0,...,9 take w=(0,0,0,0,0,0,0,6,10,7). With R_U=prod_{t in U}(X-t), use 0, R_{0,1,2,4,6}, (3X+4)R_{0,2,3,5}, and 5R_{1,3,5,6}. They have 7,8,7,7 hits. At 10,11,12 their evaluation columns are (0,3,1,8), (0,5,12,1), (0,11,7,3), which have distinct cross-ratios 7,8,9 in that order. Take the moduli X-j, tags P_i(j), numerator equal to the tag and denominator 1. This witness illustrates the hypotheses. Only the theorem and its 750 consequence are the formal claims.",
+  "novelty": "Take monomial evaluation vectors of the s tags with each exponent below q. In every sublist, the hits and misses at a site cannot both span the evaluation space. If they did, the transition K between two actual bases would give a determinant with entries K_ab(P_a-P_b), nonzero at that site. In each coordinate the displacement matrix has rank at most floor(r/q), where r is the actual basis size. Unit scaling and pivot elimination give a separate power of each modulus dividing this same determinant. Error locators add all n site factors.\n\nOrdered-pair disagreement then yields a separator killing at least (A-d)/n of any nonnegative integral row weight, including concentrated weights, while preserving some row. To remove a logarithmic loss from iterating cuts, we multiply a putative relation of local functionals on tag space by these separators. A truncated quadratic potential controls the highest surviving order. Hasse coefficient triangularity and finite integer scaling yield the factorial constant over arbitrary characteristic. This combines the rank obstruction and the multiplicity argument into one theorem on actual polynomial words.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2609.05870",
+      "relationship": "Jeronimo obtains a polynomial list bound for sufficiently large lengths over prime fields from a hidden-derivative framework. Section 6 uses solution covers and support equations. Here the extra input consists of projective residues. The proof uses a determinant obstruction and adaptive cuts in tag space, with a constant for fixed relative parameters."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2609.08005",
+      "relationship": "Brakensiek, Chen, Putterman, Zhang and Zheng give algorithmic list decoding approaching capacity for prime-field RS codes. Our result is a cardinality bound for a constrained list over arbitrary fields, with no decoder."
+    },
+    {
+      "reference": "https://www.cs.princeton.edu/~zdvir/papers/DKSS09.pdf",
+      "relationship": "Dvir, Kopparty, Saraf and Sudan develop the method of multiplicities. We use the standard Hasse coefficient viewpoint. The cuts here come from the residue determinant and depend on the remaining local orders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/116",
+      "relationship": "The Hasse-jet budget there measures polynomial agreement with jets at evaluation sites. In this proof local functionals occur only in the proof on the tag space. The received symbols are ordinary single values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1217",
+      "relationship": "That submission studies a soft-decision score on site-symbol pairs. Our weights are on candidate rows and change when the surviving local orders change."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e0b73ba7c95b1e91df363135c49c27da3154ae42/research/submissions/rs-colliding-pole-jet-rank.json",
+      "relationship": "This related rank problem fixes a denominator and counts allowable numerators in a linear space. The present obstruction uses the change of basis between hits and misses and accumulates rank losses from multiple coprime moduli."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+      "relationship": "This T5 result uses factorial moments for the agreement distribution. Our weighted pair count leads to a polynomial separator on every sublist. The proof does not import this or any other contribution artifact."
+    }
+  ],
+  "research_direction": "Summit T5.2 — beyond-Johnson Reed–Solomon list size under simultaneous projective residue constraints.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The residue question grew out of the contributor's earlier unpublished work on projective relations for nearby polynomial words. This submission states all its assumptions explicitly. Its proof proceeds from the evaluation-basis determinant to weighted cuts and a finite multiplicity argument. We searched the pq-theory research tree, public pull-request snapshots, the ETHPQ catalogue and literature on beyond-Johnson list bounds, displacement rank and multiplicity methods. The comparison covered projective and fractional-linear families, rational interpolation, Hasse jets and subspace methods. We found no matching statement in the reviewed material. That search is incomplete and implies no global priority claim. The cited literature supplies context and standard techniques. No third-party proof bundle or private premise is required."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-projective-residue-list-bound.json",
+    "reproduce": "Use the trusted pq-theory configuration and pinned client and verifier in AGENTS.md. With the reviewed Policy v7 image set as TRUSTED_LEAN_IMAGE, run pnp check research/submissions/rs-projective-residue-list-bound.json --lean. The exported target is ProjectiveRS.multimark_bound. Check both conjuncts: the uniform inequality and the 750 specialization."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "杨子凡 (GitHub: wuqingnoeyu-alt) supplied the research direction, earlier unpublished mathematical context and instructions for checking the result. OpenAI Codex developed the determinant and multiplicity arguments, wrote the Lean proof, ran checks, searched prior work and drafted the submission. Mathlib provides polynomial, matrix, linear algebra and finite-sum lemmas. No other submitted artifact is imported."
+  },
+  "limitations": "The same fixed residue data must work across the entire list with pairwise coprime off-domain moduli and invertible denominators. We do not deduce these hypotheses for an unrestricted RS list or a particular protocol. The result does not settle general list decoding, correlated agreement or the proximity-gap conjecture. The bound 750 need not be sharp. The four-word witness is explanatory and is outside the exported Lean theorem."
+}

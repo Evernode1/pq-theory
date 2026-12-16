@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact iff for m-fold FRI folding of U(x)(x^m)^k + c/x^m on split cyclic orbits: the fold reaches agreement k+1 iff U(t) lies in the orbit set",
+  "research_direction": "T5 proximity gaps under FRI folding: exact exceptional folding challenges",
+  "claim": "ProductFold.threshold: let S be a finite cyclic multiplicative subgroup of a field K with |S| >= k+2, and assume every y in S has exactly m distinct m-th roots in K (split orbits); take any m, k >= 2. For any polynomial U of degree < m, receive f(x) = U(x)(x^m)^k + (-1)^(k+1)/x^m on the union of the orbits. For every folding challenge t, the m-fold FRI fold of f at t (degree < m interpolation on each orbit, evaluated at t) agrees with some polynomial of degree < k on at least k+1 orbit points iff U(t) is in S.",
+  "novelty": "An exact iff for the exceptional folding challenges of m-fold (arbitrary arity) FRI folding: the fold equals U(t) y^k + (-1)^(k+1)/y on each orbit, and a (k+1)-support admits a decoder iff U(t) times the product of the support is 1; the cyclic structure realizes every element of S as such a product (even when gcd(n, k+1) > 1), so the subset search disappears and the criterion is simply U(t) in S. #162 handles binary (m = 2) reciprocal folding with two finite poles and a support-indexed ratio; #733 concerns generic curve parameters; #716 two-error cancellation under folding. None gives an exact criterion for every arity m and every U of degree < m. For n = k+2 the agreement (k+1)/n exceeds the Johnson radius sqrt(k/n), and the criterion continues across it for larger n.",
+  "limitations": "Cyclicity of S and splitting of every orbit (exactly m distinct m-th roots) are assumed as hypotheses; their existence for given (m, n) in suitable extension fields is standard background, not formalized. One word family (polynomial term plus a reciprocal term).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/162",
+      "relationship": "Binary reciprocal folding with two poles; here arbitrary arity m and an exact product criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/733",
+      "relationship": "Generic curve batching parameters; different mechanism."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/716",
+      "relationship": "Two-error cancellation under folding; fixed binary errors."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked which FRI folding challenges are exceptional for a polynomial-plus-reciprocal word at arbitrary arity; proved the cyclic product criterion in Lean, and screened pq-theory T5 and FRI PR titles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the criterion in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-fri-m-fold-product-criterion-exact-iff.json",
+    "reproduce": "pnp check research/submissions/pq-fri-m-fold-product-criterion-exact-iff.json --lean"
+  }
+}

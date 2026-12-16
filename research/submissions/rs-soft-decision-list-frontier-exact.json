@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact soft-decision Reed-Solomon list frontier: score sum <= W(n + C(L,2)(k-1)), sharp unique-decoding threshold W(n+k-1)/2",
+  "claim": "One Lean theorem, SoftRS.result, core-only (imports []), no dependencies. A soft centre assigns at each of n positions nonnegative integer weights w i y to symbols y<q with total weight W at every position; the score of a word f is sum_i w i (f i). Distinct Reed-Solomon codewords of dimension k agree in at most k-1 positions, and the theorem is stated for a list fs of L words with exactly that pairwise agreement budget (pairAgree), which is the only code property used. (1) Score-sum frontier: sum of scores over fs <= W*(n + C(L,2)*(k-1)). Hence L codewords each of score at least s force L*s <= W*(n + C(L,2)*(k-1)): an exact list-size constraint for soft-decision (reliability-weighted) decoding at every list size, dimension, length, alphabet and weight total. (2) Exact soft unique-decoding threshold: two distinct codewords cannot both have 2*score > W*(n+k-1); at most one codeword beats half of W*(n+k-1), for arbitrary soft weights. (3) Sharpness, formalised: for every 1<=k and k-1<=n there are weights of total 2 and two words agreeing in exactly k-1 positions, each of score exactly n+k-1, so the threshold in (2) and the L=2 case of (1) are attained. Proof idea: at one position the collected weight is at most W*(1 + agreeing pairs there), because the weight of symbols present is at most W and each further codeword either introduces a new symbol (charged to present weight) or agrees with an earlier one (charged to a pair); summing over positions, total agreeing pairs is at most C(L,2)*(k-1). The general-L bound is also attained mathematically when n = C(L,2)*(k-1) by pair-fiber centres (one block of k-1 positions per pair of codewords, weight concentrated on that pair's common symbol; realised by Reed-Solomon words alpha_j*x^(k-1)+beta_j on fibers of x^(k-1) in suitable parameters), so no smaller function of W, n, L, k bounds the score sum in general. Checked locally: Lean 4.36.0 --trust=0 exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide.",
+  "novelty": "Soft-decision decoding is absent from this track: searches of credited slugs, bricks index, and open+merged PR titles/bodies for soft-decision, soft decision, reliability and Koetter return zero results. Credited list-decoding work is hard-decision: Guruswami-Sudan interpolation at every multiplicity up to the Johnson radius, Johnson correlated agreement, and hard agreement factorial moments for indicator centres. None of those bounds the sum of reliability-weighted scores, gives a soft unique-decoding threshold, or constrains soft list size. The new content is the exact score-sum frontier W*(n + C(L,2)*(k-1)) for arbitrary soft weights, its unique-decoding threshold, and the formalised sharpness cases; the per-position present-weight/pair charging argument is what makes the bound exact rather than a moment estimate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-guruswami-sudan-every-multiplicity-up-to-johnson-radius.json",
+      "relationship": "Credited hard-decision list decoding: Guruswami-Sudan interpolation with multiplicities up to the Johnson radius for a single received word. It does not assign reliability weights to symbols, define soft scores, or bound score sums / soft list size; multiplicity there is an interpolation parameter, not a soft centre."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-agreement-factorial-moments.json",
+      "relationship": "Credited hard agreement factorial moments: moments of agreement counts against a fixed centre word (indicator weights). The present bound is for arbitrary soft weights of total W per position and is a deterministic score-sum frontier with sharpness, not a moment identity for hard centres."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-1-rs-johnson-correlated-agreement.json",
+      "relationship": "Credited Johnson-regime correlated agreement for hard Reed-Solomon lines. It concerns joint agreement of line seeds with a codeword, not soft-decision scores of a list of codewords against reliability weights."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/856",
+      "relationship": "Open: weighted Reed-Solomon proximity profiles and exceptional-seed capacity, i.e. weighted correlated agreement for challenge curves. Weights there weight positions/seeds in a correlated-agreement statement; here weights are per-symbol reliabilities defining soft scores, and the result is a list score-sum frontier and unique-decoding threshold."
+    }
+  ],
+  "research_direction": "Summit T5.2: exact soft-decision (reliability-weighted) Reed-Solomon list-decoding frontier and unique-decoding threshold.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked 353 credited research slugs, the bricks index, and 510 open plus 369 merged pq-theory PR titles on 2026-12-14, with keyword searches for soft-decision, reliability, Koetter, weighted agreement and score bound: soft-decision decoding has no credited or open result on the track, while hard list decoding, Johnson correlated agreement and hard agreement moments are saturated. The bound and sharpness constructions were derived from the per-position present-weight/pair charging argument and verified in core-only Lean 4.36.0 before submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-soft-decision-list-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SoftRS.result (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1cCF32BeF7Dca3fA4446e51935f2070c478ffA8E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof, sharpness constructions and local verification, with AI assistance.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The theorem is stated for an abstract list of words with pairwise agreement at most k-1, which is exactly the property distinct dimension-k Reed-Solomon codewords have; it does not formalise polynomial evaluation or interpolation decoding algorithms (Guruswami-Sudan/Koetter-Vardy), and gives a score/list frontier rather than a decoder. Weights are nonnegative integers of common total W per position (rational reliabilities scale to this form). Formalised sharpness covers L=2 for all k,n with k-1<=n; the general-L pair-fiber attainment at n=C(L,2)*(k-1) (and the k=1 attainment by constant words) is described in the claim but not formalised. No proximity-gap or correlated-agreement statement is claimed."
+}

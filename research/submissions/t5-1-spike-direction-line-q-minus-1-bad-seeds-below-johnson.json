@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: spike-direction line x^k + t*delta_0 below Johnson: exactly q-1 bad seeds, decoder classification, joint agreement k",
+  "claim": "Summit T5.1 (Johnson-regime correlated agreement), Lean 4.36 with Mathlib imports. Let F be a finite field with q elements, k >= 2, 2k+1 <= q and (k+1)^2 < q(k-1), so agreement k+1 for the full-length Reed-Solomon code RS(F,k) is strictly below the Johnson agreement threshold sqrt(q(k-1)). Consider the spike-direction line x^k + t*delta_0, the seed word equal to t at 0 and to x^k elsewhere. Jointly: (1) every seed has a degree-<k decoder agreeing on at least k sites and no decoder agrees on k+2 sites; (2) a seed reaches agreement k+1 iff t != 0, so exactly q-1 of the q seeds are bad below Johnson; (3) every agreement-(k+1) decoder is classified: it equals X^k - prod_{a in A}(X-a) for a k-subset A of F\\{0} with prod A = (-1)^(k+1) t, and its agreement set is exactly {0} union A; (4) there is no correlated agreement: the two components x^k and delta_0 have no joint fit on any k+1 sites, while a joint fit on k sites exists, so the joint agreement is exactly k. The obstacle is twofold: a maximal agreement set must contain the spike site 0 and k further sites whose product is prescribed to be (-1)^(k+1) t, and conversely every nonzero prescribed product is realized by a k-subset of F\\{0} when 2k+1 <= q, by choosing a pair {a, d/a} outside a forbidden set of size at most 2k-1; the joint obstruction splits on whether the spike site is included, since delta_0 vanishes on k sites only for a decoder of degree at least k unless it is zero, contradicting its value 1 at 0.",
+  "novelty": "No credited or open pq-theory submission treats the spike-direction (one-coordinate) line x^k + t*delta_0: operation and title-concept searches for spike, delta direction, indicator direction, one-hot, point mass, sparse direction, subset product and prescribed product return neighbours only. The delta word as a single centre against RS(q,k) has spectrum {0..k, q-1} with list C(q-1,k-1)+1 at agreement k, a list-size statement about one centre, not a line of seeds or correlated agreement. Lines whose direction is a codeword plus a weight-w error have at most C(n,k+1)-C(n-w,k+1) bad seeds at agreement k+1 in the regime C(n,k+1)^2+n < q with n = k+e+1, a universal upper bound that is vacuous at full length n = q and does not identify which seeds of a specific line are bad. The gap-1 monomial line (x^(k+1), x^k) has all q seeds bad at agreement k+1; the present line has exactly q-1, the missing seed t = 0 being the spike-free word, with a prescribed-product decoder classification. Universal radius-two bad-seed maxima fix the radius at two rather than agreement k+1 below Johnson. None states the t != 0 characterization, the exact q-1 count, the prescribed-product classification, or joint agreement exactly k for the spike-direction line.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/773",
+      "relationship": "Open delta centre against RS(q,k): exact agreement spectrum {0..k, q-1}, list C(q-1,k-1)+1 at agreement k below Johnson, cliff to 1. A single-centre list-size result; the present submission is the line x^k + t*delta_0, its exact bad-seed set {t != 0}, decoder classification by prescribed product, and joint agreement exactly k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/775",
+      "relationship": "Open lines whose direction is a codeword plus a weight-w error: at most C(n,k+1)-C(n-w,k+1) bad seeds at agreement k+1, sharp for every w, in the regime n = k+e+1 with C(n,k+1)^2+n < q. A universal bound for sparse-error directions; at full length n = q it does not determine the exact bad seeds of the spike-direction line, which are exactly the q-1 nonzero seeds below Johnson."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/722",
+      "relationship": "Merged full-length RS line (x^(k+1), x^k) with all q seeds bad at agreement k+1 for 2 <= k <= q-3 and a characteristic-2 dichotomy at k = q-3. A monomial direction; the present spike direction delta_0 loses exactly the seed t = 0, has prescribed-product decoder classification, and needs the subset-product realization when 2k+1 <= q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/790",
+      "relationship": "Open exact universal radius-two bad-seed maximum for RS line batching over every field, domain and word. Fixed radius two (agreement n-2); the present result fixes agreement k+1 strictly below Johnson at full length and identifies the exact bad-seed set of a specific line."
+    }
+  ],
+  "research_direction": "Summit T5.1: spike-direction line x^k + t*delta_0 below Johnson, exactly q-1 bad seeds, prescribed-product decoder classification, joint agreement k.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Johnson_bound",
+        "title": "Johnson bound",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "States the Johnson bound for list decoding, whose agreement threshold for RS(q,k) is sqrt(q(k-1)); here agreement k+1 with (k+1)^2 < q(k-1) lies strictly below it, yet exactly q-1 seeds of the spike-direction line are bad with joint agreement only k.",
+        "priority_evidence": "Classical Johnson bound and Reed-Solomon list-decoding theory; no discovery claimed for the bound or the code."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Defines Reed-Solomon codes as evaluations of polynomials of bounded degree; here the full-length code RS(F,k) against the spike-direction line x^k + t*delta_0.",
+        "priority_evidence": "Classical Reed-Solomon theory; the exact bad-seed characterization and prescribed-product classification formalization is the contribution."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-14: operation-name and title-concept searches over open/closed/merged pq-theory PRs (spike, delta direction, indicator direction, one-hot, point mass, sparse direction, subset product, prescribed product, subgroup, coset, subfield, list recovery, folded, multiplicity, interleaved, derivative, out-of-domain, punctured, syndrome, masking, maximum list, exceptional seed, seed budget), no spike-direction line result; near neighbours #773/#775/#722/#790 read at statement level, none stating the t != 0 characterization, exact q-1 bad seeds, prescribed-product decoder classification, or joint agreement exactly k below Johnson."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-1-spike-direction-line-q-minus-1-bad-seeds-below-johnson.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SpikeRS.main; Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Only the spike-direction line x^k + t*delta_0 on the full domain with 2k+1 <= q and agreement k+1 strictly below Johnson is treated. Other spike sites are equivalent by translation only after adjusting the base word and are not stated; sparse directions of weight at least two, other base words, punctured or folded domains, and the number of decoders per bad seed (which depends on the subset-product distribution) are not treated."
+}

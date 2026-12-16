@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2/T5.4: delta centre vs RS(q,k) exact spectrum {0..k,q-1}, list C(q-1,k-1)+1 below Johnson, cliff to 1",
+  "claim": "Summit T5.2/T5.4 (beyond-Johnson Reed-Solomon list size / finite counterexample certificate), Lean 4.36 with Mathlib imports. Let F be a finite field, q = |F|, k >= 2 with k^2 < q(k-1), so agreement k is strictly below the Johnson agreement threshold sqrt(q(k-1)) for the full-length Reed-Solomon code RS(q,k) of polynomials of degree < k evaluated on all of F. The received centre is the delta (point-indicator) word w(0) = 1, w(x) = 0 for x != 0, which is not a polynomial word of degree < q-1 and not a monomial, trace, norm, Legendre or rational-pole centre. Jointly: (1) exact agreement spectrum: every codeword has agreement at most k or exactly q-1, the latter only for the zero word, and every level 0,1,...,k is attained, so the spectrum is exactly {0,...,k,q-1} with the gap k+1..q-2 empty; (2) classification: agreement exactly k iff f = prod_{a in A} (1 - a^{-1} X) for a unique (k-1)-subset A of F \\ {0}; (3) exact list sizes: C(q-1,k-1) codewords at agreement exactly k, C(q-1,k-1)+1 at agreement >= k (the extra one is the zero word), and exactly 1 at agreement >= k+1 -- a (C(q-1,k-1)+1)-to-1 cliff one point above a below-Johnson agreement level carrying a binomially large list. The obstacle is two-sided: the zero word sits at agreement q-1 far above the list level and must be separated from the nonzero list before counting, while equality at agreement k forces f(0) = 1 and k-1 distinct nonzero roots, and the difference f - prod_{a in A}(1 - a^{-1} X) then has k roots against degree at most k-1, giving the rigid classification.",
+  "novelty": "No credited or open pq-theory submission treats a delta / point-indicator / Dirac / one-hot received centre for Reed-Solomon list decoding: operation and title-concept searches for indicator, delta centre, Dirac, one-hot, Kronecker, spike, point mass, subgroup/coset indicator return zero hits. Neighbours are monomial centres x^d with list C(q,d) and a C(q,d)-to-0 cliff (no exceptional codeword above the list level, spectrum not determined), the trace centre Tr(x) vs RS(q,2) and norm centre x^(r+1) vs RS(r^2,2) (dimension two, extension-field centres), Legendre-word spectra, and rational received words with pole sets disjoint from the evaluation domain (the delta word on the full domain has no such pole representation with deg A < e). None states the delta-centre spectrum {0..k,q-1}, the C(q-1,k-1)+1 list, or the cliff to the singleton zero word, uniformly in q and k below Johnson.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/354",
+      "relationship": "Open exact monomial RS list size C(q,d) and C(q,d)-to-0 cliff for the centre x^d against RS[q,d], extremals p_S = X^d - prod_{s in S}(X-s). Polynomial monomial centre with empty list above the level; it does not treat the delta centre, its exceptional zero word at agreement q-1, the full spectrum {0..k,q-1}, or the (C(q-1,k-1)+1)-to-1 cliff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/706",
+      "relationship": "Merged trace centre Tr(x) vs RS(q,2) exact agreement spectrum {0,1,p,q/p} with p-to-q/p cliff. Dimension-two extension-field trace centre; it does not treat the delta centre, arbitrary dimension k, the binomial list C(q-1,k-1), or classification by (k-1)-subsets of F \\ {0}."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+      "relationship": "Merged exact RS lists for rational received words A(x)/N_E(x) with pole set E disjoint from the evaluation domain D. The delta word on the full domain F is not of that form with deg A < |E| (its only polynomial representative 1 - X^(q-1) has degree q-1), and that work does not state the delta spectrum, list size C(q-1,k-1)+1, or cliff to the zero word."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/732",
+      "relationship": "Open norm centre x^(r+1) vs RS(r^2,2) exact agreement spectrum {0,1,2,r+1}. Dimension-two norm monomial centre over a quadratic extension; different centre, dimension, spectrum and list count from the delta centre at arbitrary k."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.4: delta centre vs RS(q,k) exact spectrum {0..k,q-1}, list C(q-1,k-1)+1 below Johnson, cliff to 1.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Johnson_bound",
+        "title": "Johnson bound",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "States the Johnson bound for list decoding, whose agreement threshold for RS(q,k) is sqrt(q(k-1)); this submission works strictly below it (k^2 < q(k-1)) and determines the exact list size and spectrum for the delta received word there.",
+        "priority_evidence": "Classical Johnson bound and Reed-Solomon list-decoding theory; no discovery claimed for the bound or the code."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Defines Reed-Solomon codes as evaluations of polynomials of bounded degree; here the full-length code RS(q,k) on all of F against the delta centre.",
+        "priority_evidence": "Classical Reed-Solomon theory; the exact delta-centre spectrum/list/cliff formalization is the contribution."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-14: operation-name and title-concept searches over open/closed/merged pq-theory PRs (Johnson, beyond Johnson, correlated agreement, proximity gap, agreement cliff, list spectrum, reciprocal/Legendre/norm/trace/character/coset/indicator centres, Dirac, one-hot, Kronecker, spike, point mass, rational function list, agreement spectrum), zero hits for a delta/indicator centre; near neighbours #354/#706/#42/#732 read at statement level, none stating the delta spectrum {0..k,q-1}, list C(q-1,k-1)+1, or cliff to the singleton zero word. Classical list-decoding setting formalized as an exact joint frontier; no discovery claimed for the Johnson bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-delta-centre-rs-exact-spectrum-list-cliff.json",
+    "reproduce": "Run the pinned Policy v7 verifier on DeltaRS.main; Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Only the delta centre at 0 on the full domain F is treated, for k >= 2 below the Johnson agreement threshold k^2 < q(k-1) (which forces q >= k+2, separating the zero word at agreement q-1 from the list level k). Other centres (monomial, trace, norm, Legendre, rational-pole), punctured or folded domains, correlated agreement, and list sizes at agreement levels below k are not treated; per-level counts below k are not determined, only attainment of every level 0..k."
+}

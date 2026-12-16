@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi Hamming-weight leakage exact linear frontier over 320 rows",
+  "claim": "For the Keccak chi layer on the full 320-row state (Fin 320 -> Fin 5 -> Bool), with wt the Hamming weight, every state x satisfies the five exact linear weight-leakage bounds wt(chi x)<=2*wt x, wt(chi x)<=wt x+320, 2*wt(chi x)<=wt x+1600, wt x<=3*wt(chi x), and 2*wt x<=wt(chi x)+1600. Each supporting line is sharp: weights (wt x, wt(chi x)) = (320,640), (960,1280), (960,320), and (1600,1600) are all attained, so the upper frontier slopes 2, 1, 1/2 and the lower frontier slopes 1/3 and 2 cannot be improved. The bounds aggregate the exact 5-bit chi row weight spectrum over all 320 rows. The root statement also identifies the 320-row model with the pinned EthLib chi layer: encoding an EthLib.Cryptography.Hash.Keccak.State by rows (y,z)=(r%5,r/5) intertwines the row chi with EthLib chi, and the five frontier bounds hold for wt(enc(chi A)) versus wt(enc A) with constants 5*W and LANES*W.",
+  "novelty": "Prior chi results on this track are differential, linear, integral, boomerang, impossible-differential, or invariant-subspace properties. This is the Hamming-weight leakage observable: how much the weight of the state can expand or contract through one chi layer, which is what a weight-leaking side channel sees. The exact row spectrum (wt,wt chi) in {(0,0),(1,2),(2,2),(2,3),(3,1),(3,4),(4,3),(5,5)} aggregates to a five-line exact linear frontier for the full 1600-bit state, with attained endpoints certifying every slope. No prior credited or open result states chi weight expansion/contraction bounds. The EthLib identification is proved from the pinned bit_chi formula, so the frontier is about the actual EthLib chi layer, not only an abstract row map.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/637",
+      "relationship": "Chi invariant affine subspaces. Algebraic invariance, not Hamming-weight expansion or contraction of the chi layer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/372",
+      "relationship": "Chi boomerang/differential behaviour. Differential trails do not bound the weight observable wt(chi x) as a function of wt x."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/522",
+      "relationship": "Chi integral properties. Integral distinguishers concern sums over structured sets, not per-state weight leakage bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/537",
+      "relationship": "Ramp Shamir leakage spectrum (T5 secret sharing). Leakage there is share information; here it is Hamming weight through Keccak chi."
+    }
+  ],
+  "research_direction": "Summit T2: Keccak chi layer weight-leakage frontier companion to differential trail bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened credited research slugs (354), ethpq bricks index, and all GitHub PR titles against research (1081 PRs) for symbol-pair/adjacent-pair/pair-agreement/weight-leakage terms on 2026-12-14; closest prior results are distinguished in prior_art. No exhaustive literature search or global priority claim; no proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-weight-leakage-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [EthLib.Cryptography.Proofs.Hash.Keccak.Linear]: run lean --trust=0 on the bundled source with the pinned Policy v7 stack; theorem result depends only on propext and Quot.sound. No sorry/native_decide/bv_decide; the 32-row spectrum is by finite case analysis."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x74b5B7dce8c9ED4A303b208e82b3B988fDe0C56f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the result, derived the proof, and implemented and verified the core Lean proof."
+  },
+  "limitations": "One chi layer only: no claim about full Keccak-f[1600] rounds, theta/rho/pi/iota interaction, differential trail weight >=74, or sponge distinguishers. The frontier is the exact linear (supporting-line) frontier with attained endpoints, not the full per-weight minimum/maximum spectrum at every intermediate weight."
+}

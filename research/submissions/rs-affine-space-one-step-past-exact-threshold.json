@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon affine spaces one step past k + 3t <= n: at most max(t+1, floor(n/t))·|S|^r close seeds without joint fit, attained in every dimension",
+  "claim": "Theorem RSAffineStep.result (Lean 4.36.0, Mathlib only, no dependency, axioms propext, Classical.choice, Quot.sound). Setting: any field F, a finite domain D of n points, Reed-Solomon codewords of degree below k, radius t >= 1, a finite seed set S, and an affine space of words u_0 + sum_i c_i u_{i+1} with seeds c in S^(r+1) (any r >= 0). A seed is close if its word agrees with a polynomial of degree below k on D off at most t points; a joint fit is one set of at most t points off which every generator u_j agrees with such a polynomial.\n\n1. Bound. If k + 3t <= n + 1 and there is no joint fit, any set A of close seeds in S^(r+1) has |A| <= max(t+1, floor(n/t))·|S|^r.\n\n2. Attainment. If P has degree t, D is the union of the P-fibres of m >= max(3, t+1) values Lambda, each fibre with exactly t points, Lambda is contained in S and k = (m-3)t + 1 (so k + 3t = n + 1 and max(t+1, n/t) = m), then there is a family with no joint fit and exactly m·|S|^r close seeds in S^(r+1). So the bound is exact for every dimension.\n\n3. Non-vacuity: F_11, P = X^2, D = F_11 minus 0, Lambda the five nonzero squares (m = 5 > t + 1 = 3).\n\nFor r = 0 this is the line count of credited #184. Proof of part 1 by induction on the dimension: if more than max(t+1, n/t)·|S|^r seeds were close, pigeonhole and the induction hypothesis give jointly fit slices in the first and in the last coordinate, with fit sets B1 and B2; this pins the residual of every generator to B1 u B2, with residual (c_last - s2)·beta on B1 minus B2 and (c_0 - s1)·delta on B2 minus B1. If B1 and B2 meet, a close seed off the two slices needs a zero of one of at most t - 1 nonzero affine functions (one per bad point of B1 n B2), so all close seeds lie on at most t + 1 hyperplanes. If B1 and B2 are disjoint, a close seed off the two slices only agrees with a nonzero codeword of weight exactly 3t: its error set has exactly t points outside B1 u B2, and two such seeds on one line of the first coordinate have disjoint error sets (otherwise their decoders coincide and delta forces equal seeds), so each line carries at most floor(n/t) - 1 close seeds besides the slices.",
+  "novelty": "Checked on 2026-12-12 against the titles of all 297 pq-theory PRs (open, merged, closed) and the records of #76, #80, #143, #184, #293. Credited #76 proves the affine-space threshold (t+1)·|S|^(r-1) only for k + 3t <= n and records in its limitations an enumeration with 15 > 10 close points at |F| = 5, n = 3, k = 1, t = 1, r = 2, i.e. one step past, without the value; this theorem gives that value for every field, domain, t and dimension: 15 = max(2, 3)·5. Credited #184 counts lines one step past and #293 curves one step past; no record treats affine spaces of dimension >= 2 beyond k + 3t <= n. New ingredients: the two-slice reduction (jointly fit slices in two coordinates pin all residuals) and the per-line disjoint-error-set count in the disjoint case. An exhaustive search outside Lean (syndrome enumeration) matched max(t+1, floor(n/t))·|S| for r = 2 at t = 1 on six parameter sets over F_5 and F_7, including seed sets S smaller than F.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Credited affine-space threshold (t+1)|S|^(r-1) for k + 3t <= n; this record treats k + 3t = n + 1, explains its recorded 15 > 10 enumeration, and reuses its CC0 grid-counting lemmas (a_inj, sz) and slice definition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited line count max(t+1, floor(n/t)) one step past; it is the base case r = 0 here, and its CC0 code (line bound and fibre attainment) is reused verbatim in Part A."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/80",
+      "relationship": "Credited product-grid affine threshold for k + 3t <= n; same regime as #76, not one step past."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Credited curve (power batching) count one step past; covers curves, not affine spaces of dimension >= 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited tensor batching threshold for k + 3t <= n; tensor families one step past are not treated here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/158",
+      "relationship": "Credited counterexample showing k + 3t <= n is needed for the t + 1 line threshold; this record gives the exact affine-space value in that regime."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement thresholds for affine spaces beyond the k + 3t <= n regime",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Started from the 15 > 10 enumeration recorded in #76; exhaustive syndrome-space search for affine planes at t = 1 (F_5, F_7, several domains and seed sets) gave max(t+1, n/t)·|S| in every case; the two-slice proof was then worked out for all t and r and formalized. The external literature was not searched beyond this track's records."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-space-one-step-past-exact-threshold.json",
+    "reproduce": "Run pnp check research/submissions/rs-affine-space-one-step-past-exact-threshold.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: RSAffineStep.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8064EDe617Aa9a12D9d96394C3A65b886B0F6EB2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the formula by enumeration, designed the two-slice proof and wrote the new Lean (definitions, slice, core, glue, induction, attainment, result). Parts A and B are CC0 code from credited #184 and #76, marked as such in the source. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Exactness is proved on polynomial fibre domains with Lambda inside S and m >= t + 1; on other domains or seed sets only the upper bound is proved. For k + 3t <= n the bound max(t+1, floor(n/t))·|S|^r holds but is weaker than the (t+1)·|S|^r of #76, so the new content is the case k + 3t = n + 1. Nothing is proved for k + 3t >= n + 2. Only ordinary correlated agreement for affine spaces with one seed set S for all coordinates; no tensor or curve families beyond #143/#293, no mutual (same-support) form, no list-decoding regime and no protocol soundness. The statement is in the Hamming metric over Mathlib polynomials, not over ArkLib's definitions."
+}

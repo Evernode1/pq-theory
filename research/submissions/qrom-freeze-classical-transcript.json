@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Exact incremental freezing of classical QROM transcripts",
+  "claim": "Partially decompress only the addresses S in an exact classical QROM transcript. The resulting oracle intertwines with the pinned compressed oracle, acts as the standard additive oracle on S, and changes at most one unopened cell per query. Extending S to T for any subsequent transcript branch requires decompression only on T minus S; it preserves every previously frozen cell and cannot increase the number of unopened records. These are exact Kraus-operator identities and support bounds, without conditioning on positive branch mass.",
+  "novelty": "The same state can pass back and forth between the compressed and mixed representations without revealing or resampling unopened cells. The incremental update keeps arbitrary coherent input columns, accommodates repeated transcript addresses, and separates additional classical disclosures from growth in the quantum database budget.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6, Compressed.Consistency and Compressed.Oracle",
+      "relationship": "Uses pinned log projectors and tensor factoring of controlled queries. The pinned full-compression identities do not give the incremental mixed-basis support rule."
+    },
+    {
+      "reference": "pq-theory PR #88 and PR #37",
+      "relationship": "Exact final relation readout and fixed-schedule XMSS recording, respectively; neither gives the reusable change of representation at each new transcript branch."
+    }
+  ],
+  "research_direction": "Summit T1.4: compressed-oracle composition for signing transcripts",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Complementary partial basis changes give a difference-set update, and matrix support tracks unopened records."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-freeze-classical-transcript.json",
+    "reproduce": "Verify the selected theorem with pinned Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Incremental mixed-basis theorem, support argument, Lean proof and replay."
+  },
+  "limitations": "Operator-level ideal QROM result. It neither treats a concrete signing implementation nor proves a forgery probability or assumes independence after disclosure."
+}

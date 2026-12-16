@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: sharp RS line lists below Johnson: L_t t(t-1) <= n(n-1) at every agreement t, equality at t=p for x^p on F_(p^m)",
+  "claim": "Selected theorem RSLines.rs_line_lists (rung T5.2, beyond-Johnson list-size bound). Lines are the Reed-Solomon codewords of dimension 2, a + b x. (1) Bound: for any distinct evaluation points nu : iota -> F (|iota| = n), any received word u, and every agreement t, the number L_t of lines agreeing with u on at least t points satisfies L_t * t(t-1) <= n(n-1). The Johnson bound only controls lists for t > sqrt(n(k-1)) = sqrt(n); this bound holds through the whole range 2 <= t <= sqrt(n) below the Johnson radius. (2) Sharpness: on the full field F of characteristic p (n = q = p^m) the word u(x) = x^p meets every line in 0, 1 or exactly p points (the agreement set of a + b x is a coset of the F_p-space ker(d -> d^p - b d), which has exactly p elements once it is nontrivial) and every pair of points lies on a common line, so L_t * p(p-1) = q(q-1) exactly for every 2 <= t <= p and L_t = 0 for t > p: the bound is attained with equality at t = p, giving the exact list size q(q-1)/(p(p-1)) at agreement p. (3) Position: q = p or p^2 <= q, so for every non-prime field the attained agreement p is at or below the Johnson radius sqrt(q). Proof: two distinct lines share at most one point, so the ordered agreement pairs (offDiag) of distinct lines are disjoint subsets of the n(n-1) ordered pairs; for x^p the pairs are also covered, via b = (z^p - y^p)/(z - y), so the pair count is an equality; root counting bounds the kernel by p and the F_p-multiples of a nonzero kernel element give p of them. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Rung T5.2 asks for list-size bounds beyond the Johnson radius. Checked on 2026-12-13 against all pq-theory PR titles: #429 (open) gives list capacity exactly C(n,k) at agreement k (here: t = 2 for lines, the trivial end); #466 (open) the generalized Singleton list-size bound; #419 (merged) exact lists for degree-(d+1) centres on the full field; #22, #447 and the T5.3/T5.4 certificates are specific instances or middle radii. No record bounds line lists at every agreement t below Johnson with a matching equality at an agreement t > 2, or gives the exact list profile of a Frobenius word. Here the pair-packing bound is proved for every evaluation set and every t, and shown sharp at t = p with an exact list size q(q-1)/(p(p-1)) for every field of characteristic p, strictly below the Johnson radius as soon as q >= p^2. This is the k = 2 case of the subspace-polynomial limits to list decoding of Ben-Sasson, Kopparty and Radhakrishnan, made exact.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/TIT.2009.2034780",
+      "relationship": "Ben-Sasson, Kopparty, Radhakrishnan, Subspace polynomials and limits to list decoding of Reed-Solomon codes (IEEE Trans. IT 56(1), 2010): linearized (subspace) polynomials give super-polynomial lists beyond Johnson. This record makes the k = 2 case exact (list profile of x^p) and proves the matching pair-packing upper bound for every evaluation set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/429",
+      "relationship": "Open: list capacity C(n,k) at agreement exactly k. Here t = 2 is that trivial end; the content is the whole range 2 <= t <= sqrt(n) and equality at t = p > 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/466",
+      "relationship": "Open: generalized Singleton list-size bound; a different (radius-to-list) bound."
+    }
+  ],
+  "research_direction": "Summit T5.2: list-size bounds beyond the Johnson radius",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.2009.2034780",
+        "title": "Subspace polynomials and limits to list decoding of Reed-Solomon codes",
+        "authors": [
+          "E. Ben-Sasson",
+          "S. Kopparty",
+          "J. Radhakrishnan"
+        ],
+        "relationship": "Linearized-polynomial words as list-decoding lower bounds; this record proves the exact k = 2 profile and the matching upper bound.",
+        "priority_evidence": "IEEE Transactions on Information Theory 56(1), 2010."
+      }
+    ],
+    "discovery_basis": "Distinct lines share at most one point, so agreement pairs pack into the n(n-1) ordered pairs; the Frobenius word x^p makes every line meet its graph in an F_p-coset, so the packing is perfect (a 2-(q,p,1) design) and the bound is tight."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-lists.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-lists.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: RSLines.rs_line_lists."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the target, proved the pair-packing list bound for every evaluation set, the exact agreement structure of the Frobenius word (kernel bounds by root counting and F_p-multiples), the pair covering and the exact list profile, and wrote all Lean in the artifact. Work done by AI coding agents (Claude) operated by the account holder.",
+    "agent": {
+      "model": "claude",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Dimension k = 2 (lines) only; the analogous k-subset packing for general k and its sharpness are not covered. The equality instance is the full field with the word x^p; other attaining words are not classified."
+}

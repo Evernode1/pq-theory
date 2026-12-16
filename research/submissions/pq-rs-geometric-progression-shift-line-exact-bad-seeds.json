@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3: on every geometric progression the line x^k + t/x has no correlated agreement, an exact seed formula, and exactly min((k+1)(n-k-1)+1, ord g) bad seeds",
+  "research_direction": "T5.3 / T5.4 exact bad-seed counts beyond unique decoding and below Johnson",
+  "claim": "Gps.geom_prog_shift_exact: for every finite field F, unit g, k >= 2 and geometric progression D = {1, g, ..., g^(n-1)} with k+3 <= n < ord(g): (1) agreement k+1 is beyond unique decoding (n-k < 2(n-k-1)) and, when k+8 <= n, strictly below Johnson ((k+1)^2 < n(k-1)); (2) exact seed formula: x^k + t x^(-1) is within agreement k+1 of RS(D,k) iff t = (-1)^(k+1) g^(sum of I) for some (k+1)-subset I of {0..n-1}; (3) the pair (x^k, x^(-1)) has no correlated agreement at k+1; (4) no seed reaches agreement k+2; (5) the number of bad seeds is exactly min((k+1)(n-k-1)+1, ord(g)), with a wrap-around phase transition at ord(g).",
+  "novelty": "Works for every finite field and every proper geometric progression, not a prime-field progression: the shift-eigenfunction line turns the seed set into g raised to subset sums of {0..n-1}, which form the full interval of (k+1)(n-k-1)+1 consecutive exponents, so the count is exact and saturates at ord(g). #742 treats the arithmetic progression {0..p-3} in F_p with reciprocal shift words (count p-1); #722 consecutive monomials on the full field (all q seeds); #728 a reciprocal character line on a subgroup. None gives an exact count that varies with n and k with a phase transition.",
+  "limitations": "One line family (x^k, 1/x) and agreement k+1; below Johnson needs k+8 <= n.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/742",
+      "relationship": "Arithmetic progression in F_p with reciprocal shift (p-1 seeds); here geometric progressions in every field with count min((k+1)(n-k-1)+1, ord g)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/722",
+      "relationship": "Full-field consecutive monomials, all q seeds; here a proper progression and an n-dependent count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/728",
+      "relationship": "Reciprocal character line on a subgroup."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked for the exact bad-seed count of a shift-eigenfunction line on a geometric progression; proved the subset-sum seed formula and the interval count in Lean, and screened pq-theory T5 PRs including #722, #728 and #742."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the result in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-geometric-progression-shift-line-exact-bad-seeds.json",
+    "reproduce": "pnp check research/submissions/pq-rs-geometric-progression-shift-line-exact-bad-seeds.json --lean"
+  }
+}

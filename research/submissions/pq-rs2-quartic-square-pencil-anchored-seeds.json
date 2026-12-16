@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3: the x^4 + t x^2 pencil on RS(q,2) in characteristic 2 has exactly (q-2)/2 seeds with three agreements through two fixed sites",
+  "research_direction": "T5.3 below-Johnson small-field thresholds for Reed-Solomon line/pencil proximity",
+  "claim": "Pencil.anchored: over any finite field K of characteristic 2 with q elements, for distinct sites a and a+d, the seeds t for which some affine polynomial agrees with w_t(x) = x^4 + t x^2 at a, a+d and at least one further site form a set S with 2|S| + 2 = q (explicitly S = {d^2 + dz + z^2 : z not in {0,d}}). The file also proves Pencil.completion (a third agreement at a+z forces exactly the four agreements a, a+d, a+z, a+z+d), Pencil.spectrum (for q >= 6 and fixed a, letting d vary, every nonzero seed qualifies, and t = 0 does iff K has a nontrivial cube root of unity) and Pencil.joint (x^2 has no three agreements with an affine polynomial).",
+  "novelty": "#135 concerns a different Frobenius plane, #327 dimension three, #545 and #630 consecutive powers, #556 the quartic centre, #631 two-symbol edits of a quadratic word. None gives an exact count of anchored seeds for the square-direction pencil x^4 + t x^2 or its four-site completion rule. The proof factors the residual at offset z as z(z-d)(d^2+dz+z^2-t) and counts the two-point fibres {z, z+d} of the seed map.",
+  "limitations": "Full-length RS(q,2) only, characteristic 2 only; one pencil family. The main theorem is the anchored count; the companion lemmas are proved in the same artifact but the claim's theorem field is Pencil.anchored.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/135",
+      "relationship": "Concerns a different Frobenius plane, not this pencil."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/327",
+      "relationship": "Studies dimension three; this is dimension two with an anchored pencil."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/556",
+      "relationship": "Quartic centre, not anchored seed counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/630",
+      "relationship": "Uses consecutive powers rather than the square direction x^2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/631",
+      "relationship": "Two-symbol edits of a quadratic word."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked how many seeds of the x^4 + t x^2 pencil admit a three-site affine fit through two fixed sites; factored the residual, counted fibres in Lean, and screened pq-theory PR titles through #633."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the count in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs2-quartic-square-pencil-anchored-seeds.json",
+    "reproduce": "pnp check research/submissions/pq-rs2-quartic-square-pencil-anchored-seeds.json --lean"
+  }
+}

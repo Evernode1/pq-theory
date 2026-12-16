@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3: Delsarte trace duality - dual of a subfield subcode is the trace of the dual",
+  "claim": "For a finite separable field extension F/K, any n, any F-linear code C in F^n, and any y in K^n: y is dot-product orthogonal to every subfield codeword (every x in K^n whose coordinatewise algebraMap embedding lies in C) if and only if y is the coordinatewise trace Tr_{F/K} of some z in F^n that is dot-product orthogonal to C. Equivalently, (C intersect K^n)^perp = Tr_{F/K}(C^perp) as K-subspaces of K^n.",
+  "novelty": "No credited record or open PR on pq-theory states trace duality for subfield subcodes: GitHub searches 2026-12-14 for Delsarte and trace dual returned 0 open and 0 closed PRs, and none of the 247 research-branch records is a trace/subfield-subcode duality result. Closest work is open #558 (binary Goppa distance doubling for squarefree g) and open #544 (Gabidulin rank-metric distance), neither of which identifies the dual of an alternant code. The obstruction is trace nondegeneracy plus Frobenius-free descent: a subfield vector orthogonal to every traced parity check is orthogonal to every extension parity check after scaling by arbitrary a in F, so no subfield parity check is lost or created. This is the exact small-field duality underlying alternant codes, the subfield subcodes of GRS codes on the T5 ladder.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/558",
+      "relationship": "Open: binary Goppa distance doubling, Gamma(a,g)=Gamma(a,g^2) for squarefree g. Uses alternant/Goppa codes but does not state Delsarte duality or the dual identification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/544",
+      "relationship": "Open: Gabidulin rank-metric exact distance n-k+1. Adjacent subfield/linearized-polynomial territory, different code family and statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/632",
+      "relationship": "Our own pending T5.3 subfield-centre list collapse. Different obstruction (interpolation rigidity for lists) from trace duality for subfield subcodes; no statement overlap."
+    }
+  ],
+  "research_direction": "Summit T5.3 - below-Johnson small-field thresholds; subfield subcodes / alternant codes of GRS codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pq-theory open/closed PRs by keyword (Delsarte 0/0, trace dual 0/0, subfield, alternant, Goppa, BCH) and research-branch records on 2026-12-14. Equality validated by brute force over GF(4)/GF(2) and GF(9)/GF(3) random subspaces and GRS alternant examples over GF(8)/GF(2) before drafting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/subfield-subcode-trace-duality.json",
+    "reproduce": "Run the pinned Policy v7 verifier on DelsarteTrace.delsarte (membership form of the subspace equality, zero self-definitions in the statement; selective Mathlib imports: LinearAlgebra.Dual.Lemmas, RingTheory.Trace.Basic). Locally compiled with Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, exit 0 with warningAsError, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC3c4D520aE3b8ADe6829f62acE0362d4C0961eA5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Python brute-force validation over GF(4)/GF(9)/GF(8), and the Lean proof (trace nondegeneracy, annihilator finrank), with AI assistance."
+  },
+  "limitations": "Finite separable extension F/K (finite fields included); general linear code C, so the GRS/alternant specialization is via C = GRS code, whose explicit dual multipliers are not restated. The formal statement is the membership form of (C intersect K^n)^perp = Tr(C^perp). No list-decoding, MCA, distance, or dimension-bound claim."
+}

@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Hash.Keccak"
+  ],
+  "source": "namespace Contribution\ndef rot (x k : Nat) : Nat := ((x <<< k) ||| (x >>> (5 - k))) &&& 31\ndef chi (x : Nat) : Nat := (x ^^^ ((31 ^^^ rot x 4) &&& rot x 3)) &&& 31\ndef circ (K x : Nat) : Nat :=\n  ((List.range 5).map fun i => ((K >>> i) &&& 1) * rot x i).foldr (· ^^^ ·) 0\ndef im (K : Nat) : Nat := ((List.range 32).filter fun y =>\n  (List.range 32).any fun x => chi x ^^^ circ K x == y).length\nabbrev P (f : Nat → Nat) : Prop :=\n  (∀ x < 32, ∀ y < 32, f x = f y → x = y) ∧ (∀ y < 32, ∃ x < 32, f x = y)\ndef rw (A : EthLib.Cryptography.Hash.Keccak.State) : Nat :=\n  (A.a0.toNat &&& 1) + 2 * (A.a1.toNat &&& 1) + 4 * (A.a2.toNat &&& 1) +\n  8 * (A.a3.toNat &&& 1) + 16 * (A.a4.toNat &&& 1)\nabbrev u (n : Nat) : UInt64 := UInt64.ofNat n\ndef mk (x : Nat) : EthLib.Cryptography.Hash.Keccak.State :=\n  ⟨u (x &&& 1), u ((x >>> 1) &&& 1), u ((x >>> 2) &&& 1), u ((x >>> 3) &&& 1),\n   u ((x >>> 4) &&& 1), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩\n/-- Chi circulant complete-mapping frontier, anchored to EthLib pinned chi:\nchi XOR L_K permutes iff K in {0,5,24,29}; image size 32 iff same masks;\nspectral gap: all other masks have image size at most 26. -/\ntheorem chi_circulant_complete_mapping_frontier :\n    (∀ x < 32, chi x = rw (EthLib.Cryptography.Hash.Keccak.chi (mk x))) ∧\n    (∀ K < 32, P (fun x => chi x ^^^ circ K x) ↔ K = 0 ∨ K = 5 ∨ K = 24 ∨ K = 29) ∧\n    (∀ K < 32, im K = 32 ↔ K = 0 ∨ K = 5 ∨ K = 24 ∨ K = 29) ∧\n    (∀ K < 32, im K ≤ 26 ∨ im K = 32) := by\n  decide\nend Contribution\n",
+  "theorem": "Contribution.chi_circulant_complete_mapping_frontier",
+  "dependencies": []
+}

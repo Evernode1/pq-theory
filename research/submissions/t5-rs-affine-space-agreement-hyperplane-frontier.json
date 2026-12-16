@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS affine-space agreement-(k+1) exact hyperplane frontier, joint-support dichotomy, mass identity (formal)",
+  "claim": "For Reed-Solomon codewords of degree below k>=1 on any domain D in any field F (pinned Mathlib Lagrange.interpolate/Polynomial.eval), and an r-dimensional affine space of words u0 + sum_i c_i u_{i+1}: (1) on every (k+1)-node set S, coeff_k of Lagrange.interpolate S id w equals the divided difference dd S w (so a degree-below-k fit on S exists iff dd S w = 0); (2) a seed c is (k+1)-close iff some (k+1)-subset S of D satisfies dd S u0 + sum_i c_i dd S u_{i+1} = 0, an affine hyperplane equation in seed space; (3) if some S has dd S u_j = 0 for every generator j (a joint agreement support), every seed is close; (4) over a finite field with q elements and r>=1, the exact mass identity sum_c #{S: equation holds} = sum_S (q^r if S joint, 0 if direction vanishes but dd S u0 does not, else q^(r-1)); hence with no joint (k+1)-support at most choose(n,k+1) q^(r-1) seeds are close, and at n=k+1 with nonzero direction exactly q^(r-1) seeds are close. This is the exact correlated-agreement frontier one agreement past the dimension, below Johnson when (k+1)^2 < n k.",
+  "novelty": "Credited #24 gives the r=1 pencil mass identity and #76/#325 affine-space thresholds in the radius regime k+3t<=n(+1); neither states the r-dimensional agreement-(k+1) hyperplane classification, the joint-support degenerate case in divided-difference form, the exact mass identity with degenerate terms, or the choose(n,k+1) q^(r-1) close-seed bound with n=k+1 sharpness. Searched 377 live bricks, credited ledger claims, and 696 open plus merged PR titles: hyperplane/divided-difference queries return no pq-theory result; closest are #24, #76, #325, #415, disclosed below.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #24, rs_sharp_pencil_list_mass",
+      "relationship": "r=1 affine pencil agreement-(k+1) mass identity with A_T,B_T coefficients; the present theorem is the r-dimensional affine-space classification with joint-support dichotomy and close-seed count bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #76 and #325, RSAffine/RSAffineStep affine-space exact thresholds",
+      "relationship": "Affine-space correlated agreement in the unique-decoding radius regime k+3t<=n and one step past; here agreement is k+1 (radius n-k-1), far past that regime, with an exact hyperplane description instead of a threshold bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #415, InterleavedLineBinom close-seed capacity at agreement k+1",
+      "relationship": "Interleaved lines at redundancy t+1 with capacity choose(n,t); the present result is plain (non-interleaved) r-dimensional affine spaces at agreement k+1 with mass identity and degenerate-case classification."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, Proximity Gaps for Reed-Solomon Codes (FOCS 2020)",
+      "relationship": "Correlated agreement / proximity-gap framework for affine spaces of RS words; this contribution formalizes the exact agreement-(k+1) boundary case over pinned Mathlib Lagrange interpolation."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity gaps/correlated agreement: exact affine-space frontier at agreement k+1.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-15: live pnp bricks index (377 bricks; hyperplane and divided-difference queries 0 matches, affine-space query only #26), credited ledger claims (353 credited in local snapshot; #24/#76/#325/#415 closest), 696 open PR titles on base research plus merged-title search (affine hyperplane: only #325/#550). No identical r-dimensional agreement-(k+1) hyperplane/mass statement found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-affine-space-agreement-hyperplane-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-affine-space-agreement-hyperplane-frontier.json; source compiles with Lean 4.36.0 --trust=0 against pinned Mathlib fc4f59e (imports Mathlib.LinearAlgebra.Lagrange, Mathlib.Data.Fintype.Card, Mathlib.Data.Finset.Powerset), axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after auditing reserve #1156 as off-ladder, proved the divided-difference fit iff over pinned Mathlib Lagrange.interpolate, the affine-space hyperplane classification, joint-support dichotomy, finite-field mass identity, close-seed bound and n=k+1 sharpness in Lean 4.36.0, and verified axioms locally."
+  },
+  "limitations": "Agreement exactly k+1 (at least k+1 on a subset), not general radius t or Johnson-regime correlated agreement; the count bound choose(n,k+1) q^(r-1) is not claimed sharp for n>k+1 (sharpness proved at n=k+1), and equality classification for n>k+1 (pairwise-disjoint hyperplanes) is not formalized. Requires DecidableEq F for the node-set divided difference as stated."
+}

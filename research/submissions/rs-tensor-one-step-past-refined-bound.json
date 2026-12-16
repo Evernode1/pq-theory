@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Tensor RS batching one step past: #352's bound is never attained for floor(n/t) >= t+2; refined bound |S|^m - (|S|-L)^(m-1)(|S|-t-1)",
+  "claim": "Selected theorem RSTensorCross.result = NonvacStmt ∧ PlaneStmt ∧ RefinedStmt ∧ NotTightStmt (Lean 4.36.0, Mathlib, dependency credited #352; axioms propext, Classical.choice, Quot.sound). Setting of #352: words u_b, b in {0,1}^m, seeds z in S^m, word u z = sum_b (prod_i z_i^{b_i}) u_b, cnt = number of close seeds, JC = joint fit of all u_b off one set of at most t points, one step past (k + 3t <= n + 1), L = max(t+1, floor(n/t)). #352 proves cnt <= |S|^m - (|S|-L)^m without JC and records: 'for larger S it is not tight in general (exhaustive t = 1, m = 2 search over F_5: maxima 19 and 21 for n = 3, 4 against 21 and 24), and the exact value there is left open.'\n(1) PlaneStmt: a bilinear batch (four words) without JC has at most L s + (t+1)(s - L) close seeds on S x S (s = |S| >= L). Proof: the cross lemma (t+2 jointly fitting rows and 2 jointly fitting columns force JC: the columns make the row decoders affine in the row seed, then double counting bounds the bad points by t), together with #352's iline for heavy rows and columns.\n(2) RefinedStmt (every field, domain and number m + 2 >= 2 of variables): without JC, cnt <= s^(m+2) - (s-L)^(m+1) (s - t - 1). Proof: slice S^(m+2) into planes S x S x {w}; the plane words are a bilinear batch; planes whose four words jointly fit are at most s^m - (s-L)^m unless JC, by #352's interleaved induction tensor_aux; the other planes have at most L s + (t+1)(s-L) close seeds by (1); since s^2 - (L s + (t+1)(s-L)) = (s-L)(s-t-1), summing gives the bound.\n(3) NotTightStmt: for floor(n/t) >= t+2 and |S| > L, cnt < |S|^(m+2) - (|S|-L)^(m+2): #352's bound is never attained, for every number of variables >= 2, on any domain.\n(4) NonvacStmt: #352's ZMod 11 fibre domain (n = 10, t = 2, L = 5, k = 5) with S = ZMod 11 meets the hypotheses of (3); for two variables the refined bound is 73 against #352's 85.\nFor t = 1, two variables, F_5, n = 3 the refined bound is 25 - 2*3 = 19, exactly the maximum found by #352's exhaustive search, so the exact value is 19 there.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory records on the research branch and the ledger reports. #352 (credited, another contributor) leaves the exact value for |S| > L open and only records non-tightness from a search over F_5; no record proves a bound below |S|^m - (|S|-L)^m one step past, or non-attainment for any m. #377 (two steps past) and #143/#129 (k + 3t <= n) are other regimes. Our open #1146 proves the cross lemma for bilinear batches on unequal grids (settling #484); it is copied here (no dependency on an uncredited record). New here: the plane decomposition combining #352's interleaved induction for jointly fitting planes with the cross-lemma plane bound, the closed form s^(m+2) - (s-L)^(m+1)(s-t-1) for every number of variables, and strict non-attainment of #352's bound whenever floor(n/t) >= t+2 and |S| > L.",
+  "limitations": "Upper bound only: the refined bound is not claimed exact in general (for t = 1, m = 2, F_5, n = 4 it gives 22 while #352's search found 21); it matches #352's search value 19 at n = 3 (L = t + 2). Non-attainment needs floor(n/t) >= t+2; for floor(n/t) <= t+1 #352 already has exactness. Equal seed sets S in every coordinate (as in #352); Hamming correlated agreement over Mathlib polynomials; no mutual/Johnson form, no protocol soundness, not ArkLib.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352",
+      "relationship": "Dependency (credited, another contributor): setting (word, cnt, JC, Close), iline, the interleaved tensor induction tensor_aux and its F_11 fibre domain; its bound |S|^m - (|S|-L)^m is shown here never attained for floor(n/t) >= t+2, answering the open question on the exact value for larger S with a strictly smaller bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1146",
+      "relationship": "Our open PR: cross lemma and refined bilinear bound on unequal grids (settles #484); the needed part is copied into this bundle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/484",
+      "relationship": "Credited bilinear unequal-grid bound one step past (another contributor); the plane bound here is its square case refined."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited tensor threshold for k + 3t <= n."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Correlated agreement and tensor batching; this record bounds the close seeds of tensor batches one step past its unique-decoding regime.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "The cross lemma found for bilinear batches (#1146) gives a plane bound L s + (t+1)(s-L); slicing the tensor grid into planes and counting jointly fitting planes with #352's own induction yields the closed form, which reproduces #352's search value 19."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-tensor-one-step-past-refined-bound.json",
+    "reproduce": "Run pnp check research/submissions/rs-tensor-one-step-past-refined-bound.json --lean, or submit a claim for hosted Lean. Selected theorem: RSTensorCross.result (dependency pr-352)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-352-ca5fe288958e-ff60d64a720a",
+      "use": "Its definitions word, cnt, JC, Close and lemmas iline, tensor_aux, comb_succ, cnt_le, fattain are the setting and tools; its selected theorem RSTensorStep.result, last component, supplies the ZMod 11 fibre domain of the non-vacuity instance. Its bound is the one shown here never to be attained for floor(n/t) >= t+2.",
+      "importance": "Supplies the setting, the induction for jointly fitting planes, and the open question answered here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Combined the bilinear cross lemma with #352's interleaved induction by a plane decomposition, derived the closed-form refined bound and non-attainment for every number of variables, and formalized it in Lean on top of #352. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak chi derivative-rank classification, image 4/8/16 by cyclic pattern, uniform fibers",
+  "claim": "Summit T2 Keccak differential structure, stated over the pinned EthLib chi (EthLib.Cryptography.Hash.Keccak.chi at the Policy v7 pin, imported as EthLib.Cryptography.Hash.Keccak). Contribution.result has two parts. First, the lane-wise affine derivative formula for arbitrary 64-bit lanes a b c x y z: ((x xor a) xor ((not (y xor b)) and (z xor c))) xor (x xor ((not y) and z)) = a xor (((not y) and c) xor (b and (z xor c))), i.e. the chi derivative in every bit plane at once, proved bitwise. Second, for the 5-bit chi row (the y=0 row of EthLib chi on bit plane z=0, embedded in lanes a0..a4), the derivative D_a chi(x)=chi(x) xor chi(x xor a) for every input difference a<32 has image size -- the support size of the DDT row a, i.e. 2^{rank} of the affine derivative -- classified exactly by the cyclic pattern of a: a=0 gives image 1; weight-1 a gives image 4 (rank 2); every weight-2 a gives image 8 (rank 3); weight-3 a gives image 16 (rank 4) iff its three active bits are cyclically consecutive, and image 8 (rank 3) otherwise; every weight-4 or weight-5 a gives image 16 (rank 4). Moreover every derivative fiber is uniform: for every a and every x, count of preimages of D_a chi(x) times image size equals 32, so each attainable output difference has probability exactly 1/image(a) in {1,1/4,1/8,1/16} and unattainable differences have probability 0. In particular the maximum one-row differential probability is 1/4, attained exactly at weight-1 input differences, and no row transition has probability 1/2 or 1/32.",
+  "novelty": "Rescan 2026-12-14: credited slugs include keccak-chi-joint-differential-spectrum (joint fibers across rows) but no chi derivative-rank/image classification; open PRs include #613 chi-row DDT spectrum 676/176/120/20 weight-refined, #396 chi-layer impossible-differential law, #423 Walsh spectrum and #655 linear structures -- none states the derivative image size by cyclic pattern of a (consecutive-triple dichotomy at weight 3) with uniform-fiber probability 1/image. Issue search for 'derivative rank' returns only an unrelated RS Hermite PR. The packaged content is the exact rank function on all 32 differences plus fiber uniformity, the row-level input to differential trail probability accounting.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-chi-joint-differential-spectrum.json",
+      "relationship": "Credited: joint differential spectrum across the chi layer. This classifies the single-row derivative rank/image by the cyclic pattern of the input difference, including the weight-3 consecutive dichotomy, with uniform fibers."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #613: exact Keccak chi-row DDT spectrum 676/176/120/20 with weight-refined transition census",
+      "relationship": "Open: aggregate DDT entry census. This gives the per-difference image size/rank as a function of a's pattern and the exact transition probability 1/image(a), not an aggregate entry count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #396: exact Keccak chi-layer impossible-differential law",
+      "relationship": "Open: which layer transitions are impossible. This quantifies attainable row transitions exactly: support size 4/8/16 by pattern and uniform probability on the support."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #655: Keccak chi masked components have exactly 8 or 2 linear structures",
+      "relationship": "Open: componentwise linear structures. This is the vector derivative rank classification; component balancedness does not determine image size 4 vs 8 vs 16."
+    }
+  ],
+  "research_direction": "T2: Keccak chi differential trail probability structure (exact derivative rank by input-difference pattern)",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://keccak.team/keccak_specs_summary.html",
+        "title": "The Keccak specifications summary",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Keccak chi row definition; derivative rank classification formalized here from first principles.",
+        "priority_evidence": "Standard Keccak specification, long published."
+      }
+    ],
+    "discovery_basis": "Checked credited research-branch slugs (353), open (510) and merged (353) PR titles/search for derivative rank/DDT on 2026-12-14; nearest are joint spectrum, DDT census and impossible-differential law, none the rank-by-pattern classification. Revised 2026-12-15 to state the result over the pinned EthLib chi declaration (target rule) instead of a self-contained row model."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-derivative-rank-image-classification.json",
+    "reproduce": "Run pnp check research/submissions/keccak-chi-derivative-rank-image-classification.json --lean under Policy v7. Select Contribution.result; the lane derivative formula, the EthLib chi row derivative identity, the image classification and fiber uniformity are conjuncts. Imports [EthLib.Cryptography.Hash.Keccak]; the row is lanes a0..a4 of EthLib.Cryptography.Hash.Keccak.chi at bit plane z=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F6D3A6E9dbE4F3c5F9839120B0F8E8c8410BaB0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the formalization over the pinned EthLib Keccak chi: lane-wise affine derivative formula for arbitrary 64-bit lanes (bitwise proof), row embedding/decoding in lanes a0..a4, and the exact derivative image/rank classification with uniform fibers, checked locally with AI assistance."
+  },
+  "limitations": "Single chi row only; full-layer and multi-round trail probabilities, theta/rho/pi interaction, and linear (Walsh) trails are not treated."
+}

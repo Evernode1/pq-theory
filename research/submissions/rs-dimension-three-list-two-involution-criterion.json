@@ -1,0 +1,107 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: three codewords of a dimension-three Reed-Solomon code at the generalized Singleton radius exist iff the domain has three pairs of one involution",
+  "claim": "One Lean theorem, `RSListTwo.result`: Mathlib plus two formal dependencies, our credited #642 and #581. F is any field, D a finite evaluation set, n = |D|; a codeword of dimension k is a polynomial of degree below k read on D. HasList, HasAvgList and Inv6 are the definitions of #642, used from its namespace. HasList D k L r: some word has L+1 distinct polynomials of degree below k within distance r each. HasAvgList D k L s: the L+1 distances add up to at most s. Inv6 D: six distinct points of D in three pairs {x, x'} with one relation p x x' + q (x + x') + r = 0, (p, q, r) != 0. For list size two the generalized Singleton bound is 3r <= 2(n-k).\n\n(1) Three-term form, every k and s. Some word has three distinct polynomials of degree below k at total distance at most s iff there are g, h of degree below k with g, h, g+h nonzero and 2n + Z(g,h) <= s + Z(g) + Z(h) + Z(g+h). Z counts roots in D, Z(g,h) common roots.\n(2) Dimension three at the bound, n >= 3: three distinct polynomials of degree below three at total distance 2(n-3) from one word exist iff Inv6 D.\n(3) Dimension three, every radius, n >= 4: three within distance r each exist iff 2(n-3) < 3r, or 3r = 2(n-3) and Inv6 D.\n(4) Inv6 D gives, for every 3 <= k <= n-3, three polynomials of degree below k at total distance 2(n-k), and within r each when 3r = 2(n-k).\n(5) n >= 3: three codewords of dimension three at total distance 2(n-3) exist iff four codewords of dimension two at total distance 3(n-2) exist.\n(6) If D contains a coset of the N-th roots of unity, N >= 6: three codewords at total distance 2(n-k) for every 3 <= k <= n-3.\n(7) The same if D contains six distinct terms of an arithmetic progression.\n(8) F finite, n >= 3, no three codewords of dimension three at total distance 2(n-3): C(n-2,2) + 1 <= |F|.\n\nMeaning. For dimension three, list size two holds up to the generalized Singleton radius exactly on the domains without three pairs of one involution, the same domains as for dimension two and list size three (#642). Smooth domains and arithmetic progressions lose it in every dimension from 3 to n-3.\n\nProof. (1): for f1, f2, f3 put g = f1 - f2, h = f2 - f3. A word agrees with two of them at x only where their difference vanishes, so the agreements at x are at most 1 + [g=0] + [h=0] + [g+h=0] - [g=h=0]; the polynomials g+h, h, 0 and the word equal to h on the roots of g and to 0 elsewhere attain it. (2): in dimension three each of g, h, g+h has at most two roots, so equality needs six distinct roots, two each; comparing coefficients, the rows (1, x+x', xx') of the three pairs are dependent. (4): multiply g and h by the product of X - t over k-3 further points. (3): above the bound by #581, at and below it by (2).\n\nChecked: the pinned six-checker pipeline passes locally on the exact artifact bytes; standard axioms; no sorry.",
+  "novelty": "This is a formalization with a direct proof. Item (2) is known in other words. In the literature a Reed-Solomon code of dimension three is tested for MDS(3) by a determinant with rows (1, x+x', xx') on three disjoint pairs of points (Roth, arXiv:2111.03210); that is the absence of Inv6. By the duality of Brakensiek, Gopi and Makam (arXiv:2206.05256, Theorem 1.12; the dual of an MDS(3) code is MDS(3), arXiv:2107.10822) this is the generalized Singleton bound for list size two in the average-radius form. On this track #121 counts the radius-two lists for redundancy three by the pairs of an involution, which is the dual twin of (2), and item 5 of #85 gives one bad set for k = 3.\n\nWhat this record adds: a machine-checked proof on the code itself, without duality and without higher order MDS codes; the three-term form (1) for every dimension and every total distance; the every-radius threshold (3) in the HasList of this track; (4), (6), (7): every domain with an involution, so every smooth domain and every domain with six terms of an arithmetic progression, has three codewords at the bound in every dimension from 3 to n-3; and (5), which ties this case formally to #642. I did not find (1), (3), (4) or (5) in the papers I could reach; experts may regard them as known or easy.\n\nItem (8) adds nothing new: it is item 7 of #642 read through (2), and it is the case k = 3 of our #686 (open, not judged when this record was written), which has C(n-2,k-1) + 1 <= |F| for every k.\n\nI read the papers through abstracts and machine summaries, not their full text.\n\nSearch, 2026-12-13 21:12 UTC: records on research at 0068ae36deb9, PR titles and keywords (involution, list size two, generalized Singleton, MDS(3), dimension three) up to #691, the evidence index, web search and the pages named.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2111.03210",
+      "relationship": "Roth, Higher-Order MDS Codes. Defines L-MDS codes by the average-radius form of list decoding at the radius L(n-k)/(L+1), shows that 2-MDS is preserved under duality (Theorem 19) and studies 2-MDS Reed-Solomon codes by a determinant on pairs of evaluation points with rows (1, x+x', xx'). Item (2) is that criterion for dimension three, proved here directly on the code. Read through the introduction by machine summary; I could not read its Section V."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2206.05256",
+      "relationship": "Brakensiek, Gopi, Makam, Generic Reed-Solomon Codes Achieve List-decoding Capacity. Theorem 1.12: a code is MDS(l+1) iff its dual meets the generalized Singleton bound in the average-radius form for all list sizes up to l. With their earlier result that the dual of an MDS(3) code is MDS(3) (arXiv:2107.10822) this turns the MDS(3) test into item (2). The duality is not used in this record. Read by machine summary."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2212.11262",
+      "relationship": "Brakensiek, Dhar, Gopi, Improved Field Size Bounds for Higher Order MDS Codes. Theorem 1.6: an [n,k] MDS(3) code has |F| >= C(n-2,k-1) - 1; for k = 3 this is item (8) up to the constant. Read by machine summary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/121",
+      "relationship": "Credited (325 points), Lord-Bogdanoff: for n = k+3 the radius-two list of a word is counted by the pairs x, x' of D with a x x' - b (x + x') + c = 0. That is the dual twin of item (2): redundancy three there, dimension three here, and the same involution. This record does not use it and treats the other side, with an iff for every radius and the consequences (4) to (7). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/85",
+      "relationship": "Credited (475 points), pyggie: generic evaluation points have list size at most two up to radius 2(n-k)/3. Its item 5 shows that the six points 1, -1, 2, -2, 3, -3 are bad for k = 3; these are three pairs of the involution x -> -x, one instance of item (2). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+      "relationship": "Our own credited record (award 650 points) and a formal dependency: four lines at the generalized Singleton radius exist iff Inv6 D. This record proves the same criterion for dimension three and list size two, by a different argument (three quadratics with sum zero), and item (5) states that the two boundary problems have the same answer. Items (5) to (8) use its items 1, 4, 6 and 7."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/581",
+      "relationship": "Our own credited record (475 points) and a formal dependency: above the generalized Singleton bound every Reed-Solomon code with k >= 2 has L+1 codewords within r. Item (3) uses it for the radii above the bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/686",
+      "relationship": "Our own record (open, not judged when this record was written): list size two at the generalized Singleton radius needs C(n-2,k-1) + 1 <= |F| for every k, a formalization of Brakensiek, Dhar and Gopi. Item (8) here is its case k = 3. That record has no criterion for which domains fail; this one has it for k = 3. Not a dependency."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.2: beyond-Johnson list size at the generalized Singleton radius; the exact domain condition for dimension three and list size two",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2111.03210",
+        "title": "Higher-Order MDS Codes",
+        "authors": [
+          "Ron M. Roth"
+        ],
+        "relationship": "The source of the criterion that is formalized: 2-MDS (average-radius list size two at the generalized Singleton radius) for Reed-Solomon codes, tested by a determinant on three pairs of evaluation points. Item (2) is this for dimension three.",
+        "priority_evidence": "arXiv:2111.03210, November 2021 (introduction read by machine summary on 2026-12-13)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2206.05256",
+        "title": "Generic Reed-Solomon Codes Achieve List-decoding Capacity",
+        "authors": [
+          "Joshua Brakensiek",
+          "Sivakanth Gopi",
+          "Visu Makam"
+        ],
+        "relationship": "The duality between MDS(l+1) codes and codes that meet the generalized Singleton bound for list sizes up to l (Theorem 1.12), which links the MDS(3) determinant test to lists of size two. Not used in the formal proof.",
+        "priority_evidence": "arXiv:2206.05256, June 2022 (read through its arXiv HTML page by machine summary on 2026-12-13)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2107.10822",
+        "title": "Lower Bounds for Maximally Recoverable Tensor Code and Higher Order MDS Codes",
+        "authors": [
+          "Joshua Brakensiek",
+          "Sivakanth Gopi",
+          "Visu Makam"
+        ],
+        "relationship": "Introduces higher order MDS codes and a weak duality for them; as I understand it from summaries, it shows that the dual of an MDS(3) code is MDS(3). Not used in the formal proof.",
+        "priority_evidence": "arXiv:2107.10822, July 2021 (abstract read on 2026-12-13)."
+      }
+    ],
+    "discovery_basis": "Worked out on 2026-12-13 after #642, by asking the same question for three codewords: three polynomials of degree below three are pairwise close to one word only where their differences vanish, the differences are three quadratics with sum zero, and six roots in three pairs force one involution. I proved it in Lean and only then checked the literature for higher order MDS codes, and found that item (2) is Roth's criterion read through the duality of Brakensiek, Gopi and Makam, and that #121 on this track is its dual twin. So this is declared as a formalization with an independent, direct proof. Checks, run while the Lean proof was being written and again after it: exhaustive computer search over all subsets of 6 and 7 points of the prime fields with 7, 11 and 13 elements for k = 3 (three codewords at the bound exactly on the sets with Inv6; over 11 elements 330 of the 462 six-point sets have both and 132 have neither), and for k = 4 over the one 7-point set of the field with 7 elements and all 7-point and 8-point sets of the field with 11 elements (all have Inv6 and reach the bound). Search limits: dated 21:12 UTC; track records, PR titles, keyword search and the evidence index; the papers by abstract and machine summary only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dimension-three-list-two-involution-criterion.json",
+    "reproduce": "pnp check research/submissions/rs-dimension-three-list-two-involution-criterion.json --lean on the pinned Policy v7 verifier (image ba418ed1). Selected theorem RSListTwo.result, two direct dependencies (pr-642-6b7478cc5cd3-8af188bf4a84 and pr-581-cb35291dcf76-49586d9f2bfb). A local run of scripts/verify_full_lean.py at protocol e204198e passed all six checkers in 302 s: axioms propext, Classical.choice, Quot.sound; rendered statement 31164 bytes; the definitions in the statement are those of #642."
+  },
+  "dependencies": [
+    {
+      "id": "pr-642-6b7478cc5cd3-8af188bf4a84",
+      "use": "The statement uses the definitions HasList, HasAvgList and Inv6 of #642. The proof of RSListTwo.result names RSListThree.result of #642 and applies it to D: its item 1 (four lines at total distance 3(n-2) iff Inv6 D) gives item (5); its items 4 and 6 (six terms of an arithmetic progression, a coset of at least six roots of unity, have Inv6) give items (7) and (6); its item 7 (no Inv6 forces C(n-2,2) + 1 <= |F|) gives item (8).",
+      "importance": "Items (5) to (8) rest on it, and Inv6 is its definition. Items (1) to (4) use its definitions but not its theorem."
+    },
+    {
+      "id": "pr-581-cb35291dcf76-49586d9f2bfb",
+      "use": "The proof names RSIntegerSingleton.result of #581 and uses its items 1 and 2 for k = 3 and L = 2: three polynomials within r when 2(n-3) < 3r and r < n-3, and the count of codewords for r >= n-3. This is the half of item (3) above the bound.",
+      "importance": "Without it item (3) would cover only the radii at and below the bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved in Lean and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the three-term form, the direct proof of the criterion for dimension three, the every-radius threshold, the lift to higher dimensions, the Lean proofs, the computer checks, the literature search and the local six-checker run. The criterion for 2-MDS Reed-Solomon codes is due to Roth; the duality to Brakensiek, Gopi and Makam; the generalized Singleton bound to Shangguan and Tamo."
+  },
+  "limitations": "A formalization: item (2) is known in other words (see novelty). The gain is the direct machine-checked proof and items (1), (3), (4), (5).\nThe exact criterion is for dimension three and list size two only. For k >= 4 item (4) is one direction: an involution gives a list, but a domain without one may still have a list; item (1) does not say which domains allow 2k roots.\nItem (1) is a reformulation, not a classification.\nItems (5) to (8) are consequences of #642 through item (2). Item (8) is the case k = 3 of our #686 and is not claimed as new.\nItem (2) needs n >= 3 and item (3) needs n >= 4. In (4), (6), (7) the dimension runs from 3 to n-3 only.\nWhen 3 does not divide n, no radius r has 3r = 2(n-3), so item (3) then gives the plain threshold 2(n-3) < 3r and the involution matters only in the average form.\nThe computer searches named in the provenance are not part of the formal proof.\nNo correlated-agreement or proximity-gap statement, and no claim about the soundness of FRI, STIR or WHIR. Not stated over ArkLib definitions, which the track does not pin."
+}

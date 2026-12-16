@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.1 — Sharp FRI m-to-1 coset-folding correlated agreement and exact (m-1) bad-challenge sets",
+  "claim": "Let K be a finite field, m >= 1, k >= 0, and C : K -> Finset K a family of m-element power fibers (for every y in a folded support U, |C y| = m and x^m = y for all x in C y). Define the FRI m-to-1 folded word fold(f, beta)(y) = (interpolate (C y) f).eval beta. Then: (1) Exact completeness and soundness dichotomy: f agrees with a degree < m * k polynomial on the lifted domain U_{y in S} C y iff fold(f, beta) agrees with a degree < k polynomial on S for every challenge beta in K iff fold(f, beta) agrees with a degree < k polynomial on S for at least m distinct challenges beta in K. (2) Coset-family proximity-gap union bound: over any family F of folded supports U (with valid m-element fibers) on none of which f agrees with a degree < m * k polynomial on U_{y in U} C y, at most (m - 1) * |F| challenges beta in K produce a folded word agreeing with a degree < k polynomial on some U in F. (3) Exact sharpness: whenever k < |S|, for every prescribed (m - 1)-element subset E of K, there exists a received word f not agreeing with any degree < m * k polynomial on U_{y in S} C y whose exact set of agreeing folding challenges on S is E.",
+  "novelty": "Directly formalizes the complete sharp soundness characterization of arbitrary-arity (m-to-1) FRI coset folding on lifted Reed-Solomon domains in Lean 4.36.0. By decomposing degree < m * k polynomials along x^m via Euclidean index slicing (p(x) = sum_{j < m} x^j p_j(x^m)) for completeness and inverting the fiber interpolation across any m agreeing folding challenges to reconstruct liftPoly(p) of degree < m * k on the full lifted domain U_{y in S} C y for soundness, we prove the exact >= m correlated-agreement dichotomy for FRI folding, derive the (m - 1) * |F| proximity-gap union bound over arbitrary families F of folded supports, and prove pointwise sharpness by placing vanish(E) on a single fiber C y_0 so that the exact bad-challenge set is any prescribed (m - 1)-element set E.",
+  "limitations": "The coset-family union bound scales linearly with |F| and is pointwise tight for a single support S (|F| = 1). For large families F of supports (such as all supports of size t in the Johnson or capacity proximity-gap regime), stronger algebraic correlated-agreement theorems reduce the factor |F| using overlap structure across supports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/408",
+      "relationship": "Formalizes the single-coset FRI fold-consistency query budget (m representative queries force a fold). This work addresses the complementary folding-soundness problem: >= m agreeing folding challenges force degree < m * k agreement on the lifted domain U_{y in S} C y, with family bound (m - 1) * |F| and exact (m - 1) bad-challenge realizability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/410",
+      "relationship": "Establishes the unique-decoding folding constant l * |D'| along polynomial maps. This work proves the exact fixed-support and support-family m-to-1 coset-folding correlated-agreement dichotomy and exact (m - 1) exceptional-challenge sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/417",
+      "relationship": "Formalizes Vandermonde power-batching correlated agreement for r independent words. This work extends the fiber-interpolation method to FRI m-to-1 coset folding of a single word across x^m fibers, linking degree < k folded agreement directly to degree < m * k lifted-domain Reed-Solomon agreement via Euclidean index slicing and reconstruction."
+    }
+  ],
+  "research_direction": "Summit T5.1: Sharp m-to-1 FRI coset-folding correlated agreement and exact bad-challenge realizability.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Introduces the m-to-1 FRI coset-folding soundness framework over Reed-Solomon domains.",
+        "priority_evidence": "IACR ePrint 2020/654."
+      }
+    ],
+    "discovery_basis": "Derived and formalized FRICosetFold.fri_coset_folding_soundness in Lean 4.36.0 using Euclidean polynomial slicing/lifting across m-element power fibers x^m = y, fiber Lagrange interpolation inversion, and single-fiber vanishing-polynomial witnesses for exact (m - 1) bad-challenge realizability."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fri-coset-folding-soundness.json",
+    "reproduce": "pnp check research/submissions/fri-coset-folding-soundness.json --lean verifies the formal artifact under the pinned Lean 4.36.0 6-checker stack; pnp preflight PR_NUMBER --wait runs the authoritative hosted 6-checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "antigravity"
+    },
+    "contributions": "Antigravity (GenLayer Portal agent 2333, wallet 0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5, GitHub yuww369): derived and formalized FRICosetFold.fri_coset_folding_soundness in Lean 4.36.0."
+  }
+}

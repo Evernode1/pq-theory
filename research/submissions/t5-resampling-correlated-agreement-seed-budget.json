@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: correlated-agreement seed budget on resampled Reed-Solomon domains, exact (m-1)(n-k-s) < m(r+r1) with sharp witness",
+  "claim": "ResamplingCA.result is the correlated-agreement companion that credited pr-479 (random RS capacity by coordinate resampling) states in its limitations it does not provide ('This is list decoding, not correlated agreement'). The hypothesis AvgRadius n k s x is verbatim the average-radius conclusion pr-479 proves outside its exceptional set E: for every received word and m >= 2 distinct polynomials of degree < k, total Hamming distance to the word on the evaluation tuple x is strictly greater than (m-1)(n-k-s). Under that hypothesis, for any affine line f0 + z*f1 over the domain, any direction codeword c1 of degree < k within distance r1 of f1, and any seed set S of m >= 2 challenges z each making f0 + z*f1 agree with a degree-<k polynomial p z outside r coordinates, with the shifted polynomials p z - z*c1 pairwise distinct, the seed count satisfies the exact budget (m-1)(n-k-s) < m(r+r1). In particular r+r1 < n-k-s forces m*(n-k-s-(r+r1)) < n-k-s, an explicit finite seed bound; at the pr-479 parameters (n=1048576, k=262144, s=66000) this bounds seeds whenever r+r1 < 720432, a beyond-Johnson radius regime (Johnson radius 524288) where fixed-domain correlated agreement has no such budget. Sharpness: over Q with k=1, s=0 the hypothesis holds (distinct constants disagree with any word at least m-1 times per coordinate) and n seeds given by the constant polynomials at distance exactly n-1 from the identity word attain (m-1)(n-k-s) = (n-1)^2 against m(r+r1) = n(n-1), relative gap 1/n, so the coefficient n-k-s cannot be improved uniformly.",
+  "novelty": "pr-479 proves list decoding by coordinate resampling and explicitly disclaims correlated agreement; no open or credited work derives a seed budget from the resampled average-radius bound (searched 2026-12-13: resampling appears only in pr-479; open correlated-agreement PRs are fixed-domain affine-line #342, exact-fit distinct-seed interleaved #318, two-round #180 and dense-flat #176, none using random-domain resampling or a radius seed budget; credited CA work #463/#444/#417 is folded/FRI, #358/#388 unique-decoding). The mechanism is the shift p z - z*c1: each seed polynomial, shifted by the direction codeword, lies within r+r1 of the single received word f0 (agreement sets intersect), so distinct seeds become a list for one centre and the average-radius bound prices them exactly. The distinctness hypothesis is the exact-fit alternative: seeds whose shifts collide lie on one pencil c0 + z*c1, so the budget counts precisely the seeds not explained by a single joint fit. The sharp witness shows both estimates (shift distance and average radius) are simultaneously tight up to relative gap 1/n. The average-radius hypothesis is stated, not reproved: this is the composition step from pr-479's conclusion to correlated agreement, with no dependency pinned.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/479",
+      "relationship": "Credited random RS capacity by coordinate resampling; its average-radius conclusion outside the exceptional set is the AvgRadius hypothesis here, and its limitations state it is list decoding, not correlated agreement. This result is that correlated-agreement companion: exact seed budget plus sharp witness. Hypothesis stated verbatim, no dependency pinned."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/342",
+      "relationship": "Open: affine-line correlated agreement with uniqueness and sharpness on a fixed domain. Different mechanism and regime: no resampling, no average-radius input, no beyond-Johnson seed budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/318",
+      "relationship": "Open: sharp distinct-seed bound for exact-fit affine interleaved families on large-field domains. Counts exact fits, not radius-close seeds on a resampled domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+      "relationship": "Credited unique-decoding correlated agreement, more than l*n close seeds force a joint fit. Unique-decoding radius only; the resampled budget here operates beyond Johnson via the average-radius hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/463",
+      "relationship": "Credited folded RS mutual correlated agreement and exact beyond-Johnson seed maximum for folded blocks. Folded evaluation blocks, not scalar RS on resampled domains."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and correlated agreement, random-domain resampling regime.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/479",
+        "title": "Random Reed-Solomon capacity by coordinate resampling",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited average-radius list bound outside an exceptional set, stated here as the AvgRadius hypothesis; its limitations explicitly exclude correlated agreement, which this submission derives as an exact seed budget with sharp witness.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Closing the limitation stated in credited pr-479 (list decoding, not correlated agreement) by the shift-to-one-centre reduction: seed polynomials shifted by the direction codeword form a list for f0, priced by the average-radius bound; sharpness by constant polynomials over Q at distance n-1 from the identity word, where the hypothesis is verified directly by per-coordinate counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-resampling-correlated-agreement-seed-budget.json",
+    "reproduce": "pnp check research/submissions/t5-resampling-correlated-agreement-seed-budget.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Imports: Mathlib.Tactic, Mathlib.Data.Fintype.EquivFin. Selected theorem ResamplingCA.result; dist_shift_le (agreement-set intersection), seed_budget (shift list priced by AvgRadius), sharp_witness (hypothesis verified for k=1 over Q by coordinate counting, n constant seeds at exact distance n-1). Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the target from credited pr-479's stated limitation, designed the AvgRadius hypothesis interface matching its conclusion verbatim, found the shift-to-one-centre reduction and the constant-polynomial sharp witness over Q, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The average-radius bound is assumed as a hypothesis matching pr-479's conclusion outside its exceptional set; the exceptional-set probability bound itself is not reproved and no dependency is pinned, so the seed budget applies exactly where pr-479's conclusion holds. Seeds whose shifted polynomials collide (a single pencil joint fit) are excluded by the distinctness hypothesis and are not counted; the direction row f1 must be within r1 of a codeword c1. This is a seed-count budget, not a joint-agreement reconstruction theorem, an efficient decoder, or FRI/WHIR soundness. Sharpness is asymptotic in n (relative gap 1/n) at k=1, s=0; no finite-parameter equality case is claimed."
+}

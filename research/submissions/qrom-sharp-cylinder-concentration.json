@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Sharp partial-table concentration after quantum oracle queries",
+  "claim": "Fix n oracle addresses and an assignment to them over an m-element answer alphabet. For every branch of every adaptive q-query VCVio program, the mass of that cylinder after decompression is at most the branch mass times the truncated binomial sum of choose(n,j)(m-1)^j for j<=q, divided by m^n. The same factor is the least valid constant on the entire q-record subspace, independently of the number of unconstrained addresses.",
+  "novelty": "A cylinder contains many full tables; summing separate table bounds loses the sparsity geometry. The proof contracts the fixed block first, then uses an isometry on the unconstrained block. A truncated conjugate row tensored with an empty complement attains the factor. A Gram factorization extends the bound to mixed adaptive branch states with arbitrary retained workspace.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #88 (exact sparse relation readout)",
+      "relationship": "Computes a Gram law and the diagonal mass for fully specified tables. Here the unconstrained complement is traced out and the exact least concentration factor depends only on the fixed block. No prior artifact is imported."
+    },
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Size",
+      "relationship": "Supplies the pinned support invariant for the adaptive branch. This theorem derives the optimal cylinder inequality from it."
+    }
+  ],
+  "research_direction": "Summit T1.4: a reusable exact rare-event bound for partial oracle tables in the VCVio compressed QROM.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Contract the fixed coordinates before summing the free ones; the extremizer puts no recorded cells on the complement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-sharp-cylinder-concentration.json",
+    "reproduce": "Replay the pinned Policy v7 kernels and unmodified semantic audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the exact cylinder constant, extremizer, and mixed-state runtime bound."
+  },
+  "limitations": "Finite ideal compressed QROM; the assignment is fixed within the selected branch. Optimality is on the sparse state space, not a claim of an attaining VCVio program."
+}

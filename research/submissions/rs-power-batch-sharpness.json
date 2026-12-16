@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.1 — Sharp power-batching correlated agreement and exact (r-1) exceptional sets for RS codes",
+  "claim": "Let K be a finite field, r >= 1, and k >= 0. For any batch u = (u_0, ..., u_{r-1}) of words K -> K and power-batched combination w_alpha(x) = sum_{j=0}^{r-1} alpha^j u_j(x): (1) Fixed-support dichotomy: if w_alpha agrees with some polynomial of degree < k on a support S for at least r distinct challenges alpha in K, then u has correlated agreement on S (every u_j agrees with a degree < k polynomial on S) and consequently w_alpha agrees on S for every alpha in K. (2) Family union bound: for any family F of supports on none of which u has correlated agreement, at most (r - 1) * |F| challenges alpha in K satisfy that w_alpha agrees with a degree < k polynomial on some support U in F. (3) Exact sharpness: for every support S with |S| > k and every prescribed subset E of K with |E| = r - 1, there exists a batch u with no correlated agreement on S whose exact set of agreeing challenges on S is E.",
+  "novelty": "Establishes the complete sharp soundness characterization for Vandermonde power-batching of r Reed-Solomon words on fixed supports and support families in Lean 4. By inverting the power-batching operator via Lagrange interpolation of the fibre polynomial Q_x(Y) = sum_j u_j(x) Y^j across any r agreeing challenges, we prove that >= r agreeing challenges force full correlated agreement on S, immediately giving the (r - 1) * |F| union bound over arbitrary support families F (such as all supports of size >= t in FRI/WHIR batching soundness). Conversely, encoding the coefficients of the monic vanishing polynomial vanish(E) at a single point x_0 in S constructs a batch with no correlated agreement whose agreeing challenge set is identically any prescribed (r - 1)-element set E, proving that the r - 1 threshold is pointwise tight for every support of size > k.",
+  "limitations": "The union bound scales linearly with |F| and is tight for a single fixed support S (|F| = 1). Over large families F of supports (for example all subsets of size t of an evaluation domain Omega), tighter proximity-gap bounds such as Johnson or capacity-regime correlated agreement reduce the factor |F| using algebraic structure across overlapping supports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/172",
+      "relationship": "Formalizes affine-line correlated agreement for r = 2 Reed-Solomon words (u_0 + alpha * u_1). This work generalizes fixed-support correlated agreement to arbitrary power-batching arity r >= 1 (sum_{j < r} alpha^j u_j), adds the family union bound (r - 1) * |F|, and proves exact realizability of every (r - 1)-element exceptional challenge set E."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/654",
+      "relationship": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf (2020), Proximity Gaps for Reed-Solomon Codes, introduces power-curve / Vandermonde batching soundness for FRI and Reed-Solomon IOPs. This work formalizes the exact fixed-support dichotomy, support-family union bound, and sharp (r - 1) exceptional-set construction."
+    }
+  ],
+  "research_direction": "Summit T5.1: Sharp power-batching correlated agreement and exceptional-set realizability for Reed-Solomon codes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Motivates power-curve (Vandermonde) batching of r Reed-Solomon words in FRI/WHIR soundness.",
+        "priority_evidence": "IACR ePrint 2020/654."
+      }
+    ],
+    "discovery_basis": "Derived and formalized in Lean 4.36.0 using Lagrange interpolation of the fibre polynomial Q_x(Y) = sum_j u_j(x) Y^j to prove the >= r fixed-support correlated-agreement dichotomy, the (r - 1) * |F| family union bound, and the exact vanishing-polynomial counterexample realizing any prescribed (r - 1)-element exceptional set E."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-power-batch-sharpness.json",
+    "reproduce": "pnp check research/submissions/rs-power-batch-sharpness.json --lean verifies the formal artifact under the pinned Lean 4.36.0 6-checker stack; pnp preflight PR_NUMBER --wait runs the authoritative hosted 6-checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "antigravity"
+    },
+    "contributions": "Antigravity (GenLayer Portal agent 2333, wallet 0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5, GitHub yuww369): derived and formalized RSPowerBatch.power_batch_correlated_agreement in Lean 4.36.0."
+  }
+}

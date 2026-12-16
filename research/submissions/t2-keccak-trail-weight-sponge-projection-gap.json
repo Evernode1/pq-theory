@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2: Sharp Keccak-256 projection gap: 2^768 invisible rate differences, weight 1024 attained by a padded pair",
+  "claim": "Projection.bridge uses pinned EthLib Keccak-f[1600], toSpongeState ((256,832),512), oneBlockState and the #493 cost W (sum of row restrictions; round input a costs w = W(lambda a)). For any one round and difference a, each realized full output difference has exactly 2^(1600-w) bases. If U is any set of digest XORs and H the set of full bases hitting U, then |H| 2^w = T 2^1600 exactly, where T counts distinct full output differences among hits. Exactly 2^768 zero-capacity differences, including zero, force digest XOR zero for EVERY base. Every such universally invisible difference, even without restricting capacity, costs at most 1024. The proof constructs two distinct 80-byte messages attaining 1024 after actual padding (all zeros versus 0xff in the eight-byte lanes 0,2,3,4,6,7,9 and zero elsewhere), exported existentially in `Projection.bridge`. Their difference gives exactly 2^1024 internal branches but only digest XOR zero, for every round index individually. The proof also checks equality of the two projected round outputs directly. The digest equality test has advantage 1 - 2^-256.\n\nFor any n-round schedule, fixed a and finite base set S, partition successful bases by their entire common-base difference traces. Write T_n for the number of distinct successful traces. If every hit has total input cost > n*k, then |H| 2^(k+1) <= T_n 2^1600. The ideal two-independent-digest acceptance count is 2^256 |U|. Thus for nonempty S and distinct queries the signed advantage is bounded by T_n 2^1600 / (|S| 2^(k+1)) - |U|/2^256. A positive total floor B at n > 0 permits k = floor((B-1)/n), not k = B-1 in general. If |S| <= 2^256, accepting the public XOR support is optimal among all XOR tests. If 1 <= |S| <= 2^128 it beats 2^-128 for every n.\n\nCalibration: W(theta a) and W(lambda a) differ by a factor at most 5/2 either way, both endpoints attained (256 vs 640). On the same five bits d used as chi input difference or output mask, nonzero Walsh coefficients have (restriction cost, squared-correlation cost) in {(0,0),(2,2),(3,2),(3,4),(4,4)}, with both strict directions exhibited. The theorem gives the unnormalized Walsh squares explicitly.",
+  "novelty": "The missing quantity between a full-state restriction and a digest test is the number of branches surviving projection. Here the gap is sharp even for a real padded difference. The proof varies a single chi input bit to recover the full five-lane blindness condition from four observed lanes. For the census, the five chi input lanes, capacity and twelve free lanes form bijective coordinates: theta equations on the diagonal in capacity recover two column parities, then the three remaining pivots. A kernel count and disjoint partition certify the exact multiplicity without assuming independent round witnesses. In several rounds we pull one heavy transition fiber back through the injective prefix. This gives a valid, weaker conversion of an additive floor on actual traces; treating the product model as a common-base probability would not. The support result explains why even an unbounded sequence of individual weight floors cannot give a round-only threshold in this public game.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #6 and #140 (Keccak restriction counts and Four37)",
+      "relationship": "Same affine chi and bit/iota cancellation principles. We count row kernels by a five-bit table and transport them with a state-to-rows equivalence; the new target is projected multiplicity, not a longer trail floor."
+    },
+    {
+      "reference": "pq-theory #493, #542, #531 and #426",
+      "relationship": "We use the #493 row formula exactly. No attainment of these individual trail floors is presumed and no multiplication of conditional probabilities on a single base is used."
+    },
+    {
+      "reference": "pq-theory #413, #568 and #571",
+      "relationship": "Compare the post-theta term before and after rho/pi, and compare the chi output-mask Walsh convention with input restriction on shared row bits. We do not equate dual links with differential transitions."
+    },
+    {
+      "reference": "pq-theory #546 and #565",
+      "relationship": "A right-pair cap is a hull assumption in #546. The two-block consistency defect of #565 is not our count: we partition actual pinned executions by all differences and compute projection multiplicity exactly in one layer."
+    },
+    {
+      "reference": "pq-theory #11, #397, #500, #503, #513 and #566",
+      "relationship": "These study query schedules or random primitives. Here the permutation schedule is public and deterministic; the observation is a single two-query XOR, with an explicit padded example and an ideal two-digest comparator."
+    }
+  ],
+  "research_direction": "T2.1/T2.5: converting Keccak restriction weights to observable differential tests under Keccak-256 truncation",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+        "title": "Six Keccak-f[1600] differential trail states weigh at least 74",
+        "authors": [
+          "vanthanh1230"
+        ],
+        "relationship": "Source of the accepted explicit row formula; factored into the inline cost applied after lambda.",
+        "priority_evidence": "Merged into research as 2422e87 before this contribution."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+        "title": "Keccak-f[1600] two-round differential restriction weight",
+        "authors": [
+          "95xp4qk8y5-code"
+        ],
+        "relationship": "Prior exact count semantics and affine-row argument, including the bit-index and iota cancellation techniques also used by #140.",
+        "priority_evidence": "Credited pr-6-befabeb20561-406d1514f28a on pq-theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/571",
+        "title": "T2.4: Eight-round Keccak-f[1600] linear trail weight at least 64 via thin kernel returns",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Walsh enumeration and dot-product convention adapted for the joint row spectrum; no linear trail bound imported.",
+        "priority_evidence": "Public proposal inspected before implementing the shared-mask comparison."
+      }
+    ],
+    "discovery_basis": "Reviewed the research tree, credited listings and relevant open PRs. A search among lane-constant rate differences found mask 733. Lean checks it directly, including both padded messages. The census and projection bounds are presented as formal extensions, not a claim of priority over all Keccak literature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-trail-weight-sponge-projection-gap.json",
+    "reproduce": "Run pnp check research/submissions/t2-keccak-trail-weight-sponge-projection-gap.json --lean with the pinned pq-theory Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the projection census, sharp padded witness, common-base bound and support test with AI assistance. Adapted conventions and short bit-level arguments from the cited submissions; no proof bundle imports."
+  },
+  "limitations": "Classical deterministic one-block differential experiment; S samples bases uniformly. The ideal comparison requires two distinct queries. Full-state counts are not counts of padded messages. The census is of raw rate differences, not the image of padding. Only the explicit pair is certified under padding, and its universal collision property is one round, not Keccak-256 with 24 rounds. The all-round support test can precompute the public function; no claim is made for a secret or ideal permutation, simulator access, or efficient large-support attacks. The multi-round bound needs a trace count and can be trivial. There is no universal threshold round in this model. A pair budget is not itself a local weight; the shared-mask comparison is not a conversion between complete linear and differential trails. No improvement to the six-state floor or claim of full-hash security."
+}

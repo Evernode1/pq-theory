@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: Depletion-sensitive quantum direct product for k distinct target labels",
+  "claim": "For a catalogue T and arbitrary input-dependent classifier f(x,y), bound the squared operator norm of the branch recording at least k different labels in T by choose(q,k)^2 times the product over j<k of 6 b(|T|-j)/|Y|. Here b(s) bounds the number of answers mapping into any s-element subcatalogue at any fixed input. This holds for the full VCVio compressed oracle with arbitrary finite workspace and interleaved database-preserving contractions. For identity classification b(s)=s gives a falling factorial rather than |T|^k.",
+  "novelty": "Repeated hits on one label cannot advance the event. The proof establishes a more general direct product for monotone set ranks with unit insertion increments. Single-cell locality factors each threshold commutator through the preceding rank projector, while only rank-increasing answers count in the instability. This separates coherent query scheduling from the changing residual target weights.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #134, direct product for distinct recorded preimages",
+      "relationship": "The event here requires distinct classified outputs, not just distinct input cells, and charges a residual-subcatalogue profile at every rank."
+    },
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.ProjectorEvent",
+      "relationship": "Uses the pinned amplified binary commutator bound as the single-step estimate."
+    }
+  ],
+  "research_direction": "Summit T1.1: compressed-oracle multi-target query lower bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean derivation from pinned library statements. Comparison limited to the supplied research digest and library; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-target-rank-depletion.json",
+    "reproduce": "Replay RankSearch.depletion using the pinned formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Designed and formalized the rank recurrence and residual catalogue bound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Bounds compressed database recording, not final classical output after decompression. The factor six comes from a general commutator estimate and is not claimed optimal."
+}

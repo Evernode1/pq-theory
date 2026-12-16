@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: affine monomial RS space exact spectrum at agreement k+s, locator-coefficient seeds, choose(n,k+s) mass, joint cap k",
+  "claim": "Contribution.result closes the exact spectrum of the affine monomial space x^(k+s) + a1 x^(k+s-1) + ... + as x^k against RS(D,k) at agreement k+s, for every field (explicit field-axiom bundle, finite fields included), every k, s and every nodup domain D of length n. (1) Cap: no decoder of degree below k agrees with any seed on more than k+s sites of D. (2) Characterisation: a seed has a decoder agreeing on k+s sites iff some (k+s)-subset S of D has top-s locator coefficients equal to the seed (aj = coeff of x^(k+s-j) in prod_{a in S}(X-a) for 1<=j<=s); the decoder is then exactly seedWord minus that locator, coefficientwise. (3) Mass and covering: the (k+s)-sublists of D number exactly choose(n,k+s); every bad seed and decoder arise from one of them; and the list of their locator-coefficient seeds is nodup iff that coefficient map is injective on sublists, so distinct bad seeds number at most choose(n,k+s), with equality exactly under injectivity, every sublist attaining the cap. (4) No correlated agreement at this level: common agreement of all monomials x^k,...,x^(k+s) with degree-below-k decoders is at most k sites, so for s>=1 agreement k+s is never joint. (5) Line case s=1: bad seeds are exactly minus the (k+1)-subset sums of D. When (k+s)^2 < k*n the level k+s lies below the squared Johnson benchmark, so this is an exact below-Johnson affine-space spectrum with mass, rigidity and joint cap in one bundle.",
+  "novelty": "Fresh duplication scan 2026-12-14 over all 1,320 pq-theory PR title/body records (#1-#1319 in the scan file, #1320 verified live as an unrelated T2 Keccak PR): 'elementary symmetric' hits only open #464 and a finite merged case, 'subset sum' five records, 'affine space' twelve. Nearest neighbours are strictly narrower: merged #722 (full-length domain, line s=1), open #791 (arithmetic progression domain, s=1) and open #1086 (affine-subspace domain, s=1) fix the domain and gap; open #464 is the single centre x^(k+s) (seed zero), not the affine space of seeds; merged #24 is a pencil list-mass identity at agreement k+1 for arbitrary words, with no locator-coefficient seed spectrum, joint cap or s=1 subset-sum law; credited affine-space thresholds #76/#80/#325 count close seeds in the k+3t<=n regime at agreement n-t, not the exact below-Johnson spectrum at agreement k+s. New here: arbitrary domain, field, k and s simultaneously; seed iff locator top coefficients of a (k+s)-subset; decoder read off coefficientwise; choose(n,k+s) sublist mass with covering of every bad seed; injectivity iff nodup seed list (sharp distinct-seed bound); joint cap k; and the s=1 subset-sum specialisation. Mechanism: seed-minus-decoder is monic of degree k+s, hence equals the agreement-set locator by the root bound applied to their difference, whose support drops below k+s.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/3614423",
+      "relationship": "Affine-space proximity gaps and correlated agreement for Reed-Solomon codes up to the Johnson bound. This result gives the exact finite spectrum of one monomial affine space at agreement k+s: which seeds are bad, with what decoder, how many, and the joint cap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/722",
+      "relationship": "Full-length domain, gap s=1: all q seeds bad. Here arbitrary domain, field, k and s, with bad seeds exactly the locator-coefficient image of (k+s)-subsets and choose(n,k+s) mass."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/464",
+      "relationship": "Single monomial centre (seed zero): top agreement iff locator top coefficients vanish. Here the whole affine seed space: seed equals those locator coefficients, with decoder formula, mass, covering and joint cap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Pencil list-mass identity at agreement k+1 for arbitrary words. Here gap s arbitrary and monomial affine space, with exact seed characterisation and injectivity rigidity for the distinct-seed bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1086",
+      "relationship": "Affine-subspace domain, s=1: bad seeds one coset. This is the collapsed-injectivity regime of the general locator-coefficient spectrum proved here for every domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/791",
+      "relationship": "Arithmetic-progression domain, s=1 subset sums form an interval. Here the s=1 law is minus (k+1)-subset sums on an arbitrary domain, inside the general-s spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/325",
+      "relationship": "Affine-space close-seed thresholds in the k+3t<=n regime at agreement n-t. Here the complementary exact spectrum at agreement k+s, below Johnson when (k+s)^2<kn, with joint cap k."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: affine monomial space exact spectrum at agreement k+s, locator seeds, choose mass, joint cap",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition: T5 owns Reed-Solomon proximity gaps and correlated agreement bounds; T5.1 Johnson-regime correlated agreement, T5.2 beyond-Johnson list size, T5.3 below-Johnson small-field thresholds. This exact affine-space spectrum at agreement k+s sits on that ladder.",
+        "priority_evidence": "Source inspected at the pinned revision named in the reference; the formal statement is pinned to that source."
+      }
+    ],
+    "discovery_basis": "Direct inspection of the pinned track sources and credited submission ledger, followed by exact formalisation of the stated lifecycle/spectrum law in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-monomial-rs-exact-spectrum-k-plus-s.json",
+    "reproduce": "pnp check research/submissions/t5-affine-monomial-rs-exact-spectrum-k-plus-s.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true on the artifact source (imports []), canonical size 24,966 of 32,768 bytes (replica measure), axioms propext, Classical.choice, Quot.sound only"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of 1,320 pq-theory PR titles and bodies (#1-#1320, all states) found no arbitrary-domain affine monomial-space spectrum; locator/root-bound argument formalised in core Lean, adapting the coefficient-sequence polynomial machinery of the credited multiplication/division lifecycle."
+  },
+  "limitations": "Scope is the monomial affine space x^(k+s)+a1 x^(k+s-1)+...+as x^k at the single agreement level k+s: arbitrary received words, other agreement levels, and the Johnson-regime correlated-agreement theorem itself are not reproved. The distinct bad-seed bound choose(n,k+s) is attained exactly under the stated injectivity of the locator-coefficient map, which is domain-dependent (it collapses on full-length and affine-subspace domains, as #722 and #1086 show, and holds for subset-sum-distinct domains at s=1); no minimum bad-seed count over domains is claimed. Fields are the explicit field-axiom bundle with coefficient sequences, in the style of the credited multiplication/division lifecycle, whose polynomial machinery is adapted here; imports []."
+}

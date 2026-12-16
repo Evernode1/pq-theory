@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: Exact advantage of the all-pairs sponge birthday distinguisher",
+  "claim": "For q distinct first blocks and a reset block outside their range, query each one-block message and then its two-block rate-reset extension. Report sponge iff any of the 2q rate answers repeat. For rate/capacity cardinalities r,c, k=2q and falling factorial (n)_j, the exact signed advantage is (r)_k/r^k - (r)_k(c)_q c^q/(rc)_k. The ideal permutation and ideal function probabilities are uniform counting ratios.",
+  "novelty": "Unlike the existing second-phase-only lower bound, this test includes first-phase and cross-phase collisions and counts the complement in both models exactly. Every all-distinct sponge transcript has an injective first capacity assignment and arbitrary final capacity labels. The reset exclusion makes the adaptive permutation addresses disjoint, so each such assignment has exactly (rc-2q)! completions.",
+  "prior_art": [
+    {
+      "reference": "pq-theory research artifact t2-sponge-capacity-birthday-distinguisher",
+      "relationship": "Already gives the rate-reset queries and a lower bound for testing only second-phase repetitions. Here the all-pairs event and exact adaptive fiber count are independently formalized."
+    }
+  ],
+  "research_direction": "Summit T2.5 (B3): finite-sample tightness of an explicit ideal-permutation sponge distinguisher.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Count all-distinct transcripts by completing the adaptive input-output assignments separately in the two worlds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-all-pairs-exact-birthday-advantage.json",
+    "reproduce": "Replay the normalized Lean bundle under Policy v7 and inspect SpongeTranscript.sponge_all_pairs_birthday_advantage."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the all-pairs test and proved the exact adaptive transcript counts and signed advantage in Lean."
+  },
+  "limitations": "Ideal permutation, one or two absorbed blocks, one squeezed rate block, classical queries, and a reset block outside the first-block list. The signed difference can be negative. This is not an indifferentiability upper bound or a claim about concrete Keccak-f."
+}

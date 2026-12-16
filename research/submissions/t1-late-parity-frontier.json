@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: Exact simultaneous post-query parity bias frontier for adaptive binary compressed phase queries",
+  "claim": "For any finite elementary abelian 2-group G of Fourier masks, legal shifts S containing zero and query budget q, every normalized empty-record strategy with arbitrary norm-preserving work maps and work-controlled shifts admits one nonnegative unit profile p supported on q-fold sums from S. For every challenge c and every norm-preserving decoder D, the real overlap of D applied to the work register with the record translated by c is at most sum_g p(g)p(g+c). Conversely every such profile is realized with equality for all c simultaneously by a single coherent nonadaptive schedule and work translations. For singleton address masks, a two-address challenge tests the XOR of two binary hash values.",
+  "novelty": "The challenge can be announced after the last query. One profile dominates all challenge-dependent decoders, and the converse constructs a legal query history from that profile rather than assuming a sparse terminal state is accessible. No fixed challenge distribution or symmetry of the legal masks is needed.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #509 and #570",
+      "relationship": "Signed reward certificates and affine readout spectra concern record-space optimization. Here the work register decodes a late parity and the proof constructs a simultaneous attaining query strategy."
+    }
+  ],
+  "research_direction": "Summit T1.4: quantum hash prediction after adaptive phase queries",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Group the work amplitudes by the current record, then reverse the support induction to compile one schedule per occupied mask. Store the schedule label coherently so work translations match the record shifts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-late-parity-frontier.json",
+    "reproduce": "Run the pinned Lean 4.36.0 formal verifier on MaskGame.frontier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted problem design, Lean proof and verification."
+  },
+  "limitations": "The game is stated directly in Fourier compressed coordinates. It bounds real overlaps, not general nonlinear predicates, and does not formalize a separate oracle simulation or optimize a specific weighted sum."
+}

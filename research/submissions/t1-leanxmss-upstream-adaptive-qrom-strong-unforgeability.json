@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Adaptive chosen-leaf, chosen-message QROM strong unforgeability of upstream leanXMSS (Statement.LeanXmss) with zero slots loss",
+  "claim": "Theorem `leanxmss_upstream_adaptive_qrom_strong_unforgeability` (Lean 4.36.0): leanXMSS as specified verbatim in upstream `Statement.LeanXmss` (`leanVM@b813e679`) is adaptively strongly unforgeable in the quantum random-oracle model (QROM) against arbitrary adaptive chosen-leaf, chosen-message quantum adversaries making at most `q` total quantum queries to a uniform random oracle `H : Xb Lb -> HashOutput` (for any `Lb >= 1056` and any `AddCommGroup HashOutput`), over any `LocalSig L`, `I : L.Interp`, quantum register `R`, initial sub-state `rho`, and any signing-slot budget `slots : Nat`. Every adversary wins with probability at most `(6 (2(q+226)+1)^2 + 27 (q+226)^2) / 2^128 + 12 q^2 / 2^96`. The bound is independent of the signing-slot budget (`slots`) and the number of Merkle leaves (`2^32`); its additive adaptive randomizer term (`12 q^2 / 2^96`) accounts for the `2^32`-trial grinding window within the 128-bit randomizer space.\n\nThe theorem bundles five verified conjuncts: (1)-(3) exact bridge equalities showing `mverify`, `mkeygen`, and `msign` coincide with upstream `Statement.LeanXmss.Verification.verify`, `keygen`, and `sign` at `h = keccakHash pi` for every permutation `pi`; (4) full honest completeness showing every signature output by `msign` verifies under `mverify`; and (5) full adaptive SUF-CMA security where the adversary interacts adaptively for up to `slots` rounds via classical signing queries and arbitrary quantum continuations `next`/`finish`, choosing any leaf index and 32-byte message in each round (receiving `none` on leaf reuse and `msign` on fresh leaves), and wins if its final output `(M*, sig*)` verifies and `((e, M*), some sig*)` was never returned in the transcript.",
+  "novelty": "Checked against all pq-theory PRs through #565 (all states). Closes PR #239's primary open gap (fixed pre-keygen signing requests only) and avoids the quadratic `slots^2` signing-stage loss appearing in PR #93's abstract multi-user randomized-hash model (`LocalSig.instruments`), while handling upstream `Statement.LeanXmss` seed derivation and `2^32`-trial grinding over arbitrary `LocalSig L` and `I : L.Interp`. Key advances:\n1. Four-phase square-root hybrid reduction with zero `slots` or Merkle-leaf-count loss: Phase A decouples upstream seed-derived keys `(S, P, otsSecrets, R0(e, M))` via two `fb_reprogram_fibres_rpow` hops (`+ 4q / 2^128` in sqrt-advantage); Phase B introduces history-tagged runtime `hRt` (`histU`) and projective oracle `pRt` (`pHU`) that lazy-swaps each freshly queried leaf's `2^32`-trial grinding window `r0(e, M) + [0, 2^32)` against an independent table `aux : LeafIndex -> Fin 2^32 -> Y` via a martingale `mR0` (`mergeR0_*`) query-weight invariant (`+ 2q / 2^48` in sqrt-advantage, yielding `12 q^2 / 2^96` with no `slots` factor); Phase C1 excludes forgery on a uniform dummy message `M0` (`+ 1 / 2^128`), patches `H` at `M0` (`+ 2q / 2^128`), resamples `(H, aux)` via `resample_inj`, and extends `#78`/`#93`'s ancilla-swap pullback idea to a dynamic history-dependent coherent reversible input-remapping simulator `simHP` (`run_simHistPull`) with validity/freshness-preserving output remapper `remOut`; Phase C2 resamples chain/leaf cells via `pfChLf`, applies #239's `mixv` + `fb_reprogram_fibres_rpow` once (`+ 2(q+226)/2^64`), and invokes #239's `base_le` stopping-set bound (`sqrt(2)(2(q+226)+1)/2^64`).\n2. Proves full honest completeness (`honest_complete`) for upstream `Statement.LeanXmss` over arbitrary hash `h`.\n3. Achieves a tighter constant in the `2^-128` term alone (`6 (2Q+1)^2 + 27 Q^2` vs #239's `8 (2Q+1)^2 + 24 Q^2`), while noting that for positive `q` the additive `12 q^2 / 2^96` grinding-window term dominates the overall bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-spec-qrom-strong-unforgeability-fixed-msgs.json",
+      "relationship": "PR #239 (`pr-239-623a3350c4e1-45630a45858c`, authored by pyggie): direct dependency providing the upstream `Statement.LeanXmss` byte-level codec, Keccak bridge equalities, `fb_reprogram_fibres_rpow`, `mixv`, and `base_le` stopping-set bound for fixed-message adversaries. This work lifts #239 to full adaptive chosen-leaf, chosen-message security and adds honest completeness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-mu-xmss-randomized-hash-adaptive-qrom-strong-unforgeability.json",
+      "relationship": "PR #93 (authored by pyggie): adaptive QROM bound for a parameterized abstract multi-user XMSS model restricted to `LocalSig.instruments` with a `slots^2` loss factor (`8 * slots^2 * q^2 / |Rn|`). This work is single-user and upstream-specific, proving adaptive security directly for `Statement.LeanXmss` with `2^32`-trial grinding, arbitrary `LocalSig L`, and zero `slots` loss."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-mu-xmss-grinding-seed-keys-qrom-strong-unforgeability.json",
+      "relationship": "PR #78 (authored by pyggie, transitive dependency via #239): non-adaptive abstract seed-derived grinding scheme introducing the `p_simPull` ancilla-swap pullback simulator, extended here to a dynamic history-dependent simulator (`simHP` / `run_simHistPull`)."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Upstream leanXMSS specification (`leanVM@b813e679`), imported unchanged via `Statement.LeanXmss`."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/904",
+      "relationship": "Ambainis, Hamburg, Unruh (CRYPTO 2019), Quantum security proofs using semi-classical oracles: one-way-to-hiding / semi-classical projective-oracle hybrid technique underlying the dynamic lazy-sampling Phase B bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+      "relationship": "Pinned VCVio quantum oracle model, hybrid lemma, and `TotalQueryBound` framework."
+    }
+  ],
+  "research_direction": "Summit T1: adaptive QROM strong unforgeability of upstream leanXMSS (Statement.LeanXmss) with zero slots loss",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/239",
+        "title": "Upstream Statement.LeanXmss fixed-message QROM strong unforgeability (PR #239)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Direct dependency supplying the byte-level upstream Statement.LeanXmss codec, Keccak bridges, `fb_reprogram_fibres_rpow`, `mixv`, and `base_le` stopping-set bound.",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory (#239); this work directly extends #239 from fixed pre-keygen requests to adaptive chosen-leaf, chosen-message signing."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+        "title": "Seed-derived grinding and adaptive randomized-hash QROM reductions (PRs #78 and #93)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Transitive dependency (#78) introducing the `p_simPull` ancilla-swap pullback simulator and prior adaptive abstract XMSS reduction (#93), extended here to dynamic history-dependent remapping (`simHP`) without #93's `slots^2` factor.",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory (#78 and #93)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS specification in leanVM (formal/Statement/LeanXmss.lean)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned upstream scheme, parameters, and hash-input byte layout, imported unchanged.",
+        "priority_evidence": "Pinned leanVM commit b813e679 in pq-theory Policy v7."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles (AHU 2019) and pinned VCVio Quantum library",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh",
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Semi-classical / projective-oracle O2H hybrid framework and pinned VCVio QROM semantics (`de1c84d6`).",
+        "priority_evidence": "CRYPTO 2019 (ePrint 2018/904) and pinned VCVio commit de1c84d6."
+      }
+    ],
+    "discovery_basis": "Checked all pq-theory PRs through #565; original four-phase square-root adaptive reduction combining history-tagged projective lazy-sampling (Phase B with `hRt`/`pRt` and martingale `mR0`/`mergeR0_*` query-weight control avoiding any `slots` factor) and dynamic coherent reversible input-remapping (`simHP`/`run_simHistPull` + `remOut`, extending #78/#93's static pullback idea) to lift PR #239's fixed-message stopping-set bound to full adaptive chosen-leaf, chosen-message QROM strong unforgeability for upstream `Statement.LeanXmss`."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+    "reproduce": "Run `pnp check research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json --lean` locally and `pnp preflight PR_NUMBER --wait` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [
+    {
+      "id": "pr-239-623a3350c4e1-45630a45858c",
+      "use": "Uses `#239`'s upstream `Statement.LeanXmss` byte-level codec (`mkeygen`, `msign`, `mverify`, `rd`, `cx`, `view`, `bx`, `pat`, `enc_inj`, `view_cx`, `cx_view`, `fields_toPublicKey`, `toSignature_fields`), all three Keccak bridge theorems (`verify_bridge`, `keygen_bridge`, `sign_bridge`), `fb_reprogram_fibres_rpow`, `fb_ennreal_rpow_inv_two_mul_sum_le`, `fb_queryWeight_finset_sum`, `hop_P`, `hop_W`, `hop_bound`, `hop_tK`, `hop_none`, `mixv`, `mix_sum`, `mix_bpk`, `mix_bsg`, and the static stopping-set preimage theorem `base_le`.",
+      "importance": "Provides the byte-level upstream `Statement.LeanXmss` formalization and static fixed-message stopping-set bound that our adaptive reduction targets in Phase C2, avoiding duplicating 173 KB of codec and stopping-set machinery."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Extended pyggie's PR #239 (and pullback ideas from pyggie's PRs #78 and #93) by designing and formalizing the four-phase adaptive reduction, dynamic history-tagged projective-oracle lazy-sampling proof (`hRt`/`pRt`/`mR0`), coherent input-remapping simulator (`simHP`), and honest completeness proof in Lean 4.36.0 with AI assistance."
+  },
+  "limitations": "The security bound is proved in the quantum random-oracle model (QROM) over byte strings of length at most `Lb >= 1056` (with longer inputs hashing to zero, which the scheme never queries), not for the concrete Keccak-f[1600] sponge permutation; accordingly, as in #239, nothing follows directly about upstream `LeanXmssStronglyUnforgeable` or `leanXmss_rpm_security` (the first three conjuncts certify that `mverify`, `mkeygen`, and `msign` match upstream `Statement.LeanXmss` at `h = keccakHash pi`). Signing requests are classical (quantum superposition access is to the hash oracle only), and duplicate leaf requests return `none` (including after failed grinding) rather than terminating the game as a loss as in upstream's original game. As in upstream `Statement.LeanXmss` and PR #239, the worst-case query bound `q` applies globally to the adversary's oracle queries without charging the challenger's own keygen, grinding, or verification hashes. The additive `12 q^2 / 2^96` term arises from the `2^32`-trial randomizer window inside the 128-bit randomizer space (`2^32 / 2^128 = 2^-96`) and is an artifact incurred by this reduction (not shown tight; no matching lower bound is proved)."
+}

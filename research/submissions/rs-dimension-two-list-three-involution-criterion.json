@@ -1,0 +1,114 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: a dimension-two Reed-Solomon code has four codewords at the generalized Singleton radius iff its domain has three pairs of one involution",
+  "claim": "One Lean theorem, `RSListThree.result`: Mathlib and one formal dependency, our credited #581. F is any field, D a finite set of evaluation points, n = |D|. HasList D k L r: some word has L+1 distinct polynomials of degree < k, each differing from it on at most r points of D. HasAvgList D k L s: the same with total distance at most s (the average-radius form). Inv6 D: D has six distinct points in three pairs (x, x') with one relation p x x' + q (x + x') + r = 0, (p, q, r) != 0. These are three pairs of one involution of the projective line; equivalently the 3x3 determinant with rows (x x', x + x', 1) vanishes.\n\n(1) Criterion. n >= 2: HasAvgList D 2 3 (3(n-2)) iff Inv6 D. Four lines at total distance 3(n-2) from one word exist exactly on these domains.\n(2) Every radius. n >= 4: HasList D 2 3 r iff 3(n-2) < 4r, or 4r = 3(n-2) and Inv6 D. With #581 this settles list size three in dimension two at every radius on every domain. The domain matters only at r = 3(n-2)/4, so only when n = 2 mod 4.\n(3) Every dimension. Inv6 D and 2 <= k <= n-4: HasAvgList D k 3 (3(n-k)), and HasList D k 3 r when 4r = 3(n-k).\n(4)-(6) Bad domains. If D contains six distinct terms of an arithmetic progression, or of a geometric progression, or a coset c zeta^i of the n-th roots of unity with n >= 6, then Inv6 D. So every smooth (FRI) domain with at least six points misses the generalized Singleton bound for L = 3, k = 2.\n(7) Field size. F finite and not Inv6 D: C(n-2,2) + 1 <= |F|.\n(8) A good domain. {0,1,2,3,4,6} in Q is not Inv6. By (1) and (2) any four lines are at total distance at least 13 from any word there, and no word has four lines within 3.\n\nProof. At a point where d of the four lines agree with the word, d - 1 <= C(d,2), and two lines agree at one point at most, so the total agreement is at most n + 6. Equality forces the six intersection points of the lines to lie over six distinct points of D where the word passes: a complete quadrilateral. Its three pairs of opposite vertices are in involution (Desargues): (l1-l2)(l3-l4) - (l1-l3)(l2-l4) + (l1-l4)(l2-l3) = 0 makes the three quadratics with these root pairs linearly dependent. Conversely three pairs in involution are the vertices of the lines g_i (x - x_i4), i = 1, 2, 3, and 0, with explicit g_i; this uses the cross-ratio form of the relation (Cramer's rule). The other points of D are shared out. (2) above the bound is #581. (3): multiply by a polynomial with k-2 roots in D. (7): the pairs disjoint from a pair {a, b} give points (c + d, c d) on distinct lines through (a + b, a b), none of them one of the two tangents there.\n\nChecked: the pinned six-checker pipeline passes locally on the exact artifact bytes; standard axioms; no sorry.",
+  "novelty": "On this track. No record on research at 8896e1c12d53 and no PR up to #636 has this criterion. #581 (ours, the dependency) and #466 give lists above the bound on every domain. #85 and #91 prove the bound on generic points and say 'No explicit good tuple is given'; (8) is an explicit good tuple for k = 2, L = 3, and (1) decides every domain. #121 counts radius-two lists of the redundancy-three code by the two-cycles of an involution; with (1), four lines at total distance 3(n-2) exist iff that code on D has a radius-two list of size three.\n\nIn the literature. The condition Inv6 is not new. The same determinant is the known test for the Reed-Solomon code of dimension three on D to be MDS(3) (Roth, arXiv:2111.03210; Brakensiek, Gopi, Makam; Lemma 4 of arXiv:2305.05596). A code is LD-MDS(<= L) iff its dual is MDS(L+1) (BGM), so (1) is the MDS(4) test of the [n, n-2] dual. For that case Kong, Ma, Ge (arXiv:1901.06915) have |F| >= (n-3)^2/4 + 2, and Theorem 1.6 of Brakensiek, Dhar, Gopi (arXiv:2212.11262) has |F| >= C(n-2,2) - 1 for MDS(3) codes of dimension three, by the counting of (7). The involution of a complete quadrilateral is classical (Desargues). No priority is claimed for any of these.\n\nWhat I did not find: the statement that list size three in dimension two is exactly the MDS(3) test of dimension three (so the two field-size questions are one, and for Reed-Solomon codes (7) has n^2/2 where the first bound has n^2/4); the threshold (2) at every radius; (4)-(6). Experts may know them. I read abstracts and summaries of the papers, not their full text.\n\nSearch, 2026-12-13 17:31 UTC: records on research, PR titles and keywords up to #636, the evidence index, web search and the pages named.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/581",
+      "relationship": "Our own credited record (475 points) and the formal dependency: on every domain, L+1 polynomials of degree < k lie within r of one word when L(n-k) < (L+1)r and k >= 2, every L. It says nothing at (L+1)r = L(n-k). Part (2) adds that radius for k = 2, L = 3, where the answer depends on the domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Credited (900 points), pyggie, with #85 (475) by the same author. Generic points have at most L codewords when (L+1)r <= L(n-k); the limitations say 'No explicit good tuple is given' and that smooth domains are not shown to be good. For k = 2 and L = 3, part (1) says exactly which tuples are good, (8) gives one over Q, and (4)-(6) show that progressions and smooth domains are not. Not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/121",
+      "relationship": "Credited (325 points), Lord-Bogdanoff. For n = k+3 the radius-two list of a word is counted by the pairs x, x' of D with a x x' - b (x + x') + c = 0, the two-cycles of a fractional linear involution given by the syndrome (a, b, c). So Inv6 D says that the redundancy-three code on D has a radius-two list of size at least three. That record is about another code (redundancy three) and does not treat four lines. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/466",
+      "relationship": "Credited (475 points), cgmello. Lists of L+1 above the generalized Singleton bound when n-k >= 3L+3. Like #581 it is silent at the bound itself. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/596",
+      "relationship": "Our own credited record (award 475 points): lists on smooth domains from subset products, and proximity-gap failure near capacity. For k = 2 and L = 3 its radii lie above 3(n-2)/4, so part (6) is not a case of it. Not a dependency."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2305.05596",
+      "relationship": "Athi, Chigullapally, Krishnan, Vadlamani, On the Structure of Higher Order MDS Codes. Its Lemma 4, credited there to Roth (arXiv:2111.03210) and to Brakensiek, Gopi, Makam, says that the Reed-Solomon code of dimension three on points b_i is MDS(3) iff for every six distinct points the 3x3 determinant with rows (1, b + b', b b') is not zero. That determinant is Inv6. The paper does not relate it to list size three in dimension two. Read through a summary only."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2212.11262",
+      "relationship": "Brakensiek, Dhar, Gopi, Improved Field Size Bounds for Higher Order MDS Codes. Proposition 1.5 (from BGM): C is MDS(L+1) iff its dual is LD-MDS(<= L); so part (1) is the MDS(4) test of the [n, n-2] dual code. Theorem 1.6: an MDS(3) code of dimension k needs |F| >= C(n-2, k-1) - 1; for k = 3 this is the bound of part (7) up to the additive constant, with the same counting. Its Table 2 lists Omega(n^2) for [n, n-2]-MDS(4), from Kong, Ma, Ge. Read through a summary only."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1901.06915",
+      "relationship": "Kong, Ma, Ge, New Bounds on the Field Size for Maximally Recoverable Codes Instantiating Grid-like Topologies (J. Algebraic Combin. 2021). For the topology T_{4 x n}(1,2,0), which is the [n, n-2]-MDS(4) case, the introduction states the lower bound q >= (n-3)^2/4 + 2 (from generalized Sidon sets) and the upper bound O(n^5 / log n). Part (7) gives (n-2)(n-3)/2 + 1 for Reed-Solomon codes. Read through a summary of the abstract and introduction only."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.2: which evaluation domains meet the generalized Singleton bound, decided exactly for dimension two and list size three",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/581",
+        "title": "Summit T5.2: every Reed-Solomon code with k >= 2 has L+1 codewords within radius r when L(n-k)/(L+1) < r < n-k, every list size L; exact criterion at r = n-k",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "The result that is extended, and the formal dependency. It covers every radius above L(n-k)/(L+1). This record adds the radius L(n-k)/(L+1) itself for k = 2 and L = 3.",
+        "priority_evidence": "Merged on MuncleUscles/pq-theory:research and credited as PR 581 (evidence index, 2026-12-13 16:31 UTC)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2305.05596",
+        "title": "On the Structure of Higher Order MDS Codes",
+        "authors": [
+          "Harshithanjani Athi",
+          "Rasagna Chigullapally",
+          "Prasad Krishnan",
+          "Lalitha Vadlamani"
+        ],
+        "relationship": "States the determinant test for MDS(3) Reed-Solomon codes of dimension three (its Lemma 4, credited to Roth and to Brakensiek, Gopi, Makam). The condition Inv6 of this record is that determinant. Found after the Lean proof was complete; not used in the proof.",
+        "priority_evidence": "arXiv:2305.05596, May 2023; the underlying test is from Roth, arXiv:2111.03210, November 2021."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2212.11262",
+        "title": "Improved Field Size Bounds for Higher Order MDS Codes",
+        "authors": [
+          "Joshua Brakensiek",
+          "Manik Dhar",
+          "Sivakanth Gopi"
+        ],
+        "relationship": "Source of the duality between LD-MDS(<= L) and MDS(L+1) as I cite it (its Proposition 1.5, from Brakensiek, Gopi, Makam), and of the field-size bound for MDS(3) codes (Theorem 1.6) whose counting is that of part (7). Found after the Lean proof was complete.",
+        "priority_evidence": "arXiv:2212.11262, December 2022."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1901.06915",
+        "title": "New Bounds on the Field Size for Maximally Recoverable Codes Instantiating Grid-like Topologies",
+        "authors": [
+          "Xiangliang Kong",
+          "Jingxue Ma",
+          "Gennian Ge"
+        ],
+        "relationship": "Earlier quadratic field-size lower bound for the case dual to part (1), with the constant 1/4.",
+        "priority_evidence": "arXiv:1901.06915, January 2019; Journal of Algebraic Combinatorics 54(2), 2021."
+      }
+    ],
+    "discovery_basis": "Found on 2026-12-13 while looking at the one radius that #581 leaves open for k = 2 and L = 3, namely 4r = 3(n-2). The bound n + 6 and the complete quadrilateral came first; the involution relation was checked with exact rational arithmetic on 2,000 random sets of four lines. The equivalence 'four lines exist iff three pairs in involution' was then tested by brute force over every domain with n >= 6 in F_7 and F_11 and with 6 <= n <= 8 in F_13 (5,751 domains, no mismatch) before the Lean proof was written. A second literature check after the verifier pass found that Inv6 is the known MDS(3) determinant of dimension three and that the field-size question has known quadratic bounds; this record was written after that check and names them. Search limits: dated 17:31 UTC; track records, PR titles, keyword search and the evidence index; only abstracts and machine summaries of the papers, so a statement of (1) or (2) in one of them cannot be excluded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dimension-two-list-three-involution-criterion.json",
+    "reproduce": "pnp check research/submissions/rs-dimension-two-list-three-involution-criterion.json --lean on the pinned Policy v7 verifier (image ba418ed1). Selected theorem RSListThree.result, one dependency (pr-581-cb35291dcf76-49586d9f2bfb). A local run of scripts/verify_full_lean.py at protocol 4990e5ec passed all six checkers in 234 s: axioms propext, Classical.choice, Quot.sound; rendered statement 27920 bytes; four definitions in the statement (HasList, HasAvgList, Rel, Inv6)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-581-cb35291dcf76-49586d9f2bfb",
+      "use": "The proof of RSListThree.result first names RSIntegerSingleton.result of #581 and applies it with k = 2 and L = 3. Its item 1 gives the four lines when 3(n-2) < 4r and r < n-2. Its item 2 gives them at r = n-2, since 4 <= C(n,2) for n >= 4, and larger r follows by monotonicity. This is the 'if' direction of part (2) above the bound.",
+      "importance": "Without it part (2) would need its own construction of four lines on every domain at every radius above 3(n-2)/4, which is the de Bruijn-Erdos induction of #581. Parts (1) and (3) to (8) and the rest of (2) do not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Found, proved in Lean and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the radius left open by #581, the counting argument, the Lean statements and proofs, the brute-force runs, the literature search and the local six-checker run. The MDS(3) determinant and the duality between list decoding and higher order MDS codes are due to Roth and to Brakensiek, Gopi and Makam; the earlier field-size bounds to Kong, Ma, Ge and to Brakensiek, Dhar, Gopi; the involution theorem to Desargues; the generic-point bounds are #85 and #91."
+  },
+  "limitations": "Dimension two and list size three only for the 'iff' of (1) and (2). Part (3) is one direction: for k >= 3 it does not say that Inv6 is necessary.\nThe ordinary radius depends on the domain only when 4 divides 3(n-2), that is n = 2 mod 4. For other n part (2) is #581 plus a counting bound.\nThe condition Inv6 and the kind of field-size bound in (7) are known in the theory of higher order MDS codes (see novelty and prior_art). A jury may weigh (1) as an elementary special case of that theory. I could not read the full papers, so I cannot exclude that (1) or (2) is stated there.\n(7) is a necessary condition. It is not shown to be tight, and my searches found no domain with seven points and without Inv6 over F_11, F_17 or F_19. No infinite explicit family of good domains is given: (8) is one set of six points over Q. The same set is good over F_11 (lemma no_inv6_zmod11 in the artifact, outside the selected statement).\n(7) is stated for Reed-Solomon codes on affine points. The step to every [n,2] MDS code and to maximally recoverable tensor codes is not formalized.\nOn smooth domains (6) gives four codewords only; #596 has larger lists where it applies.\nBrute-force data are not part of the formal proof. No correlated-agreement or proximity-gap statement, and no claim about the soundness of FRI, STIR or WHIR. Not stated over ArkLib definitions, which the track does not pin."
+}

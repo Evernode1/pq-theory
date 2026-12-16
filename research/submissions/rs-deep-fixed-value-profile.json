@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp fixed-value Reed-Solomon DEEP quotient exceptions with prescribed out-of-domain support",
+  "claim": "Over any finite field let n=|D|, d=k-1, t<=n and 2t>n+d. For fixed y, an external z admits t agreements of (f(x)-y)/(x-z) with a degree <d polynomial iff some degree <=d decoder hits f at least t times and evaluates to y at z. Thus distance >n-t allows no exceptions. If m<t symbols equal y, every nonempty set S of passing points satisfies |S|<=d and |S|+m+t<=n+d. For m=n-t+b, b>=0, every external S with |S|+b<=d occurs as the entire passing set at exact distance n-t and exactly m copies of y.",
+  "novelty": "The fixed-value count charges forced in-domain roots against the external budget. The converse controls the entire exceptional set, not just its size: choose a t-set T in D, a b-set B in T, and use y plus the nodal product on S union B over T and y elsewhere. Decoder uniqueness excludes extra points and closer codewords.",
+  "prior_art": [
+    {
+      "reference": "DEEP-FRI: Sampling Outside the Box Improves Soundness",
+      "relationship": "Uses the familiar quotient opening. This lemma concerns exact fixed-answer support at a unique-decoding threshold, not a FRI round analysis."
+    },
+    {
+      "reference": "t5-rs-ood-disambiguation-end-to-end-iopp-soundness",
+      "relationship": "The digest describes list disambiguation and folding. Here the statistic is prescribed quotient acceptance support conditional on symbol multiplicity."
+    }
+  ],
+  "research_direction": "Reed-Solomon out-of-domain quotient soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by intersecting the hit set with the y-fiber and reversing the root count. Comparison limited to available track digest entries; no exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-deep-fixed-value-profile.json",
+    "reproduce": "Replay Deep.profile from the bundled Lean 4.36 artifact with the pinned policy v7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, witness construction and Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fixed y, not an adaptive answer. The result assumes 2t>n+d and does not assert end-to-end DEEP-ALI security."
+}

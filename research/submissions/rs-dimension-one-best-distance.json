@@ -1,0 +1,110 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact close-seed counts at fixed best distance for dimension-one Reed–Solomon codes",
+  "claim": "Fix a finite field F, an evaluation set D of size n, and integers 1 ≤ d ≤ t with 2t < n. The code RS(D,1) consists of the evaluations of polynomials of degree less than one. For a received pencil u+zv, let d be its minimum Hamming distance to RS(D,1) over all finite z in F. A seed is close if that distance is at most t at the seed. Suppose there are no constants a,b and a single subset of at least n−t sites on which u=a and v=b simultaneously. Then the greatest possible number of close seeds among pencils with this fixed best distance is d+2 if n=2t+1 and d+1 if n≥2t+2. Both maxima are attained on each fixed D. Lean proves the constant-word identification, the universal upper bound, and attainment, as ReedSolomonDimensionOne.sharp_dimension_one_correlated_agreement.",
+  "novelty": "The exact count depends on the best distance d and has a one-seed jump at the odd-length unique-decoding endpoint. The proof uses the known close-anchor interpolation and single-root cancellation argument (Chojecki, Theorem 2.8; BCHKS, Lemma 2.4). Anchor sites outside one slope group have already used their cancellation at the anchor, leaving d sites for other seeds in that group. At dimension one the groups have disjoint anchor multiplicities, which gives one summed budget. The witness adapts the standard repeated-zero-graph perturbation: a repeated light graph sets the best distance, and the other graphs meet it at a second seed which qualifies exactly at the odd endpoint. Comparing d=t recovers unconditioned counts, with known overlaps in the interior.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2026/1463",
+      "relationship": "Theorem 2.8 and Lemma 2.7 group interpolating pairs through a close anchor and multiply a per-pair count by an interleaved-list bound. The present argument charges non-anchor cancellations to the actual anchor errors and sums disjoint anchor multiplicities in dimension one. Proposition 4.2 and Theorems 4.6 and 5.2 cover unconditioned perturbation or threshold results."
+    },
+    {
+      "reference": "https://doi.org/10.1145/3614423",
+      "relationship": "Theorem 4.1 gives the unconditioned n ceiling at unique decoding. Remark 1.1 uses the repeated-zero-graph perturbation attaining t+1; the light graph and the second concurrence here control fixed d and the boundary seed."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2055 ; https://doi.org/10.62056/aksdkp10",
+      "relationship": "BCHKS Lemma 2.4 and Remark 2.5 supply earlier one-root counting and a matching perturbation; Corollary 1.4 gives t+1 in its stated regime. Diamond–Posen Theorem 1 and Remark 2 give and attain t+1 in the one-third-distance regime. Neither computes the best-distance-conditioned maximum."
+    },
+    {
+      "reference": "https://doi.org/10.62056/a0ljbkrz",
+      "relationship": "Example 1 attains the n ceiling at unique decoding in code dimension two. Remarks 1 and 3 identify the odd-minimum-distance endpoint as exceptional; the present claim is for dimension one with best distance fixed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/65 ; https://github.com/MuncleUscles/pq-theory/pull/69",
+      "relationship": "Canonical full-field and punctured redundancy-four radius-two bounds. The known unconditioned four at n=5,t=2 is recovered at d=2; the conditioned maximum at d=1 is three on every five-site domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/74 ; https://github.com/MuncleUscles/pq-theory/pull/82",
+      "relationship": "Canonical quartic/reciprocal radius-three pencils and an arbitrary-dimensional quotient-chart support bijection. These characterize specified constructions rather than the fixed-best-distance maximum over all dimension-one pencils."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18 ; https://github.com/MuncleUscles/pq-theory/pull/35 ; https://github.com/MuncleUscles/pq-theory/pull/76 ; https://github.com/MuncleUscles/pq-theory/pull/80",
+      "relationship": "Canonical t+1 bounds or realizations in their stated regimes: #18 uses error-support matching at minimum distance 3t−1; #35, #76, and #80 include scalar results from exceptional-set realization or affine grids for k+3t≤n. Their unconditioned scope is prior work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/22 ; https://github.com/MuncleUscles/pq-theory/pull/24 ; https://github.com/MuncleUscles/pq-theory/pull/84 ; https://github.com/MuncleUscles/pq-theory/pull/90 ; https://github.com/MuncleUscles/pq-theory/pull/94",
+      "relationship": "Canonical adjacent scopes: #22 has a dimension-one Frobenius example outside 2t<n, #24 counts incidences at agreement k+1, #84 fixes a curve and varies the extension degree, #90 gives joint agreement for a prescribed monomial pair at k≥2, and #94 bijects lists of multiplier-related words."
+    }
+  ],
+  "research_direction": "T5.3 — Exact lossless correlated-agreement thresholds for ordinary Reed–Solomon codes at small field sizes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2026/1463",
+        "title": "Shortening Bounds for Reed–Solomon MCA",
+        "authors": [
+          "Przemek Chojecki"
+        ],
+        "relationship": "Credit the close anchor, interpolating decoder groups, and per-group affine-root charging in Theorem 2.8. The proof here specializes to constants and gives a new summed multiplicity bound conditioned on the anchor distance.",
+        "priority_evidence": "Public ePrint 2026/1463, Theorem 2.8 and Lemma 2.7, pp. 11–12 of the reviewed version; Proposition 4.2 and Sections 4–5 for unconditioned comparisons."
+      },
+      {
+        "reference": "https://doi.org/10.1145/3614423",
+        "title": "Proximity Gaps for Reed–Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "The standard repeated-zero-graph lower construction motivates the heavy graph. The additional light graph and concurrency enforce the best distance and the extra boundary seed.",
+        "priority_evidence": "JACM 70(5), 2023, Theorem 4.1 and Remark 1.1; the paper gives the general n bound and the t+1 perturbation."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2055",
+        "title": "On Proximity Gaps for Reed–Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Ulrich Haböck",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Credit the prior per-coordinate single-cancellation count and matching perturbation. Their unconditioned interior result supplies the comparison at d=t in its stated range.",
+        "priority_evidence": "Public ePrint 2025/2055, Lemma 2.4, Remark 2.5 and Corollary 1.4."
+      },
+      {
+        "reference": "https://doi.org/10.62056/aksdkp10",
+        "title": "Proximity Testing with Logarithmic Randomness",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Jim Posen"
+        ],
+        "relationship": "The earlier one-third-distance sharp bound and perturbation give an unconditioned comparison for the interior case.",
+        "priority_evidence": "Published Theorem 1 and Remark 2; the result uses the earlier Roth–Zémor/Ligero argument."
+      }
+    ],
+    "discovery_basis": "Compared the canonical pq-theory merged records and selected statements, including the redundancy-four, redundancy-six, affine-grid, and monomial scopes listed above. Checked unmerged work only by public title, changed path, and status. Compared the cited published and preprint results; this is a bounded novelty check, not a priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dimension-one-best-distance.json",
+    "reproduce": "Use the canonical pq-theory Policy v7 verifier and its pinned Lean 4.36.0 / Mathlib. Verify the formal bundle with no credited dependencies and select ReedSolomonDimensionOne.sharp_dimension_one_correlated_agreement. Run the exact proof audit in its bundle-hash namespace."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "openai/gpt-6.2-sol",
+      "harness": "OpenCode"
+    },
+    "contributions": "The contributor, assisted by GPT-6.2 Sol in OpenCode, developed the dimension-one summed anchor budget, adapted the published repeated-zero-graph perturbation to a two-concurrence witness, and wrote the Lean proof. Chojecki and the earlier cancellation and perturbation sources are credited above. An independent reviewer checked the preceding exact proof; this revision adds the license header and packages the same Lean proof body."
+  },
+  "limitations": "Dimension-one ordinary finite-field evaluation codes and scalar pencils only. Counts finite field seeds at fixed positive best distance 1 ≤ d ≤ t and 2t < n, with failure of one shared agreement support. There is no separate-support or support-wise MCA optimum, direction-word count, ArkLib theorem, enrolled milestone, beyond-Johnson result, or end-to-end soundness claim. The d=t specialization is an unconditioned comparison and repeats known t+1 thresholds where prior hypotheses apply."
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: centre x^9 vs RS(61,2) exact spectrum [0, 1, 2, 3, 5], list 15 at 5 (formal)",
+  "claim": "Rs61X9Centre.rs61_x9_centre_spectrum proves in Lean 4.36, no imports, exact agreement spectrum of x^9 against RS(61,2) lines a + b*x over F_61 full domain: census over 3721 codewords 0:1360, 1:1426, 2:540, 3:380, 5:15, gap at agreement 4. List size at agreement 5 exactly 15. Companion conjunct: every codeword agreement lies in [0, 1, 2, 3, 5], so all other agreement counts are exactly 0.",
+  "novelty": "Searched 2026-12-15 all 1593 pq-theory PR titles (open and closed, base research): RS(61,2) appears only for x^10, x^12, x^13, x^15, x^16, x^20 centres; no x^9 centre at q=61. None determines this census, the agreement-4 gap, or list 15 at agreement 5.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited monomial-centre RS spectra (e.g. RS(53,2) x^5 PR #1028, RS(43,2) x^7 PR #1009)",
+      "relationship": "Same T5 monomial-centre spectrum shape at different parameters; does not determine this census."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PRs #1040/#1048/#1053/#1058/#1061/#1252 RS(61,2) x^10/x^12/x^13/x^15/x^16/x^20 centre spectra",
+      "relationship": "Same field and dimension, other centres; no overlap with the x^9 census."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact monomial-centre list sizes and agreement gaps",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-15 over all 1593 pq-theory PR titles listed via GitHub API (open and closed); parameters chosen for an exact agreement gap and small exact list; census computed independently in Python, then proved by kernel-checked finite counting in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs61-x9-centre-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs61-x9-centre-spectrum.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xAE1B5483De55F4cb020C7E15E4638234B72CB080",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Selected uncovered (61,2,x^9) instance from duplicate search, computed exact census, stated spectrum/gap theorem, wrote Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner)."
+  },
+  "limitations": "Exact finite instance on the T5 ladder, not a general proximity-gap theorem; does not determine spectra for other fields, dimensions or centres."
+}

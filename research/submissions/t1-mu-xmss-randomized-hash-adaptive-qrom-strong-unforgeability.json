@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: multi-user XMSS with a randomized message hash is strongly unforgeable under adaptive signing in the QROM, with no factor of users or leaves",
+  "claim": "Theorem `mu_xmss_randomized_hash_adaptive_qrom_strong_unforgeability` (Lean 4.36.0, VCVio at the commit the track pins, de1c84d6): multi-user XMSS whose message is hashed together with a uniform per-leaf randomizer is strongly unforgeable under adaptive chosen-message attack in the quantum random-oracle model. An adversary with q oracle queries and `slots` signing stages wins with probability at most 2 (4 (2Q+1)^2 + 8 w^2 Q^2 + 2 (2q+1)^2) / |Y| + 8 slots^2 q^2 / |Rn|, Q = q + n w + n + h, where Y is the hash range and Rn the randomizer space. There is no factor of the users U or of the 2^h leaves, and n, w and h enter as in #37's non-adaptive bound; #58's adaptive bound has U 2^h n w (8 (q+1)^2 + 1) / |Y|.\n\nThe game is #58's adaptive game on #37's scheme (same chains, leaf fold and Merkle tree), stated inline with no definition of our own. One uniform oracle H has #37's chain and tree cells and message cells (user, leaf, randomizer, message). Chain secrets are uniform and independent, and each leaf has a uniform randomizer. To sign m at leaf l, user u hashes H(u, l, r, m) with the leaf's randomizer r and signs that digest with #37's one-time signature and Merkle path; r is part of the signature. In each of `slots` stages a quantum program with a retained register (any instruments; q queries to all of H in superposition over the whole run) stops with a forgery or asks for a signature on a user, leaf and message of its choice, knowing the public keys and all earlier answers. A leaf signs once; later requests for it are refused. The adversary wins with a verifying (u, l, m, r, sig) whose (r, sig) was not issued for (u, l, m). The first conjunct states that honest signatures verify.\n\nHypotheses: the encoding `enc` of digests into chain positions is incomparable (as #37 and #58 assume of their message encoding), Y has at least two elements and Rn is nonempty. In upstream leanXMSS (formal/Statement/LeanXmss.lean at the leanVM commit the track pins, b813e679) the digest is `messageDigest`, lines 277-280, and the randomizer is a signature field (105-109); upstream derives and grinds the randomizer (`otsSign`, `otsSignFrom`, 346-367), the model takes it uniform.",
+  "novelty": "The T1 summit records #8, #13, #37, #58 and #72 leave a tight adaptive bound open: #37 and #72 fix the signed messages in advance, and #58's adaptive bound loses U 2^h n w. New here:\n1. The first adaptive chosen-message bound for multi-user XMSS in the QROM without that factor.\n2. `XmssAdapt.adaptive_reprogram_sqrt`, an adaptive reprogramming lemma in VCVio's oracle model: after a q-query prefix has chosen a request, reprogramming the oracle to a fresh value at the request's point under a fresh uniform randomizer changes the square root of any later acceptance probability by at most 2 q / sqrt |Rn|, whatever the number of possible requests. It is a one-sided square-root counterpart of the lemma of Grilo, Hövelmanns, Hülsing and Majenz.\n3. `XmssAdapt.hybrid_step`: one signing stage moves from the real signer to a reprogramming signer, in staged games whose stages run under different oracles.\n4. `XmssAdapt.simG`, `simStg`, `tval_sub_eq_evalDist`: a staged game whose oracle is reprogrammed along its log is one program against one oracle, with the same number of queries.\n\nReused from #37: its selected theorem, applied to the reprogrammed game with every leaf signed on a pre-sampled digest; `simPatch`; `qrom_option_relation_preimage_bound_tight`. Proved again: the weight estimate of #37's private reprogramming proof (in item 2), #37's private `run_simPatch` and the pull-back simulator of our #78 (in item 4), and three lemmas on staged programs after #58, which also supplies the game. #58 and #78 are not dependencies; the copies are marked in the source.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Credited multi-user XMSS strong unforgeability for signed leaves and messages fixed in advance, with its compressed-oracle library. Our declared dependency: its theorem bounds the reprogrammed game, and its scheme is the one signed here. Its limitations name adaptive signing as open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/58",
+      "relationship": "Credited adaptive multi-user bound for #37's scheme without message hashing, with the factor U 2^h n w. Its staged game is the one stated here, extended by the message hash; three lemmas on staged programs follow its proofs. Not a dependency; its union bound over hidden chain words is not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/72",
+      "relationship": "Credited hypertree version of #37 by the same author; with #8 (one-time signature) and #13 (single user) it lists adaptive chosen-message signing as left open. None of them is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+      "relationship": "Our credited non-adaptive bound for the grinding signer with seed-derived keys. Not a dependency: the pull-back simulator it introduced is proved again inside `simG`. Grinding and seed derivation are not part of the present theorem."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/1361",
+      "relationship": "Grilo, Hövelmanns, Hülsing, Majenz, Tight adaptive reprogramming in the QROM (ASIACRYPT 2021): the adaptive reprogramming lemma and its use for hash-and-sign with a randomized message hash. Our lemma is a square-root form proved by a different route (a query-weight hybrid), with a different bound."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/904",
+      "relationship": "Ambainis, Hamburg, Unruh, Quantum security proofs using semi-classical oracles: the one-way-to-hiding technique behind the query-weight hybrid that the reprogramming lemma uses."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Upstream leanXMSS at the leanVM commit the track pins: the message digest with a randomizer (lines 277-280), the randomizer as a signature field (105-109) and the signer that derives and grinds it (346-367). Read as the specification; not imported."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+      "relationship": "VCVio at the commit the track pins: quantum programs, the random-oracle runtime and the hybrid lemma `rpow_inv_two_tsum_trace_conj_run_le'` from which the reprogramming lemma is proved. Imported unchanged."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS strong unforgeability in the QROM under adaptive chosen-message attack with a tight multi-user bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/1361",
+        "title": "Tight adaptive reprogramming in the QROM",
+        "authors": [
+          "Alex B. Grilo",
+          "Kathrin Hövelmanns",
+          "Andreas Hülsing",
+          "Christian Majenz"
+        ],
+        "relationship": "Adaptive reprogramming at a point with fresh randomness, and its use for randomized hash-and-sign.",
+        "priority_evidence": "ASIACRYPT 2021 (ePrint 2020/1361)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS statement in leanVM (formal/Statement/LeanXmss.lean)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "The scheme whose message digest with a randomizer the model follows.",
+        "priority_evidence": "Pinned leanVM commit b813e679 in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+        "title": "VCVio quantum oracle library",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "The QROM semantics and hybrid lemmas the proof imports.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-mu-xmss-randomized-hash-adaptive-qrom-strong-unforgeability.json",
+    "reproduce": "Run `pnp check research/submissions/t1-mu-xmss-randomized-hash-adaptive-qrom-strong-unforgeability.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack, or `pnp preflight` on the pull request."
+  },
+  "dependencies": [
+    {
+      "id": "pr-37-0196b7096ec5-f5f527b88285",
+      "use": "The proof applies its selected theorem `mu_xmss_qrom_strong_unforgeability` to the adversary built from the reprogrammed staged game by `simStg`, with every leaf signed and the pre-sampled digests as messages. It also uses `T14MuXmss.simPatch` inside `simG`, `qrom_option_relation_preimage_bound_tight` for the digest term, `mu_xmss_honest_complete`, and the scheme definitions `muXmssSign`, `muXmssVerify` and `muMerkleNode`.",
+      "importance": "It supplies the tight bound for signed messages fixed in advance, which is the larger part of the final bound, and the oracle-patching simulator and relation bound that the reduction rests on. Without it the non-adaptive multi-user scheme would have to be proved again."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the square-root adaptive reprogramming lemma and its proof from VCVio's hybrid lemma, the hybrid games on joint states, the stagewise sub-oracle simulator and the reduction of the reprogrammed game to #37, and formalized them in Lean 4 with AI assistance (Claude); checked locally with the six kernels and the staged dependency audit."
+  },
+  "limitations": "The model is the quantum random-oracle model over an abstract hash with values in Y, not the bytes of Keccak-256. The randomizer is uniform, independent of the oracle and fixed per leaf; upstream derives it from the seed and the message through the same hash and grinds it until the digest is a target-sum codeword. Grinding is not modelled (our #78 treats it for non-adaptive signing), and the digest encoding is assumed incomparable on all of Y, as a checksum encoding is. Chain secrets are uniform and independent, the leaf is #37's sequential fold, and a leaf signs once. Against #37 the bound has a factor 2, the digest term 4 (2q+1)^2 / |Y| and the term 8 slots^2 q^2 / |Rn|, which is quadratic in the number of signing stages and small only when |Rn| is well above slots^2 q^2. Signing requests are classical; only the oracle is queried in superposition."
+}

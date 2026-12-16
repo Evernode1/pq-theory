@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp salted preimage recording under one salt revocation in coherent fresh compressed phase batches",
+  "claim": "For any normalized finite coherent branch vector, each branch assigns q fresh slots to m salts with fixed targets t(s) in a nontrivial finite abelian group Y. Each slot uses a nonzero character. P(A) sums squared product amplitudes over records with some slot j of salt s in A recording t(s). Put p=1-1/|Y|. Then P(all)=1-p^q. For every natural k the sum over s of P(all except s) is at most m-p^q[m p^(-k)+(q-mk)(p^(-k-1)-p^(-k))]. Equality holds iff every nonzero branch uses every salt k or k+1 times. For m positive take k=floor(q/m): a cyclic assignment attains the bound.",
+  "novelty": "Unlike simultaneous inversion or post-query independent target salts, one whole domain is excluded after allocation. The unpunctured law ignores allocation, yet the leave-one-out score detects imbalance even when mean loads are balanced. A discrete supporting line gives an exact equality test on coherent support.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase, phaseCell_some_none",
+      "relationship": "Supplies the fresh Fourier column. The proof factors the no-hit mass and optimizes the sum after single-domain deletions."
+    },
+    {
+      "reference": "pq-theory #268 and #285",
+      "relationship": "Related batch recording questions; the objective here is a sum of punctured existential events, not simultaneous successes."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formal mathematical derivation and machine-checked Lean 4.36 verification."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-revocation-recording.json",
+    "reproduce": "Verify Salt.sharp with the pinned Policy 7 Lean 4.36 bundle checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted formulation, Lean proof and verification of the salt-load equality criterion.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Slots model distinct addresses (salt, slot) with retained orthogonal branch labels. This is recording mass, not adaptive search, repeated-cell access or decompressed output success. The theorem proves the equality criterion, not a cyclic scheduler construction."
+}

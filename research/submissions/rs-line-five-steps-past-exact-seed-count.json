@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lines five steps past k + 3t <= n: exact close-seed count max(t+1, floor((n-2)/(t-2))) for t >= 9 at every length, two-point core family",
+  "claim": "Selected theorem RSLineFivePast.result (Lean 4.36.0, Mathlib, dependencies: credited #184, #295 and #460; axioms propext, Classical.choice, Quot.sound), five parts. Setting: a domain D of n = k + 3t - 5 points in a field (five steps past k + 3t <= n), k >= 1, a line u + z v of words on D with no joint t-fit; a seed z is close when u + z v agrees with a polynomial of degree < k off at most t points. (1) Upper bound, every field, every t >= 9: at most max(t + 1, floor((n - 2)/(t - 2))) seeds are close. (2) Core attainment, every field, t >= 5: let P have degree t - 2, Lambda a set of M >= 3 values, D' a set of points mapping into Lambda with exactly t - 2 points over each value, and c_1 != c_2 two further points; on D = D' + {c_1, c_2} the one-step-past words of #184 (u = P^(M-1) - s P^(M-2), v = P^(M-2)) have every value of Lambda as a close seed for k = n - (3t - 5) (error set: the fibre and the two core points) and no joint fit. (3) For every t >= 5 and every length n with floor((n - 2)/(t - 2)) >= 3, some prime field carries a domain of exactly n points and such a line with floor((n - 2)/(t - 2)) close seeds (the configuration of (2) padded with #431's padding lemma as reproved in #460). (4) Consequently, for t >= 9 the maximum number of close seeds is exactly floor((n - 2)/(t - 2)) at every length with floor((n - 2)/(t - 2)) >= t + 1. (5) Non-vacuity at t = 9 over ZMod 113, (n, k) = (79, 57): eleven close seeds, more than t + 1 = 10. Proof of (1): with more than t + 1 seeds the (2t - 5) x (t + 1) syndrome Hankel pencil is singular and #295's rect_hankel_min_ker gives a kernel of z-degree r <= 3, hence Lambda(z) = P_0 + z P_1 + z^2 P_2 + z^3 P_3 (x-degree <= t, nonzero for every z) vanishing on the error set of every seed. Interpolating at five seeds gives W_0..W_4 of degree < k + t with W(z) = Lambda(z)(u + z v) on D and W(z) = Lambda(z) p_z for every seed. The 6 x 5 matrix of the equation (g_0 + z g_1) W = (h_0 + z h_1 + z^2 h_2) Lambda has, at every x in D, the two kernel vectors given by H = G (u(x) + z v(x)); by a general kernel-divisibility lemma each 5 x 5 minor vanishes to order two on D, while its degree is at most 2(k + t - 1) + 3t < 2n exactly when t >= 9. So all minors vanish and there is a nonzero kernel vector, i.e. G W = H Lambda with G of z-degree <= 1. Dividing by gcd(g_0, g_1), H(z) = G(z) p_z at seeds and H = G (u + z v) off K, the common zero set of P_0..P_3 in D, so every error point outside K of seed z satisfies G(x, z) = 0 and error sets are pairwise disjoint off K. Three seeds cover at least 3t - 4 points (else all decoders are collinear and there is a joint fit; t >= 9 is used again here), and |K u E_z| <= t, so |K| <= 2; with deficits t - |K| - |E_z minus K| having triple sums <= 4 - 2|K|, a minimum-removal averaging lemma (3 * sum <= s * N when all triple sums are <= s) gives (t - 2) N + 2 <= n.",
+  "novelty": "Checked on 2026-12-13 against all pq-theory records and the open PRs up to #597. Credited line results reach three steps past k + 3t <= n (#184 one step, #210 and #295 two steps, #377 tensors and interleaved lines, #431 exact at every length, #460 three steps past); open #585 (same contributor) treats four steps past. For curves, the credited record rs-power-batching-curve-s-steps-past-exact-seed-count gives exact counts s steps past only for 2s <= d + 1, i.e. s <= 1 for lines. No record or open PR bounds lines five steps past (n = k + 3t - 5). This record gives the first upper bound there and shows it is exact for t >= 9. Two points are new. The extremal family changes shape: it is not a sunflower of fibres of size t - 1 (which gives (n + 1)/(t - 1)) but a two-point core plus a one-step sunflower of fibres of size t - 2, giving (n - 2)/(t - 2) seeds (numerically, p = 67, t = 8, n = 62: ten seeds with no joint fit against nine from the fibre sunflower). And the resultant step no longer uses a square Sylvester determinant: the kernel cubic forces a rectangular 6 x 5 system, handled by showing that every maximal minor vanishes, through a general kernel-to-divisibility lemma for polynomial matrices proved here; the counting step handles cores of size up to two by an averaging lemma.",
+  "limitations": "The upper bound needs t >= 9 (where 2n exceeds the degree of the 5 x 5 minors, and for the triple lemma); five steps past at t = 5, ..., 8 is not determined, although the core family (2) exists for t >= 5. Exactness is proved at lengths with floor((n - 2)/(t - 2)) >= t + 1; where t + 1 dominates only the upper bound is claimed. Witnesses are over prime fields from #293's fibre domains (via #460's spare), not over a prescribed field. Six or more steps past, the general pattern of extremal families (a core of c points plus sunflowers from fewer steps), mutual correlated agreement, curves, interleaved words and protocol soundness are not addressed. Ordinary correlated agreement only.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/585",
+      "relationship": "Open PR by the same contributor: lines four steps past (n = k + 3t - 4), exact count floor(n/(t - 1)) for t >= 7 via a square 5 x 5 Sylvester determinant. This record is independent of it (no dependency): its general helpers (minor kernel, triple lemma, kernel-to-disjointness, product interpolation, counting) are included here in adapted form; the 6 x 5 minor argument with the kernel-divisibility lemma, the five-step counting with a core of up to two points, and the two-point core family are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/460",
+      "relationship": "Credited lines three steps past (same contributor), used as a dependency: its lagWeight and locator machinery, padding lemma, spare fibre domains and line/curve dictionary build the every-length witnesses and the syndrome pencil. Its selected theorem result is referenced in the proof of result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/295",
+      "relationship": "Credited lines two steps past for all t >= 3 via a Hankel pencil; used as a dependency: its definitions and rect_hankel_min_ker (here on the (2t - 5) x (t + 1) pencil, kernel degree r <= 3). Its selected theorem result is referenced in the proof of result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited lines one step past k + 3t <= n, used as a dependency: its attainment words on fibres of a polynomial (RSLineGap.attain) give the core family of (2), after adding the two core points. Its selected theorem result is referenced in the proof of result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/431",
+      "relationship": "Credited padding lemma (same contributor), used through #460's reproof to extend the core family to every length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Credited curves one step past; its prime-field fibre domains enter through #460's spare."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Credited tensor and interleaved lines up to two steps past; lists three or more steps past as open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/504",
+      "relationship": "Credited lines with an anchor decoder at best distance d in the band n + 2 = k + 2t + d; its bound needs the anchor hypothesis. No overlap with the unconditioned count or the core family proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines correlated agreement for Reed-Solomon lines, whose exact close-seed counts the credited records and this record study.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "Numerical tests over small prime fields: the punctured fibre sunflower ((n + 1)/(t - 1) seeds) is beaten five steps past by a two-point core plus fibres of size t - 2 (p = 67, t = 8, n = 62: ten close seeds, no joint fit, Berlekamp-Welch decoding with a division check). Counting the dimension of the kernel of the evaluated 6 x 5 system (two at every point of D) against the minor degree 2(k + t - 1) + 3t suggested the threshold t >= 9."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-five-steps-past-exact-seed-count.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-five-steps-past-exact-seed-count.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: RSLineFivePast.result (dependencies pr-184, pr-295 and pr-460)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-184-12c087671f93-1e3ab0135408",
+      "use": "Its theorem RSLineGap.attain (words on the fibres of a polynomial with every fibre value close and no joint fit) is applied in core_attainment to the fibres of P together with the two core points. Its selected theorem result is referenced in the proof of result.",
+      "importance": "Supplies the words of the extremal core family; the core extension, the upper bound and the counting are proved in this bundle."
+    },
+    {
+      "id": "pr-295-83af5db18b00-40729107addb",
+      "use": "Its definitions IsClose, HasJointFit, errSet, hankelMat and rectPencilMat state the theorem and build the syndrome pencil; its rect_hankel_min_ker is applied to the (2t - 5) x (t + 1) pencil in upper_bound_five_past, giving the kernel of degree r <= 3. Its selected theorem result is referenced in the proof of result.",
+      "importance": "Supplies the pencil machinery the bound starts from; the minor-vanishing step, disjointness and counting are proved in this bundle."
+    },
+    {
+      "id": "pr-460-3457a9b5492d-411b5c4a477d",
+      "use": "Its spare fibre domains, padding lemmas (pad_close, pad_no_joint, lw_pad) and line/curve dictionary (isClose_iff, hasJointFit_iff) give the every-length witnesses in attain_every_length. Its selected theorem result is referenced in the proof of result.",
+      "importance": "Supplies the prime-field domains and the padding for parts (3) and (4)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the two-point core family and the threshold numerically, and proved the kernel-divisibility lemma for polynomial matrices, the vanishing of the 6 x 5 Sylvester minors, the five-step disjointness, product interpolation, triple and averaging lemmas, the upper bound, the core attainment, the every-length corollary and the t = 9 witness. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

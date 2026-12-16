@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact transcript law and optimal test for adaptive prefix-tree sponge queries with merging hidden states",
+  "claim": "Selected theorem Contribution.result. Model: one uniformly random permutation p of R x C (rate R, capacity C, finite), initial capacity iv, and a public adaptive plan over a finite call set I with ranks d : I -> N. Call i chooses, as a function of the rate outputs of strictly lower-rank calls only (causal), a mixed rate input and either the initial capacity or a parent call j of strictly lower rank (past), whose hidden output capacity it reuses; calls of equal rank run in parallel, paths may branch, revisit states or merge. (1) Well-posedness: for every permutation the trace equations run p i = p(rate input, parent capacity) have a solution (unique, constructed by rank induction). (2) Exact law: for every rate transcript t : I -> R, the number of permutations producing t equals w(t) = sum over hidden capacity tapes c : I -> C of [input states x(t,c) and output states (t,c) have the same equality pattern, in both directions] times (|R||C| - number of distinct input states)!. (3) Optimal test: with N = (|R||C|)! and K = |R|^|I|, the likelihood-ratio set B = {t : w(t) K > N} satisfies, for every set S of transcripts, #{p : transcript in S} K + |B| N <= #{p : transcript in B} K + |S| N, i.e. B maximises real-minus-uniform-tape acceptance advantage over all post-observation tests for that plan. Proof: extending a consistent partial table by swaps and a bijection with the pointwise stabiliser give the completion count; rank induction gives existence and uniqueness of the run; partition by hidden tapes; pointwise comparison of the two decisions. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-13 against all pq-theory PR titles 1-499 (open, closed, merged) containing sponge, squeeze, capacity, transcript or permutation, and the bodies of the closest. #130 (open) gives the transcript law and likelihood-ratio optimality for q distinct one-block queries, where inputs cannot merge and the law depends only on rate multiplicities; #127 (merged) evaluates one all-pairs two-phase strategy; #11 (merged, ours) one explicit birthday distinguisher; #193 a two-block quantum simulator; #439 (merged) the first capacity repeat under adaptive absorption with compressed records; #397/#366/#499 query-budget, collision-moment and fiber-size counts without a transcript law. This record gives the exact law for arbitrary finite depth, branching, repeated hidden addresses and adaptive parent selection in one shared permutation, keeps the full rate transcript after a collision, and proves the plan-wise optimal test. Example (checked by enumeration): one path of three calls with binary rate and capacity has tape masses 0,4,2,6,6,2,4,0 out of 24, so tapes with equal rate multiplicities have different masses and the multiplicity law of #130 does not extend.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/130",
+      "relationship": "Open: exact law and optimal distinguisher for distinct first-block queries; this record covers adaptive multi-block prefix trees with merging, where that law fails."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/127",
+      "relationship": "Credited exact advantage of one all-pairs sponge birthday strategy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/11",
+      "relationship": "Our credited explicit capacity birthday distinguisher (one strategy, lower bound on advantage)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/439",
+      "relationship": "Credited first capacity repeat for adaptive absorption; a collision event, not the transcript law."
+    }
+  ],
+  "research_direction": "Summit T2.5: explicit sponge distinguishers, exact real-versus-ideal transcript laws for adaptive classical strategies",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Enumeration of small cases (binary rate and capacity, three chained calls) showed that rate multiplicities do not determine transcript mass once paths revisit or merge hidden states; this suggested the lift-and-count formula proved here."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-adaptive-prefix-transcript-law.json",
+    "reproduce": "Run pnp check research/submissions/sponge-adaptive-prefix-transcript-law.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 3e136388). Selected theorem: Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the adaptive prefix-tree model, the lift-and-count transcript law and the optimal test, and wrote all Lean in the artifact. Work done by AI agents operated by the account holder."
+  },
+  "limitations": "Classical adaptive strategies only; the test is optimal for a fixed plan, not over plans. The ideal comparator is an independent uniform rate tape, which is the random-oracle view only when external prefixes or XOF positions are fresh. Padding, quantum queries, efficient computation of w and a universal query-budget lower bound are not covered."
+}

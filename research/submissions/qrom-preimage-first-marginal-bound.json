@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.2: Relational QROM preimage bound with Grover coefficient",
+  "claim": "For every adaptive q-query VCVio program and every address-indexed family of at most m target values, the probability of outputting an address whose uniform random-oracle value is a target is at most (2q+1)^2 m/|Y|. For arbitrarily correlated hidden marked addresses with first marginals at most p, where the oracle agrees with a fixed baseline off the marked set, the probability of finding a mark is at most (2q+1)^2 p. Both bounds allow subnormalized initial states and lossy branches.",
+  "novelty": "Replaces the credited coefficient 8(q+1)^2 by (2q+1)^2 without restricting adaptivity or target relations. A weight-balanced square-root estimate charges baseline guessing once and marked query mass twice before taking expectations. An exact involution swaps miss values with an independent miss-only table, restoring the uniform oracle without assuming that a run and its target marks are independent.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/commit/966ea830f328a213f7c9074975da2f22076dd967",
+      "relationship": "The credited ordinary and tweak-indexed preimage bounds use compressed-oracle progress with a larger coefficient. This proof instead couples total functions and needs no contribution dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/commit/d333c95e01f0403654c32531e9bcbb0c83eb74a5",
+      "relationship": "The WOTS+C proof uses a fixed-set query-mass hybrid with a different square bound. Here the balanced estimate and miss-table involution yield a uniform search bound."
+    }
+  ],
+  "research_direction": "Summit T1.2: reduce concrete preimage loss for tweak-indexed QROM targets and correlated search masks",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Lean proof using the pinned VCVio hybrid, a Gram bound, first-marginal averaging and a measure-preserving miss-table involution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-preimage-first-marginal-bound.json",
+    "reproduce": "Replay the six Policy v7 kernels and unmodified semantic audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Theorem and Lean proof, with AI assistance."
+  },
+  "limitations": "Ideal finite additive oracle; targets and initial state are fixed independently of the uniform oracle. No exact optimal success probability, second-preimage reduction, or concrete hash security is claimed."
+}

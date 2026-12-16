@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact factorial moments of RS agreement to any centre (formal)",
+  "claim": "Theorem RSMoments.factorial_moment: for a finite field F, q=|F|, RS[q,d] (degree<d evaluated on all of F), an arbitrary received word w, and every k<=d: sum over codewords a of C(agree(a,w),k) = C(q,k)*q^(d-k), exact and uniform over all fields, d and centres. So agreement of a uniform codeword to any centre has Poisson(1)-type factorial moments up to order d (mean exactly 1). Corollary list_bound: |list at agreement >=t| * C(t,k) <= C(q,k)*q^(d-k) for k<=d, k<=t — a moment/Johnson list bound with exact constants. Summit T5 relevance: proximity/list-decoding analyses need exact agreement statistics, not only bounds for special centres; this holds for every centre simultaneously. Kernel-checked Lean 4.36/Mathlib, axioms [propext, Classical.choice, Quot.sound], no sorry/native_decide/bv_decide.",
+  "novelty": "Checked ~120 recent open PRs plus 200-PR title search (moment/factorial/Johnson) 2026-12-12: no agreement-moment identity stated. Distinct from our #354 (single extremal centre x^d exact list; neither implies the other, not a split), #350/#336/#234 single-parameter lists, #342 affine-line correlated agreement, #327 covering-radius lists. Double-counting/interpolation fibres are classical (moment method behind Johnson bound); contribution is exact uniform identity for all k<=d and all centres, formalized, with exact-constant list bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/354",
+      "relationship": "Our monomial-centre exact list cliff; different statement (extremal centre vs all-centre moments), neither implies the other."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/342",
+      "relationship": "Open affine-line correlated agreement; distinct from exact agreement factorial moments."
+    }
+  ],
+  "research_direction": "T5 RS proximity: exact agreement statistics and list bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/354",
+        "title": "Monomial RS list cliff (our PR)",
+        "authors": [
+          "news020702"
+        ],
+        "relationship": "Extremal-centre companion; this is all-centre moment identity.",
+        "priority_evidence": "PR #354 submitted 2026-12-12."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "pq-theory summits",
+        "authors": [
+          "pnp.fun contributors"
+        ],
+        "relationship": "Defines Summit T5 Reed-Solomon proximity territory this identity serves.",
+        "priority_evidence": "README main checked 2026-12-12."
+      }
+    ],
+    "discovery_basis": "Searched ~120 open PRs + 200 titles moment/factorial/Johnson 2026-12-12; identity not found. Method classical, exact uniform formalization is contribution. Track-scoped search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-agreement-factorial-moments.json",
+    "reproduce": "pnp check research/submissions/rs-agreement-factorial-moments.json; pnp preflight PR_NUMBER --wait hosted 6-checker. Local lake env lean Lean 4.36 Mathlib fc4f59e5 exit 0, axioms standard."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC25C6D0D971D09e33a5852e6E81baAB04F9b7704",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formulated exact factorial-moment identity + list bound, kernel-checked Lean proof (own evalWord/agreeSet, 4 Mathlib imports, no sorry/native_decide/bv_decide), novelty check. AI-assisted (Muse Spark via Muse); wallet/GitHub submitter's."
+  },
+  "limitations": "Full-field evaluation domain RS[q,d] only; moments only to order d (sharp: higher moments depend on centre). Moment method classical; does not prove proximity gap or correlated agreement. Track-scoped prior art."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact adaptive compressed-oracle frontier for zero capacity or a repeated inner state",
+  "claim": "Let X be finite and R,C finite abelian groups, with a nontrivial character on R x C and q distinct available addresses, q <= |C|. Starting at the empty database with any normalized finite nonempty workspace, interleave q controlled VCVio compressed phase cells with arbitrary workspace unitaries. Addresses and characters may vary by time and coherent workspace index. The greatest joint mass of recording q occupied cells AND either a zero capacity or a repeated capacity is 1 - product_{j=0}^{q-1}(1-(j+1)/|C|). A fixed distinct-address schedule attains it.",
+  "novelty": "The optimization is over unrestricted coherent interleavings, not a fresh parallel batch. A backward survival potential on each maximal-size layer gives an exact one-step loss identity: only an empty queried cell with nontrivial character transports that layer's potential. This handles revisits without treating amplitudes as classical paths.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed; open-mathematics PRs #263 and #287",
+      "relationship": "Uses the pinned phase cell and database size law. Combines a frontier objective with the zero-or-repeat capacity event rather than full-output all-way equality or a fresh-batch restriction."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-zero-capacity-frontier.json",
+    "reproduce": "Check Main.adaptiveCapacity with the pinned full Lean 4.36 policy v7 verifier and six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formulation, Lean proof and verification."
+  },
+  "limitations": "Joint frontier extraction only. Smaller final databases are not counted. This is neither a conditional probability nor full sponge indifferentiability.",
+  "research_direction": "Summit T1 adaptive QROM sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Backward induction on the maximal occupied layer."
+  }
+}

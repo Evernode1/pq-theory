@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: every Reed-Solomon code with k >= 2 has L+1 codewords within radius r when L(n-k)/(L+1) < r < n-k, every list size L; exact criterion at r = n-k",
+  "claim": "One Lean theorem, `RSIntegerSingleton.result`, Mathlib only, no dependencies. F is any field, D any finite set of evaluation points, n = |D|, k the dimension, L >= 1 the list size, r the radius. HasList D k L r, the only definition in the statement, says: there are a word y : F -> F and L+1 distinct polynomials of degree < k, each differing from y on at most r points of D.\n\n(1) Below the covering radius. If 2 <= k, L(n-k) < (L+1)r and r < n-k, then HasList D k L r. So no Reed-Solomon code of dimension at least 2, on any domain over any field, has lists of size at most L at an integer radius r with L(n-k)/(L+1) < r < n-k. No condition on n-k, on k against L, or on the field size.\n(2) At the covering radius. For k <= n: HasList D k L (n-k) iff L+1 <= C(n,k).\n(3) Dimension 1. If k = 1 and (L+1)r < L n, then HasList D k L r fails. So 2 <= k cannot be dropped in (1): n = 5, k = 1, L = 2, r = 3 meets the other hypotheses of (1) and has no list.\n(4) The whole range in one statement. If 2 <= k, L(n-k) < (L+1)r and r <= n-k, then HasList D k L r iff (r < n-k or L+1 <= C(n,k)).\n\nThis closes, for every list size, the range L(n-k) < (L+1)r < L(n-k+1) that the credited records #91 and #447 state as open. #447 (L = 2, 3r = 2(n-k)+1) is the case L = 2 of (4) and (3). #447's limitations add that for L >= 3 'the unconditional every-tuple analogue there is false'; (4) gives the exact picture: for k >= 2 a list exists on every evaluation set at every such radius below n-k; it fails only at r = n-k with L+1 > C(n,k), e.g. n = 3, k = 2, L = 3, r = 1.\n\nProof of (1). Put r = n-k-t, t >= 1; the hypothesis reads (L+1)t < n-k. Let Z be the monic polynomial with roots at k-2 chosen points of D. It is enough to find, on the other n-k+2 >= (L+1)t+3 points, a word and L+1 distinct lines, each agreeing with the word on t+2 points: then the polynomials Z*line agree with Z*word on k+t points of D. Lines lemma: for t >= 1 and m >= 2, on any m*t+3 points there are a word and m distinct lines, each through t+2 points of the word. Induction on m. For m = 2 take two lines through one point. Step: the word so far has m*t+3 points and m lines, more points than lines, so by the de Bruijn-Erdos theorem (Mathlib, Configuration.HasLines.card_le) two of its points lie on no common line of the family. The line through them is new; continue the word along it on t new points. This works on every evaluation set: only the abscissa of a new point is prescribed.\n(2): the word x^k and the polynomials x^k - prod_{a in T}(x - a) over the k-subsets T of D; conversely a polynomial of degree < k is determined by k agreement points. (3): the agreement sets of distinct constants are disjoint.\n\nChecked: the pinned six-checker pipeline passes locally on the exact artifact bytes. Axioms: propext, Classical.choice, Quot.sound. No sorry. An exhaustive search over every evaluation set of F_2, F_3, F_5 and F_7 (exact maximum list size at every k and r, 21,185 checks of (1), (2), (3)) found no failure.",
+  "novelty": "On this track. Credited #91 (900 points) gives lists on every evaluation set only from (L+1)r >= L(n-k+1) and states the radii L(n-k) < (L+1)r < L(n-k+1) as open. Credited #447 (650) closes them for L = 2 and states L >= 3 as open. Open PR #466 (another account, opened 2026-12-13 00:20 UTC, not adjudicated at the time of the search below) proves (1) under the extra condition n-k >= 3L+3, with a strip of triangles and fresh points, and states the small-redundancy range as open. In (1) the list size of a fixed code runs up to n-k-2; #466 reaches (n-k)/3 - 1. Here there is no condition. I read #466 before writing this proof; the proof here is different (induction with the de Bruijn-Erdos theorem), and that is what removes the condition.\n\nIn the literature. Roth, Higher-Order MDS Codes (arXiv:2111.03210), Theorem 4, proves the same necessary condition, radius <= L(n-k)/(L+1), for every MDS code over a finite field under the hypothesis L <= C(k-1+u+r', k-1), where n-k = (L+1)u + r' and 1 <= r' <= L+1; Corollary 5 lists cases, k >= L among them. So much of (1) is known, and no priority is claimed there. For Reed-Solomon codes (1) removes the hypothesis: k >= 2 is enough, and by (3) it is needed. A case outside Roth's hypothesis and outside #466: k = 2, n = 12, L = 8, r = 9 (u = 1, r' = 1, C(3,1) = 3 < 8). Part (2) is classical (Lagrange interpolation; Roth's Theorem 6 is the MDS form for large fields; the rejected PRs #518 and #520 state the C(n,k) census); it is here only to make (4) exact.\n\nNew as far as my search shows: (1) for Reed-Solomon codes with small k against L and n-k <= 3L+2, the uniform statements (1) and (4) with the sharpness in k, and a kernel-checked proof. Not read: Goldberg, Shangguan and Tamo (arXiv:2112.05592), which Roth cites for k > (q/(q-1))(L-1).\n\nSearch, 2026-12-13 12:18 UTC: records and artifacts on research at b4eed20b, titles of PRs up to #580, the evidence index, arXiv HTML copies of the papers named.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Credited (900 points), pyggie. Part 2: on generic points every list has at most L codewords when (L+1)r <= L(n-k). Part 4: on every tuple a list of L+1 exists when (L+1)r >= L(n-k+1) and the field has L+1 elements. Its limitations state the radii in between as open. Part (1) here closes them for every L on every evaluation set with k >= 2, so the bound of its part 2 cannot be passed by one radius unit on any domain. Not a formal dependency: its theorem is not applied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/447",
+      "relationship": "Credited (650 points), busrolana1212. For 3r = 2(n-k)+1 and k >= 1: three close codewords exist iff k >= 2, by a block construction. This is the case L = 2 of parts (4) and (3) here. Its limitations state L >= 3 as open. Its statement uses injective tuples Fin n -> F; this one uses a finite set D. Not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/466",
+      "relationship": "Open PR by another account (cgmello), opened 2026-12-13 00:20 UTC, head 7bf7ae2, not adjudicated when this record was written. Theorem rs_generalized_singleton_integer_tight: for k >= 2, L >= 1 and n-k >= 3L+3, a list of L+1 exists when (L+1)r >= L(n-k)+1. Same direction as part (1), with an extra redundancy condition that its limitations name as open. Read before this proof was written. Nothing of its construction (triangle strip, exclusive points by an embedding) is used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/85",
+      "relationship": "Credited (475 points), pyggie. List size at most 2 on generic points up to 3r <= 2(n-k), and three close codewords on every tuple from 3r >= 2(n-k)+2. The L = 2 predecessor of #91; background for the gap."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2111.03210",
+      "relationship": "R. M. Roth, Higher-Order MDS Codes. Theorem 2: radius + floor(radius/L) <= n-k for linear codes. Theorem 4: radius <= L(n-k)/(L+1) for MDS codes when L <= C(k-1+u+r', k-1), n-k = (L+1)u + r'. Corollary 5: cases of that hypothesis (k >= L and others). Theorem 6: at radius n-k for q >= C(n,k+1). Part (1) is the Reed-Solomon case with the hypothesis removed; part (2) is exact for every field. Read as an arXiv HTML copy through summaries."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1911.01502",
+      "relationship": "C. Shangguan, I. Tamo, Combinatorial list-decoding of Reed-Solomon codes beyond the Johnson radius. States the generalized Singleton bound for list decoding and conjectures that there are Reed-Solomon codes attaining it. Source of the bound whose exactness is shown here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2206.05256",
+      "relationship": "J. Brakensiek, S. Gopi, V. Makam, Generic Reed-Solomon Codes Achieve List-decoding Capacity. Generic evaluation points attain the bound (formalized in #91). Part (1) is the matching limit on every evaluation set."
+    },
+    {
+      "reference": "N. G. de Bruijn, P. Erdos, On a combinatorial problem, Indag. Math. 10 (1948) 421-423; Mathlib.Combinatorics.Configuration, HasLines.card_le",
+      "relationship": "The tool of the induction step: a family of lines that joins every pair of points, with no line through all points, has at least as many lines as points. Used through Mathlib's Configuration.HasLines.card_le."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.2: exact list-decoding radius of Reed-Solomon codes beyond Johnson, the generalized Singleton radius at every list size",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+        "title": "Summit T5.2: Reed-Solomon codes on generic evaluation points reach the generalized Singleton bound at every list size, up to list-decoding capacity",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Stated-gap source. Its limitations read: 'The radii with L(n-k) < (L+1)r < L(n-k+1), between parts 2 and 4, are left open.' This theorem settles them for every L, every field and every evaluation set.",
+        "priority_evidence": "Merged on MuncleUscles/pq-theory:research on 2026-12-11 and credited as PR 91 (evidence index, 10:22 UTC)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/447",
+        "title": "Summit T5.2: middle radius 3r=2(n-k)+1 list-three dichotomy, three close codewords exist iff k>=2",
+        "authors": [
+          "busrolana1212"
+        ],
+        "relationship": "Extended from L = 2 to every L. Its limitations read: 'the general-L intermediate radii L(n-k)<(L+1)r<L(n-k+1) for L>=3 remain open'. Parts (4) and (3) contain its theorem as the case L = 2.",
+        "priority_evidence": "Merged on MuncleUscles/pq-theory:research on 2026-12-13 and credited as PR 447 (evidence index, 00:49 UTC)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2111.03210",
+        "title": "Higher-Order MDS Codes",
+        "authors": [
+          "Ron M. Roth"
+        ],
+        "relationship": "Theorem 4 proves the necessary condition of part (1) for MDS codes over finite fields under a binomial hypothesis on L. Part (1) removes that hypothesis for Reed-Solomon codes, by another argument.",
+        "priority_evidence": "arXiv:2111.03210, posted in November 2021 (identifier 2111). Predates this bundle by five years."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/466",
+        "title": "Summit T5: the generalized Singleton list-size bound for Reed-Solomon codes is tight at every integer radius",
+        "authors": [
+          "cgmello"
+        ],
+        "relationship": "Open PR with the same direction under n-k >= 3L+3. It has priority for that range on this track if it is credited. This theorem covers every redundancy by a different proof and adds parts (2) to (4).",
+        "priority_evidence": "Opened 2026-12-13 00:20 UTC on MuncleUscles/pq-theory, head 7bf7ae2; open and absent from the evidence index at the time of the search."
+      }
+    ],
+    "discovery_basis": "Found on 2026-12-13 by reading the limitations of the credited records #91 and #447. The novelty scan then found the open PR #466 and Roth's Theorem 4; both were read before the proof was written and are cited. The proof is my own: reduction to lines by k-2 common roots, then an induction that uses the de Bruijn-Erdos theorem to find two points of the word on no common line of the family. After the Lean proof compiled, the statement was also checked by exhaustive search over all evaluation sets of F_2, F_3, F_5, F_7. Search limits: dated 12:18 UTC; track records, PR titles and the evidence index; arXiv HTML copies of Roth, Shangguan-Tamo and Brakensiek-Gopi-Makam read through summaries; Goldberg-Shangguan-Tamo and later citing papers not read."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-singleton-radius-exact-every-code.json",
+    "reproduce": "pnp check research/submissions/rs-list-singleton-radius-exact-every-code.json --lean, or pnp preflight PR_NUMBER --wait, on the pinned Policy v7 verifier (image ba418ed1). Selected theorem RSIntegerSingleton.result, no dependencies. A local run of scripts/verify_full_lean.py at protocol 3e136388 passed all six checkers in 171 s on 4 CPUs: axioms propext, Classical.choice, Quot.sound; rendered statement 8110 bytes; one definition in the statement (HasList)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the gap stated by #91 and #447, the statements, the proof by the de Bruijn-Erdos theorem, the Lean proof, the exhaustive checks, the prior-art search and the local six-checker run. The bound is due to Shangguan and Tamo; the exact form for MDS codes under a hypothesis on L is due to Roth; the gap was stated by #91 and #447; #466 treats large redundancy."
+  },
+  "limitations": "Overlap. Open PR #466 proves part (1) for n-k >= 3L+3. If it is credited first, what is new on this track is (1) for n-k <= 3L+2 and parts (2) to (4). Roth's Theorem 4 covers (1) over finite fields whenever its binomial hypothesis holds, for example k >= L. Part (2) is classical and no credit is asked for it (#518 and #520, which state that census, were rejected as textbook). See novelty.\nThe argument is elementary: lines, and the de Bruijn-Erdos theorem taken from Mathlib. A jury may weigh it as a short argument.\nPart (1) shows that a bad word exists for each code. It gives no upper bound on list sizes, no count of bad words, and no correlated-agreement or proximity-gap statement. Its place on rung T5.2 is the exact limit: no evaluation domain, smooth or not, passes the generalized Singleton radius at any list size, so the generic-points bound of #91 is optimal as an integer statement on every code with k >= 2.\nThe lists built have a special form: a common factor with k-2 roots in D times L+1 lines.\nReed-Solomon codes only. General MDS or linear codes outside Roth's hypothesis, folded and interleaved codes are not treated.\nPart (3) is one direction for k = 1. The converse, a list when (L+1)r >= L n and the field has L+1 elements, is easy and not stated.\nThe corollary 'on generic points the largest radius with lists of size at most L is exactly floor(L(n-k)/(L+1))' follows from (1) and part 2 of #91 but is not formalized here.\nRadii above n-k are not stated; there every polynomial of degree < k is within the radius of a suitable word.\nNot stated over ArkLib definitions, which the track does not pin. The literature search is dated and not exhaustive.\nThe rendered statement uses 8110 of the 32,768 bytes allowed."
+}

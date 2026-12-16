@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Exact large lists and sharp joint overlap for a quadratic norm pencil",
+  "claim": "For the full-length dimension-two Reed–Solomon code over F_(p²), consider w_t(x)=x^(p+1)+t x^p. For every seed t, exactly p−1 affine decoders agree at more than p points and each agrees at exactly p+1. They have slope −t^p and nonzero Frobenius-fixed translated intercept. For any two distinct seeds, every pair of these large agreement supports intersects in at most two points, and for every seed pair there are decoders attaining two.",
+  "novelty": "The quadratic norm family has a closed-form list and pairwise intersection spectrum at agreement p+1. Translating by the seed reduces high agreement to norm fibers. A pair of shifted norm constraints eliminates Frobenius and leaves a quadratic. A non-fixed point and its Frobenius conjugate give a matching lower bound for every distinct seed pair.",
+  "limitations": "Full quadratic extensions of prime fields, affine decoders only, and the strict threshold of more than p agreements. The result controls pairwise intersections and applies in the full-field regime where the usual field-size proximity-gap error bound need not be small.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/136",
+      "relationship": "The subfield-coset pencil has unique decoders at a higher message dimension. This norm pencil has a list of p−1 affine decoders and a sharp pairwise bound across every pair of seeds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/181",
+      "relationship": "The shifted Frobenius construction studies puncture loss for a list. The quadratic norm here controls intersections across different seed lists."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.3. Exact large lists and a sharp common-agreement gap for a full Reed–Solomon pencil.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/136",
+        "title": "Full-seed Reed–Solomon counterexamples strictly inside Johnson at unbounded radii",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "The subfield-coset pencil has unique decoders at a higher message dimension. This norm pencil has a list of p−1 affine decoders and a sharp pairwise bound across every pair of seeds.",
+        "priority_evidence": "The cited public record describes the related result."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/181",
+        "title": "Sharp puncture losses and exact Reed–Solomon lists strictly inside Johnson",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "The shifted Frobenius construction studies puncture loss for a list. The quadratic norm here controls intersections across different seed lists.",
+        "priority_evidence": "The cited public record describes the related result."
+      }
+    ],
+    "discovery_basis": "Complete the norm after translating by t. A nonconstant affine decoder meets the norm word only where its values lie in the prime subfield. Combine that Frobenius equation with the norm equation to obtain a nonzero quadratic. Nonzero fixed elements have p+1 norm preimages by a split-polynomial divisor. Explicit checks enumerated all seed/decoder combinations and all distinct seed pairs for p=2,3,5,7."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-norm-pencil-joint-lists.json",
+    "reproduce": "pnp check research/submissions/rs-norm-pencil-joint-lists.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3ee7bb1c0ed0b12ce76c659e20970cefa4c12baf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex developed the argument, wrote the Lean proof and checked the finite examples for the GitHub contributor of record."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.3 parallel-depth QROM second-preimage tightness: an n-layer k-wide finder succeeds with probability >= n^2 k p/32",
+  "claim": "ParallelTight.qrom_parallel_second_preimage_tight machine-checks the matching lower bound for the credited T1.3 parallel-depth rung qrom-parallel-second-preimage (ParallelSecond.qrom_parallel_second_preimage, success <= min(1,(sqrt p + 2 d sqrt(1-(1-p)^r))^2), about 4 d^2 r p). For finite X, finite additive group Y, a target table z on T ⊆ X with S = image z and p = |S|/|Y|, and every k >= 1, n >= 1 with 4 n^2 k <= |X| - |T| and 4 n^2 k |S| <= |Y|, there exist a register A, a workspace W, a program x : QuantumComp LocalSig.instruments (qromSpec (Fin k -> X) (Fin k -> Y)) W A with x.IsQueryBound (fun _ => n), and a read map, such that for every input substate rho with trace 1, the average over uniform H : X -> Y of the probability, under additiveOracleRuntime (fun as i => C H (as i)) with C H = z on T and H elsewhere, of the event read out ∉ T and H (read out) ∈ S is at least n^2 k p / 32. The oracle spec, runtime, event, C, p and read shape are those of the credited upper bound, so the two theorems are a matched pair: in this regime r = k and the depth-squared times width law n^2 k p is optimal up to a constant factor. The finder is explicit: Grover search over the free tuple domain (X \\ T)^k inside Fin k -> X, one k-wide query per oracle call, a tuple marked when some lane's response lies in S, floor((n-1)/2) iterations plus a final query (2j+1 <= n calls); read returns a free lane whose response is in S. side_conditions_satisfiable and qrom_parallel_second_preimage_tight_instance show the hypotheses hold for every n, k (X = Fin (4 n^2 k + 1), Y = ZMod (4 n^2 k + 1), |T| = |S| = 1) with a strictly positive guaranteed bound.",
+  "novelty": "The credited parallel bound (qrom-parallel-second-preimage) states in its limitations that it does not claim optimal success at positive depth, and the credited tightness results on T1 (qrom-collision-bht-tightness, qrom-preimage-grover-tightness, qrom-second-preimage-grover-tightness) are all sequential, one point per query. This is the first lower bound for parallel query layers: it shows the k-fold width gain in the upper bound is real, not an artifact of the analysis. New content: Grover over a search subset D = (X \\ T)^k of the tuple domain (diffusion, preparation and the two-amplitude invariant generalised from the full domain to D); the tuple marking by any-lane hit, whose marked fraction is exactly 1 - (1 - mu)^k for the free-point hit fraction mu, bounded between k mu - k^2 mu^2 and k mu; first and second moments of the free hit count under uniform H; and the lane-extracting read on the final query register. Searched 2026-12-14: open pq-theory PRs matching parallel, Grover, tightness: no parallel lower bound (closed #142/#746 are the upper bound, closed #407 is multi-target sequential).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-parallel-second-preimage.json",
+      "relationship": "Credited T1.3 parallel-depth upper bound about 4 d^2 r p; this result proves the matching lower bound on the same averaged quantity, oracle spec, runtime, event and read shape. Its traceBound/eventBound helpers are copied verbatim; its theorem is not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-second-preimage-grover-tightness.json",
+      "relationship": "Credited sequential second-preimage Grover tightness. Its Grover machinery (isoAct, Grover dynamics, grovAB recurrence and invariant, bridge lemmas, query-bound glue, averaging lemmas) is copied with credit and generalised from the full domain to a search subset; no dependency pinned."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-preimage-grover-tightness.json",
+      "relationship": "Credited preimage Grover tightness, original source of the Grover bridge, growth and averaging lemmas reused via the second-preimage artifact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-collision-bht-tightness.json",
+      "relationship": "Credited BHT collision tightness, earlier source of the Grover core on the T1 ladder; different event and sequential queries only."
+    }
+  ],
+  "research_direction": "Summit T1: concrete QROM budgets for leanXMSS -- optimality of the parallel-depth T1.3 rung (depth^2 x width law).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-parallel-second-preimage.json",
+        "title": "Summit T1.3: Parallel-depth QROM second-preimage bound with exact batch occupancy",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The upper bound this result matches; statement shape and the traceBound/eventBound helpers copied verbatim.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-second-preimage-grover-tightness.json",
+        "title": "T1.3 QROM second-preimage Grover tightness",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Grover core copied with credit and generalised from the full domain to a search subset D of the tuple domain.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-14."
+      }
+    ],
+    "discovery_basis": "The parallel upper bound has a width factor r that no sequential tightness result can match. Treating one k-wide query as one oracle call on the tuple domain Fin k -> X turns the problem into a Grover search whose marked fraction 1 - (1 - mu)^k is about k mu, so Grover's quadratic gain in the number of layers combines with a k-fold larger marked set."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-parallel-second-preimage-tightness.json",
+    "reproduce": "pnp check research/submissions/qrom-parallel-second-preimage-tightness.json with the track-pinned tools (Policy v7). No dependencies. Import: VCVio.Quantum.Oracle.Model. Selected theorem ParallelTight.qrom_parallel_second_preimage_tight; also side_conditions_satisfiable and qrom_parallel_second_preimage_tight_instance. Local Lean 4.36.0 compile against VCVio@de1c84d6 + Mathlib: exit 0 in about 10 s, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Chose the missing lower bound for the parallel-depth T1.3 rung, designed the tuple-domain Grover finder with any-lane marking and lane-extracting read, generalised the credited Grover core to a search subset, proved the marked-fraction bounds and hit-count moments, and wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Requires 4 n^2 k <= |X| - |T| and 4 n^2 k |S| <= |Y|; some condition of this kind is necessary, since with only k free points no program beats about k p at any depth. In this regime r = k in the upper bound, so the match is up to a constant (about 128), and the constant 1/32 is not optimized. The program uses the instruments interpreter and a unit input register, so 'every normalized input' is a single state; the upper bound covers all interpreters. Target table fixed, as in the upper bound. The Grover core is restated with credit rather than imported, so the artifact duplicates that machinery."
+}

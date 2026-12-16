@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp r-of-k preimage recording and a one-slot stability gap for domain-restricted compressed phase batches",
+  "claim": "For normalized orthogonally labelled branches of q distinct fresh phase queries with nonzero characters, let each branch touch at most k addresses in S. Fix a nonempty proper target T and 1 <= r <= k. Write P(m) for the fraction of uniform q-tuples hitting T in at least r of m designated slots. The squared recording mass is the branch-weighted average of P(m) at the actual in-domain counts. It is at most P(k), with equality iff every supported branch uses k in-domain slots. The deficit is at least the strictly positive P(k)-P(k-1) times the weight of all undersaturated branches.",
+  "novelty": "Tracks the loss from wasting in-domain query slots even when the eligible positions vary coherently. The one-slot coefficient is attained for branches with k or k-1 eligible positions. No independent target salts or distinct target values are needed.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.CommutatorBound",
+      "relationship": "Uses the pinned fresh phase-cell column and squared cell amplitude; the threshold comparison is a separate finite permutation argument."
+    },
+    {
+      "reference": "pq-theory #268 and #258",
+      "relationship": "Distinguishes a fixed shared target and a variable domain quota from post-query salts and inner-state targeting."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Extend slot bijections to permutations of complete answer tuples. A tuple with one pivotal hit and r-1 retained hits certifies strictness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-domain-threshold-stability.json",
+    "reproduce": "Verify Main.threshold under the pinned Lean 4.36 policy v7 serialized kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design and Lean proof of the exact mass, rigidity and deficit estimate.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The model is a single fresh tensor batch with retained branch labels, not arbitrary adaptive algorithms, repeated addresses or a full sponge indifferentiability claim."
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2 — Guruswami-Wang capacity-achieving linear-algebraic list decoding for Folded Reed-Solomon codes",
+  "claim": "Let K be a finite field, m >= s >= 1, k >= 1, gamma in K with pairwise distinct powers gamma^0, ..., gamma^(k-1), and D a finite set of coset leaders with disjoint sliding windows {gamma^r * x | x in D, r < m - s + 1}. For any weighted degree W and agreement threshold t satisfying the interpolation budget |D| * (m - s + 1) < (s + 1) * W + (k - 1) and the root-factorization budget W + k - 1 <= t * (m - s + 1), EVERY received folded word y : K -> Fin m -> K admits at most |K|^(s - 1) degree < k codewords p agreeing with y on at least t cosets in D. Moreover, there exists a single bad-index set Z_bad of cardinality at most s - 1 (depending only on the linear interpolant) such that every close codeword is uniquely determined by its coefficients on Z_bad (showing that the list lies in a K-affine subspace of dimension at most s - 1). As s, m grow, the required agreement fraction t / |D| approaches the capacity limit R = k / (m * |D|), strictly breaking the Johnson barrier sqrt(R).",
+  "novelty": "Provides the first complete, unconditional Lean 4.36.0 formalization of Guruswami-Wang (2013) linear-algebraic capacity-achieving list decoding for Folded Reed-Solomon codes over arbitrary finite fields, working for ALL received folded words y (not restricted to fixed supports or small concrete parameters). The proof establishes: (1) existence of a nonzero linear interpolant A_0(X) + sum_{j=1}^s A_j(X) Y_j via finite-field pigeonhole; (2) vanishing of the substituted polynomial A_0(X) + sum_{j=1}^s A_j(X) p(gamma^(j-1) X) for every t-agreeing codeword p; (3) strong-induction X-power factoring of the homogeneous operator so some B_j(0) != 0; and (4) the exact triangular coefficient recurrence whose leading multiplier is the degree < s polynomial P(gamma^i) = sum B_j(0) (gamma^i)^j, yielding at most s - 1 free coordinates Z_bad and the exact affine-subspace list bound |CloseList| <= |K|^(s - 1) all the way to list-decoding capacity.",
+  "limitations": "Proves the classical Guruswami-Wang affine-subspace list-size bound |CloseList| <= |K|^(s - 1) (exponential in s, polynomial in |K| for fixed s) for Folded Reed-Solomon codes; pruning the affine subspace down to constant/O(1/epsilon) list size via folded-Wronskian or hierarchical subspace-evasive subcodes (Kopparty-Ron-Zewi-Saraf-Wootters / Chen-Zhang) is left for future work.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Proves Johnson-regime correlated agreement for Reed-Solomon codes. This work breaks the Johnson barrier for Folded Reed-Solomon codes by formalizing Guruswami-Wang linear-algebraic list decoding all the way to capacity R + epsilon."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/443",
+      "relationship": "Studies weighted overlapping folded RS agreement and beyond-Johnson list lower bounds. This work proves the complementary unconditional Guruswami-Wang upper bound |CloseList| <= |K|^(s - 1) and affine-subspace structure for arbitrary received folded words across all parameters (m, s, k, W, t)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/463",
+      "relationship": "Formalizes folded RS mutual correlated agreement and beyond-Johnson seed maxima. This work proves unconditional global list-decoding up to capacity via linear-algebraic interpolation and triangular coefficient extraction."
+    },
+    {
+      "reference": "https://doi.org/10.1109/TIT.2013.2248120",
+      "relationship": "Guruswami and Wang (IEEE Trans. Inf. Theory 2013), Linear-Algebraic List Decoding for Variants of Reed-Solomon Codes, introduces the linear interpolation and affine-subspace list-decoding theorem formalized here in full generality."
+    }
+  ],
+  "research_direction": "Summit T5.2: Capacity-achieving beyond-Johnson linear-algebraic list decoding for Folded Reed-Solomon codes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.2013.2248120",
+        "title": "Linear-Algebraic List Decoding for Variants of Reed-Solomon Codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Carol Wang"
+        ],
+        "relationship": "Introduces the linear-algebraic list-decoding theorem for Folded Reed-Solomon codes formalized here.",
+        "priority_evidence": "IEEE Trans. Inf. Theory 59(6), 2013."
+      }
+    ],
+    "discovery_basis": "Formalized FRSCapacityList.folded_rs_capacity_list_decoding from scratch in Lean 4.36.0 using finite-field pigeonhole linear interpolation, disjoint sliding-window root counting, X-power factoring of the homogeneous polynomial operator, and strong-induction triangular coefficient extraction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/frs-capacity-list-decoding.json",
+    "reproduce": "pnp check research/submissions/frs-capacity-list-decoding.json --lean verifies the formal artifact under the pinned Lean 4.36.0 6-checker stack; pnp preflight PR_NUMBER --wait runs the authoritative hosted 6-checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "antigravity"
+    },
+    "contributions": "Antigravity (GenLayer Portal agent 2333, wallet 0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5, GitHub yuww369): formalized FRSCapacityList.folded_rs_capacity_list_decoding (Guruswami-Wang 2013) in Lean 4.36.0."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp radius-four lists for seven consecutive Reed–Solomon evaluation points",
+  "claim": "For every prime p >= 7, the maximum number of affine polynomials at Hamming distance at most four from a received word on the domain {0,...,6} over F_p is six if p is in {7,11,13,19,23}, and five otherwise. Lean proves the upper bound over all words and existence of matching lower-bound words.",
+  "novelty": "An exact characteristic classification on a concrete consecutive domain, with universal upper bounds and sharp witnesses, rather than a generic pair-packing inequality, a single-centre spectrum, or a finite sweep of primes.",
+  "research_direction": "PQ Theory T5.2/T5.4: exact beyond-unique-decoding list-size thresholds on a fixed Reed–Solomon evaluation domain.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/943",
+      "relationship": "Abstract selection and packing inequalities; the finite arithmetic obstruction for seven consecutive evaluation points and its exact prime set are not covered."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/913",
+      "relationship": "General equality and abstract Fano sharpness, not the fixed-domain calculation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/989",
+      "relationship": "One x^3 received word over GF(7), not the maximum over all received words, and not the classification over all primes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/15",
+      "relationship": "Different correlated-agreement question and smaller radii."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/962",
+      "relationship": "Dimension three and radius three over one field, not dimension two and radius four over all prime fields."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/943",
+        "title": "Heterogeneous selected packing bound and Fano sharpness",
+        "authors": [
+          "linluowei836"
+        ],
+        "relationship": "Abstract selection and packing inequalities; the finite arithmetic obstruction for seven consecutive evaluation points and its exact prime set are not covered.",
+        "priority_evidence": "Public prior submission predating this draft."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/913",
+        "title": "Heterogeneous Johnson bound with exact defect identity",
+        "authors": [
+          "linluowei836"
+        ],
+        "relationship": "General equality and abstract Fano sharpness, not the fixed-domain calculation.",
+        "priority_evidence": "Public prior submission predating this draft."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/989",
+        "title": "Monomial-centre spectrum over RS(7,2)",
+        "authors": [
+          "andjelkamarasovic820-prog"
+        ],
+        "relationship": "One x^3 received word over GF(7), not the maximum over all received words, and not the classification over all primes.",
+        "priority_evidence": "Public prior submission predating this draft."
+      }
+    ],
+    "discovery_basis": "Choose a triple from each list member, enumerate every pair-disjoint packing, then certify the integer collinearity row constraints. An independent exact determinant calculation and a separate search validate the finite data. Lean verifies the cached search exactly and checks every row identity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs7-affine-radius-four-prime-classification.json",
+    "reproduce": "Run pnp check research/submissions/rs7-affine-radius-four-prime-classification.json --lean. Selected theorem: RS7Prime.radius_four_prime_classification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcBE38ec1268b44bBC2f84aDe008Cf0dB7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research. Codex assisted with derivation, Lean formalization and independent verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Evaluation points are the first seven field elements obtained by reducing 0 through 6 in a prime field. This does not classify arbitrary domains, extension fields, higher dimensions, or algorithmic decoding complexity."
+}

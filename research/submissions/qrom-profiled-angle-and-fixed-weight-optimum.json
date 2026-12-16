@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.2: Profiled additive-oracle search and exact Grover optimality",
+  "claim": "For coherent additive-oracle search with correlated per-query edit marginals at most p_i and final target marginal at most r, success is at most sin^2(min(pi/2, asin sqrt(r) + 2 sum_i asin sqrt(p_i))). For a binary oracle family of fixed marked fraction p with equal address marginals, this yields the exact greatest q-query success sin^2((2q+1) asin sqrt(p)) before saturation.",
+  "novelty": "The proof controls the angle to a reference run on a private seed register. Readout may use a different predicate from any edit mask, and the estimate charges each query separately rather than using the worst marginal. For fixed-weight families one workspace-free circuit attains the bound seed by seed, using phase kickback and a reflection without a uniform-subset or independence assumption.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9711070",
+      "relationship": "Zalka proved exact Grover optimality in standard search. This formalizes the angle method on pinned oracle semantics and permits arbitrary balanced correlated mask families."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/132",
+      "relationship": "The relational preimage bound uses a quadratic first-marginal estimate. The present claim computes and attains a trigonometric optimum for fixed-weight families, not a bound for random functions."
+    }
+  ],
+  "research_direction": "Summit T1.2: Sharp success frontiers for coherent search over hidden oracle tables",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original formal proof using realified finite complex spaces, angle triangle inequality, and an explicit phase-kickback circuit; standard Grover formulas are prior art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-profiled-angle-and-fixed-weight-optimum.json",
+    "reproduce": "Run the six Policy v7 kernels and unmodified semantic audit over the named export."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formal statement, geometric upper bound and circuit replay, with AI assistance."
+  },
+  "limitations": "Finite coherent pure-state query circuits with basis-address readout. Attainment is before saturation for binary masks of fixed weight; no signature, second-preimage, or concrete-hash security claim."
+}

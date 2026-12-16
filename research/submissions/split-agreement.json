@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: Sharp joint error budget for six Reed-Solomon tests in three complementary pairs",
+  "claim": "Batch four words P,A,B,C by testing A,P-A,B,P-B,C,P-C separately against RS(n,k), d=n-k+1. Orient each pair smaller radius first, then sort by radius difference: (a,a+u),(b,b+v),(c,c+w), u<=v<=w. Let D be the three pair radius sums. If min D + max D < d, the three decoded totals coincide and the four words have simultaneous RS agreement outside at most M=a+b+c+u+min(a,floor((v-u)/2)) sites. This bound is attained for every such parameter choice. For equal radius r this gives 3r errors when d>4r, and at d=4r even consistency of the decoded totals can fail.\nLean proves the underlying Hamming theorem for arbitrary alphabets with decidable equality. For decoded pair (U,V) set s=U+V and x=A+V (likewise t,y and r,z for the other pairs), p=P. Then x!=s iff A!=U and x!=p iff P-A!=V. Thus fits is precisely the two Hamming budgets. The sep hypotheses follow from RS linearity and distance. Once s=t=r, loss counts the joint error set against (s,U,U2,U3). These substitutions work also in characteristic two.",
+  "novelty": "Six fixed sparse directions with independent decoders and unequal radii give a different extremal problem from counting good seeds on an affine grid. A shortest pair connects all decoded totals by distance. Two pointwise covers bound loss: charge the first pair plus the smaller tests of pairs two and three, or charge half of each of the first four tests plus the smaller third-pair test. Their integer minimum is exact. For (3,3),(2,4),(2,7) the four cheapest independent tests cost 10, but the exact answer is 8. The witness uses both orientations of shared errors to exploit the second-smallest gap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Studies how many seeds in an affine space can be close without correlated agreement. Here six prescribed directions all pass and we optimize the resulting joint radius."
+    },
+    {
+      "reference": "research/submissions/rs-batch-biregular.json",
+      "relationship": "Bounds distinct challenges on polynomial curves by incidence counting. Here paired totals force consistency and overlapping error supports determine the loss."
+    }
+  ],
+  "research_direction": "Summit T5.1: correlated agreement for sparse linear batching with nonuniform decoding radii",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pq-theory research records on affine, curve and tensor batching, open PRs and GitHub searches for pair sums and related terms. Derived the two covers and matching block construction here. No assertion of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/split-agreement.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/split-agreement.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x083f342c872b945e7f1c6ecbf9c4bb0fa66ff5b8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex derived the formula, wrote the Lean proof and record, and checked the optimum independently by dynamic programming over ternary columns for all 4096 ordered radius profiles in 0..3."
+  },
+  "limitations": "The formal theorem works in translated Hamming coordinates, assuming separation. The elementary RS specialization and evaluation-domain indexing are explained here, not formalized. Witness lists use repeated row types, each occurrence a separate site. Use zero comparators, binary symbols 0,1 in any field, k'=min(a,floor((v-u)/2)) and pad by n-M zeros. The first three private blocks cost a-k', b, c. The common word alone changes on u+k' sites, and changes together with A on k' more. At the boundary use the length 4r repetition code: take P=half, A=atRow 1, B=C=almostOne. Use zero second decoders, and first decoders 0,1,1 respectively. Each is unique since 2r<4r. The formal obstruction uses the first two pairs, with the third duplicated. No claim of a necessary distance condition for every unequal profile or a full Summit solution."
+}

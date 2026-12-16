@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 | Reed-Solomon correlated agreement at distance 3t, two-sided domain counts with sharp exponent (t-1)(m-2)",
+  "claim": "DomainTail.main. Fix a finite field F of size Q, a pool S of q distinct field elements, 2 <= t, t+2 <= m, 1 <= k and k+3t=n+1. Let b count n-subsets D of S on which some line u+zv admits m distinct seeds z with at most t errors against respective polynomials of degree < k, yet u and v have no degree-<k fits outside a common set of at most t sites. Each D counts once, even when many lines work. Write C for binomial coefficients, A(s)=C(s,t) C(s-t,t) C(floor(s/t)-2,m-2), E=C(q-mt,n-mt), with natural subtraction. Then b m(m-1) <= A(q) E. If mt <= n, also C(q,t) J E (m-1) <= b A(n), where L=(Q-1)^(t-1), a=C(q-t,t), h=floor(a/L), r=a mod L and J=L C(h,m-1)+r C(h,m-2). For n <= q the uniform draw without replacement has exceptional probability b/C(q,n). The line can be chosen after seeing D. Finally set d=(t-1)(m-2), c(j)=2^j j! and K=c(t) 2^(t-1) (2 c(t))^(m-1) (m-1)! c(n-mt) A(n). For mt <= n, q=Q and q >= max(2n, 2 c(t) m), Lean proves C(q,n) <= K b q^d and b q^d <= c(n) C(q,n). These give matching powers with constants independent of q for every fixed admissible n,t,m.",
+  "novelty": "The extremal count on a fixed domain leaves open the frequency of domains supporting large witnesses. For the upper bound, each pair of disjoint t-sets determines a locator line whose distinct split members are disjoint. Count its completions to m blocks and then to n sites, charging at least m(m-1) ordered pairs to each exceptional domain. For the lower bound, normalize locator evaluations on one anchor. A discrete supporting-line inequality for binomial coefficients guarantees J completions per anchor across at most (Q-1)^(t-1) directions. Realization and unique decoding rule out joint fits. An incidence bound inside each n-site domain controls repeated witnesses. In particular, with q=Q and fixed n,t,m satisfying mt<=n, both probability bounds have the same power q^(-(t-1)(m-2)) by ordinary binomial asymptotics. The finite inequalities are the formal result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+      "relationship": "Credited characterization of disjoint-support realizability by locator pencils, used in both directions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited worst-case seed bound and disjointness for large witnesses at this distance. Supplies the reduction to disjoint blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/188",
+      "relationship": "Counts seeds on a specified line. Here the variable being counted is the evaluation domain, with the line existentially quantified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/559",
+      "relationship": "Studies resampled domains under average-radius and direction hypotheses. The bounds here use only the pool, field and integer parameters at distance 3t."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/648",
+      "relationship": "Studies extremal constructions. Here the lower bound accounts for multiplicity across domains containing different witnesses."
+    }
+  ],
+  "research_direction": "Summit T5, correlated agreement on Reed-Solomon lines with evaluation sites sampled without replacement",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Background on the correlated-agreement problem for Reed-Solomon lines.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2605.07595v2",
+        "title": "A Syndrome-Space Approach to Proximity Gaps and Correlated Agreement for Random Linear Codes and Random Reed-Solomon Codes",
+        "authors": [
+          "Chen Yuan",
+          "Ruiqi Zhu"
+        ],
+        "relationship": "Section 6 gives large-n guarantees via local profiles. The present argument counts finite subsets directly and includes a converse at the specific distance 3t.",
+        "priority_evidence": "arXiv v2 dated 10 July 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1145/3798129.3800864",
+        "title": "Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes",
+        "authors": [
+          "Rohan Goyal",
+          "Venkatesan Guruswami"
+        ],
+        "relationship": "Related random-code proximity results. The focus here is the frequency of a particular threshold event over distinct evaluation sites.",
+        "priority_evidence": "STOC 2026, DOI 10.1145/3798129.3800864."
+      }
+    ],
+    "discovery_basis": "Compared public T5 records on disjoint supports, fixed-line counts, worst-case thresholds and resampling. Derived the two counts from the credited locator and line theorems and cross-checked small prime fields by enumeration. The literature search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-random-domain-close-seed-tail.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-random-domain-close-seed-tail.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-113-0bdcb39ea0f9-c09105ada2a6",
+      "use": "Boundary.realized_iff_pencil extracts the pencil and constructs lines on extensions. Boundary.rs_unique_radius excludes common fits. Boundary.locator_relation turns equal ratios into collinearity.",
+      "importance": "Connects the counted objects to the RS event in both inequalities, including the existence of genuine witnesses in the lower count."
+    },
+    {
+      "id": "pr-184-12c087671f93-1e3ab0135408",
+      "use": "RSLineGap.disjoint_of_many forces the error sets to be disjoint and of size t. RSLineGap.result rules out exceptional domains if mt exceeds n.",
+      "importance": "Justifies the ordered-pair charge and the support size in the upper count at the boundary k+3t=n+1."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xC2a384BAcFb119344FE85E72b493FC7A0cBBFaEa",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "opencode"
+    },
+    "contributions": "With OpenCode assistance, derived the two incidence bounds, formalized the locator criterion with the no-joint-fit condition, the direction count and multiplicity estimates, and tested small prime fields. The two declared credited bundles supply the locator and seed results."
+  },
+  "limitations": "Restricted to distance 3t and m >= t+2. The formal inequalities clear the probability denominators. Their interpretation in asymptotic notation is for fixed n,t,m and full fields. The constants in the power comparison are deliberately loose. Small fields can yield a zero lower bound or an upper bound exceeding the total sample size. For a proper sampling pool the direction count uses the ambient field size Q. The domain draw alone does not quantify security of a complete protocol."
+}

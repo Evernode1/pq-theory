@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS(F,2) agreement-two list floor: non-codewords have at least q secant codewords, forbidden interval 2..q-1, sharp both ends (formal)",
+  "claim": "Exact agreement-two list floor for RS(F,2) over an arbitrary finite field F with q = |F| (theorem SecantListFloor.result). Self-contained model: Sec f is the Finset of lines (m,c) agreeing with a word f : F -> F at two distinct points; Affine f means f x = m*x+c for all x. Exact frontier: an affine word has |(Sec f)| = 1; every non-affine word has q <= |(Sec f)|, so list sizes 2..q-1 are forbidden; always |(Sec f)| <= C(q,2), with equality whenever no line agrees with f at three distinct points, and the parabola x^2 attains C(q,2) for every F; for q >= 3 the floor q is attained by a non-affine word (the one-point spike at x=1). The floor is proved by the incidence identity sum over secant lines of (sum of weights on the line)^2 = sum_x (deg x - 1) v_x^2 + (sum_x v_x)^2, where deg x >= 2 for non-affine f, forcing the q point-incidence rows to be linearly independent over R. Verbatim Lean statement (variables {F : Type*} [Field F] [Fintype F] [DecidableEq F], inside namespace SecantListFloor):\ntheorem result :\n    ∀ f : F → F,\n      (Affine f → (Sec f).card = 1) ∧\n      (¬ Affine f → Fintype.card F ≤ (Sec f).card) ∧\n      (Sec f).card ≤ (Fintype.card F).choose 2 ∧\n      ((∀ (p : F × F) (a b c : F), a ≠ b → a ≠ c → b ≠ c →\n        f a = p.1 * a + p.2 → f b = p.1 * b + p.2 →\n        f c = p.1 * c + p.2 → False) →\n        (Sec f).card = (Fintype.card F).choose 2) ∧\n      (Sec (fun x : F => x ^ 2)).card = (Fintype.card F).choose 2 ∧\n      (3 ≤ Fintype.card F →\n        ∃ g : F → F, ¬ Affine g ∧ (Sec g).card = Fintype.card F) := by :=",
+  "novelty": "We prove the exact lower frontier, not another upper list bound: for RS(F,2) on the full domain, the agreement-at-least-two list size of a word is either 1 (the word is a codeword) or at least q = |F|, so the whole interval 2..q-1 is empty, and q is attained for every q >= 3 by a one-point spike. Together with the pair-packing ceiling C(q,2), attained by x^2 and by every word with no three collinear graph points, this gives both sharp ends of the agreement-two list spectrum for arbitrary words, uniform over every finite field. This is distinct from the credited maximum-list results (#524 agreement k-1 maximum, #24 pencil list-mass/choose bound) and the open Johnson/packing upper bounds (#913/#943), which bound lists from above for centres or agreement sets and say nothing about a floor for non-codewords; and from the open general Fisher inequality (#1067), whose constant-intersection hypothesis does not hold for secant lines of a graph (intersections are 0 or 1 point, block sizes vary) -- here the dual pair-of-points design and the deg x >= 2 incidence identity give the floor directly.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/524",
+      "relationship": "Merged exact maximum RS list size at agreement k-1 with codeword-centre extremals; an upper bound at a different agreement level, not a lower floor for arbitrary non-codewords at agreement two."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Merged pencil list-mass identity and universal choose(n,k+1) upper bound; list mass from above, no forbidden interval or non-codeword floor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/913",
+      "relationship": "Open heterogeneous Johnson bound with equality classification; Johnson-type upper bound on list size, opposite inequality direction from this floor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/943",
+      "relationship": "Open heterogeneous selected packing bound sum C(a_i,s) <= C(n,s); packing upper bound, does not imply any secant list contains at least q lines for a non-codeword."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1067",
+      "relationship": "Open Fisher inequality for constant-intersection families; secant lines of a graph do not have constant intersection size, so that statement does not apply here."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity/list decoding: exact agreement-two list-size frontier for arbitrary words over every finite field.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/524",
+        "title": "Summit T5.2: exact maximum Reed-Solomon list size at agreement k-1 is 1+(q-1)C(n,k-1), codeword centres unique extremals, C(n-1,k-2) stability gap",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Nearest credited list-size extremal result; maximum at agreement k-1, complementary to this agreement-two floor.",
+        "priority_evidence": "Merged pull request #524 in MuncleUscles/pq-theory (checked 2026-12-14)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1067",
+        "title": "Summit T5: Fisher's inequality, general form - constant-intersection families have at most as many blocks as points, characteristic vectors independent, basis in equality case",
+        "authors": [
+          "herrerajonhatan656-wq"
+        ],
+        "relationship": "Nearest incidence-linear-algebra result; constant-intersection hypothesis fails for graph secants, different design and conclusion.",
+        "priority_evidence": "Open pull request #1067 in MuncleUscles/pq-theory (checked 2026-12-14)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-14: credited submissions on pq-theory research branch (353 slugs) contain no secant/list-floor/agreement-two slug; GitHub search in repo:MuncleUscles/pq-theory for 'secant lines graph minimum', 'agreement two list minimum non-codeword', 'secant list floor agreement two', 'Fisher secant lines' all 0 hits; 'minimum list size non-codeword Reed Solomon' only merged #524 (maximum, different statement). Exhaustive enumeration over prime fields q = 2,3,5,7 (826,699 words) confirms affine list 1, non-affine q <= list <= C(q,2), no-three-collinear equality, x^2 ceiling and spike floor before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs2-agreement2-list-floor-secant-gap.json",
+    "reproduce": "Run the pinned verifier on SecantListFloor.result. Local Lean 4.36.0 compile with --trust=0 exits 0; #print axioms SecantListFloor.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Independent exhaustive enumeration over prime fields q = 2, 3, 5, 7 (826,699 words: affine list exactly 1, non-affine list between q and C(q,2), no-three-collinear words attain C(q,2), parabola ceiling, one-point spike floor q for q >= 3) agrees."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xABE9cf52AC05a873d06f27D75519F7376339274a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Dimension two and full domain F only: no claim for RS(F,k) with k != 2, punctured domains, or agreement levels other than two. The floor q is shown sharp by an explicit spike word for q >= 3, but equality-case classification of all floor words is not claimed; the ceiling C(q,2) equality is proved under the no-three-collinear hypothesis (and for x^2), without the converse classification."
+}

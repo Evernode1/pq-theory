@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Exact compressed-oracle overlap under independent coordinate refresh",
+  "claim": "For every branch of an arbitrary q-query VCVio QROM program, resample each random function value independently with probability 1-r(a). The real trace overlap with this refresh kernel equals the compressed branch's database-weighted sum of the products of r(a) over recorded cells. If all r(a) are at least s, the overlap deficit is between zero and (1-s^min(q,|X|)) times the branch mass. The theorem retains arbitrary held registers and substates and does not divide by the probability of reaching the branch.",
+  "novelty": "The result links a kernel on pairs of total oracle tables to the actual compressed post-state branch by branch. The one-cell refresh kernel is diagonalized by the pinned compression, and the intertwiner transports the tensor product through arbitrary quantum programs. This gives the exact profile for nonuniform rates, improving a linear union estimate in the finite refresh regime without a number-of-addresses loss.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Bounds database recording and hidden-point reprogramming; does not identify the spectral profile of independent coordinate refresh."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/88",
+      "relationship": "Extracts prescribed evaluation relations and their Gram matrices; it does not compute overlap under a stochastic refresh kernel."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/93",
+      "relationship": "Reprograms a transcript-dependent point under a uniform randomizer, rather than independently refreshing every coordinate at specified rates."
+    }
+  ],
+  "research_direction": "T1.4 reusable compressed-oracle tools for bounding independent batched reprogramming.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof using the pinned one-cell compression, runtime simulation, and sparse support theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-independent-refresh-exact-stability.json",
+    "reproduce": "Replay with the pinned Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof with AI assistance."
+  },
+  "limitations": "An overlap bound, not a stand-alone forgery bound; refresh rates are fixed independently of the oracle, not chosen from the branch transcript."
+}

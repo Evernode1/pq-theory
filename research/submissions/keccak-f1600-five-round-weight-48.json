@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.4: Five-round Keccak-f[1600] differential trail weight at least 48",
+  "claim": "Every compatible nonzero five-round trail in the pinned EthLib bit model has exact chi restriction weight at least 48. Four round indices and compatibility witnesses are independently quantified.",
+  "novelty": "Improves the credited floor of 46. A light final edge either has a nonkernel predecessor, which needs nine live input rows rather than eight, or has a kernel predecessor, which cannot supply the four mandatory anchors of a light endpoint. A stronger first-cut estimate closes the remaining low cases.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #79",
+      "relationship": "Credited floor of 46; this proof strengthens the endpoint and prefix bounds."
+    }
+  ],
+  "research_direction": "Summit T2.4: unconditional five-round differential trail lower bounds.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/79",
+        "title": "Five-round Keccak-f[1600] differential trail weight at least 46",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Extends the credited theorem and prefix case split. The nine-row argument, two-slice anchor exclusion and stronger prefix checks are new.",
+        "priority_evidence": "Merged PR #79 and its pinned Lean artifact served as the baseline."
+      }
+    ],
+    "discovery_basis": "Compared against the local research branch through PR #131. Integral branch costs were derived from parity support; a small rho-offset bitmap was then certified in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-five-round-weight-48.json",
+    "reproduce": "Check the artifact and its pinned dependency closure with the unmodified Policy v7 audit and six kernels."
+  },
+  "dependencies": [
+    {
+      "id": "pr-79-957fd46d25b5-90db63c460b2",
+      "use": "Use the credited five-round floor and the two-slice and prefix tools from its checked closure.",
+      "importance": "Supplies the existing frontier and the semantics of the light-kernel and quiet-support cuts."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Nine-row nonkernel density, two-slice anchor exclusion, stronger prefix estimates, and the KeccakBits theorem.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Five-round differential trails only; no claim of tightness, six-round optimality, or a bound on aggregate differentials."
+}

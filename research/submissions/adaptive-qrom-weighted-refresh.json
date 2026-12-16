@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact purified trace distance for weighted set reprogramming after adaptive compressed queries",
+  "claim": "Start with an empty compressed database and fixed basis workspace, address and nontrivial character. Allow at most q sequential phaseOracle calls, each preceded by an arbitrary unitary on workspace, address and character. Independently prepare a normalized selector a and a blank second database. Under selector i swap the two tables on S_i. If m is the maximum weight of sets hit by at most q addresses (weights |a_i|^2), the greatest pure-state trace distance between the unchanged and swapped joint states is sqrt(1-(1-m)^2).",
+  "novelty": "Arbitrary overlapping refresh sets reduce exactly to weighted coverage, not a union bound. The overlap is the mean missed weight of the recorded support. The query bound holds through coherent interleaving and revisits; permutation gates attain it by filling an optimal support.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses the pinned phase oracle entries, Fourier identities and empty-cell transition."
+    },
+    {
+      "reference": "pq-theory #275",
+      "relationship": "Joint recording of triangle-free pairs differs from the controlled swap for arbitrary weighted sets here."
+    }
+  ],
+  "research_direction": "Summit T1: adaptive QROM reprogramming",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the blank-ancilla overlap and support growth. Compared with the available track digest and pinned API, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-qrom-weighted-refresh.json",
+    "reproduce": "Replay Main.adaptiveRefresh with the policy v7 Lean 4.36 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted derivation, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "One terminal coherent refresh. Distance uses the pure-state overlap formula including selector and both tables, not an attained adversary-only advantage after tracing them out."
+}

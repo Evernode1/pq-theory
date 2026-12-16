@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp Reed–Solomon affine grids from lines for 2k+5t ≤ 2n+1, with a second exact threshold when every direction decodes",
+  "claim": "GridLift.result, Lean 4.36.0, Mathlib only. Fix any field F, a domain D of n points, k,t ≥ 1, 2k+5t ≤ 2n+1. Near means agreement on D outside at most t erasures with a polynomial of degree < k. A joint fit uses one erasure set for all generators, with separate polynomials. Seeds are counted with multiplicity as distinct coefficient tuples even if they yield the same word.\n\n1. If L ≥ t+1 bounds the number of near seeds on every line u+zv without joint fit, it transfers to every finite-dimensional affine family u+Σ cᵢvᵢ without joint fit. For arbitrary finite alphabets Sᵢ of sizes ≥ m, product size N, any set A of near seeds satisfies m|A| ≤ LN. If m > L and every vᵢ is itself near, then m²|A| ≤ (L(m−1)+1)N.\n\n2. Unconditionally on each finite field of size q and each such D,k,t, there exists a largest line count L ≥ t+1. In every dimension r+2, r ≥ 0, there are families without joint fit admitting L q^(r+1) near seeds, and families with all directions near, zero offset and (L(q−1)+1)q^r near seeds. Thus on full fields the first count is exact and, when L < q, so is the second. The separation is (L−1)q^r. The witnesses use the same domain and field, with no fibre hypothesis. No independence of generators is required.\n\nFor n=k+3t−s the distance condition is exactly 2s ≤ t+1. In particular this transfers the two-step line bound to all unequal grids for t ≥ 3 and covers the entire many-step range of #697. The theorem separates the multidimensional question from computing the numerical line cap.",
+  "novelty": "The exact loss from imposing individually decodable directions is a different extremal question from the unrestricted count. A large close set first forces fitted slices in two coordinates. Pick the direction in the second slice. Projectivizing its parallel lines counts that close direction at infinity, so an off-slice line needs only L finite hits to force joint fit. The pole can be taken outside the hit set even over a finite field. The three fitted sets A,B,C put all generators on their majority set (A∩B)∪(A∩C)∪(B∩C), of size at most floor(3t/2). This bypasses the one-step disjointness argument that breaks for larger s.\n\nA minimal such support yields t+1 proper deletion flats. For close directions, along a moving axis at least one flat must be stationary. Splitting into a moving and b stationary flats and counting the former only off the latter saves ab ≥ t cross terms. This works even for L=t+1. Conversely, two distinct close points of an extremal pencil generate L disjoint punctured rays plus the origin. A sparse pencil guarantees at least t+1 seeds on every D. The upper argument works abstractly for monotone support submodules satisfying the short intersection property; rsMeet proves this property by polynomial uniqueness.\n\nCompared the relevant credited records and open PR titles on 2026-12-14 UTC. This is a new transfer proof and a paired sharpness result relative to the cited work. No external priority claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/550",
+      "relationship": "This is the closest comparison. Its limitations leave two steps past open for unequal affine grids. Its one-step argument and fibre-domain attainment do not give the domainwise transfer or the second extremum here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/325",
+      "relationship": "Equal grids one step past. Its transverse fitted slices inspired the starting point. I use a third, off-slice line and a majority erasure set instead of its one-step disjoint error count. No Lean source copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/697",
+      "relationship": "Line caps for n = k + 3t - s, 2s ≤ t+1 and s+1 ≤ t. The range of the present transfer includes that whole window. Its numerical cap can be substituted mathematically. Its proof is neither imported nor re-proved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/295",
+      "relationship": "Its line theorem gives L = max(t+1, floor((n+1)/t)) two steps past for t ≥ 3. Substitution into the first part gives an affine grid bound by that L, even for unequal alphabets. This application is explained here, not a Lean dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/80",
+      "relationship": "Unequal affine grids at k+3t ≤ n. The present argument uses resampling of finite grids and an extra intersection count even at the baseline L=t+1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Two-step tensor/interleaved batching. The tensor bound loses a factor depending on dimension when applied directly to affine families. Here the sharp affine density is dimension independent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1056",
+      "relationship": "Another one-step affine product-grid submission with a numerical constant and length-specific constructions. This proof transfers a domain's own optimum and gives a separate optimum with individually close directions."
+    }
+  ],
+  "research_direction": "Summit T5.3 and T5.4, exact affine correlated agreement on small fields and heterogeneous grids beyond k+3t ≤ n",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2020/083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Prior framework for affine spaces and correlated agreement. This submission studies the exact transfer of a line extremum, including the close-direction restriction.",
+        "priority_evidence": "ECCC TR20-083, originally posted in 2020, predates this submission."
+      }
+    ],
+    "discovery_basis": "The one-step slice method suggested looking for a third support. Treating one direction as a point at infinity forces that third line and suggests the punctured-ray example. Separating stationary and moving flats then yields the matching count even at the smallest cap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-grid-projective-transfer.json",
+    "reproduce": "Run pnp check research/submissions/rs-affine-grid-projective-transfer.json --lean under the track's pinned Policy v7 configuration. The sole selected theorem is GridLift.result. No credited bundles are imported."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3D0895C5C9EEbaf47D9ea323D37f4da59AF43D99",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex",
+      "model": "gpt-6"
+    },
+    "contributions": "Original Lean development by an OpenAI coding agent operated by the contributor. Developed the majority-support lemma, finite-grid off-slice estimate, projective reduction, moving/stationary count, finite-domain extremum, ray constructions and Reed–Solomon specialization. All code in the bundle was written for this result."
+  },
+  "limitations": "The numerical value of the line maximum is left as a one-dimensional problem. The stated applications of #295 and #697 use their mathematical conclusions, without formal composition or rederivation. No bound beyond 2k+5t ≤ 2n+1 is asserted. The second upper bound requires m>L. The matching examples are on full finite fields in dimension at least two, allow zero extra generators, and count seeds rather than distinct received words. No attainment is claimed on every restricted grid. This does not settle the general proximity-gap conjecture."
+}

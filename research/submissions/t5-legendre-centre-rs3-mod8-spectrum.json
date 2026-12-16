@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: Legendre centre chi vs RS(q,3) universal non-constant bounds, exact q mod 8 trichotomy on c*x^2, empty cliff 6..(q-3)/2, list 2 above Johnson",
+  "claim": "Over every finite field F_q of odd characteristic equipped with the quadratic Legendre character chi : F_q -> {0, 1, -1}, consider chi against the dimension-3 Reed-Solomon code RS(F_q, 3) of degree <= 2 polynomials a + b*x + c*x^2. LegendreCentreRS3.result proves in pure Lean 4.36.0 with zero imports: (1) Universal non-constant upper bounds: every non-constant quadratic with a != 0 agrees with chi on at most 4 points, and every non-constant quadratic with a = 0 agrees with chi on at most 5 points. (2) Exact q mod 8 trichotomy on pure quadratics c*x^2 (c != 0): when -1 is non-square (q = 3 mod 4), every c*x^2 has exact agreement 2; when -1 = i^2 and i is square (q = 1 mod 8), c*x^2 has exact agreement 3 if c is square and 1 if c is non-square; when -1 = i^2 and i is non-square (q = 5 mod 8), c*x^2 has exact agreement 5 if c is a fourth power and 1 otherwise (realizing the universal upper bound 5 sharply!). (3) Exact RS(F_q, 3) empty cliff and maximum-agreement list size: for every t >= 6 with t != (q - 1)/2, listSizeAt3 t = 0; for every odd q >= 13, listSizeAt3 ((q - 1)/2) = 2 (the two constants 1 and -1). (4) Above-Johnson inequality for RS(F_q, 3): for every odd q >= 11, 2*q < ((q - 1)/2)^2, placing the exact 2-element list strictly above the dimension-3 Johnson bound sqrt(2*q).",
+  "novelty": "Extends the RS(F_q, 2) Legendre character centre spectrum (#785) to dimension-3 Reed-Solomon codes RS(F_q, 3) (degree <= 2 polynomials), where the q mod 4 dichotomy of RS(F_q, 2) refines into a sharp q mod 8 trichotomy on pure quadratics c*x^2 (agreement 2 for q = 3 mod 4, agreement 3 vs 1 for q = 1 mod 8, and agreement 5 on fourth powers vs 1 otherwise for q = 5 mod 8). Proves the universal non-constant cap 5 (and 4 when a != 0), the exact empty cliff 6 <= t < (q - 1)/2, exact list size 2 at (q - 1)/2 for all q >= 13, and strict above-Johnson separation 2q < ((q-1)/2)^2 for all odd q >= 11.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/785",
+      "relationship": "Credited dimension-2 RS(F_q, 2) Legendre centre spectrum with q mod 4 dichotomy. This theorem moves to dimension-3 RS(F_q, 3), proving universal quadratic bounds (4 and 5), the sharp q mod 8 fourth-power trichotomy on pure quadratics, the exact empty cliff from 6 to (q-3)/2, and above-Johnson separation 2q < ((q-1)/2)^2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/874",
+      "relationship": "Credited dimension-2 RS(F_q, 2) generalization to order-d multiplicative characters. Orthogonal axis: #874 varies character order d at k = 2, whereas this submission advances code dimension from k = 2 to k = 3 (quadratic codewords) and discovers the q mod 8 trichotomy."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.4 exact RS(F_q, 3) spectrum, q mod 8 trichotomy on c*x^2, empty cliff, and above-Johnson list-2 frontier for the Legendre centre.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Analyzing the Legendre centre against degree-2 codewords a + b*x + c*x^2 shows that the roots of c*x^2 = +/-1 form a 4-element coset {r, -r, i*r, -i*r} when -1 = i^2, whose Legendre values split by whether i is a square (q = 1 mod 8 vs q = 5 mod 8) and whether c is a fourth power, attaining the universal cap 5 sharply iff q = 5 mod 8 and c is a fourth power.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/785",
+        "title": "Summit T5.2/T5.4: Legendre centre chi vs RS(q,2) exact spectrum, q mod 4 dichotomy at agreement 3, empty cliff to (q-1)/2, list 2 above Johnson",
+        "authors": [
+          "kamaledeng"
+        ],
+        "relationship": "Dimension-2 RS(F_q, 2) baseline extended here to dimension-3 RS(F_q, 3) with exact q mod 8 trichotomy and above-Johnson bound 2q < ((q-1)/2)^2.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ]
+  },
+  "attribution": {
+    "contributions": "Formalized the exact RS(F_q, 3) agreement bounds, q mod 8 trichotomy on pure quadratics c*x^2, empty cliff 6 <= t != (q-1)/2, exact list size 2 at (q-1)/2 for q >= 13, and above-Johnson inequality 2q < ((q-1)/2)^2 in pure Lean 4.36.0 with zero imports.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA084a1B97D21d6Ab43BA60e60A484005C5376A60"
+  },
+  "limitations": "Covers RS(F_q, 3) (dimension k = 3) for the quadratic Legendre character in odd characteristic. Exact agreement counts for general non-pure quadratics a + b*x + c*x^2 with b != 0 (bounded here by <= 4 when a != 0 and <= 5 when a = 0) and higher dimensions k >= 4 remain for future work.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-legendre-centre-rs3-mod8-spectrum.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit LegendreCentreRS3.result (imports: none; axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

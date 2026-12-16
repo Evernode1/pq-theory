@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: theta-inverse weight 851 at every position, exact two-bit spectrum with minimum 58 at resonant displacement (3,3)",
+  "claim": "ThetaInverseSpectrum.result machine-checks backward theta diffusion for Keccak-f[1600] in the column model of credited pr-448 (state A z x < 32, slice z < 64, column x < 5, bits by row y; cvec packs column parities; thetaCol xors the full column 31 into column x of slice z iff bit x of rotL (cvec A z) xor rotR (cvec A (z-1)) is set). (1) For every position (z0,x0,y0), any bounded state A whose theta image is the single bit at that position has weight exactly 851: the translation reduction pr-448 states is not formalized is proved here, via theta linearity and injectivity on bounded states plus an explicit shifted witness whose column popcounts are translation invariant. (2) For two distinct bit positions, if they share a column the theta preimage has weight exactly 2; if the columns are distinct, the preimage weight lies in the exact 27-value spectrum [58, 98, 138, 178, 218, 258, 298, 338, 378, 418, 458, 498, 538, 578, 618, 658, 698, 738, 778, 818, 832, 840, 842, 850, 852, 858, 860], is at least 58, and equals 58 iff the relative displacement (dz,dx) is (3,3) or (61,2): at the resonant displacement the second bit's backward diffusion almost cancels the first (851 + 851 collapses to 58), while generic displacements stay in 832..860 and the resonant family dz = 3m, dx = -2m mod 5 gives the arithmetic progression 40m + 18. (3) Single-bit preimages at every position exist with weight 851, and the two-bit minimum 58 is attained at displacement (3,3). This is the exact two-point backward-diffusion budget that trail composition through one theta step consumes: two active output bits force a preimage of weight at least 58, with equality only at the two resonant displacements.",
+  "novelty": "Credited pr-448 (t2-keccak-theta-inverse-single-bit-weight-851) proves weight exactly 851 for the single-bit theta output at (0,0,0) and states in its limitations verbatim that translation symmetry gives the same weight at every position but that reduction is not formalized there; it says nothing about two-bit outputs. This submission formalizes the every-position reduction and goes beyond it: theta is proved linear and injective on bounded states (the packed parity equation and period-15 step recurrence force a kernel state's parity words to vanish), every preimage is identified with an explicit shifted witness, column popcounts are shown translation invariant, and the two-bit weight is reduced to the relative displacement and evaluated exactly over all 315 displacements, giving the full spectrum, the lower bound 58, and the resonant minimizer classification (3,3)/(61,2). No credited or open work states a two-bit theta-inverse weight: searched 2026-12-13, open theta PRs are #491 (theta correction image even-parity hyperplane), #437 (theta-adjoint slice-mask weight law), #413 (theta-chi restriction budget) and #264 (rectangle weight for odd columns), all different objects; merged theta work is pr-448 and the theta-kernel classification #381. The column model and period-15 parity mechanism are restated and adapted from pr-448 with credit; no dependency is pinned.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/448",
+      "relationship": "Credited exact theta-inverse single-bit weight 851 at (0,0,0) with period-15 parity dichotomy; its limitations state the translation reduction to every position is not formalized. This result formalizes that reduction and adds the exact two-bit spectrum, minimum 58 and resonant minimizers. Same column model, restated and adapted with credit; no dependency pinned."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/381",
+      "relationship": "Credited theta-kernel classification (all column parities equal, 2^1281 states, weight-2 minimizers) for the parity map. Different object: here theta itself is proved injective on bounded states and preimage weights of one- and two-bit outputs are computed exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/491",
+      "relationship": "Open: exact theta correction image is the even-parity hyperplane. Different object: image of the correction term, not preimage weights of sparse outputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/437",
+      "relationship": "Open: theta-adjoint weight law for slice-supported masks. Different direction (adjoint/slice masks), not theta-inverse sparse-output weights."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "relationship": "Open: theta-chi restriction-weight budget w(a) + w(theta a) >= 8 on 64 slices. Forward theta weight budget, not exact backward preimage spectrum."
+    }
+  ],
+  "research_direction": "Summit T2: exact backward theta diffusion budgets for Keccak-f[1600] differential trail weight accounting.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/448",
+        "title": "Exact theta-inverse single-bit weight 851, period-15 parity dichotomy for Keccak-f[1600]",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited column model, packed parity equation and period-15 step recurrence whose stated translation-reduction limitation this submission closes and extends to two-bit outputs.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Closing the limitation stated in credited pr-448 (translation reduction not formalized), then computing the two-bit spectrum by linearity, injectivity, translation invariance of column popcounts, and a finite Bool checker over the 315 relative displacements; the resonant minimizers (3,3)/(61,2) and the 40m+18 resonant family were found by numerical probe before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-theta-inverse-two-bit-spectrum.json",
+    "reproduce": "pnp check research/submissions/t2-keccak-theta-inverse-two-bit-spectrum.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Imports: Mathlib.Tactic. Selected theorem ThetaInverseSpectrum.result; packed_eq (general-target packed parity equation), theta_xorState (linearity), theta_injective (kernel parity words vanish via period-15 step), wit_theta/cvec_wit (explicit shifted witness), pop_wit_shift/pop_wit_xor_shift (translation-invariant column popcounts), wtSlice_wit_xor (slice-weight formula), spectrum_of_check (Bool checker over 315 displacements). Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the target from credited pr-448's stated limitation, probed the two-bit spectrum numerically (resonant displacements and the 40m+18 family), designed the statement (every-position 851, same-column weight 2, exact 27-value spectrum, minimum 58 with minimizer classification, existence), proved theta linearity and injectivity, the shifted-witness identification, translation invariance and the slice-weight formula, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Self-contained column model as in pr-448; no bridge to EthLib Keccak state machinery is formalized. This is exact backward diffusion through one theta step: it does not by itself improve a multi-round trail bound, since rho/pi and chi intervene between theta steps, and three-or-more-bit output spectra are not computed (the resonant cancellation suggests they are not monotone in output weight). The spectrum is evaluated by a finite Bool checker over the 315 relative displacements after the translation reduction; the resonant-family formula 40m+18 is visible in the spectrum values but is not stated as a separate closed form. Finite checks are over 5-bit parity words, 64 slices and 315 displacements only."
+}

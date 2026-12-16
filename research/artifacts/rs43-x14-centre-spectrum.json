@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "set_option maxRecDepth 100000\n\n/-\nSummit T5 exact agreement spectrum: the monomial centre `x^14` against\nthe Reed-Solomon code RS(43, 2) (lines `a + b*x` over `F_43`, full domain).\nCensus over 1849 lines: 0:627 1:673 2:504 3:42 14:3; exact gap at agreements 4..13, list size exactly 3 at agreement 14.\nKernel-checked finite census by `decide`; no sorry, no native_decide.\n-/\n\nnamespace Rs43X14Centre\n\ndef agree (a b : Nat) : Nat :=\n  ((List.range 43).filter\n    (fun x => (x ^ 14) % 43 == (a + b * x) % 43)).length\n\ndef census (t : Nat) : Nat :=\n  (((List.range 43).flatMap (fun a =>\n    (List.range 43).map (fun b => agree a b))).filter\n      (fun n => n == t)).length\n\ntheorem rs43_x14_centre_spectrum_spectrum :\n    census 0 = 627 ∧ census 1 = 673 ∧ census 2 = 504 ∧ census 3 = 42 ∧ census 4 = 0 ∧ census 5 = 0 ∧ census 6 = 0 ∧ census 7 = 0 ∧ census 8 = 0 ∧ census 9 = 0 ∧ census 10 = 0 ∧ census 11 = 0 ∧ census 12 = 0 ∧ census 13 = 0 ∧ census 14 = 3 := by\n  decide\n\ntheorem rs43_x14_centre_spectrum_gap :\n    ((List.range 43).all (fun a =>\n      (List.range 43).all (fun b =>\n        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].contains (agree a b)))) = true := by\n  decide\n\nend Rs43X14Centre\n\n#print axioms Rs43X14Centre.rs43_x14_centre_spectrum_spectrum\n#print axioms Rs43X14Centre.rs43_x14_centre_spectrum_gap\n",
+  "theorem": "Rs43X14Centre.rs43_x14_centre_spectrum_spectrum",
+  "dependencies": []
+}

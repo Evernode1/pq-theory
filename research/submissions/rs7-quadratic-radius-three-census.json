@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact radius-three lists for full-length Reed–Solomon [7,3] over F7",
+  "claim": "For the code evaluating all degree-at-most-two polynomials on F7, every radius-three Hamming list has size at most five, attained by (0,0,0,0,1,1,1). Among the 2,401 representatives after subtracting the quadratic interpolant at 0,1,2, the numbers of lists of sizes 0 through 5 are 6,43,294,924,714,420. A list attains five exactly when its normalized center lies in the family of one of three specified representatives under affine domain change and nonzero output scaling followed by normalization.",
+  "novelty": "Sharp characteristic-seven maximum, the entire normalized-center histogram, and an iff criterion for maximal lists. The proof uses 18 representatives with a kernel-checked covering certificate and proves invariance separately. It does not claim a new general coset method.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/117",
+      "relationship": "The redundancy-four universal packing bound gives seven in this instance; its characteristic-three saturation result does not determine the characteristic-seven maximum or census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/361",
+      "relationship": "A different redundancy, three rather than four, with a graph-based classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/768",
+      "relationship": "Related generic packing and binary attainments, not the full characteristic-seven census."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2101.12722",
+      "relationship": "General MDS coset weight-distribution framework. Coset normalization and the general symmetry method are not claimed as new."
+    }
+  ],
+  "research_direction": "Summit T5.3: below-Johnson exact list-size threshold and census for a small full-length Reed–Solomon instance",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/117",
+        "title": "Sharp radius-three Reed–Solomon packing and affine-domain rigidity",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "The redundancy-four universal packing bound gives seven in this instance; its characteristic-three saturation result does not determine the characteristic-seven maximum or census.",
+        "priority_evidence": "Public prior result predating this draft."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2101.12722",
+        "title": "On the weight distribution of the cosets of MDS codes",
+        "authors": [
+          "Alexander A. Davydov, Stefano Marcugini, Fernanda Pambianco"
+        ],
+        "relationship": "General MDS coset weight-distribution framework. Coset normalization and the general symmetry method are not claimed as new.",
+        "priority_evidence": "Public prior result predating this draft."
+      }
+    ],
+    "discovery_basis": "Independent direct polynomial evaluation and an enumeration of sparse errors produced identical histograms. A separate finite orbit search generated witness blocks, which the Lean kernel checks. No proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs7-quadratic-radius-three-census.json",
+    "reproduce": "Run pnp check research/submissions/rs7-quadratic-radius-three-census.json --lean. Selected Lean theorem RS7.radius_three_census."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research and approved publication. Codex assisted with derivation, Lean formalization, and independent reproducibility checks.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Only full-length RS(7,3) over F7 at ordinary Hamming radius three. No universal Reed–Solomon list-size theorem, full proximity-gap result, deployed claim, or enrolled milestone."
+}

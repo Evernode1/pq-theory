@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp RS(31,3) decoding lists for every centered sextic",
+  "claim": "On the full field F_31, among codewords represented by quadratics, x^6 + A x^4 + B x^3 has exactly 56 codewords with at least six agreements when (A,B)=(0,0). Every other centered coefficient profile has at most 31, with equality attained by (A,B)=(14,0). The theorem uses the polynomial evaluation definition of the decoding list, with no assumptions about agreement sets.",
+  "novelty": "The 56-list witness for x^6 is prior art. The new result is the uniform bound over all 961 centered profiles, the strict drop to at most 31 away from the monomial, and a matching nonmonomial at 31. A kernel-checked bijection identifies decoder triples with sorted six-point root supports. Two independent enumerations (explicit linear-factor coefficient products and a zero-sum moment census) agree on every profile.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/336",
+      "relationship": "The preceding PR obtains the 56-list for the single monomial. We credit that witness and extend it with a sharp uniform ceiling, uniqueness of the maximizing centered coefficient profile, and an attained runner-up of 31."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2105.12845",
+      "relationship": "Prior art for counting Reed–Solomon agreement by fixing leading coefficients and counting linear factors. The general counting formulation is not claimed as new."
+    }
+  ],
+  "research_direction": "Summit T5.2: sharp beyond-Johnson Reed–Solomon list sizes and extremizers",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/336",
+        "title": "RS(31,3) monomial word x^6 exact list 56 at agreement 6 below Johnson",
+        "authors": [
+          "Habisgelap"
+        ],
+        "relationship": "The preceding PR obtains the 56-list for the single monomial. We credit that witness and extend it with a sharp uniform ceiling, uniqueness of the maximizing centered coefficient profile, and an attained runner-up of 31.",
+        "priority_evidence": "PR #336 head 09567065a258d4b6840d543ef0f0a7ff1baff435 expressly treats only the monomial received word."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2105.12845",
+        "title": "Counting polynomials over finite fields with prescribed leading coefficients and linear factors",
+        "authors": [
+          "Zhicheng Gao"
+        ],
+        "relationship": "Prior art for counting Reed–Solomon agreement by fixing leading coefficients and counting linear factors. The general counting formulation is not claimed as new.",
+        "priority_evidence": "The published paper establishes the reduction and broad counting formulas before this finite kernel-checked case."
+      }
+    ],
+    "discovery_basis": "Used the single-word result as a baseline, eliminated the sixth root using the zero sum constraint, and counted all centered square/cube moment profiles. A separate six-factor enumeration reproduced all counts. No proof text from #336 was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs31-sextic-sharp-centered-list.json",
+    "reproduce": "Run pnp check research/submissions/rs31-sextic-sharp-centered-list.json --lean in the pinned Policy v7 environment. The theorem is Sextic31.sharp_rs31_list_sizes. The finite coefficient census and its decoder correspondence are both checked by the Lean kernel."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed target selection and required verification before publication. AI assistance developed the coefficient census, the Lean proof and decoder correspondence, independent checks, and draft."
+  },
+  "limitations": "A finite full-domain T5.2 result, restricted to centered monic sextic received words over F_31 at six agreements. Not a bound for arbitrary received words, generic field size, or an enrolled milestone. It does not claim a protocol-security result."
+}

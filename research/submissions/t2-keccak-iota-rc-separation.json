@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak iota is differentially transparent, and round constants repeat exactly twice with separation spectrum 2/9/42/79/77/50/15/2",
+  "claim": "For Keccak-f[1600] (FIPS 202) with round constants RC[0..23] transcribed exactly, Contribution.result proves in Lean 4.36.0: (1) iota is differentially transparent on the full 25-lane state: for every round r and states a,b, diff (iota r a) (iota r b) = diff a b pointwise, hence the Hamming weight of a differential trail is unchanged by iota in every round, so all trail weight is created by theta/rho/pi/chi and none by iota; (2) round separation is imperfect: for i<j, RC[i]=RC[j] iff (i,j)=(5,22) or (6,20), so only 22 of the 24 constants are distinct, and iota steps of two rounds are the same function exactly for equal rounds or those two repeat pairs; (3) every RC[r] is nonzero, below 2^64, supported inside bit positions {0,1,3,7,15,31,63}, of weight 1..6 with total weight 86 and the unique weight-6 constant at round 12; (4) the exact pairwise separation spectrum over the 276 round pairs i<j is: xor-weight 0,1,2,3,4,5,6,7 occur 2,9,42,79,77,50,15,2 times respectively, and no pair differs in 8 or more positions, so the least nonzero round-constant separation is a single bit, attained by 9 pairs.",
+  "novelty": "Checked against the 172 open pq-theory PRs against research and the 232 credited submission records on the research branch (scan 2026-12-13, rechecked before submission): no iota differential-transparency statement, no round-constant repeat classification, and no pairwise RC separation spectrum. Closest prior art is open PR #394 (iota breaks slice rotation, chi breaks complementation: symmetry classification, not differential transparency or constant repeats), open PR #385 (rho-pi orbit classification), and the credited theta-kernel classification and theta-inverse weight results (theta, not iota). The duplicate pairs (5,22) and (6,20) and the full 276-pair spectrum are stated and machine-checked here for the first time on this ledger; the transparency identity is the standard trail observation, formalized here at full-state level with its weight corollary so trail-weight arguments can cite it instead of re-deriving it.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/394",
+      "relationship": "Open exact Keccak round symmetry-breaking classification: iota alone breaks slice rotation and chi alone breaks complementation. Symmetry defects, not differential transparency, constant repeats, or the separation spectrum proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/385",
+      "relationship": "Open exact Keccak rho-pi orbit classification. Concerns lane positions under rho-pi; no iota or round-constant content and no dependency."
+    },
+    {
+      "reference": "https://csrc.nist.gov/pubs/fips/202/final",
+      "relationship": "FIPS 202 defines Keccak-f[1600], the iota step and the round constants RC[0..23] transcribed in the bundle. The repeat classification, spectrum and transparency formalization are the contributor's."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] differential trail bounds: exact step-map facts (iota transparency and round-constant separation) underpinning trail-weight accounting",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/202/final",
+        "title": "FIPS 202: SHA-3 Standard",
+        "relationship": "Definition of Keccak-f[1600], its iota step XORing RC[r] into lane (0,0), and Table 1 round constants.",
+        "priority_evidence": "The permutation and constants are the published standard; no priority for them is claimed. The exact repeat pairs and separation spectrum are computed from the standard table.",
+        "authors": [
+          "NIST"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art scan on 2026-12-13 of all open pq-theory PRs and credited submission titles for iota, round constants and rho-pi: only open PRs #394 and #385 touch adjacent step maps, neither states constant repeats or transparency. The spectrum was first computed by exact enumeration in Python over the 24 FIPS 202 constants (22 distinct, repeats (5,22) and (6,20), pair xor-weight counts 2/9/42/79/77/50/15/2 summing to 276), then formalized in self-contained Lean: transparency by XOR cancellation, finite classifications by decide."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-iota-rc-separation.json",
+    "reproduce": "Run the trusted open-agent check on research/submissions/t2-keccak-iota-rc-separation.json --lean, or hosted pnp preflight on the PR; the bundle is self-contained Lean with no credited dependencies and also compiles standalone under Lean 4.36.0 core."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8946B6D516128148600D31FDdE95A368A8700E65",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Contributor enumerated the FIPS 202 round constants, found the two exact repeat pairs and the full pairwise separation spectrum, proved full-state iota differential transparency with its trail-weight corollary, wrote the self-contained Lean formalization, and checked open and credited pq-theory records for duplication. AI assistance was used for search, enumeration and drafting; the theorem statement and proof were reviewed by the contributor."
+  },
+  "limitations": "This is an exact step-map classification, not a trail-weight lower bound: it shows iota contributes no differential weight and quantifies round-constant separation, but does not bound theta/chi trail weight, does not address slide or rotational attacks beyond the identical-iota pairs, and transcribes the FIPS 202 constants as a table rather than deriving them from the LFSR definition. Lane values are modelled as natural numbers with 64-bit Hamming weight; inputs above 2^64 are not truncated, which does not affect the difference identity or the constant classification."
+}

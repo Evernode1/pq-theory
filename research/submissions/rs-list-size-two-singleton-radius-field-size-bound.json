@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: list size two at the generalized Singleton radius needs an exponentially large field, C(n-2,k-1)+1 <= |F|, for every Reed-Solomon code",
+  "claim": "One Lean theorem, `RSFieldSize.result`: Mathlib only, no dependency. F is a finite field, D any set of n evaluation points; a codeword of dimension k is a polynomial of degree below k read on D. Two definitions, with the text of #581 and #642. HasList D k L r: some word has L+1 distinct polynomials of degree below k, each differing from it on at most r points of D. HasAvgList D k L s: the L+1 distances add up to at most s. For list size two the generalized Singleton radius is 2(n-k)/3.\n\n(1) Average radius. If no word has three distinct polynomials of degree below k at total distance 2(n-k), then C(n-2,k-1) + 1 <= |F|.\n(2) Ordinary radius. n = k + 3m, m >= 1. If no word has three distinct polynomials of degree below k within distance 2m each, then C(k+m,k-1) + 1 <= |F|.\n(3) Rate one half. n = 2m+2 and 2m|F| <= 4^m: some word has three distinct polynomials of degree below m+1 at total distance 2(m+1). So k = n/2 needs |F| > 2^(n-2)/(n-2).\n(4) |F| <= 2^31, n = 60: three polynomials of degree below 30 within distance 20 of one word. These are the example parameters n = 60, k = 30, r = 20 of #85.\n(5) |F| <= 2^64, n = 126: three polynomials of degree below 63 within distance 42.\n(6) |F| <= 2^256, n = 268: three polynomials of degree below 134 at total distance 268.\n\nMeaning. #85 and #91 show that generic evaluation points keep lists at size two (and at every size L) up to the generalized Singleton radius, over very large fields. This is the converse for list size two: on every domain, smooth or not, a field with at most C(n-2,k-1) elements has three codewords at that radius in the average form, and a field with at most C(k+m,k-1) elements has three codewords within the radius each. For rates above 1/4 this radius is beyond the Johnson radius (#85). So in the fields used in practice no evaluation domain of these lengths has list size two up to the generalized Singleton radius.\n\nProof. Fix c1 != c2 in D. For a set A of k-1 other points put P_A = prod (X - a) and rho(A) = P_A(c1)/P_A(c2), a nonzero element of F. More than |F| - 1 sets give A != B with rho(A) = rho(B). Then g = P_B(c1) P_A vanishes on A, h = -P_A(c1) P_B on B, and g + h at c1, c2 and on the common points; all three are nonzero. The polynomials g+h, h, 0 and the word equal to h on A and to 0 elsewhere have total agreement n + 2k, so total distance 2(n-k). For equal radii take the sets inside a fixed set of k+m points, so that |A \\ B| <= m+1, and change the word on 2m - |A \\ B| of the points where only 0 agrees.\n\nChecked: the pinned six-checker pipeline passes locally on the exact artifact bytes; standard axioms; no sorry.",
+  "novelty": "This is a formalization. The bounds are known for all linear MDS codes, with -1 where this record has +1: Brakensiek, Dhar, Gopi (arXiv:2212.11262), Theorem 1.6 (codes that are MDS(3) have |F| >= C(n-2,k-1) - 1, by counting points of a projective line), Corollary 1.8 (the same bound for codes that meet the generalized Singleton bound for list size two in the average-radius form) and Theorem 1.9 (ordinary radius, 3 dividing n-k: C((n+2k)/3,k-1) - 1; note (n+2k)/3 = k+m). They use higher order MDS codes and the duality of Brakensiek, Gopi, Makam.\n\nWhat this record adds: a machine-checked proof for Reed-Solomon codes, stated for lists in the definitions of this track, by a direct argument on polynomials, without MDS(3) and without duality; the constant +1 (for Reed-Solomon codes the ratios are never 0 or infinity); the exponential form (3); and the instances (4) to (6) for 31-bit, 64-bit and 256-bit fields.\n\nOn this track. No record on research at 3aaab42a8bef and no PR up to #684 has a lower bound on the field size for list size two. Nearest: #85 and #91 (generic points: existence over large fields), #581 (ours: lists above the bound on every domain), #642 (ours: dimension two and list size three, with the bound C(n-2,2) + 1 for that case), #121 (lists of radius two for redundancy three).\n\nI read the paper through its arXiv HTML page by machine summary; the theorem numbers come from that summary.\n\nSearch, 2026-12-13 20:44 UTC: records on research, PR titles and keywords (field size, exponential field, list size two, generalized Singleton, MDS(3)) up to #684, the evidence index, web search and the pages named.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2212.11262",
+      "relationship": "Brakensiek, Dhar, Gopi, Improved Field Size Bounds for Higher Order MDS Codes. The source of the theorems. Theorem 1.6: every [n,k] code that is MDS(3) has |F| >= C(n-2,k-1) - 1. Corollary 1.8: every [n,k] code that is LD-MDS(<= 2), that is, meets the generalized Singleton bound for list sizes one and two in the average-radius form, has the same bound. Theorem 1.9: an [n,k] MDS code with 3 dividing n-k that is list decodable with list size two at radius 2(n-k)/3 in the ordinary sense has |F| >= C((n+2k)/3,k-1) - 1. Items (1) and (2) are these statements for Reed-Solomon codes, with +1 in place of -1 and a direct proof. Read through the arXiv HTML page (version 2) by machine summary."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2206.05256",
+      "relationship": "Brakensiek, Gopi, Makam, Generic Reed-Solomon Codes Achieve List-decoding Capacity. Theorem 1.12: a code is MDS(l+1) iff its dual meets the generalized Singleton bound in the average-radius form for all list sizes up to l. This duality is how the bound for MDS(3) codes becomes a bound for list size two in the paper above. It is not used in this record: the proof here works on the code itself. Read by machine summary."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2111.03210",
+      "relationship": "Roth, Higher-Order MDS Codes. Defines L-MDS codes by the average-radius form of list decoding at the radius L(n-k)/(L+1), shows that 2-MDS is preserved under duality (Theorem 19), and gives constructions of 2-MDS Reed-Solomon codes over fields of size polynomial in n for fixed k or fixed n-k. HasAvgList at total distance 2(n-k) is the failure of 2-MDS in that sense. Read through the introduction by machine summary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/85",
+      "relationship": "Credited (475 points), pyggie: Reed-Solomon codes on generic evaluation points have list size at most two up to radius 2(n-k)/3 (the list-size-two case of Shangguan and Tamo). A good tuple of points exists when |F| > C(n,2) + 8^n 2k(k-1). Its example is n = 60, k = 30, r = 20, and its item 5 gives one bad set for n = 6, k = 3. This record is the matching necessity: C(n-2,k-1) + 1 <= |F| on every domain, and item (4) says that the example parameters fail over every field with at most 2^31 elements. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Credited (900 points), pyggie: generic evaluation points reach the generalized Singleton bound at every list size. Its limitations say that no explicit good tuple is given. For list size two this record says how large the field must be for any good tuple to exist. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/581",
+      "relationship": "Our own credited record (475 points): on every domain, L+1 polynomials of degree below k lie within r of one word when L(n-k) < (L+1)r and k >= 2. It is silent at (L+1)r = L(n-k). This record is about that radius for L = 2, in small fields. The definition HasList has the same text. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+      "relationship": "Our own credited record (award 650 points): for dimension two and list size three, four lines at the generalized Singleton radius exist iff the domain has three pairs of one involution; its item 7 is the field-size bound C(n-2,2) + 1 for that case, by counting the lines through one point. The count here is of the same kind, for list size two and every dimension; for k = 3 it gives the same number. The definition HasAvgList has the same text. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/121",
+      "relationship": "Credited (325 points), Lord-Bogdanoff: for n = k+3 the radius-two list of a word is counted by the pairs x, x' of D with a x x' - b (x + x') + c = 0. Radius two is the generalized Singleton radius for list size two at redundancy three, so that record describes when a third codeword appears in that case; item (1) with k = n-3 says that this cannot be avoided unless C(n-2,2) + 1 <= |F|. Not a dependency."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.2: beyond-Johnson list size at the generalized Singleton radius; the field size needed for list size two",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2212.11262",
+        "title": "Improved Field Size Bounds for Higher Order MDS Codes",
+        "authors": [
+          "Joshua Brakensiek",
+          "Manik Dhar",
+          "Sivakanth Gopi"
+        ],
+        "relationship": "The theorems that are formalized, in the Reed-Solomon case: Corollary 1.8 (average radius) is item (1), Theorem 1.9 (ordinary radius) is item (2), both resting on Theorem 1.6 for MDS(3) codes. The paper has -1 where this record has +1 and covers all linear MDS codes; the proof here is a direct polynomial argument for Reed-Solomon codes.",
+        "priority_evidence": "arXiv:2212.11262, December 2022 (version 2 read through its arXiv HTML page by machine summary on 2026-12-13)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2206.05256",
+        "title": "Generic Reed-Solomon Codes Achieve List-decoding Capacity",
+        "authors": [
+          "Joshua Brakensiek",
+          "Sivakanth Gopi",
+          "Visu Makam"
+        ],
+        "relationship": "The duality between MDS(l+1) codes and codes that meet the generalized Singleton bound for list sizes up to l (Theorem 1.12), through which the paper above turns its bound for MDS(3) codes into a list-decoding bound. Not used in the formal proof.",
+        "priority_evidence": "arXiv:2206.05256, June 2022 (version 4 read through its arXiv HTML page by machine summary on 2026-12-13)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2111.03210",
+        "title": "Higher-Order MDS Codes",
+        "authors": [
+          "Ron M. Roth"
+        ],
+        "relationship": "The average-radius notion of meeting the generalized Singleton bound (L-MDS codes) that item (1) is stated in, and the first field-size results for 2-MDS Reed-Solomon codes.",
+        "priority_evidence": "arXiv:2111.03210, November 2021 (introduction read by machine summary on 2026-12-13)."
+      }
+    ],
+    "discovery_basis": "Worked out on 2026-12-13 while studying three codewords at the generalized Singleton radius: three polynomials g, h, g+h with many roots on D give three close codewords, and two sets of k-1 points with the same ratio P_A(c1)/P_A(c2) give such polynomials, so the pigeonhole principle forces a list in a small field. I then checked the literature before writing the record and found that the bounds are Theorem 1.6, Corollary 1.8 and Theorem 1.9 of Brakensiek, Dhar and Gopi, including the binomial coefficient C((n+2k)/3,k-1) of the ordinary-radius form. So this is a formalization with an independent, direct proof, and is declared as one. Checks besides the Lean proof, done after it: the construction worked out over the field with seven elements (n = 7, k = 3, the example in the artifact), and an exhaustive computer search over all subsets of the prime fields with 7, 11 and 13 elements for k = 3 and k = 4, in both forms. Every case agrees with the bound; the largest sets without a list have 5, 6, 5 points for k = 3 and 6, 6, 6 points for k = 4. Search limits: dated 20:44 UTC; track records, PR titles, keyword search and the evidence index; the papers by machine summary only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-size-two-singleton-radius-field-size-bound.json",
+    "reproduce": "pnp check research/submissions/rs-list-size-two-singleton-radius-field-size-bound.json --lean on the pinned Policy v7 verifier (image ba418ed1). Selected theorem RSFieldSize.result, no dependencies. A local run of scripts/verify_full_lean.py at protocol e204198e passed all six checkers in 76 s: axioms propext, Classical.choice, Quot.sound; rendered statement 15025 bytes; two definitions in the statement (HasList, HasAvgList)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved in Lean and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the direct proof for Reed-Solomon codes (ratios of products, the three polynomials, the balancing of the three distances), the Lean proofs, the exponential form and the numeric instances, the small computer checks, the literature search and the local six-checker run. The theorems are due to Brakensiek, Dhar and Gopi; the duality behind their proof to Brakensiek, Gopi and Makam; the average-radius notion to Roth; the generalized Singleton bound to Shangguan and Tamo."
+  },
+  "limitations": "A formalization of known bounds (see novelty); the only gain in the bound is +1 for -1, for Reed-Solomon codes.\nList size two only. For larger lists this count does not apply as it stands.\nReed-Solomon codes only; the paper covers all linear MDS codes.\nThe bound is not tight in general. For k = 3 and n = 6 it allows |F| = 7, but by exhaustive search every six points of the field with seven elements have such a list; for k = 4 and n = 7 it allows |F| = 11 and 13, and there every seven points have one. These searches are not part of the formal proof. Between this bound and the field size of #85 for generic points there is a factor of about 8^n.\nItem (2) needs 3 to divide n-k. Items (4) to (6) are single numeric instances; the other thresholds quoted in the artifact (n = 36, 70, 134, 264 for the average form at rate one half, and so on) are the same arithmetic done by a script and are not proved in Lean.\nThe statement is about the generalized Singleton radius only. It says nothing about smaller radii, where lists of size two may still hold in small fields, and nothing about list sizes that grow with n.\nFor k <= 1 or k >= n the items are trivial (the binomial coefficient is at most 1).\nNo correlated-agreement or proximity-gap statement, and no claim about the soundness of FRI, STIR or WHIR. Not stated over ArkLib definitions, which the track does not pin."
+}

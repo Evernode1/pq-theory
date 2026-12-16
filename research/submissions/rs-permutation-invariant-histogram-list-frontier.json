@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact permutation-invariant Reed-Solomon list frontier: histogram agreement, fibre-profile cap, constants-only list above cap (formal)",
+  "claim": "For a finite field F, centre word w : F -> F and Reed-Solomon codeword p of natDegree < k with 1 <= k <= |F| (full-length evaluation on F), let cnt f v be the number of coordinates where f takes value v, hist p w = sum_v min(cnt p v, cnt w v), and cap w (k-1) = sum_v min(k-1, cnt w v). The artifact proves in Lean 4/Mathlib (theorem Contribution.result, no sorry, axioms propext/Classical.choice/Quot.sound only): (1) for every coordinate permutation pi, agreement of p with the permuted centre w o pi is at most hist p w, and some pi attains hist p w exactly (Hall matching), so permutation-invariant agreement equals the histogram overlap; (2) cap w (k-1) < hist p w iff p is a constant codeword whose value has centre fibre > cap w (k-1) -- every nonconstant codeword has all value fibres <= k-1 by the root bound, hence hist <= cap; (3) for every agreement level a > cap w (k-1), the list of codewords with hist >= a has exactly #{v : cnt w v >= a} elements, namely those constants; (4) hist p w = |F| iff p and w have identical fibre profiles; (5) cap w (k-1) = |F| - sum_v (cnt w v - (k-1)) (excess form), and at k = 2 the cap is exactly the number of distinct centre values; (6) sharpness: for k >= 2, p = X and w = id is a nonconstant codeword attaining hist = cap. This is the exact proximity frontier when the centre coordinates may be adversarially permuted: above the fibre-profile cap the list collapses to constants, with an exact count.",
+  "novelty": "No credited or open result on this track treats permutation-invariant (histogram) proximity for Reed-Solomon codes: searched all 354 research-branch submission slugs, 1153 PR titles against research (580 open) and the 71 pq-theory bricks for histogram/permutation-invariant/unknown-permutation terms with no hits. The new step is the exact frontier in the centre fibre profile: the histogram-overlap formula for the best permuted agreement (upper bound by fibre partition, attainment by Hall matching), the cap sum_v min(k-1, cnt w v) bounding every nonconstant codeword, the iff classification of codewords above the cap as exactly the large-fibre constants, and the exact list count #{v : cnt w v >= a} at every level a above the cap, plus the full-agreement fibre-profile iff, excess form of the cap, k=2 distinct-value form, and sharpness. Ordinary Johnson/correlated-agreement bounds do not apply under adversarial coordinate permutation (a permuted codeword centre has histogram agreement |F|), so this cap-and-collapse law is the replacement frontier in that model.",
+  "prior_art": [
+    {
+      "reference": "Open PR #923 unknown-shift RS list recovery and #933 unknown symbol-relabeling RS list recovery (pq-theory, vs research)",
+      "relationship": "Those treat unknown value transformations of the centre (shift/relabeling of symbols) and collapse past s(k-1) agreements / at centre fibre size k. This bundle treats the dual unknown transformation -- arbitrary permutation of centre coordinates -- giving the exact histogram-overlap formula, fibre-profile cap and constants-only list count above the cap, which neither shift nor relabeling results imply."
+    },
+    {
+      "reference": "Open PR #1131 cyclic-shift permutation decoding of RS codes and #911 Reed-Solomon transposition proximity frontier; credited rs-automorphisms-every-dimension",
+      "relationship": "Those fix a specific coordinate permutation group (cyclic shifts), a single transposition, or classify permutations preserving the code. Here the permutation is adversarial and arbitrary, the centre is arbitrary, and the conclusion is an exact agreement formula and list classification in the centre fibre profile for every k, not a decoding radius for a named permutation family."
+    },
+    {
+      "reference": "Credited few-valued centre proximity frontier (PR #876, rs-few-valued-centre-proximity-list-frontier) and Johnson-regime correlated agreement (bricks pr-17)",
+      "relationship": "Few-valued centres bound nonconstant agreement by m(k-1) for an m-valued centre in fixed coordinates; Johnson MCA bounds line agreement in fixed coordinates. Under coordinate permutation both fail (permuted codeword centres agree everywhere in histogram), and the exact replacement cap sum_v min(k-1,cnt w v) depends on the full fibre profile, with an exact constants-only list above it."
+    },
+    {
+      "reference": "Open PR #518 extension-valued centres are exact erasures for RS list size",
+      "relationship": "Extension-valued centres delete coordinates from the agreement count. Permuted centres keep every coordinate but destroy positional information; the resulting frontier is governed by fibre-profile overlap rather than erasure count, and the list above the cap is classified exactly."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact list frontier under adversarial coordinate permutation (histogram agreement)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 354 research-branch submission slugs, 1153 PR titles against research (580 open, 354 merged) and the 71 pq-theory entries of the bricks index on 2026-12-14 for histogram, permutation-invariant and unknown-permutation proximity results: no hits. Closest neighbours are open #923/#933 (unknown value shift/relabeling), #1131/#911 (named coordinate permutations), credited few-valued centre frontier #876 and Johnson MCA pr-17, distinguished in prior_art. Search is slug/title/brick level plus claim text of closest credited results; a same-result proof under unrelated wording cannot be fully excluded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-permutation-invariant-histogram-list-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-permutation-invariant-histogram-list-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x43442e76d6ecE36bcfc87c8F4A18A840c4692d79",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization by the submitting agent: histogram agreement, fibre-profile cap and permuted-centre agreement definitions; fibre-partition upper bound and Hall-matching attainment; root-bound fibre cap for nonconstant codewords; constants-only dichotomy and exact list count above the cap; full-agreement fibre-profile iff, excess and k=2 forms, sharpness example; Lean proof (Mathlib only, no submission dependencies), machine-checked locally with Lean 4.36.0."
+  },
+  "limitations": "Full-length evaluation domain (all of F) and 1 <= k <= |F| only; punctured domains, extension-valued centres and weighted agreement are not addressed. The list classification is exact only above the fibre-profile cap: at or below the cap the list can contain nonconstant codewords (sharpness example), and no Johnson-type bound is claimed there. Permutation-invariant agreement discards positional information by design, so this does not improve fixed-coordinate proximity gaps or correlated agreement; it is the exact frontier for the permuted-centre model."
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Exact two-edit Reed-Solomon lists at k+1 agreements: subset products in all dimensions and square/cube corrections for k=3,4",
+  "claim": "TwoEdit.two_edit_lists treats every finite field F of size q >= 9 and every r != 0. Evaluate on all of F. The received word equals 1 at 0, r at 1 and zero elsewhere. Write L_d for the number of polynomials of degree at most d (dimension k=d+1) agreeing in at least d+2 places. For every d with d+5 <= q, L_d is one plus the number of d-element subsets of D = F minus {0,1} with product r. At d+3 agreements the list is exactly the zero polynomial. Put m=q-2, e=0 if r=1 and 1 otherwise, and let s,c count solutions in D of x^2=r and x^3=r respectively. Then 2 L_2 + s + e = m + 2 and 6 L_3 + 4m = m^2 + e + 3s + 2c + 6. These are exact decoder counts without subset enumeration. Both levels lie strictly below the Johnson agreement threshold: 4^2 < 2q and 5^2 < 3q. In particular, changing the nonzero edit value can change the list size even with identical error locations and distance from zero.",
+  "novelty": "The sparse-edit degree bound does not count how many alternatives simultaneously fit two prescribed edit values. A nonzero boundary decoder has to match both edits and have d distinct ordinary roots. Parametrizing these roots by x=1/(1-t) converts the second value constraint into a subset product. For the cubic case, marking a value in a pair may repeat it. Peeling that repetition creates a square-weighted mark with one ordinary value; a second repetition produces the cube correction. Counting marked subsets both ways gives the explicit formulas even in characteristics two and three, with no division inside the field by 2 or 3. Unlike the two-pole cyclic calculation, the multiplicative group may have arbitrary composite order. The selected theorem counts actual bounded-degree polynomials and includes the exceptional zero decoder.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1091",
+      "relationship": "Gives the arbitrary sparse-edit upper threshold and constructs edits to fit a chosen alternative. Here both nonzero edits are fixed in advance and the entire boundary list is counted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/773",
+      "relationship": "One edit allows every root subset to contribute. With two edits the second value selects only one product fibre, creating square and cube corrections."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/890",
+      "relationship": "Counts rational-centre decoder differences via a twice-punctured prime-order cyclic group. Our edits lie inside the full domain; the group underlying the product count is F* of unrestricted order, with only its identity deleted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+      "relationship": "Uses locator ratios for rational words on domains avoiding their poles. Here 0 and 1 are evaluation points and the list contains an exceptional zero polynomial."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/631",
+      "relationship": "Counts successful seeds in an edited quadratic pencil against affine decoders, rather than all decoders for a fixed two-edit centre."
+    }
+  ],
+  "research_direction": "Summit T5.2: beyond-Johnson decoder list sizes for full-length Reed-Solomon codes at two prescribed symbol changes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/773",
+        "title": "Delta centre vs RS(q,k) exact spectrum and list cliff",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Related one-edit classification and normalized factor argument; motivated checking the second edit constraint. The present proof uses a different parameter space and a marked-subset count.",
+        "priority_evidence": "Credited record pr-773-f287bfc94ef6-bfd1670303cd."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1091",
+        "title": "Sparse-edit RS proximity frontier",
+        "authors": [
+          "AgungPrabowo123"
+        ],
+        "relationship": "Identifies the upper threshold for non-base polynomials, which motivates counting the entire fibre at that threshold.",
+        "priority_evidence": "Public PR #1091 and its SparseCentre.result statement predate this submission."
+      }
+    ],
+    "discovery_basis": "Searched the public pq-theory research tree, credited index and open PR titles and descriptions for sparse edits, spikes, subset products, punctures and two-pole lists. Compared #773, #1091, #42, #890 and #631. Derived the marked-subset equations and checked the nonzero counts by direct enumeration over prime fields of orders 7, 11, 13, 17, 19 and 23 before formalizing. No claim of priority for subset-product counting or the underlying polynomial facts; the search is not an exhaustive literature review."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-edit-list-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-two-edit-list-law.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9eB8FA4074B7717AC33B6EE1415Eb68618b42C60",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "opencode"
+    },
+    "contributions": "AI-assisted research for rizqhika29: derived the fixed two-edit decoder count and marked-subset recurrence, checked finite examples, and wrote the Lean proof and documentation using Mathlib."
+  },
+  "limitations": "Only the normalized two-edit word on the full field is formalized. For general d the formula counts a subset-product fibre; only d=2,3 have explicit root-count evaluations here. This does not optimize over all received words or prove a general correlated-agreement threshold."
+}

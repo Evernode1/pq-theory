@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: every five-round Keccak-f[1600] differential trail has weight at least 50 (up from 49)",
+  "claim": "Selected theorem keccak_f1600_five_round_weight50: PR #420's keccak_f1600_five_round_weight49 statement verbatim with 49 replaced by 50 (pinned EthLib Keccak round and lambda, the exact row restriction weight written out): for all round indices r s t u and all states a b c d e with a nonzero and real round-transition witnesses a -> b -> c -> d -> e, 50 <= wt a + ... + wt e. Write A..E for the five weights, R(x) for the number of active rows of x, and twoSlices for 'active in at least two slices'. Assume the total is at most 49; PR #140's tri32 gives A+B+C >= 32, so D+E <= 17. (1) e outside the kernel: PR #140's outside_weight gives D+E >= 18. (2) e in the kernel inside one slice: PR #92's two_le_R_lam_of_kernel gives E >= 4 and PR #420's s19 gives C >= 38. (3) e in the kernel over two slices with E <= 6: PR #420's kern6 and p3plus give C >= 28. (4) E >= 7 and D+E <= 16. If d is in the kernel, PR #420's kk plus the elementary lower bounds leave only A=2, B=24, C=8, D=8, E=7, which the new lemma kkGap excludes (from PR #92's c2_shape, fb, c2B, R_ge_A: a kernel-to-kernel step with R(x)+R(lambda x) <= 13 has R(x) = 6 or R(x) >= 8). If d is outside the kernel, PR #420's d13_aff4_spec (C >= 28) or d13_aff3 (C >= 26) leave only A+B=8, C=26=2R(d), D=8, E=7. (5) D+E = 17: then A+B+C = 32, and PR #92's sixteen_le_rows forces A=2R(b), B=2R(c), C=2R(d) with R(b)+R(c)+R(d)=16. kkGap or PR #92's c4_14 with no_single_of_kernel give R(d) >= 6, so A+B <= 20 and b is in the kernel (new lemma outside22, from PR #92's wWindow: a step into a state outside the kernel has A+B >= 22). b lies in one slice: otherwise PR #420's k4, row growth on kernel states (mass preservation through lambda) and kkGap/c4_14 give a contradiction. The outside-d equality in (4) and the tight case (5) are closed by the new thin-slice lemma: if b is a one-slice kernel state, b -> c -> d with c nonzero, B < 128, and each active row of lambda(c) is a singleton (C = 2R(d)), then 22 <= R(d) + nbits(lambda d). Its proof marks the bits of theta(c) at an odd-run entry (at least 6) and an odd-run exit (at least 5) of the column parity of c; PR #140's slice_separate places at most two marks in each destination slice z; with m_z the number of marks landing in slice z, distinct marks hit distinct active rows of d (two_bits_cost), and 2 m_z <= r_z + t_z with r_z the active rows of d in slice z and t_z the bits of theta(d) there (PR #420's rz and theta_bits). Summing gives 22 <= R(d) + nbits(lambda d). With PR #420's bits_le this gives 12 + 8 < 22 in case (5) and 13 + 4 < 22 in case (4), a contradiction.",
+  "novelty": "Checked on 2026-12-13 against all 601 pq-theory PRs: the credited five-round bound is 49 (PR #420, merged and credited) and no open PR claims more for five rounds. Mella, Daemen and Van Assche (ToSC 2017, Table 1) report the lower bound 50 for five rounds of Keccak-f[1600] by computer search; this record formalizes that value in Lean via a different case argument and does not determine the exact minimum. The new content is the thin-slice lemma and the tight three-round case analysis (outside22, kkGap), which close the D+E = 17 case and both equality residues left at total 49 by PR #420's argument.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/420",
+      "relationship": "Dependency: credited five-round bound 49. Its theorem appears in the final proof term; rows_same and rows_weight link consecutive weights and row counts, and k1, s19, k4, kern6, p3plus, kk, d13_aff4_spec, d13_aff3, rz, nrows_rz, theta_bits, bits_le and nbits are called, never copied. This record closes the residues its argument leaves at total 49."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "Dependency (transitive through PR #420): credited four-round bound 38; its theorem appears in the final proof term."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Dependency: credited four-round bound 37; tri32, two8, two_of_nz, nz, outside_weight, slices_transfer, slice_separate, two_bits_cost, round_rows and the Trail20 framework are reused; the odd-run orientation step adapts the hstep argument of its fin64_two_transitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Dependency: exact three-round bound 32; sixteen_le_rows, c4_14, no_single_of_kernel, two_le_R_lam_of_kernel, wWindow, c2_shape, c2B, fb and R_ge_A carry the tight case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/582",
+      "relationship": "Pending eight-state record of the same account; stepLane, active_eq, nrows_R, massRows, preserve and kerIff have the same bodies there, and kerGrowth is reworked here via PR #420's bits_le. This record does not depend on it."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen and Van Assche, Differential propagation analysis of Keccak (FSE 2012): column-parity kernel, affected columns and odd-parity runs used in the case analysis."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf#page=3",
+      "relationship": "Mella, Daemen and Van Assche (ToSC 2017), Table 1: five-round lower bound 50 (and lowest known trail 372) for Keccak-f[1600]. This record formalizes the bound 50 in Lean via a different case argument."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "The kernel and row-cost vocabulary used in the case split comes from this paper; every case is proved in Lean.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549), years before this repository."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Reports by computer search the five-round lower bound 50 (Table 1); this record proves the same value in Lean with a different argument.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "No discovery is claimed: the value 50 is the published computer-search lower bound. The new lemmas contain no decide tables; every case is proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-five-round-weight-50.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-five-round-weight-50.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem keccak_f1600_five_round_weight50; dependencies pr-92-c3036d38492c-226234d37f41, pr-140-d777f971c78a-0b5b5824db6b, pr-292-f2a764b4411f-9484c355db23, pr-420-5984b990184c-d4a9bf0ebea4. Locally, Lean 4.36.0 compiles the new block against cached dependencies in 11 s; the monolithic assembly of all four dependencies plus this bundle compiles in 616 s on 2 CPUs, versus 614 s and the same peak memory for PR #420's own assembly (hosted: 1640 s). Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "KeccakTrail.keccak_three_round_trail_weight appears in the final proof term; sixteen_le_rows, c4_14, no_single_of_kernel, two_le_R_lam_of_kernel, wWindow, c2_shape, c2B, fb and R_ge_A are applied.",
+      "importance": "Essential: it forces the tight row structure and the kernel/outside dichotomies in the D+E = 17 case."
+    },
+    {
+      "id": "pr-140-d777f971c78a-0b5b5824db6b",
+      "use": "keccak_f1600_four_round_weight37 appears in the final proof term; tri32, two8, outside_weight, slices_transfer, slice_separate, two_bits_cost, round_rows and the Trail20 framework are reused; the odd-run orientation adapts fin64_two_transitions.",
+      "importance": "Essential: the three-round split, the outside-kernel case and the slice separation in the thin-slice lemma come from it."
+    },
+    {
+      "id": "pr-292-f2a764b4411f-9484c355db23",
+      "use": "keccak_f1600_four_round_weight38 appears in the final proof term; it is transitive support through PR #420.",
+      "importance": "Supporting: transitive dependency of PR #420."
+    },
+    {
+      "id": "pr-420-5984b990184c-d4a9bf0ebea4",
+      "use": "keccak_f1600_five_round_weight49 appears in the final proof term; rows_same and rows_weight link consecutive weights and row counts; k1/s19, k4/kern6/p3plus, kk and d13_aff4_spec/d13_aff3 handle the respective branches; D13S.rz/nrows_rz and D13A.theta_bits support the thin-slice lemma; D13A.bits_le bounds nbits in kerGrowth and in both residual cases.",
+      "importance": "Essential: all cases except the two closed here come from it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder coordinated Codex and Claude on this formalization. Codex found the reduction of the remaining cases to a one-slice kernel b and wrote the thin-slice lemma, outside22 and kkGap. Claude wrote the five-state case shell, the selected-theorem wrapper, the dependency setup, assembly, timing and this record. The reductions of the branches with D+E <= 16 are PowerVANO's (PR #420); this proof additionally excludes both equality residues (the kernel one via kkGap, the other via the thin-slice lemma) and the D+E = 17 case. The earlier bounds come from PRs #292, #140 and #92."
+  },
+  "limitations": "Proves 50, one above the credited record and equal to the published computer-search lower bound; it does not determine the exact five-round minimum. A statement about individual trails with independent per-round witnesses, not about differentials. Hosted cost is dominated by re-checking PR #420's closure."
+}

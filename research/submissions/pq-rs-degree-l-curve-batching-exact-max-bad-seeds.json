@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: degree-l curve batching of RS(D,k) at agreement k+1 beyond unique decoding: at most l*C(n,e) bad seeds for every domain, attained exactly",
+  "research_direction": "T5.1 correlated agreement for curve batching beyond unique decoding",
+  "claim": "Dlc.degree_l_curve_batching_exact_bad_seeds: let k, l, e >= 2 and n = k+e+1 (so n-k < 2e: beyond unique decoding), over a finite field F with l | |F|-1 and l*2^n < |F|-1. (1) For every domain D of size n and every degree-l curve u(t) = u_0 + t u_1 + ... + t^l u_l of words with no correlated agreement at agreement k+1, the number of seeds t for which u(t) agrees with RS(D,k) on k+1 points is at most l*C(n,e). (2) There is g with the explicit Sidon-power domain D of size n and an explicit curve with no correlated agreement and exactly l*C(n,e) bad seeds. Hence l*C(n,e) is the exact maximum. At e = 2 (Dlc.degree_l_curve_batching_johnson_e2) the agreement k+1 is also inside the Johnson radius.",
+  "novelty": "The bound is proved for every field, domain and curve (each (k+1)-subset of agreement sites determines a degree-l polynomial condition in t via a Lagrange functional, contributing at most l seeds unless it vanishes identically, which would give correlated agreement), and is matched exactly by a Sidon-power witness whose subset sums are distinct. #388 covers unique decoding (l*n seeds); #685 counts curves in a different parameter window (near n = k+3t-s); #652 is l = 2 with disjoint direction supports; #723 is l = 1 for interleaved GRS at radius two; #640 is a quadratic-curve seed budget on resampled domains. None gives the exact maximum l*C(n,e) beyond unique decoding for general l with a matching witness.",
+  "limitations": "Agreement k+1 with n = k+e+1 only; needs l | |F|-1 and l*2^n < |F|-1 for the witness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "Unique-decoding regime (l*n seeds); here beyond unique decoding with exact maximum l*C(n,e)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/685",
+      "relationship": "Curve seed counts in another window (k+(d+2)t <= n)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/652",
+      "relationship": "Quadratic batches with disjoint supports; here general degree l and exact maximum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/640",
+      "relationship": "Quadratic-curve seed budget on resampled domains; not exact, l = 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/723",
+      "relationship": "Line (l = 1) threshold for interleaved GRS at radius two."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked for the exact worst case of curve batching just beyond unique decoding; proved the Lagrange-functional upper bound for every domain and the Sidon-power witness in Lean, and screened pq-theory T5 PRs through #728."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the bound and the witness in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-degree-l-curve-batching-exact-max-bad-seeds.json",
+    "reproduce": "pnp check research/submissions/pq-rs-degree-l-curve-batching-exact-max-bad-seeds.json --lean"
+  }
+}

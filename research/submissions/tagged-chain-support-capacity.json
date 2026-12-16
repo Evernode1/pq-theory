@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact support capacity for simultaneous tagged chained-hash extensions to a fixed root in the compressed QROM",
+  "claim": "For every depth n, budget q, finite block alphabet and nontrivial finite abelian digest group, each nonzero diagonal entry on every output branch of a q-query compressed computation records at most product_i |T_i| distinct length-n extensions from zero to zero for some layer alphabets of total size at most q. Conversely every affordable profile is attained exactly by a nonzero amplitude of a product of compressed oracle blocks with zero answer input and output, one query per selected layer-block pair.",
+  "novelty": "Converts the database size invariant into an exact extremal profile for many coexisting openings of one route. The matching construction proves noncancellation in the actual matrix product, not just existence of a small database. Unlike independent forest bounds this allows unrestricted sharing of intermediate states.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Size and Action",
+      "relationship": "Uses joint output support, locality and the empty-cell action. Supplies the path counting reduction and a matching coherent amplitude witness."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tagged-chain-support-capacity.json",
+    "reproduce": "Run the pinned full Lean verifier on the artifact and audit the exported theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean implementation and verification."
+  },
+  "limitations": "Exact support, not an optimal success probability. Fixed zero endpoints and level-separated queries; not untagged hashing or a full sponge indifferentiability theorem. The lower witness is a matrix product, not a packaged QuantumComp.",
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Project stored addresses to per-level block alphabets and realize the entire Cartesian product by returning to the zero state at each step."
+  }
+}

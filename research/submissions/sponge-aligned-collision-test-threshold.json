@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact threshold at which the output-collision test is the optimal distinguisher for aligned random-function sponge probes",
+  "claim": "Selected theorem Aligned.collision_test_iff. Model: q = |I| distinct prefixes give independent uniform hidden capacities h : I -> C (random-function sponge, distinct first-stage inputs); the next block cancels the public rate so all second-stage inputs align, and a domain-separated second-stage random function g : C -> R gives outputs g o h. Ideal: independent uniform outputs in R. For 2 <= q <= r and c = |C| >= 1, the collision test B = {t : some t i = t j, i != j} maximises real-minus-ideal acceptance over every set S of transcripts (cleared-denominator form) iff c^q <= (c)_q + r (c)_{q-1}, with falling factorials (zero past c). Example q = c = 4: optimal iff r >= 10. Proof: for fixed h a transcript is possible iff constant on h-fibres, with r^(c - |image h|) completions; distinct transcripts get mass only from injective h and never exceed the ideal; for a transcript with one repeated pair, injective tables plus those merging just that pair give exactly r^c times the right side, other partitions only add; so the threshold makes every accepted transcript at least as heavy as ideal, and if it fails removing a one-pair transcript strictly improves. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-13 against pq-theory PRs 1-511 (open, closed, merged) mentioning sponge, squeeze, capacity, collision, birthday or distinguisher, and the closest bodies. #11 and #127 analyse fixed birthday tests with a permutation; #366 hidden collision moments; #130, #500 permutation transcript likelihoods; #503 a single permutation orbit; #154, #193 simulators; #189 quantum preimages; #259, #439 recording; #397 budgets; #459 padding; #499 fibre sizes. None decides exactly when the observable collision test is optimal.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/127",
+      "relationship": "Evaluates one all-pairs collision strategy in a permutation model; no optimality criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/11",
+      "relationship": "Single squeezed-block birthday distinguisher; fixed test, no threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/366",
+      "relationship": "Moments of hidden inner collisions; not an optimal-test threshold."
+    }
+  ],
+  "research_direction": "Summit T2.5: explicit sponge distinguishers, exact optimality of the collision test",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Splitting real transcript mass by the equality partition of hidden capacities shows one-pair transcripts are the binding case, giving a closed-form iff."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-aligned-collision-test-threshold.json",
+    "reproduce": "Run pnp check research/submissions/sponge-aligned-collision-test-threshold.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 3e136388). Selected theorem: Aligned.collision_test_iff."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the aligned two-stage experiment, proved the exact threshold and wrote all Lean in the artifact. Work done by AI agents operated by the account holder."
+  },
+  "limitations": "Lean starts from the two-table random-function experiment; it does not claim an untagged permutation sponge has this law, does not decide q > r, and optimises the final decision, not the probe schedule. No quantum advantage is claimed."
+}

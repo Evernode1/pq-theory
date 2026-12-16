@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS curves at radius one, every redundancy r: at most max(2d, floor(d/(r-1))n + d mod (r-1)) close seeds, exact; #353's 2s <= d+1 is necessary",
+  "claim": "Theorem RSRadiusOne.radius_one_curves (Lean 4.36.0, Mathlib, one dependency: credited PR #293). At radius one, Reed-Solomon power batching of degree d with redundancy r = n - k >= 2 has at most max(2d, q n + rho) close seeds, where d = q(r-1) + rho with 0 <= rho < r-1, and this is the exact maximum whenever q n + rho > 2d.\n\nSetting (#293's definitions): words u_0..u_d on a domain D of n points of any field are batched with the powers of a seed z into sum_j z^j u_j. A seed is close if its word agrees with a polynomial of degree below k off at most t points; a joint fit is one set of at most t points off which every u_j does. Write s = k + (d+2)t - n.\n\n1. Bound (any field, t = 1, no joint fit). If more than 2d seeds are close, every set of at most r-1 points holds the error sets of at most d of them; hence at most max(2d, q n + rho) seeds are close.\n2. Construction (every t). Over a prime field, on m >= d0 + 2 full fibres of X^t, #293's curve of degree d0 composed with z -> z^c and multiplied by a polynomial with rho roots has degree d = c d0 + rho, no joint fit and c m + rho close seeds, at s = ((c-1)d0 + rho)t + 1. For c >= 2 this exceeds max(d(t+1), floor((n+s-1)/t)) whenever c m + rho > d(t+1).\n3. Exactness (t = 1). For all 2 <= r <= d+1 and n >= r+1 there are a prime field, a domain of n points and a curve with no joint fit and exactly q n + rho close seeds; when q n + rho > 2d no set of close seeds is larger.\n\nSummit T5: this settles the close-seed count of curves at radius one for every redundancy. The band q >= 2 is exactly 2s >= d+2, so #353's hypothesis 2s <= d+1 cannot be dropped: there its formula undercounts, at radius one for every such s once n is large enough and, by part 2, also at larger radii: at (d,t,s) = (2,2,3) a curve has n close seeds where #353's formula gives floor((n+2)/2).",
+  "novelty": "New in this bundle:\n1. The bound max(2d, q n + rho) at radius one for every redundancy, through a new padding count: fewer than r-1 points carry more than q close seeds each, and padding them to r-1 points leaves at most d seeds inside.\n2. Its exactness for every d, r and n >= r+1, in particular the whole band q >= 2 (2s >= d+2) that #353 leaves open, and the proof that #353's formula fails there.\n3. The composition lemma compWord (any field, any radius): g(z) u(z^c) keeps the close seeds of u (c per seed, same error sets), adds the roots of g, and has no joint fit when u has none. Later bundles can reuse it for lower bounds.\n\nReused, not proved again: #293's definitions, its forcing lemma joint_of_room, its interpolation lemma, its curve and its root counting (declared dependency). The prime-field construction follows #293's fibres with two root orders.",
+  "limitations": "The exact count is proved at radius one only. At radius t >= 2 the construction gives a lower bound (c m + rho close seeds) with no matching upper bound, so the exact count in the band 2s >= d+2 remains open for t >= 2. When q n + rho <= 2d the bound is 2d and its attainment is not proved here. Attainment uses prime fields chosen large enough (Dirichlet primes) and domains of nonzero powers, not every field or domain. The theorem has no characterization of the extremal curves (the open #319 has one for q = 1).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Our credited PR #293 and the declared dependency: curves one step past k + (d+2)t <= n (s = 1). At radius one that is r = d+1, q = 1, rho = 0, count n, a case of part 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/353",
+      "relationship": "Our credited PR #353: the count max(d(t+1), floor((n+s-1)/t)) for every s with 2s <= d+1 and every t. At radius one that is the case q = 1 of parts 1 and 3. This record covers q >= 2 (2s >= d+2), which #353's limitations leave open, and shows its formula fails there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358 and https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "Credited PRs #358 and #388 (another account): at the unique-decoding boundary k + 2e = n at most l n close seeds, exact when (e+1) divides n. At e = 1 that is r = 2 (q = d, rho = 0); part 3 attains d n there for every n >= 3, and for r >= 3 part 1 lowers #358's d n to q n + rho."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/380",
+      "relationship": "Credited PR #380 (another account): (d, t) = (2, 1) two steps past, at most 2n close seeds, attained. That is the case d = 2, r = 2 here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/337",
+      "relationship": "Credited PR #337 (another account): two steps past, max(d(t+1), floor((n+1)/t)) for d t >= 3. At (d, t) = (2, 2) its formula holds at s = 2; part 2 shows it fails at s = 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/319",
+      "relationship": "PR #319 (another account; open when this record was written): radius one, d = r' + s with s < r' where n = k + r' + 1, and 2d < n: exactly n + s close seeds, with an equality characterization. In this record's notation that is q = 1 with 2d < n; this record has every q but no characterization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/442",
+      "relationship": "PR #442 (another account; open when this record was written): curves at agreement k+1 (redundancy t+1), at most b + C(n, k+1) d close seeds, attained under conditions on the domain. At radius one that is r = 2 (count d n for b = 0), which part 3 also covers; for t >= 2 the two results are about different regimes."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 (ePrint 2020/654), Theorem 1.5 (correlated agreement over parameterized curves)",
+      "relationship": "The curve case of correlated agreement, with a bound of order d n in the unique-decoding regime. Cited from memory and not re-read. This record gives the exact maximum at radius one."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-293-03f669a2f16e-7493ce9adf4e",
+      "use": "The theorem is stated with its definitions `Close` and `Joint`. Its `joint_of_room` gives `local_bound`; its `a_interp`, `degree_sum_lt` and `degree_C_mul_lt` are used in the composition lemma; its `attain` (curve on full fibres) and `c_fib` (root counting) are used in `attain_comp` and `fibres2`.",
+      "importance": "Supplies the forcing step, the interpolation and the base curve. The padding count, the composition lemma, the construction at every radius and the exactness at radius one are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof, the Lean formalization and the numerical checks."
+  },
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): exact close-seed counts for power-batched curves beyond the unique-decoding curve lemma",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Theorem 1.5 is correlated agreement over curves. This result gives the exact number of close seeds at radius one for every redundancy, with an attaining family; the argument builds on credited PR #293 of this track, not on the paper.",
+        "priority_evidence": "Published at FOCS 2020 and in the Journal of the ACM, 2023 (IACR ePrint 2020/654)."
+      }
+    ],
+    "discovery_basis": "Searched the title, claim and limitations of the 179 credited records and the titles and texts of the PRs up to #444 of this track for a radius-one curve count beyond 2s <= d+1: none (#353 and the open #319 are q = 1, #358, #388 and #380 are r = 2). The bound was checked by an exhaustive search for a counterexample (every assignment of seeds to error points, solved by linear algebra) over F_11 and F_13 in four cases, and the construction numerically in eight cases, before the Lean proof. Limit of the search: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-power-batching-curve-radius-one-exact-seed-count.json",
+    "reproduce": "pnp check research/submissions/rs-power-batching-curve-radius-one-exact-seed-count.json --lean"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: Multi-block quantum sponge preimage bound with square-root verification cost",
+  "claim": "For a sponge using one uniform random function on R x C at every absorption, an adaptive q-query VCVio adversary outputting a nonempty message of at most L blocks hits any fixed rate target set T with probability at most (2q + sqrt(L))^2 |T|/|R|. The initial state and IV are arbitrary but fixed independently of the table. The event evaluates the actual output message under the same sampled primitive.",
+  "novelty": "The final primitive address depends on the hidden table, so single-address search does not directly apply. Trace each output on a miss-only table. Agreement on those at most L cells forces identical absorption, even on paths with repeats. Only the reference success term pays L; query mass pays no length factor. A weighted square inequality with scale sqrt(L) preserves the leading Grover coefficient and charges less than appending L-1 coherent verification calls.",
+  "prior_art": [
+    {
+      "reference": "pq-theory qrom-preimage-first-marginal-bound",
+      "relationship": "Extends single-address relational search to adaptive oracle-dependent verification."
+    },
+    {
+      "reference": "pq-theory #154",
+      "relationship": "One-round permutation simulation, not forward random-function multi-block preimage security."
+    }
+  ],
+  "research_direction": "Summit T2.3: direct quantum security bounds for iterated sponge absorption.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Extends the same wallet's local SearchDensity draft qrom-preimage-first-marginal-bound (Search.lean SHA256 7abf28124287be36bbccf0c454c8870ed74c905750d7a8047bd6a777d73e065d). Reuses its query hybrid, marginal count and miss swap in source form. New adaptive certificates balance trace exposure against quantum query mass. Compared local drafts and track digest only; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-sponge-multiblock-preimage.json",
+    "reproduce": "Replay SearchDensity.sponge_preimage with pinned VCVio and six Policy v7 kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Weighted certificate bound, absorption trace and multi-target theorem."
+  },
+  "limitations": "Forward random function, one rate output. No ideal permutation, inverse access, indifferentiability or concrete Keccak claim."
+}

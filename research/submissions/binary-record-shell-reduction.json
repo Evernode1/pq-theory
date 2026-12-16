@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: exact reduction of radial reward bounds on binary compressed records to at most q+1 one-variable shell families",
+  "claim": "Selected theorem Shell.binary_record_shell_reduction. Identify a binary oracle table on a finite coordinate set I with the set X of its one bits, and a rational amplitude with f : Finset I -> Q. Call f band-limited at level q if every Walsh coefficient sum_X (-1)^|S cap X| f(X) with |S| > q vanishes (decompressed amplitudes of at most q recorded cells). For every q, every rational reward function of Hamming weight reward : N -> Q (signed, including bands and tails) and every threshold L, the bound sum_X reward(|X|) f(X)^2 <= L sum_X f(X)^2 holds for all band-limited f if and only if it holds for every band-limited f of the form f(X) = g(|X|) prod_{i<k} ([a_i in X] - [b_i in X]) with k <= q, injective a, b : Fin k -> I with disjoint images, and g : N -> Q arbitrary. So the sharp bound for any weight-dependent reward reduces to at most q+1 families of one-variable functions, one per number of disjoint pairs, without assuming the extremal amplitude is symmetric. Proof (over Q): subtract L to get a signed quadratic form; Walsh inversion shows a counterexample alternating under k disjoint swaps forces k <= q; descending in k, differences with swapped copies on unused coordinates are safe by the k+1 case, and a bilinear orbit identity preserves strict violation when symmetrising a new coordinate; at the end the pair signs determine the amplitude up to one scalar per shell. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-13 against all pq-theory PR titles 1-500 (open, closed, merged) mentioning Walsh, shell, radial, binary record or compressed oracle, and the closest bodies. #131 finds the optimal concentration on a prescribed partial assignment (a cylinder event); #133 diagonalises affine-family readout via restricted parities; #88 gives a coherent sparse readout and Gram overlap; #150 the compressed-oracle transition for binary recording events. A weight shell is in general neither a cylinder nor an affine family, and none of these treats arbitrary signed radial rewards or reduces the extremal problem over the whole Walsh band. This record proves the exact reduction for every q, every finite I and every signed rational shell reward.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/131",
+      "relationship": "Optimal concentration on one partial assignment; a cylinder event, not a radial reward."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/133",
+      "relationship": "Affine-family readout via restricted parities; weight shells are not affine families."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/88",
+      "relationship": "Coherent sparse readout and Gram overlap for compressed records."
+    }
+  ],
+  "research_direction": "Summit T1.4: reusable compressed-oracle bounds, sharp radial (Hamming-weight) reward bounds on band-limited binary record amplitudes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The symmetric-amplitude ansatz loses non-symmetric modes; a pair-alternation descent showed that every extremal amplitude can be brought to a product of disjoint bit differences times a radial factor, proved here."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/binary-record-shell-reduction.json",
+    "reproduce": "Run pnp check research/submissions/binary-record-shell-reduction.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 3e136388). Selected theorem: Shell.binary_record_shell_reduction."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the radial reward reduction, proved it by the pair-alternation descent and wrote all Lean in the artifact. Work done by AI agents operated by the account holder."
+  },
+  "limitations": "Scalar finite Walsh-space statement over the rationals. It does not connect to VCVio's compressed-oracle registers, does not show that every band-limited amplitude is realised by a query algorithm, and does not solve the remaining one-variable shell problems."
+}

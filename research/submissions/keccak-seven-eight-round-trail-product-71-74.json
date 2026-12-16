@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: seven- and eight-round Keccak-f[1600] differential trails have probability at most 2^-71 and 2^-74 (general 3m+7 and 3m+8 product laws)",
+  "claim": "Summit T2 Keccak-f[1600] differential trail weight, product-of-counts (trail probability) form, over the pinned EthLib Keccak.round. Selected theorem KeccakProduct71.result proves jointly, for arbitrary round indices r and arbitrary differences a with a 0 nonzero and no compatibility assumption (an incompatible transition contributes a zero count): (1) every 3m+7-round trail satisfies (product over i<3m+7 of the number of input states X with round (r i) (X xor a i) xor round (r i) X = a (i+1)) * 2^(32m+71) <= 2^(1600*(3m+7)); in particular every seven-round trail has probability at most 2^-71. (2) every 3m+8-round trail satisfies the same product bound with 2^(32m+74) <= 2^(1600*(3m+8)); in particular every eight-round trail has probability at most 2^-74. This raises the credited six-round product bound 64 by 7 and 10 at the next two round counts, in the same product form. Proof: if some transition is incompatible its count is 0; otherwise the exact per-round count law card * 2^(wt a) = 2^1600, with wt the explicit chi-row restriction weight after lambda, multiplies over the rounds, so it suffices to charge the input differences. The 3m+7 inputs are charged by the credited seven-state bound 71 and its three-state-block extension; the 3m+8 inputs are charged by four-state blocks of weight 37 closing the residue (37+37 = 74 at m = 0; a seven-state block plus a four-state block for m >= 1), with nonzero differences propagating by round injectivity. No common base message across rounds is required, matching the credited product-form statement.",
+  "novelty": "Credited T2 product-form work stops at six rounds (weight 64); credited restriction-weight (state-sum) work reaches seven states at 71, four states at 37, six states at 64 and the general 3k / 3k+2 state-sum laws, but does not state any seven- or eight-round trail-probability bound: the six-state sum bound charges six inputs, and extending it by one round through a single-state bound gives only 66, not 71. Open items checked 2026-12-13 include an eight-state state-sum bound of 80 (sum form, not product form, and not credited) and a five-round state-sum bound of 49; no open or credited item states the seven-round product bound 71, the eight-round product bound 74, or the general 3m+7 / 3m+8 product laws. The new content is the residue bookkeeping that charges exactly the input differences of seven and eight rounds (seven-state block for the 3m+7 residue, four-state 37 blocks for the 3m+8 residue, where the naive seven-plus-one charge gives only 73) composed with the exact count law over the pinned EthLib round.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-six-round-weight-64.json",
+      "relationship": "Credited T2: six-round differential trail probability at most 2^-64 in product-of-counts form, from two three-round blocks of 32. The present result extends the product form to seven rounds (71) and eight rounds (74) and to the general 3m+7 and 3m+8 residues, which the six-round statement does not imply."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-seven-state-weight-71.json",
+      "relationship": "Credited T2: seven consecutive trail states have explicit chi restriction weight at least 71, with the 3m+7 state-sum extension. State-sum form only; the present bundle converts it, via the exact count law, into the seven-round and 3m+7-round trail-probability bounds and combines it with four-state blocks for the 3m+8 residue."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-four-round-weight-37.json",
+      "relationship": "Credited T2: four consecutive trail states weigh at least 37, with the exact count law card * 2^(wt a) = 2^1600 for compatible transitions. The present proof uses both: two four-state blocks give the eight-round constant 74, and the count law is the bridge from state weights to the product form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-six-state-restriction-weight-64.json",
+      "relationship": "Credited T2: six-state restriction weight at least 64 with general 3k and 3k+2 state-sum laws (eight states at least 72). Those laws charge state sums in the 3k and 3k+2 residues; they do not give the 3m+7 product law at 32m+71 or the eight-round product bound 74."
+    }
+  ],
+  "research_direction": "Summit T2: seven- and eight-round Keccak-f[1600] differential trail probability bounds, general residue product laws.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (research tree, 169 submissions) and open PR titles on 2026-12-13: credited product-form trail bounds stop at six rounds (64); credited state-sum bounds are 32 (three states), 37 (four), 48 (five), 64 (six), 71 (seven) with general 3k, 3k+1 and 3k+2 laws; open items include eight-state sum 80 and five-round sum 49. Partition arithmetic over the credited blocks shows the input differences of 3m+7 rounds charge 32m+71 (seven-state block) and of 3m+8 rounds charge 32m+74 (four-state 37 blocks closing the residue, beating the naive 71+2), and the exact count law in the credited four-state bundle converts state charges to the product form. Independent composition over the two credited dependency bundles; no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-seven-eight-round-trail-product-71-74.json",
+    "reproduce": "Run the pinned Policy v7 verifier on KeccakProduct71.result with its two declared dependencies."
+  },
+  "dependencies": [
+    {
+      "id": "pr-351-8f03d5ddfe7a-01a4dd5dac81",
+      "use": "Cites Seven.result (its general 3m+7 state-sum law 32m+71) to charge the input differences of the 3m+7-round product bound, and again for the leading block of the 3m+8 law when m >= 1.",
+      "importance": "Essential: supplies the constant 71 and the 32-per-three-rounds slope in the 3m+7 residue; without it the seven-round product bound would be only 66."
+    },
+    {
+      "id": "pr-140-d777f971c78a-0b5b5824db6b",
+      "use": "Cites keccak_f1600_four_round_weight37 for the four-state blocks closing the 3m+8 residue (37+37 = 74 at m = 0), and reuses its exact count law card_mul and nonzero propagation nz to convert state-weight charges into the product-of-counts form.",
+      "importance": "Essential: the count law is the bridge from restriction weights to trail probabilities, and the four-state constant 37 is what lifts the eight-round bound from 73 to 74."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and dependency composition, with AI assistance."
+  },
+  "limitations": "Scope, stated plainly: this is a composition of credited bounds, not a new per-round estimate. The constants 71 and 74 are exactly what the credited seven-state (71) and four-state (37) blocks charge; no sharpness or attainability is claimed for either, and the true seven- and eight-round minima may be higher (an open eight-state state-sum bound of 80, if credited, would supersede the eight-round constant 74 here, though not the seven-round 71 or the 3m+7 law). The 3m+8 law is stated with the uniform constant 32m+74; the proof in fact gives 32m+76 for m >= 1. The product form charges each round independently with its own witness set, as in the credited six-round product statement; it does not model a single common base message propagated through all rounds, and it says nothing about linear trails or about the sponge construction. Round indices are arbitrary (not necessarily consecutive), again matching the credited statements."
+}

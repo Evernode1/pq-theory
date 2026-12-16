@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact hypergraph multicollision recording via quotient counts in coherent fresh compressed phase batches",
+  "claim": "For q distinct fresh addresses, any normalized finite complex branch vector and any family E of address sets, maximize over branch-controlled phase characters the mass recording a common filled value on some edge. For a finite abelian output group of order N admitting a nonzero character, the maximum is 1 - N^(-q) sum_{S subset E} (-1)^|S| N^c(S), where c(S) counts classes after identifying vertices within every selected edge, including isolated vertices. A fixed nonzero character everywhere attains it. Taking all r-subsets gives unrestricted r-way recording at every q.",
+  "novelty": "The exponent counts quotient classes for arbitrary overlapping and mixed-size witnesses. It retains every intersection term, even for several simultaneous large fibers, instead of limiting the calculation to majority collisions or the q-way frontier.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase and CommutatorBound",
+      "relationship": "Use the empty-column phase identities and norm_cellAmp_sq to derive an exact masked uniform completion law."
+    },
+    {
+      "reference": "pq-theory #263, #271 and #280; hypergraph chromatic inclusion-exclusion",
+      "relationship": "The classical sieve is standard. Here arbitrary hyperedge intersections are counted by Quot.lift and connected to a maximum over coherent phase schedules."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the completion coupling and formalized the quotient sieve directly from pinned cell laws, without importing submission proofs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-hyperedge-quotient-recording.json",
+    "reproduce": "Verify HyperRecord.sharp with the policy v7 Lean 4.36 full verifier and six kernel checks."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean proof, and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "One fresh tensor batch with retained orthogonal branch labels. No adaptive inter-query mixing, repeated addresses or final extraction claim. The sieve can be exponential."
+}

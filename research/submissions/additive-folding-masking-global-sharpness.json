@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: global sharpness of the additive-folding masking threshold B(s-1) for every B",
+  "claim": "additive_folding_masking_threshold_sharp. For a nonempty finite subset V of arity s=|V| over any field F (in particular a finite additive subgroup, as in PR #906), folding along L_V(X)=prod_{v in V}(X-v) with the fold definitions of open pq-theory PR #906: (1) threshold: if a challenge set S has more than B*(s-1) elements, where B is the number of listed bad cosets, some challenge in S preserves every bad coset; (2) global sharpness: for every B, every list of B representatives with distinct folded points L_V(a), and every choice of pairwise disjoint prescribed masking sets T a of size s-1, a single polynomial is bad at every listed coset and its masking challenges at coset a are exactly T a. Hence the union of the prescribed sets has exactly B*(s-1) challenges and no challenge in the union preserves every bad coset (and, immediately from the exact masking sets, every challenge in the union masks some bad coset and none outside masks any). The threshold B*(s-1) is therefore exact for every B whenever the required distinct folded points and challenges exist in F. The proof uses only the arity and nonemptiness of V, never subgroup structure.",
+  "novelty": "Open PR #906 proves the per-coset masking budget s-1, prescribed single-coset masking sets, and the guarantee above B*(s-1), and explicitly states that a single global example attaining equality at B*(s-1) for every B is not claimed. This submission closes exactly that stated gap: prescribed disjoint masking sets at arbitrarily many cosets are attained simultaneously by one polynomial, by interpolating the coefficients of the prescribed masking polynomials at the distinct folded points. The matching threshold direction is reproved in the same bundle so the package is self-contained and the exactness statement does not depend on whether #906 merges. Linearized vanishing polynomials and Lagrange interpolation are classical and disclosed; the content is the global equality example for additive (Binius-style) subspace folding on Summit T5.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #906: additive subspace s-to-1 folding exact masking frontier (open, Summit T5)",
+      "relationship": "Closest prior work and source of the fold definitions used here. It proves the threshold guarantee above B*(s-1) and per-coset prescribed masking sets, and its limitations explicitly leave open a single global equality example at B*(s-1) for every B. This submission proves that global example, with prescribed disjoint sets at all B cosets simultaneously, and reproves the threshold direction self-containedly."
+    },
+    {
+      "reference": "Classical linearized polynomials (Ore) and Lagrange interpolation, standard algebra",
+      "relationship": "Background tools only: subspace vanishing polynomials are classical linearized polynomials, and prescribing polynomial coefficients at distinct points is Lagrange interpolation. No priority is claimed for either; the contribution is their combination into the exact global masking-threshold equality example for additive folding."
+    },
+    {
+      "reference": "Binius (Diamond-Posen 2023) and Lin-Chung-Han additive NTT (2014), classical literature",
+      "relationship": "Source of the binary-field subspace folding whose masking threshold is shown exact here; classical background, as also disclosed in PR #906."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon proximity and additive (Binius) subspace folding, exact masking threshold",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/906",
+        "title": "Summit T5: additive subspace s-to-1 folding exact masking frontier",
+        "authors": [
+          "gqzy999"
+        ],
+        "relationship": "Open PR whose fold definitions (subVanish, decompOf, foldEval, badCoset) are matched exactly and whose stated limitation (no single global equality example at B*(s-1) for every B) this submission closes. The proof here is written independently and does not reuse its proof text or depend on it as a credited dependency.",
+        "priority_evidence": "PR #906 was open and unmerged when checked on 2026-12-15; its limitations section states the global equality example is not claimed there."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/1784",
+        "title": "Succinct Arguments over Towers of Binary Fields",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Jim Posen"
+        ],
+        "relationship": "Background: binary-field polynomial commitments where additive subspace folding replaces multiplicative folding.",
+        "priority_evidence": "Classical background; no priority claimed for the construction."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PRs on 2026-12-15 for masking folding, sharpness masking, and global equality masking: only open PR #906 matches, and its limitations explicitly leave the global B*(s-1) equality example unclaimed. No duplicate or merged version was found. Search is not exhaustive and PRs land hourly, so this must be rechecked immediately before any PR is opened."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/additive-folding-masking-global-sharpness.json",
+    "reproduce": "Run pnp check research/submissions/additive-folding-masking-global-sharpness.json --lean under Policy v7 (Lean 4.36.0, pinned Mathlib). Select Contribution.additive_folding_masking_threshold_sharp; its two conjuncts are the B*(s-1) challenge threshold and the simultaneous prescribed-masking-set global equality example for every B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea8D41d051ddC155394F426f89f16e783CC27AEB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the global sharpness example: per-coset masking root bound and union-bound threshold, Lagrange interpolation of the coefficients of prescribed masking polynomials at distinct folded points, exact masking-set identification at every listed coset, and the resulting B*(s-1) cardinality and no-universal-preserver conclusions.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Single folding step along one nonempty finite set V (a finite additive subgroup in PR #906's model; subgroup structure is not used); multi-round composition, Johnson/list-decoding correlated agreement, Fiat-Shamir challenge derivation and query-phase soundness are not modeled. The sharpness example assumes the field contains B representatives with distinct folded points and B*(s-1) distinct prescribed challenges; over a field too small to contain them the hypotheses are vacuous for that B. Representatives are listed explicitly and badness is against the zero comparator. If PR #906 merges first, a merit jury may still judge this as completing its stated open gap rather than as an independent frontier; the threshold direction is included only for self-contained exactness."
+}

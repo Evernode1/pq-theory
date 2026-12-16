@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lines two steps past k + 3t <= n: at t = 2 and n = k + 4, at most n close seeds (n - 1 unless 3 | n), attained by cubic fibers",
+  "claim": "Selected theorem RSLineTwo.result, three parts, for Reed-Solomon codewords of degree below k >= 1 on a finite domain D of size n = k + 4 over any field F (so t = 2 and k + 3t = n + 2, two steps past the line-lemma hypothesis k + 3t <= n), and an affine line u + z v of received words with no joint fit (no set B of at most 2 points off which u and v both agree with polynomials of degree below k). (1) Upper bound: the number of seeds z for which u + z v agrees with a degree-below-k polynomial off at most 2 points of D is at most n, and at most n - 1 unless 3 divides n. Proof: with at least four close seeds, any two error sets have union of size at least 3; if three error sets share a point, or if a seed with a singleton error set has a neighbour, or if two error sets meeting in x extend to a path x - y - w, the line through two of the decoders carries all three seeds and leaves at most 2 points where (u, v) leaves (U, V), a joint fit. So every point lies in at most two error sets, a charge count gives at most n seeds, and at equality every error set is an edge of a triangle, the triangles partition D, and 3 divides n. (2) Attainment: if P has degree 3, every value in Lambda has exactly 3 preimages in D, D is these fibers plus a set R of at most 2 points with P off Lambda, and n = k + 4, then n = 3|Lambda| + |R| and there are words u, v with no joint fit for which every seed -x0, x0 in D minus R, is close (error set: the fiber of x0 minus x0), and, when R is two points of a fiber {sigma} u R of P with sigma not in D, also the seed -sigma (error set R). The words are u = x Q P^(c-1), v = Q P^(c-1) with Q the vanishing polynomial of R and c = |Lambda|. So the maximum is exactly n when 3 | n and exactly n - 1 when n = 3c + 2 with a partial fiber, on these domains; the line-lemma value t + 1 is 3. (3) Non-vacuity: over F_7, P = X^3 and D = F_7 minus 0 satisfy (2) with 6 = n close seeds at (n, k) = (6, 2). Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-12 against all pq-theory records and open PRs. The credited line, tensor (#143) and affine (#76, #80) thresholds assume k + 3t <= n; our credited #184 gives the exact count max(t + 1, floor(n / t)) one step past it (k + 3t = n + 1), where the error sets of t + 2 close seeds must be disjoint; #18 gets t + 1 at k + 3t = n + 2 only for t >= 3 under a length condition n < (t + 2) t - floor((t + 2) / 2), which fails at t = 2 for every n >= 5. No record counts close seeds two steps past the hypothesis at t = 2. Here the error sets may overlap and the structure is new: they form disjoint triangles, and the count is n or n - 1 by residue mod 3, far above the line-lemma value 3. Exhaustive search over all syndrome pairs on {0, ..., n-1} over F_7, F_11 and F_13 gives maxima 4, 6, 6, 7, 9 for n = 5, ..., 9, matching n - [3 does not divide n] exactly, with maximizers made of disjoint triangles.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Our credited count one step past k + 3t <= n; this record treats the next step at t = 2, reusing its pair lemma (inlined)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/158",
+      "relationship": "Our credited counterexample at k + 3t = n + 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18",
+      "relationship": "Credited t + 1 at k + 3t = n + 2 for t >= 3 under a length condition; at t = 2 that condition never holds and the count is n or n - 1, not t + 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited tensor threshold under k + 3t <= n, whose m = 1 line case t + 1 this record shows fails by a factor growing with n two steps past the hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+      "relationship": "Characterizes disjoint t-supports at distance 3t (one step past); here supports overlap in triangles."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exhaustive search over all syndrome pairs of the maximum number of close seeds of a line without joint agreement at t = 2, n = k + 4 over F_7, F_11 and F_13; the maximizers decompose into disjoint triangles of error pairs, which suggested the charge count, the triangle-closure lemma and the cubic-fiber construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-two-below-three-t-triangle-count.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-two-below-three-t-triangle-count.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 217b7833). Selected theorem: RSLineTwo.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the formula and the triangle structure by exhaustive search, proved the bound, the equality analysis and the cubic-fiber construction, and wrote all Lean in the artifact. Work done by an AI coding agent (Claude) operated by the account holder.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Only t = 2 at n = k + 4. Exactness is proved on domains made of full fibers of a cubic polynomial plus at most two further points (n or n - 1 seeds as stated); on other domains only the upper bound is proved, and whether it is attained depends on the domain (a triangle partition must come from one cubic pencil). For n = 3c + 1 the construction gives n - 1 seeds with one extra point; for n = 3c + 2 it needs the two extra points to be part of a fiber. Larger t two steps past the hypothesis is not treated. Ordinary correlated agreement for scalar affine lines."
+}

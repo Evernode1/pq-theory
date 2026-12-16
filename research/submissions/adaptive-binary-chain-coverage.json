@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact adaptive binary compressed-QROM recording optimum for causal k-step hash chains",
+  "claim": "Fix a finite family of simple k-step paths with distinct binary answer strings. Equal answer prefixes force the same next address. Let S be a q-cell set maximizing the number N of entire path supports covered among sets of size at most q. Starting empty, allow arbitrary finite workspace unitaries before each of q controlled VCVio phase-cell queries, including revisits. For every run, 2^k times the final squared mass recording any accepting path is at most N times total squared mass. A positive-mass run attains equality. This covers tagged iteration by using the preceding bit as next input and retaining only strings with the desired terminal bit.",
+  "novelty": "The query schedule need not be fresh or fixed. Binary opposite-amplitude symmetry survives coherent mixing and repeat queries. It converts winning mass exactly into an average of support coverage, so even an adaptive strategy cannot outperform querying a maximizing support once.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses the pinned phaseCell matrix and its entry formulas; derives the sequential invariant and extremizer."
+    },
+    {
+      "reference": "pq-theory #270 and #219",
+      "relationship": "Contrasts fresh seeded chain recording and adaptive Merkle direct products with exact adaptive binary path coverage."
+    }
+  ],
+  "research_direction": "Summit T1 compressed quantum random oracles",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the binary cell formulas and first disagreement of causal transcripts. Comparison limited to the supplied track digest and pinned library; no general priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-binary-chain-coverage.json",
+    "reproduce": "Verify Main.adaptivePaths with the pinned Policy v7 full Lean checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean formalization and verification."
+  },
+  "limitations": "Binary outputs, simple paths, supplied maximizing support. The ratio concerns measured compressed records, not ordinary oracle output success or signature forgery."
+}

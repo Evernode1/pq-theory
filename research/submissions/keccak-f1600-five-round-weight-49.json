@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: every five-round Keccak-f[1600] differential trail has weight at least 49 (up from 48)",
+  "claim": "Selected theorem keccak_f1600_five_round_weight49: PR #79's keccak_f1600_five_round_weight46 statement verbatim, with 46 replaced by 49 (pinned EthLib Keccak round and lambda, PR #6's exact row restriction weight written out). For all round indices r s t u and all states a b c d e, with a nonzero and real round-transition witnesses a -> b -> c -> d -> e, 49 <= wt a + wt b + wt c + wt d + wt e. Proof, assuming a total of at most 48: PR #92's three-round bound (through PR #140's tri32) gives wt a + wt b + wt c >= 32, so wt d + wt e <= 16; two8 gives wt a + wt b >= 8. (1) e outside theta's kernel: PR #140's outside_weight gives wt d + wt e >= 18. (2) e in the kernel inside one slice: d is outside the kernel (k1: a nonzero kernel state is spread by lambda over two slices), and a one-slice density lemma (s19) gives d at least 19 active rows, so wt c >= 38. (3) e in the kernel over at least two slices: e has at least 4 active rows (k4), so wt d >= 8 and wt e <= 8. If wt e <= 6, e is a translate of one of two explicit 4-bit states (kern6, from PR #376), and d has at least 14 active rows (p3plus), so wt c >= 28. If wt e is 7 or 8 and d is outside the kernel: with at least four theta-affected slices, PR #292's chargeN over four columns gives wt c >= 28 (d13_aff4); with at most three, d has at least 13 active rows (d13_aff3). If d is also in the kernel, c has at least 12 active rows (kk), so wt b >= 24. Each case exceeds 48.",
+  "novelty": "Checked on 2026-12-12 against all pq-theory PRs: the credited five-round bound is 48 (PR #145, merged; chain #79 -> #54 -> #45 -> #40/#19). No open PR claims a five-round bound. This proof does not depend on that chain. It is built on the three-round bound 32 (PR #92) and the four-round framework of PRs #140, #292 and #376, with new density lemmas for the last two rounds: one-slice kernel ends (s19), the two kernel patterns of weight 6 (p3plus, at least 14 rows), two-slice kernel ends of weight 7-8 with a non-kernel or kernel predecessor (d13_aff4, d13_aff3, kk), and the slice facts k1 and k4.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/145",
+      "relationship": "Previous five-round record 48 (another author). Its case structure on the last state (outside the kernel, one slice, two slices) was studied as method. No code or proof was copied, and it is not a dependency: its dependency chain alone exceeds the preflight time budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/79",
+      "relationship": "Five-round record 46 and the statement form, reproduced verbatim with 49."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/376",
+      "relationship": "Our own four-round record 39 (merged). Its pieces P0 (nrows, affSlices), kern6 (two weight-6 kernel patterns) and p3 are reused here as source, by the same authors. Its four-round theorem itself is not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "Dependency: credited four-round bound 38. Its theorem appears in the final proof term, and its chargeN, rho tables and card4 are called."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Dependency: tri32, two8, outside_weight, round_rows, slice transfer, forward_slices, kernel_pair and the Trail20 framework are called."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Dependency: exact three-round bound 32, used through PR #140's bridge tri32."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen and Van Assche, Differential propagation analysis of Keccak (FSE 2012): column-parity kernel, affected columns and runs of odd columns."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A Python model of theta, rho and pi drove the case split. It enumerated every kernel state of weight at most 8 over two or more slices (155,000 states up to translation). For each case it computed the exact minimum of active rows by GF(2) linear algebra over all lambda-images on the given rows: 20 for a one-slice non-kernel d (weight <= 14), 44 and 50 for the two weight-6 kernel patterns, 14 for a non-kernel d below a weight 7-8 kernel e, and 26 for kernel-to-kernel endings. It also found the counterexamples that fixed the exact hypotheses: 10 rows when the coupling wt d + wt e <= 16 is dropped, 9 rows on three rows. The lemmas were then proved by slice walks with small tables."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-five-round-weight-49.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-five-round-weight-49.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem keccak_f1600_five_round_weight49; dependencies pr-92-c3036d38492c-226234d37f41, pr-140-d777f971c78a-0b5b5824db6b and pr-292-f2a764b4411f-9484c355db23. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "KeccakTrail.keccak_three_round_trail_weight appears in the final proof term and is applied once, through PR #140's bridge tri32, to a, b, c.",
+      "importance": "Essential: it bounds wt d + wt e by 16, the hypothesis of every case."
+    },
+    {
+      "id": "pr-140-d777f971c78a-0b5b5824db6b",
+      "use": "keccak_f1600_four_round_weight37 appears in the final proof term; tri32, two8, outside_weight, round_rows and the slice and parity vocabulary are reused.",
+      "importance": "Essential: the bridge to PR #92, the non-kernel case and the framework come from it."
+    },
+    {
+      "id": "pr-292-f2a764b4411f-9484c355db23",
+      "use": "keccak_f1600_four_round_weight38 appears in the final proof term; chargeN gives the four-affected-slice case, and its rho tables carry kern6 and p3.",
+      "importance": "Essential: the charging lemma and the rho tables come from it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "The five-round case split, the lemmas k1, k4, p3plus, s19, d13_aff4, d13_aff3, kk (with its row-pinning and walk lemmas) and the assembly five49. Work done by several Claude coding agents operated by the account holder (PowerVANO). kern6 and p3 are from our PR #376. The three-round bound is PR #92's; the bridge, framework and charging lemma are PR #140's and PR #292's; the statement form is PR #79's."
+  },
+  "limitations": "Proves 49, one above the record; the exact five-round minimum is far higher and unknown. The last two rounds are only analysed up to wt d + wt e <= 16, so going further needs density lemmas for heavier endings. A statement about trails, not differentials."
+}

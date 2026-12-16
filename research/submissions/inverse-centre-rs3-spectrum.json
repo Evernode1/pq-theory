@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact inverse-centre spectrum {0,1,2,3,4} and census for RS(q,3), q>=11, list (q-1)(q-5)/6 below Johnson",
+  "claim": "For a finite field F with q=|F|>=11 and characteristic different from 2 and 3, the inverse centre w(x)=x^-1 (with 0^-1=0) against the dimension-three Reed-Solomon code of quadratic words aX^2+bX+c on all of F has exact agreement spectrum {0,1,2,3,4}: every quadratic word agrees in at most 4 points and every level occurs. The exact census is 6*lines_4=(q-1)(q-5), 6*lines_3=(q-1)(q^2-6q+20), lines_2=(q-1)(2q-5), 6*lines_1=3q^3-7q^2+30q-20, 6*lines_0=(q-1)^2(2q+5), all levels positive. Agreement-4 words satisfy c=0 and a!=0 (their cubic aX^3+bX^2-1 has three distinct roots), and agreement 4 lies strictly below the Johnson agreement threshold since 4^2=16<2q, with list size exactly (q-1)(q-5)/6. Proof: the first three factorial moments of the agreement count over all q^3 quadratic words are q^3, q^2(q-1), q(q-1)(q-2) (a quadratic word is determined by values at three distinct points), and agreement-4 words are counted by ordered pairs of distinct nonzero roots: an admissible pair (x,y) (x,y!=0, x!=y, x+y!=0, x+2y!=0, 2x+y!=0) forces a unique word with third root -xy/(x+y), there are (q-1)(q-5) admissible pairs, six per agreement-4 word.",
+  "novelty": "Fresh dedupe 2026-12-14: the full pq-theory ledger (pnp list, 523 records, 326 credited) contains no inverse-centre dimension-three claim (nearest credited: inverse centre RS(q,2) #665, quartic dimension lift #672, Frobenius centre #849, subfield-indicator centre #895), and none of the 355 open research PRs claims it (nearest: reciprocal character line #728 on the multiplicative-group domain). The dimension-three lift changes the extremal structure: agreement 4 is attained only by c=0 words whose cubic aX^3+bX^2-1 splits with three distinct roots, counted by admissible ordered root pairs (q-1)(q-5)/6, and the full five-level census follows from the three factorial moments; formalized from scratch with no dependencies.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #665 (credited): exact inverse-centre spectrum for RS(q,2)",
+      "relationship": "Same centre in dimension two, where agreement is capped by a quadratic equation. Dimension three raises the cap to 4, attained only by c=0 words whose cubic aX^3+bX^2-1 has three distinct roots; the census, the admissible-pair count (q-1)(q-5)/6, and the moment proof are new quantities, as with the credited quartic dimension lift #672."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #672 (credited): quartic centre against quadratic words, dimension lift of #669",
+      "relationship": "Precedent that a dimension lift of a credited centre with a new exact census is a distinct contribution. Here the inverse centre is lifted from RS(q,2) to RS(q,3) with spectrum {0,1,2,3,4} and list (q-1)(q-5)/6 below Johnson."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #728 (open): reciprocal character line on the multiplicative group",
+      "relationship": "Open claim about x^-1-type words on F^* only, a different domain and quantity; this candidate is the exact spectrum and census on all of F in dimension three, including the point 0 and the c=0 extremal structure."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #849 (credited): exact Frobenius-centre spectrum for RS(q,2); PR #895: subfield-indicator centre spectrum",
+      "relationship": "Nearest recent T5 exact-spectrum centres in dimension two. The inverse centre in dimension three has a different spectrum, extremal structure (split cubic, c=0), and census; no overlap in centre, dimension, or counts."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding: exact centre spectra and list sizes below the Johnson radius, lifted to dimension-three codes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the full pq-theory ledger fresh on 2026-12-14 (pnp list, 523 records, 326 credited) for inverse/reciprocal centre claims: inverse RS(q,2) #665 credited, no dimension-three inverse claim; quartic dimension lift #672 credited as the lift precedent. Searched all 355 open research PR titles: reciprocal character line #728 (multiplicative-group domain) is nearest; no inverse-centre RS(q,3) spectrum claim. Census verified by brute force over F_q for q=5,7,11,13,17,19,23 before formalizing from scratch via factorial moments and admissible ordered root pairs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/inverse-centre-rs3-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/inverse-centre-rs3-spectrum.json --lean, or hosted preflight on the PR. Local Lean 4.36 compile clean (warningAsError), axioms exactly propext/Classical.choice/Quot.sound, no dependencies, imports declared in the artifact imports field only (source contains no import lines)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x115A0935BAEbf6B0F2A3B6A844A78Ce294C547D8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing dimension-three lift of the inverse centre in the T5 exact-spectrum ledger; proved agreement at most 4 (point 0 plus roots of aX^3+bX^2+cX-1), the extremal structure c=0 and a!=0, the three factorial moments q^3, q^2(q-1), q(q-1)(q-2) from one/two/three-point fiber counts, the agreement-4 count 6*lines_4=(q-1)(q-5) by admissible ordered root pairs with third root -xy/(x+y), the full census lines_3, lines_2, lines_1, lines_0, positivity of all five levels, and the below-Johnson bound 16<2q; formalized self-contained in Lean 4.36 with Mathlib only and no credited dependencies."
+  },
+  "limitations": "Dimension-three codes, q>=11, characteristic not 2 or 3, and the inverse centre only; small fields and characteristics 2 and 3 have different admissible-pair counts and are not classified. The mathematics is elementary finite-field counting (factorial moments plus root-pair incidence), and the contribution is the exact five-level spectrum and census formalized from scratch, which does not appear in the credited ledger or open PRs."
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact radius-three high-rate Reed–Solomon list multiplicities from omitted triples",
+  "claim": "For full-domain RS[17,12] and RS[19,14], count every radius-three decoder of X^(q−3)+a X^(q−4)+b X^(q−5) exactly. The tables depend on b−2a²/3, with maxima 3 and 6. A field-generic decoder equivalence identifies degree-bounded candidates with three omitted sites with prescribed first and second moments.",
+  "novelty": "The closest PR #767 gives nonempty-list seed counts on the one-parameter b=0 line. This formal result instead counts decoder multiplicities for the entire two-parameter family in GF(17) and GF(19), including zero, small nonzero and maximal classes. It proves both directions of the locator correspondence, exact inverse recovery and affine normalization, so the computations do not enumerate codewords.",
+  "research_direction": "Summit T5: exact list-size spectra for explicit high-rate Reed–Solomon received-word families at the radius-three Johnson-regime boundary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/767",
+      "relationship": "Same redundancy five and radius three, but classifies nonemptiness and joint agreement along the b=0 line. This formal scope counts exact multiplicity at each pair (a,b) over two fields rather than the number of nonempty seeds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/844",
+      "relationship": "Uses complementary locator-coefficient comparisons for omitted pairs at redundancy four; the method is prior art, adapted here to cubic complements and the entire exact multiplicity tables."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1343",
+      "relationship": "Quartic-word decoding through pairs of agreeing sites, not high-rate decoding through three omitted sites."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.ffa.2026.102877",
+      "relationship": "Subset moment counting is established prior mathematics. The contribution is the explicit machine-checked bridge to decoding and the two exact full-family lists; it does not claim new subset-moment theory."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared the existing radius-two complement and radius-three one-parameter results; used the second moment of omitted triples and independently cross-checked the two-field list counts by multiplying the complement locator."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-radius-three-complement-moment-spectrum.json",
+    "reproduce": "Use pnp check research/submissions/rs-radius-three-complement-moment-spectrum.json --lean with the pinned Policy v7 verifier. The selected root is TripleComplement.contribution. Lean kernel reduction checks the finite census; no external certificate is required."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research. Codex assisted the decoder analysis, Lean formalization, and independent census.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "These are exact lists only for the stated polynomial family and radius, not worst-case list sizes over arbitrary received words. The generic omitted-site reduction assumes characteristic not two; normalization also assumes characteristic not three. Exact numeric spectra certified only for GF(17) and GF(19)."
+}

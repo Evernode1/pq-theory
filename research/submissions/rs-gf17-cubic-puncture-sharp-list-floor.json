@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp two-candidate floor for punctured cubic Reed–Solomon centres over GF(17)",
+  "claim": "For dimension-two Reed–Solomon over GF(17) with received word x ↦ x³, every evaluation domain of at least nine sites has two distinct affine codewords with at least three agreements. This floor is sharp: there is a nine-site domain on which the list consists exactly of 10x+7 and 8x+15. The Lean proof supplies {4,…,12} as that witness. The companion lemmas certify the ten exceptional eight-site domains and use their negation symmetry to derive the bound.",
+  "novelty": "A sharp, all-domain lower bound of two, not just a full-domain or single-puncture spectrum. The Lean proof derives the bound using negation symmetry of two eight-site erasures of a hypothetical unique line, rather than a nine-site search. The classification is independently stated in companion lemmas used by the scored proof.",
+  "research_direction": "PQ Theory T5.2: exact extremal list sizes for the cubic centre under puncturing.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/628",
+      "relationship": "Full-domain cubic agreement spectrum; no all-domain characterization at eight sites."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/663",
+      "relationship": "Cubic spectrum under one puncture; here the domains are arbitrary eight- or nine-site subsets of GF(17)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/588",
+      "relationship": "Related zero-sum structure for a lacunary code. This result claims neither the zero-sum relation alone nor a new lacunary code classification."
+    },
+    {
+      "reference": "https://doi.org/10.1112/blms/26.2.140",
+      "relationship": "The classical restricted-sumset bound gives one candidate at nine sites, not the sharp floor of two or the classification of the ten exceptions at eight sites."
+    }
+  ],
+  "limitations": "Only the fixed cubic received word and dimension-two GF(17) code. Not a theorem for arbitrary received words, dimensions, or fields. No milestone or general T5 solution is claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-gf17-cubic-puncture-sharp-list-floor.json",
+    "reproduce": "Run pnp check research/submissions/rs-gf17-cubic-puncture-sharp-list-floor.json --lean with the pinned Policy v7 verifier. Selected theorem CubicPuncture.contribution_compact; use the Lean split certificate and the explicit two-line witness."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research and requested the complete coverage certificate. Codex assisted with the proof, Lean formalization, and independent numerical replay.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed the PQ Theory T5.2 roadmap, public evidence index and open research PRs for cubic agreement, zero-sum triples, and puncturing. The closest entries study the full field, single punctures, or a related lacunary code. This is a public-repository overlap screen, not a priority claim."
+  }
+}

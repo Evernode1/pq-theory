@@ -1,0 +1,110 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: five lines at the generalized Singleton radius exist iff the domain has one of three configurations; explicit tight domains for list size four",
+  "claim": "One Lean theorem, `RSListFour.result`: Mathlib and three formal dependencies, our credited #642, #581, #678. HasList, HasAvgList, Inv6 are the definitions of #642; Tight and Sq (shifted squares) those of #678. F is any field, D a finite evaluation set, n = |D|. Codewords are lines (degree below two); list size four means five codewords.\n\nThree configurations of points of D:\nInv6: three disjoint pairs of one involution (#642).\nPersp7: distinct o, r1, r2, r3, s1, s2, s3 with (o-r2)(r1-r3)(o-s3)(s1-s2) = (o-r3)(r1-r2)(o-s2)(s1-s3).\nCyc8: distinct r1, r2, r3, r4, x13, x23, x24, x14 with (x13-r3)(x23-r2)(x24-r4)(x14-r1) = (x13-r1)(x23-r3)(x24-r2)(x14-r4).\n\n(1) Criterion, n >= 2: some word has five distinct lines at total distance 4(n-2) iff Inv6 D or Persp7 D or Cyc8 D.\n(2) Radius form: five distinct lines within distance r of one word with 5r <= 4(n-2) force a configuration; for 5r > 4(n-2), n >= 4 they exist (#581). With no configuration the code meets the generalized Singleton bound for list size four at every radius (Tight4).\n(3) Four lines at total distance 3(n-2) give five at 4(n-2): a domain bad for list size three (#642) is bad for four.\n(4) Explicit sets. K a field of characteristic not two inside F, theta in F not a root of a nonzero polynomial of degree below five over K, S a weak Sidon set in K (a sum of two distinct elements determines the pair). Then the |S| points (x + theta)^2, x in S, have no configuration: tight for list sizes three (#678) and four.\n(5) Instances: the points (c + X)^2 of K(X), c in a weak Sidon set of K; the powers 2^i, i < n, are a weak Sidon set of n rationals. So every n has n explicit tight points.\n(6) Separation. The squares of seven terms of an arithmetic progression, if distinct, form a Persp7. So the real family (i + theta)^2, 1 <= i <= n, theta^3 = 2 of #678, tight for list size three for every n, has five lines at total distance 4(n-2) for n >= 7: a shift of large degree is not enough, the parameters must be Sidon.\n\nProof. (1): if the distances add up to 4(n-2), the agreements add up to n + 8. Three pointwise inequalities between the numbers of lines, pairs, triples, quadruples and quintuples of lines that meet the word at a point, summed over D, leave only meeting patterns that contain one of 30 patterns (a finite check on 20 Booleans, by `decide`): a complete quadrilateral (Inv6), a triple point with six double points (Persp7), or eight double points whose two missing pairs are disjoint (Cyc8). Slopes turn each pattern into its equation; conversely each equation gives five lines and a word. (4): (u+theta)^2 - (v+theta)^2 = (u-v)(u+v+2 theta), so each equation is an identity between two products of four factors u+v+2 theta; the pair sums on both sides agree as multisets, which the Sidon property and distinctness exclude.\n\nChecked: the pinned six-checker pipeline passes locally on the exact artifact bytes; standard axioms; no sorry.",
+  "novelty": "On this track. No record on research at 3c41b89f36c6 and no PR up to #812 treats list size four at the generalized Singleton radius. Ours: #642 is the criterion for list size three (Inv6 alone), #678 the explicit sets, #744 a field-size bound, #692 and #686 list size two. #91 shows that generic points meet the bound at every list size, with no explicit condition. Here it is explicit for k = 2, L = 4, with two new configurations.\n\nIn the literature. By the duality of Brakensiek, Gopi, Makam (arXiv:2206.05256), (1) decides when a Reed-Solomon code of codimension two is MDS(5). The general theory describes MDS(L) by generic intersection conditions, from which determinant conditions can be derived case by case; Roth (arXiv:2111.03210) writes out the first case. I did not find the three configurations, or a statement that exactly these occur, in the papers I could reach. Explicit codes: Brakensiek, Dhar, Gopi (arXiv:2212.11262) have explicit higher order MDS codes over much larger fields; Chatterjee et al. (arXiv:2610.31922) construct MDS(3) Reed-Solomon codes deterministically. The sets of (4) need about n^10 field elements over finite fields (not formalized). I did not find the Sidon shifted squares for this list size, or the separation (6).\n\nNot new: the method of #642, the factorization of #678, Sidon sets. Experts may see (1) as a specialization of the general theory. I read the papers through abstracts and machine summaries, not their full text.\n\nSearch, 2026-12-14 03:55 UTC: records on research, PR titles and keywords (list size four, five codewords, MDS(5), Sidon, cross-ratio, configuration) up to #812, the evidence index, web search and the pages named.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+      "relationship": "Our own credited record and a formal dependency. For k = 2 and L = 3: four lines at total distance 3(n-2) exist iff Inv6 D, with the radius form, smooth domains and a field-size bound. This record is the next list size by the same method (count the meeting points of the lines, then algebra). Its definitions are used unchanged; item (3) applies its item 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/678",
+      "relationship": "Our own credited record and a formal dependency: shifted squares (x + theta)^2 with theta of degree at least four (or three, under a sum condition) have no Inv6, so they are tight for list size three. For list size four the same sets need a Sidon condition and degree at least five, and the interval family of #678 fails from n = 7 on. Its definitions Tight and Sq are used; its results give the list-size-three half of items (4) and (6)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/581",
+      "relationship": "Our own credited record and a formal dependency: above the generalized Singleton bound every Reed-Solomon code with k >= 2 has a list of L + 1 codewords, on every domain. It gives the lists for 5r > 4(n-2) in item (2) and in Tight4."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2206.05256",
+      "relationship": "Brakensiek, Gopi, Makam, Generic Reed-Solomon Codes Achieve List-Decoding Capacity. Theorem 1.12: a code is MDS(L+1) iff its dual meets the generalized Singleton bound in the average-radius form for all list sizes up to L; generic Reed-Solomon codes do. So item (1), with #642, says when the codimension-two Reed-Solomon code on D is MDS(5). I did not see the conditions on the points for this case there. Read through the abstract and machine summaries."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2212.11262",
+      "relationship": "Brakensiek, Dhar, Gopi, Improved Field Size Bounds for Higher Order MDS Codes. Field-size lower and upper bounds for MDS(L) codes, explicit constructions over large fields (Theorem 1.12, Remark 4.4), and a table that lists a non-explicit O(n^5) field size for codimension two and MDS(4) (Kong, Ma, Ge). Item (4) is the next case, MDS(5), over fields of about n^10 elements; I do not claim that this size is new or best. Read through the abstract and machine summaries."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2111.03210",
+      "relationship": "Roth, Higher-Order MDS Codes. Defines L-MDS codes by the average-radius form used here and gives the determinant test for 2-MDS Reed-Solomon codes (three disjoint pairs of points: Inv6). The equations Persp7 and Cyc8 are the analogous tests for the next list size in dimension two; I did not find them there. Read through a machine summary."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2610.31922",
+      "relationship": "Chatterjee, Ghosh, Guo, Gurjar, Raj, Zhang, Deterministic Constructions of Reed-Solomon Codes Beyond the Johnson Bound (October 2026). Deterministic constructions of list-decodable Reed-Solomon codes over very large fields, and of [n,k] MDS(3) Reed-Solomon codes: related explicit constructions for list size two. Read through the abstract only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Credited (900 points), pyggie: Reed-Solomon codes on generic evaluation points meet the generalized Singleton bound at every list size. No explicit condition on the points; items (1) and (4) give one for k = 2, L = 4. Not a dependency."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.2: the exact domain condition and explicit domains at the generalized Singleton bound (dimension two, list size four)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+        "title": "Summit T5.2: a dimension-two Reed-Solomon code has four codewords at the generalized Singleton radius iff its domain has three pairs of one involution",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "The record that is extended from list size three to four, and a formal dependency. The counting method and the definitions come from it.",
+        "priority_evidence": "PR 642 on MuncleUscles/pq-theory (credited; evidence index, 2026-12-13)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/678",
+        "title": "Summit T5.2: explicit domains of every size on which a dimension-two Reed-Solomon code meets the generalized Singleton bound at list size three",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "The explicit sets that are extended: shifted squares. A formal dependency: it gives the absence of Inv6, and the real family that item (6) shows to fail for list size four.",
+        "priority_evidence": "PR 678 on MuncleUscles/pq-theory (credited; evidence index, 2026-12-13)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2206.05256",
+        "title": "Generic Reed-Solomon Codes Achieve List-Decoding Capacity",
+        "authors": [
+          "Joshua Brakensiek",
+          "Sivakanth Gopi",
+          "Visu Makam"
+        ],
+        "relationship": "The general theory: higher order MDS codes, their duality with the generalized Singleton bound, and generic Reed-Solomon codes meeting it. This record makes the condition explicit in one case.",
+        "priority_evidence": "arXiv:2206.05256, June 2022 (read through the abstract and machine summaries)."
+      }
+    ],
+    "discovery_basis": "Found on 2026-12-14 by asking what replaces Inv6 for five lines: eight meeting points with at most ten pairs of lines. Checks before the Lean proof: the finite classification by enumeration (211 admissible assignments, each contains one of the 30 patterns); exhaustive search over all subsets of the prime fields with 7, 11 and 13 elements (the criterion agrees; every bad set there contains an Inv6); modulo 10007, 300 random configurations of each new type satisfy their equation and 300 random solutions give five lines back; modulo 1000003, 40 of 40 random Cyc8 configurations contain neither Inv6 nor Persp7; over the field with 101^5 elements, shifted squares on a Sidon set of eight parameters have no configuration, on an interval of eight they have four Persp7. Search limits: dated 03:55 UTC; track records, PR titles, keywords and the evidence index; abstracts and machine summaries of the papers only, so the criterion may be known to experts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dimension-two-list-four-three-configurations.json",
+    "reproduce": "pnp check research/submissions/rs-dimension-two-list-four-three-configurations.json --lean on the pinned Policy v7 verifier (image ba418ed1). Selected theorem RSListFour.result, three direct dependencies (pr-642-6b7478cc5cd3-8af188bf4a84, pr-581-cb35291dcf76-49586d9f2bfb, pr-678-2b73e02ae644-75a013e53798). A local run of scripts/verify_full_lean.py at protocol e204198e passed all six checkers in 485 s: standard axioms; rendered statement 27753 bytes; new definitions in it: P4, Persp7, Cyc8, WSidon, Tight4."
+  },
+  "dependencies": [
+    {
+      "id": "pr-642-6b7478cc5cd3-8af188bf4a84",
+      "use": "The statement uses the definitions HasList, HasAvgList and Inv6 of #642. The proof names RSListThree.result and applies its item 1 (four lines at total distance 3(n-2) iff Inv6 D) in item (3): a domain that fails for list size three contains an Inv6, and an Inv6 gives five lines.",
+      "importance": "The record continues #642 to the next list size, in its language; item (3) connects the two list sizes. The criterion (1) is proved here in full, including the Inv6 case."
+    },
+    {
+      "id": "pr-581-cb35291dcf76-49586d9f2bfb",
+      "use": "RSIntegerSingleton.result gives five lines within radius r for 4(n-2) < 5r < 5(n-2), and at r = n-2 when C(n,2) >= 5. The proof applies it in the third part of item (2) and in Tight4.",
+      "importance": "It supplies the lists above the bound, so that Tight4 is exact at every radius. The statements at and below the bound do not use it."
+    },
+    {
+      "id": "pr-678-2b73e02ae644-75a013e53798",
+      "use": "The statement uses Tight and Sq of #678. RSExplicitDomains.result gives: shifted squares with theta of degree at least four have no Inv6 and are tight for list size three (items (4), (5)); the real family with theta^3 = 2 is tight for list size three for every n (item (6)).",
+      "importance": "It supplies the Inv6 part of the explicit sets and the family that separates list size three from four. Persp7 and Cyc8 are excluded here, by a separate argument."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Found, proved in Lean and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the three-configuration criterion, the finite classification, the two new equations and their converses, the Sidon construction, the separation, the Lean proofs, the numeric checks, the literature search and the local six-checker run. Higher order MDS codes and their duality are due to Roth and to Brakensiek, Gopi and Makam."
+  },
+  "limitations": "Dimension two and list size four only; nothing is claimed for larger list sizes.\nThe three configurations are not shown to be independent in the formal statement, except that Persp7 occurs without Inv6 (item 6). That Cyc8 occurs without the other two was checked numerically only (40 of 40 random cases modulo 1000003). In the prime fields with at most 13 elements every bad set already contains an Inv6.\nItem (4) over finite fields needs about n^10 elements (a Sidon set of n elements in a field of about n^2, degree five above it). This count is not formalized, no finite field is instantiated and no optimality is claimed: the general bounds allow much smaller fields non-explicitly. The formal instances are rational functions over any field of characteristic not two, and the real numbers in item (6).\nItem (3) and the third part of (2) are consequences of #642 and #581. Tight4 does not include list sizes one to three; for those see #678.\nBy our #744, a finite field with a set without Inv6 has at least (n-2)(n-5) elements; no better lower bound for list size four is proved here.\nThe reading of (1) as a criterion for MDS(5) uses the known duality and is not formalized.\nNo correlated-agreement or proximity-gap statement; no claim about the soundness of FRI, STIR or WHIR."
+}

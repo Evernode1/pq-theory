@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: finite Polishchuk-Spielman bivariate divisibility lemma over every field (2a+2b+c+d < |S|,|T|), and the a,b-free form refuted over F3 (formal)",
+  "claim": "PolishchukSpielman.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Bivariate polynomials are F[X][Y] = Polynomial (Polynomial F) with outer variable Y; E(x,Y) = E.map (evalRingHom x) and E(X,y) = E.eval (C y); deg_X is the largest coefficient degree.\n(1) Finite Polishchuk-Spielman divisibility lemma, every field F (any characteristic, finite or not): let E, N in F[X][Y] with deg_X E <= a, deg_Y E <= b, deg_X N <= a+c, deg_Y N <= b+d, and let S, T be arbitrary finite sets of field elements. If E(x,Y) divides N(x,Y) in F[Y] for every x in S, E(X,y) divides N(X,y) in F[X] for every y in T, 2a+2b+c+d < |S| and 2a+2b+c+d < |T|, then E divides N in F[X][Y]. With |S| = |T| = n and degrees (alpha n, beta n), ((alpha+delta) n, (beta+epsilon) n) this is the condition 1 > 2 alpha + 2 beta + delta + epsilon. There is no side condition on E (E = 0 is allowed), N, the field or the shape of S and T.\n(2) The degree of E cannot be dropped from the threshold: over F_3, E = XY - 1 and N = X - Y satisfy E(x,Y) | N(x,Y) and E(X,y) | N(X,y) for all x, y in F_3, so |S| = |T| = 3 > a+c = b+d = 1 and c/|S| + d/|T| = 0 < 1, yet E does not divide N. A version of the lemma whose hypotheses are only n > a+c, m > b+d and c/n + d/m < 1 is therefore false.\nProof (kernel-checked, all steps in the artifact): strong induction on a+b. If deg_Y E = b0 >= 1 and deg_Y E >= deg_X E, let R = Res_Y(E, N; b0, b+d) in F[X]. At each x in S where the leading Y-coefficient of E does not vanish, write N(x,Y) = G E(x,Y) with deg G <= b+d-b0. Then N - E G = (X - x) N1 coefficientwise, so R = (X - x)^b0 Res_Y(E, N1) (Mathlib resultant_add_mul_right, resultant_C_mul_right): multiplicity b0 at each such x. A Leibniz bound deg R <= b0(a+c) + (b+d) deg_X E proved here then forces R = 0. If R = 0, Gauss's lemma over F(X) gives a common factor p with deg_Y p >= 1. Divide by it, drop the at most deg_X p points of S and deg_Y p points of T on which p vanishes identically, and recurse. When deg_X E > deg_Y E the same argument runs after the X <-> Y swap (Mathlib Bivariate.swap), using T.\nWhy it matters for T5: this row/column divisibility lemma is the algebraic core of bivariate (tensor Reed-Solomon) low-degree testing in Polishchuk-Spielman, and of the row/column proximity analyses that reduce bivariate closeness to RS closeness. This gives a dependency-free kernel-checked version over every field with explicit integer thresholds that later T5 proofs can import.",
+  "novelty": "No pq-theory record or PR mentions Polishchuk-Spielman, row/column divisibility or bivariate divisibility. I searched the titles and bodies of all 1352 pq-theory PRs and the 365 merged artifacts, and ran an org-wide GitHub PR search. The closest records: credited #17 (T5.1 Johnson-regime correlated agreement) has its own Sylvester resultant/adjugate Bezout bounds and Hensel lifting, but no divisibility-from-lines lemma; #475 (tensor RS grid zero budget) counts zeros of bivariate polynomials but proves no divisibility; #28 composes folding soundness. Literature: Polishchuk and Spielman (STOC 1994) state the lemma with an informal resultant-multiplicity proof. A MathOverflow thread (348657) points out that the multiplicity step needs full Y-degree at the point and uses derivatives that fail in positive characteristic. New here: (i) the first machine-checked proof; (ii) an explicit unequal-grid form with integer thresholds, valid in every characteristic for arbitrary E; (iii) a multiplicity argument through resultant invariance, R = (X - x)^b0 Res(E, N1), with no derivatives or kernel-dimension count; (iv) the F_3 example proving that the a,b terms of the threshold are necessary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17 (credited: T5.1 Johnson-regime correlated agreement)",
+      "relationship": "Uses resultant/Bezout bounds and Hensel lifting for the Guruswami-Sudan route. It contains no lemma deriving bivariate divisibility from divisibility on axis-parallel lines, which is what this record proves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/475 (open: tensor Reed-Solomon grid zero budget)",
+      "relationship": "Counts zeros of bivariate polynomials of degree (d1,d2) on a product grid. A different statement (vanishing, not divisibility from rows and columns); it could be combined with this lemma in a tensor-code proximity argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28 (merged: RS coset folding and multi-round IOPP soundness)",
+      "relationship": "Folding-based RS proximity. This record supplies a different T5 tool, the row/column divisibility step used in bivariate low-degree testing."
+    }
+  ],
+  "research_direction": "T5 infrastructure: kernel-checked Polishchuk-Spielman row/column divisibility for bivariate and tensor RS proximity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/195058.195132",
+        "title": "Nearly-linear size holographic proofs",
+        "authors": [
+          "Alexander Polishchuk",
+          "Daniel A. Spielman"
+        ],
+        "relationship": "Original statement of the bivariate divisibility lemma, used for their bivariate low-degree test. This record formalizes an explicit finite form, with its own multiplicity argument.",
+        "priority_evidence": "Published in the Proceedings of STOC 1994 (ACM), pages 194-203."
+      },
+      {
+        "reference": "https://mathoverflow.net/questions/348657/bivariate-polynomial-divisibility-test-of-spielman",
+        "title": "Bivariate polynomial divisibility test of Spielman",
+        "authors": [
+          "Olivier Begassat"
+        ],
+        "relationship": "Points out gaps in the multiplicity step of the published proof (full degree, derivatives in positive characteristic) and sketches a repair. Our proof avoids both issues.",
+        "priority_evidence": "MathOverflow question and answer, posted December 2019."
+      }
+    ],
+    "discovery_basis": "On 2026-12-15 searched all 1352 pq-theory PR titles and bodies, the 365 merged research artifacts and the MuncleUscles organization PR search for Polishchuk, Spielman, BCIKS, resultant, Sylvester and bivariate divisibility. No formalization of the lemma was found. The lemma is known mathematics (formalization mode). The F_3 example was found by hand and is checked in the kernel. The search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/polishchuk-spielman-bivariate-divisibility.json",
+    "reproduce": "Run pnp check research/submissions/polishchuk-spielman-bivariate-divisibility.json --lean under Policy v7 and audit PolishchukSpielman.result (Mathlib only, 8 imports, no dependencies; axioms propext, Classical.choice, Quot.sound). Conjunct 1: the divisibility lemma for every field. Conjunct 2: the F_3 example (row and column divisibility for every x, y, no global divisibility)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x318845423d544183fC850B8b5186A5595DD0671F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "cursor"
+    },
+    "contributions": "AI-assisted (agent run for cruzlxyz). Chose the explicit finite form and the threshold 2a+2b+c+d. Found the F_3 example. Designed the resultant-invariance multiplicity argument. Wrote the full Lean 4.36.0 proof: Leibniz degree bound for Sylvester determinants, Gauss-lemma common-factor extraction, line-loss counting, X <-> Y swap transport and strong induction."
+  },
+  "limitations": "Optimality of the constant in 2a+2b+c+d is not proved. Example (2) only shows that some dependence on deg E is necessary. The full Polishchuk-Spielman bivariate low-degree test (robustness with error-locator polynomials) is not formalized; this record is its divisibility lemma. No bound on the quotient degree is stated, though it follows from degree additivity. Degrees are upper bounds (natDegree <=). The statement uses Mathlib polynomials, not ArkLib (not pinned). The result is T5 infrastructure, not a numbered rung: T5.1 is already credited via #17."
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Sharp one-point list growth for Reed–Solomon decoding on Sidon domains",
+  "claim": "Let D be an evaluation set over a field of characteristic two, and suppose distinct unordered pairs of distinct elements of D have distinct sums. For the received word x ↦ x⁴ and code dimension three, there are no four-agreement codewords on D. Restoring any b outside D creates exactly one four-agreement codeword per three-element subset T of D with sum −b. The eligible triples are pairwise disjoint, so at most ⌊|D|/3⌋ codewords appear. The incidence bound 3·list size = |D| holds exactly when the eligible triples partition D. If the field contains an additive copy of the four-dimensional binary vector space, two complementary planes give a six-point domain with exactly two codewords after restoring zero.",
+  "novelty": "The result quantifies how a single restored coordinate changes an exact Reed–Solomon list. The root and subset-sum correspondence identifies the new supports. The distinct-pair condition forces their old coordinates to be disjoint, which gives a linear bound and characterizes saturation by a partition of D.",
+  "limitations": "The theorem evaluates x⁴ against quadratic codewords at the four-agreement threshold. The zero-list statement on D uses characteristic two and the pair-sum condition. It does not claim a bound for all received words or resolve the general T5 proximity-gap problem.",
+  "prior_art": [
+    {
+      "reference": "https://www.math.uci.edu/~dwan/liwan.pdf",
+      "relationship": "Li and Wan relate degree-(k+1) received words to fixed-cardinality subset sums. Their correspondence is the starting point for the root-support argument here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/30",
+      "relationship": "This contribution gives the maximum individual and joint agreement for a quartic pencil against affine codewords on full prime fields. The present result counts a change in the quadratic-codeword list on an arbitrary Sidon evaluation set in characteristic two."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/75",
+      "relationship": "This contribution studies individual and joint agreement against affine codewords on full fields. The present bound concerns one restored coordinate and the collection of all four-agreement quadratic codewords."
+    }
+  ],
+  "research_direction": "Summit T5. Puncturing sensitivity and exact list size for Reed–Solomon decoding on structured evaluation domains.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://www.math.uci.edu/~dwan/liwan.pdf",
+        "title": "On the Subset Sum Problem over Finite Fields",
+        "authors": [
+          "Jiyou Li",
+          "Daqing Wan"
+        ],
+        "relationship": "The known subset-sum criterion is specialized to quartic received words. The extension proves that after one coordinate is restored on a Sidon domain the new supports outside that coordinate are pairwise disjoint and obtains an exact bound and equality criterion.",
+        "priority_evidence": "The paper's applications to Reed–Solomon codes give the reduction using the k+1 element subset sum."
+      }
+    ],
+    "discovery_basis": "Factor x⁴ − p by the four matching roots and compare the cubic coefficient. In the restored domain, two surviving triples sharing a point have the same sum on their other two points. Unique unordered pair sums force those triples to coincide. I checked adjacent quartic and puncturing submissions in the track repository."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-sidon-puncture.json",
+    "reproduce": "pnp check research/submissions/rs-sidon-puncture.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3ee7bb1c0ed0b12ce76c659e20970cefa4c12baf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex developed the one-point incidence argument, checked the binary construction, and wrote the Lean proof for the GitHub contributor of record."
+  }
+}

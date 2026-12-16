@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Minimum-length rigidity and exact small-field lists for dimension-two Reed–Solomon",
+  "claim": "For any field and n distinct evaluation points, if L distinct affine polynomials agree with a single received word in at least L−1 positions each, then 2n ≥ L(L−1). At equality every coordinate is matched by exactly two listed codewords, each pair shares exactly one agreement with the received word, and any outside affine polynomial agrees in at most floor(L/2) positions. Exact lists attain the bound at (q,n,L)=(7,6,4),(11,10,5),(16,15,6),(23,21,7), including a certified field structure for the binary extension.",
+  "novelty": "The minimum-length equality case gives a universal outsider-exclusion certificate, turning a list witness into a proof of the entire decoding list. The F11, F16 and F23 examples lie strictly below the generalized Singleton radius for their list sizes. We do not claim the four-line geometry, the generic bound, or its standard counting argument as new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+      "relationship": "The complete-quadrilateral case of four codewords is prior art. Its involution criterion is a domain classification at the generalized Singleton radius. We reuse neither its proof source nor an exported theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/816",
+      "relationship": "Classifies five-codeword possibilities at the generalized Singleton average-radius boundary. The F11 sample here requires every word to be within radius 6 < 32/5, gives the whole list, and sits in an all-L minimum-length classification with F16/F23 examples."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/581",
+      "relationship": "Proves existence of oversized lists above the generalized Singleton radius on every domain; this submission proves rigidity at a different boundary and gives explicit below-Singleton exceptional domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Proves generic evaluation points meet the generalized Singleton bound; not a characterization of exceptional small-field witnesses."
+    },
+    {
+      "reference": "https://epubs.siam.org/doi/10.1137/20M138795X",
+      "relationship": "Generalized Singleton and RS list-decoding background; the classical counting method and generic-bound phenomenon are not claimed as new."
+    }
+  ],
+  "research_direction": "Summit T5.2: below-Singleton exact list size and rigidity on exceptional small-field Reed–Solomon domains",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+        "relationship": "The complete-quadrilateral case of four codewords is prior art. Its involution criterion is a domain classification at the generalized Singleton radius. We reuse neither its proof source nor an exported theorem.",
+        "title": "A dimension-two Reed–Solomon code has four codewords iff its domain has three pairs of one involution at the generalized Singleton radius",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "priority_evidence": "Public ETHPQ pull request and formal statement precede this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/816",
+        "relationship": "Classifies five-codeword possibilities at the generalized Singleton average-radius boundary. The F11 sample here requires every word to be within radius 6 < 32/5, gives the whole list, and sits in an all-L minimum-length classification with F16/F23 examples.",
+        "title": "Five-line configurations at the generalized Singleton radius",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "priority_evidence": "Public ETHPQ pull request and formal statement precede this submission."
+      }
+    ],
+    "discovery_basis": "Double-count ordered shared agreements and use the sum of squares around multiplicity two. Construct independent concrete domains from affine intersections and recheck all 955 slopes and intercepts with polynomial-convolution arithmetic. No existing proof source was copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-minimum-length-exact-lists.json",
+    "reproduce": "Run pnp check research/submissions/rs-affine-minimum-length-exact-lists.json --lean. Selected theorem: RSListEquality.sharp_affine_rs_list_frontier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research and approved publication. Codex assisted with the derivation, Lean formalization, and independent reproducibility checks.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Dimension two and the agreement threshold L−1 only. The field-specific witnesses are explicit, not a classification of all domains. No general proximity-gap theorem, no deployed protocol claim, and no enrolled milestone."
+}

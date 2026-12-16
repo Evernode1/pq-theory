@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2/T5.4 RS(25,3) over GF(25): exact list 9 at agreement 7 below Johnson (49<50), agreement-8 empty",
+  "claim": "For the explicit received word over GF(25)=F5[a]/(a^2+2) in the artifact, exactly 9 normalized quadratics (coefficients encoded 0..24) agree with the word in at least 7 of 25 coordinates, each in exactly 7, and none agrees in 8 or more. Agreement 7 is below the Johnson threshold since 7^2=49 < 50=25*2, with tight margin 49<50. This is a finite beyond-Johnson list-size certificate for RS(25,3) over the extension field GF(25) on Summit rungs T5.2 and T5.4: the agreement-7 list has exactly 9 named decoders while the agreement-8 list is empty.",
+  "novelty": "No RS(25,3) or GF(25) certificate was found among 890 pq-theory PR titles checked 14 Dec 2026. Earlier finite RS certificates on this track are prime-field cases (for example RS(19,3), RS(23,3), RS(37,3)); this is the first extension-field (non-prime) case, with exact spectrum, named decoders, and tight Johnson margin 49<50.",
+  "prior_art": [
+    {
+      "reference": "Merged finite RS certificates on pq-theory research branch, e.g. RS(19,3), RS(23,3), RS(37,3) list certificates",
+      "relationship": "Same certificate pattern (core Lean, kernel decide over normalized coefficient triples) at prime-field parameters; this result is the extension-field GF(25) case with its own word, field tables, and decoder list, not a restatement."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: finite beyond-Johnson list-size certificates (T5.2/T5.4)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched 890 pq-theory PR titles for RS(25 and GF(25) with no hits. Word found by search and verified by independent exact enumeration in Python (25^3=15625 quadratics, spectrum 0:5675 1:5744 2:3012 3:971 4:191 5:21 6:2 7:9, none >=8) before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-2-rs25-gf25-list9-below-johnson.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-2-rs25-gf25-list9-below-johnson.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0f39143Bb82222487Fb36413B01D227cBBE10C39",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-assisted work for Francis244: search for the received word over GF(25), exact Python enumeration verifying list size 9 and maximum agreement 7, Lean formalization as 25 split kernel decide checks, and submission packaging."
+  },
+  "limitations": "Finite certificate for one explicit word and one parameter set only; it does not prove a general beyond-Johnson list-size bound, correlated agreement, or proximity-gap statement for RS codes. The proof is a kernel decide split by constant coefficient into 25 checks over 25^3 coefficient triples."
+}

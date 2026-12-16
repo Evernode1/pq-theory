@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact finite-alphabet commutator for singleton compressed-oracle recording",
+  "claim": "For every finite address space and additive answer group Y of size N at least two, every truncation t at least one, and every marked address-answer pair (x,u), let V negate exactly the database basis states recording u at x. The squared operator norm of [V,O_t] for VCVio's truncated compressed oracle is at most 24/N - 36/N^2, with equality whenever an additive character of Y takes value -1 at u. Neither direction incurs a domain-size or a truncation factor.",
+  "novelty": "The pinned library proves 24 times instability and a matching column lower witness but leaves finite-N equality open even on one address. We prove the matching upper bound on all domains and truncations by subtracting the exact diagonal correction in each active Fourier block. Inactive blocks contribute zero.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean",
+      "relationship": "Supplies the local row identity and the lower bound used here; its optimality discussion leaves equality open. This proof closes that equality and extends it to arbitrary domain size and truncation."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Theorem 5.4 bounds general label-controlled commutators by instability. We compute the exact finite-range norm for one marked recording label with a phase witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3",
+      "relationship": "Uses a coarse positive-semidefinite bound for the untruncated preimage-event commutator; does not compute this finite-N norm."
+    }
+  ],
+  "research_direction": "Summit T1.4: reusable compressed-oracle measurement disturbance, with exact finite-range tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the matching upper bound by subtracting the marked diagonal entry and using disjoint singleton row/column blocks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/exact-singleton-recording-commutator.json",
+    "reproduce": "Replay the artifact on the pinned six-kernel Policy v7 stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Matching upper bound, exact theorem and Lean proof, with AI assistance."
+  },
+  "limitations": "One marked pair; not a full signature-security theorem."
+}

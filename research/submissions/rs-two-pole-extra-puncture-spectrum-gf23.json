@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact effect of the extra puncture on two-pole Reed–Solomon lists over GF(23)",
+  "claim": "For each of the 21 eligible extra punctures and all 22 nonzero residues t over GF(23), give the exact list cardinality of degree-at-most-two decoders of t/x−1/(x−1) at four agreements on the remaining 20 sites. The same word at residue 1 has 223 and 225 decoders when deleting sites 7 and 12 respectively.",
+  "novelty": "Unlike prime-order residue results on a fixed doubly deleted cyclic domain, this theorem varies the extra puncture over a composite unit group while keeping code length, dimension, and agreement threshold fixed. It proves an exact formula in actual decoder cardinalities and an equal-parameter strict comparison. A shifted deletion recurrence transfers a small base census without rechecking every punctured domain in Lean.",
+  "research_direction": "Summit T5: exact effect of an extra evaluation-site puncture on beyond-Johnson two-pole Reed–Solomon lists.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/890",
+      "relationship": "Prior exact two-pole decoder differences on one prescribed two-hole prime-order subgroup domain. Not reproposed here. Composite unit order 22 and every extra puncture are covered, including a strict difference for a fixed word at equal code parameters."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/534",
+      "relationship": "Prior two-hole subset-product counts at prime subgroup order. The composite same-square-class scaling and exact shifted puncture law are used here with actual degree-bounded decoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+      "relationship": "Established rational locator/support method. It is rederived solely to connect the new point-removal theorem to the exact list of actual decoders."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1112.6294",
+      "relationship": "Prior group subset-sum formulas including a missing identity. Not claimed as novel. This theorem computes the effect of a second hole on actual decoder lists in the composite case."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Upstream screening separated the already studied fixed prime-order punctures from the equal-parameter comparison over the order-22 multiplicative group. Developed and independently replayed the shifted deletion formula."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-pole-extra-puncture-spectrum-gf23.json",
+    "reproduce": "Run pnp check research/submissions/rs-two-pole-extra-puncture-spectrum-gf23.json --lean under Policy v7. The selected theorem is TwoPoles.contribution; the exact recurrence transports the kernel-checked base cardinalities to every puncture."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the contribution. Codex assisted the extra-puncture recurrence, composite-order transfer, Lean formalization, and independent replay.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The numeric formula applies to GF(23), the stated rational family, one extra deleted site, degree cap two, and four agreements. It is not a worst-case bound on arbitrary words, all received words, or arbitrary sets of deleted sites."
+}

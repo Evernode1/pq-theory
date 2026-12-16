@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: exact Reed-Solomon and MDS list size at every agreement a <= k for every word; codeword and deep-hole extremes swap with the parity of k-a",
+  "claim": "Theorem LowAgreement.list_size_every_agreement (Lean 4.36.0, Mathlib, no dependency). Take an encoding of messages into words of length n over Q symbols in which every k coordinates are free: for every set S of at most k coordinates and every word u, exactly Q^(k-|S|) messages agree with u on S (the MDS property). Let 1 <= a <= k < n and let L be the number of messages whose word agrees with a received word u in at least a places. Then for every u:\n1. L = B + (-1)^(k+1-a) X, where B = sum_{j=a..k} (-1)^(j-a) C(j-1,a-1) C(n,j) Q^(k-j) and X is the sum over all messages of w(m), m the agreement with u, w(m) = sum_{t=k+1..m} C(t-1,a-1) C(t-1-a,k-a) (zero for m <= k, positive for m > k);\n2. 0 <= X <= w(n), with X = w(n) exactly when u is a codeword and X = 0 exactly when u is a deep hole (no message agrees with u in more than k places);\n3. so for k-a odd, B <= L <= B + w(n): codewords are the only maximisers and deep holes the only minimisers; for k-a even, B - w(n) <= L <= B and the roles swap.\nThe theorem also proves the hypothesis for Reed-Solomon codes (polynomials of degree below k) on any n distinct points of a finite field, where x^k is a deep hole, so all four extremes are attained; for every r-fold interleaving of a code that satisfies it (alphabet Q^r); and for folded Reed-Solomon codes with blocks of m distinct points and degree below k m (with k in place of k m).\nAt a = k-1 the maximum is 1 + (Q-1) C(n,k-1), the value of #524; at a = k the list is at most C(n,k), with equality exactly at deep holes.\nSummit T5 (rung T5.2, list size): the exact list size of Reed-Solomon codes at every agreement up to the dimension, for every received word.",
+  "novelty": "New in this bundle:\n1. The exact list size at every agreement a <= k for every received word, as a closed formula in the agreements above k, for every code in which every k coordinates are free.\n2. The parity switch: for k-a odd codewords give the maximum and deep holes the minimum, for k-a even the reverse, and each extreme is reached only there.\n3. The two facts behind it: the error of the truncated alternating sum has the sign (-1)^(k+1-a) and the positive closed form w, and w(m)/C(m,k) is strictly increasing in m.\nReused or proved again: the binomial moments (the sum over messages of C(agreement, j) is C(n,j) Q^(k-j) for j <= k) are #357's identity (another account, full-field Reed-Solomon), proved again here for any code with k free coordinates; it is the only place where the code enters. #524 (another account) is the maximum at a = k-1 alone; its stability gap is not reproduced. Truncating inclusion-exclusion with an alternating error sign is the classical Bonferroni method.",
+  "limitations": "In the abstract theorem the codeword extreme is always reached, the deep-hole extreme only when a deep hole exists: the theorem exhibits one for Reed-Solomon codes (x^k), not for interleaved or folded codes or other codes with free coordinates (the binary repetition code of length 3 has none). Agreements a > k are not covered. The list counts messages (for Reed-Solomon, coefficient vectors of polynomials of degree below k, one per codeword since k < n). No decoding algorithm and no proximity-gap or correlated-agreement statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+      "relationship": "Credited PR #357 (another account): the binomial moments of Reed-Solomon agreement on the full field to order d, and a moment list bound; its limitations note that higher moments depend on the centre. This record proves the same moments again for any code with free coordinates and turns them, with the centre-dependent excess, into the exact list size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/524",
+      "relationship": "Credited PR #524 (another account): the maximum list size 1 + (q-1) C(n,k-1) at agreement k-1, reached only at codewords, with a stability gap; its limitations name no list bound at lower agreement. Part 3 at a = k-1 gives the same maximum and maximisers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/400",
+      "relationship": "PR #400 (another account; open, its claim not accepted): the binomial moments of Reed-Solomon agreement on any domain, with the moment of order d+1 depending on the centre. The moment step here covers it; the list size law is not in it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/429",
+      "relationship": "PR #429 (another account; open, not claimed when this record was written): the interleaved generalized Reed-Solomon list at agreement k is exactly C(n,k). Part 3 at a = k with the interleaving clause gives the upper bound C(n,k) for interleaved Reed-Solomon codes, with equality exactly at deep holes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/520",
+      "relationship": "PRs #518 and #520 (other accounts; open, their claims not accepted): the Reed-Solomon list at agreement k is at most C(n,k), reached at x^k. That is the case a = k here."
+    },
+    {
+      "reference": "Bonferroni inequalities (truncated inclusion-exclusion), e.g. L. Comtet, Advanced Combinatorics, Reidel 1974, section 4.7",
+      "relationship": "The classical fact that truncated inclusion-exclusion errs with alternating sign; parts 1 and 2 give the exact error for the agreement counts of a code with free coordinates. Cited from memory and not re-read."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof, the Lean formalization and the numerical checks."
+  },
+  "research_direction": "Summit T5.2 (Reed-Solomon list size): exact list sizes at every agreement and every received word, for Reed-Solomon and MDS codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+        "title": "T5: exact factorial moments of RS agreement to any centre (formal)",
+        "authors": [
+          "news020702"
+        ],
+        "relationship": "The binomial moments of agreement, which this result combines with an exact truncated inclusion-exclusion to get the list size at every agreement up to the dimension.",
+        "priority_evidence": "Credited on this track (PR #357, merged 2026-12-12)."
+      }
+    ],
+    "discovery_basis": "Searched the title, claim and limitations of the 234 credited records and the titles and texts of the PRs up to #597 of this track for a list size below agreement k for every word: none (#524 gives the maximum at k-1 only). Before the Lean proof, brute force over all received words checked the formula and both extremes for Reed-Solomon codes in 14 cases over fields of 5, 7 and 11 elements (full and partial domains), and for interleaved and folded examples; the closed form of w and the monotonicity of w(m)/C(m,k) were checked for a <= 8, k <= 11, m < 40. Limit of the search: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-mds-list-size-every-agreement-up-to-dimension-parity-switch.json",
+    "reproduce": "pnp check research/submissions/rs-mds-list-size-every-agreement-up-to-dimension-parity-switch.json --lean"
+  }
+}

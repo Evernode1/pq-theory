@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: seven Keccak-f[1600] differential trail states weigh at least 76 (up from 71)",
+  "claim": "For any six round indices r s t u v w and seven Keccak-f[1600] state differences a b c d e f g with a nonzero, assume each of the six transitions is realized by its own witness, e.g. round r (X xor a) xor round r X = b. Let wt be the explicit chi-row restriction weight after lambda (row weights 0/2/3/3-or-4/4 by active-bit count and three-run pattern, as in credited PR #140/#493). Then wt a + wt b + wt c + wt d + wt e + wt f + wt g is at least 76. This raises the credited seven-state Summit T2 differential-trail bound from 71 (PR #351) to 76: the first six states contribute at least 74 by the credited six-state bound (PR #493), and the terminal state g, nonzero because nonzeroness propagates along witnessed transitions, contributes at least 2, the minimum nonzero restriction weight (PR #140 two_of_nz). Equivalently every six-round Keccak-f[1600] differential trail has probability at most 2^-76 in restriction-weight terms, five bits beyond the previous seven-state frontier and two bits beyond the six-state 74 when the terminal difference is charged.",
+  "novelty": "The credited seven-state bound is 71 (PR #351, with the 3k+1 >= 32k+7 family); no credited or open pq-theory result states a seven-state bound above 71 (open PR #450 targets eight states >= 78 via disjoint four-state blocks; open PR #190 states seven >= 66). The step here is to combine the later credited six-state 74 (PR #493, which postdates and outruns the block decomposition behind 71) with the terminal-state minimum weight 2, instead of peeling three-state 32 blocks. The result is a direct numerical improvement of the T2 trail-weight frontier at seven states, 71 -> 76, in the same explicit weight formula and witness shape as #351/#493 so the bounds are directly comparable.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #493 (credited): six Keccak-f[1600] differential trail states weigh at least 74",
+      "relationship": "Direct dependency and numerical core: applied to the first six states a..f for 74 of the 76. This submission extends its trail by one witnessed transition and charges the terminal state."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #351 (credited): seven Keccak-f[1600] differential trail states weigh at least 71",
+      "relationship": "The previous seven-state frontier this result improves by 5 (71 -> 76), in the identical explicit weight formula and independent-witness statement shape."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #140 (credited): four-round weight 37 and Trail20/Four37 row-weight infrastructure",
+      "relationship": "Direct dependency: two_of_nz gives the terminal charge 2 <= wt g for nonzero g, nz propagates nonzeroness along transitions, and its rowWeight formula is the wt used here."
+    },
+    {
+      "reference": "Daemen and Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Origin of the restriction-weight trail-bound method formalized by the credited T2 ladder; cited as in PR #493."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] differential trail weight bounds: raise the seven-state frontier using the credited six-state bound plus terminal-state charging.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared credited T2 bounds in the pq-theory ledger (pnp list, 2026-12-13): seven states 71 (#351) versus six states 74 (#493) showed the seven-state frontier lagged the six-state one; searched open PRs (#450 eight states 78, #190 seven states 66) and found no seven-state bound above 71. The terminal minimum weight 2 is PR #140 two_of_nz."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-seven-state-weight-76.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-seven-state-weight-76.json --lean, or hosted preflight on the PR."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "Apply KNBench.keccak_f1600_six_round_weight74 to the first six trail states a b c d e f (their explicit chi restriction weights sum to at least 74).",
+      "importance": "This is the numerical core: 74 of the final 76 comes from the credited six-state bound, improving the seven-state frontier from 71 (#351) to 76."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x115A0935BAEbf6B0F2A3B6A844A78Ce294C547D8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the seven-state frontier gap (71 credited vs six-state 74), selected the terminal-charging argument, wrote the Lean proof combining credited dependencies #493 and #140, and prepared the submission record. AI-assisted (Muse) under the contributor account."
+  },
+  "limitations": "Individual differential trails only; does not bound a differential summed over trails (hull), and does not improve the six-state 74 or the general 3k+1 family constant beyond the seven-state case. Tightness of 76 is not claimed: no trail attaining 76 is exhibited. The bound inherits the independent-witness formulation of #351/#493 (round indices and witnesses need not come from one message)."
+}

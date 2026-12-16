@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3/T5.4: RS(23,6) full affine 3-space 12167/12167 seeds 10-close below Johnson (100<115), joint exactly 6, gap 4",
+  "claim": "SummitT53RS23GapFour.result proves a finite below-Johnson correlated-agreement counterexample certificate for an affine 3-space, on Summit rungs T5.3 (below-Johnson small-field thresholds) and T5.4 (finite counterexample certificate), for the full-domain Reed-Solomon code RS(23,6) over F_23 (evaluations of degree-at-most-5 polynomials on all 23 coordinates). The generator words are wordU=x^10+x^8, wordV=x^9, wordW=x^7, wordZ=x^6 (packed five bits per coordinate), so a seed word is x^10+s*x^9+x^8+t*x^7+r*x^6. Every one of the 12167 seeds (s,t,r) in F_23^3 agrees with a quintic codeword in at least 10 coordinates. Agreement 10 is strictly below the Johnson threshold, 10^2=100<115=23*5, the theorem includes this inequality, and 10 is the largest below-Johnson agreement for these parameters since 11^2=121>115. Yet no seven distinct coordinates are jointly quintic for all four generators, and six joint coordinates are attained by explicit quintics, so the maximum joint common agreement is exactly 6. The full 3-space correlated-agreement gap is therefore 10-6=4 at a below-Johnson radius, with 12167 of 12167 seeds close. The seed part is a kernel decide check over packed explicit quintic witnesses per seed; the joint bound is the root bound for the monic sextic x^6 minus a quintic over F_23, proved by synthetic division over Int modulo 23: seven joint coordinates would strip one root at a time until the constant quotient 1 vanishes modulo 23. Self-contained core Lean, imports [], and the only definitions in the statement are the four generator words and quintic evaluation.",
+  "novelty": "Checked 2026-12-12 against all 206 pq-theory PR titles (84 open), the research-branch tree, and GitHub PR search: zero hits for RS(23,6), 12167 seeds, or a 3-space gap of 4. The new quantity is the gap of a full affine 3-space below Johnson raised to 4. Credited PR #195 is a full affine 3-space with gap 3 (RS(17,5), 4913/4913 seeds 8-close, joint exactly 5, two decoders per seed); credited PR #151 is a 3-space with gap 2 (RS(13,4)); credited PR #115 is a full affine plane with gap 3 (dimension 2, RS(19,4)); open PR #106 is a full line with gap 4 (dimension 1, RS(43,3), joint exactly 4). This certificate is the first full affine 3-space (dimension 3, 12167 seeds) close at a below-Johnson radius with gap 4, combining the seed-space dimension of PR #151/#195 with the gap of the open line PR #106. The mechanism is different in kind from PR #195: the generators skip x^8 as a free direction and fix its coefficient to 1 in wordU, so a seed decoder at agreement 10 is a 10-subset of F_23 whose second elementary symmetric sum equals 1 while its first, third, and fourth sums hit the seed. Exhaustive enumeration of all 1144066 ten-subsets in Python shows every one of the 12167 seed triples is hit 1 to 8 times, with 312 seeds hit exactly once, so the one-decoder floor is tight; the neighbouring parameters RS(23,4) and RS(23,5) with the same fixed-coefficient shape still leave seeds uncovered (best fixed-sum coverage 10849 and 12023 of 12167), and RS(23,6) is where full coverage first closes. The joint bound is forced by x^6 alone.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #195: Summit T5.3/T5.4: RS(17,5) full affine 3-space 4913/4913 seeds 8-close below Johnson (64<68), two decoders per seed, joint exactly 5, gap 3",
+      "relationship": "Nearest record: same seed-space dimension 3 below Johnson, but gap 3 at dimension 5 over F_17 with consecutive monomial generators x^8,x^7,x^6,x^5 and no fixed coefficient. This certificate raises the 3-space gap to 4 at dimension 6 over F_23 by fixing the x^8 coefficient, which is exactly the extra constraint gap 4 needs."
+    },
+    {
+      "reference": "pq-theory open PR #106: Summit T5.3/T5.4: RS(43,3) full line 8-close below Johnson (64<86), joint agreement exactly 4, gap 4",
+      "relationship": "Open line certificate at gap 4, seed-space dimension 1 (43 seeds). This certificate keeps gap 4 at seed-space dimension 3 with 12167 seeds; different field, code dimension, and joint agreement, no overlap."
+    },
+    {
+      "reference": "pq-theory credited PR #151: Summit T5.3/T5.4: RS(13,4) full affine 3-space 2197/2197 seeds 6-close below Johnson (36<39), two decoders per seed, joint agreement exactly 4, 3-space gap 2",
+      "relationship": "Earlier 3-space record at gap 2 with random generator words. This certificate is gap 4, two rungs higher in gap at the same seed-space dimension."
+    },
+    {
+      "reference": "pq-theory credited PR #115: Summit T5.3/T5.4: RS(19,4) full affine plane 361/361 seeds 7-close below Johnson (49<57), joint agreement exactly 4, plane gap 3",
+      "relationship": "Gap 3 below Johnson at seed-space dimension 2. This certificate exceeds it in both dimension (3) and gap (4)."
+    }
+  ],
+  "research_direction": "Summit T5.3/T5.4 RS(23,6) affine 3-space below-Johnson correlated-agreement certificate, gap 4",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Skip-exponent monomial ansatz: for RS(23,6) with seed word x^10+s*x^9+x^8+t*x^7+r*x^6, a quintic decoder agreeing on a 10-subset A exists exactly when the elementary symmetric sums of A satisfy e2=1 and (e1,e3,e4)=(-s,-t,r). A C enumeration over (p,k) below Johnson and all four choices of fixed symmetric sum found RS(23,4) and RS(23,5) leave seeds uncovered while RS(23,6) with e2=1 covers all 12167 triples; exhaustive Python enumeration of all 1144066 ten-subsets confirmed decoder counts 1 to 8 per seed (312 seeds exactly once) and the joint maximum 6, forced by x^6 via the sextic root bound.",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity-gap and correlated-agreement notions and the Johnson-regime threshold that this finite certificate sits strictly below.",
+        "priority_evidence": "Summit T5.3/T5.4 ladder in the pq-theory README is built on this proximity-gap framework; the certificate is a finite below-Johnson instance, not a restatement of the paper's theorems."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-3-rs23-full-affine-3space-gap-four.json",
+    "reproduce": "pnp check research/submissions/t5-3-rs23-full-affine-3space-gap-four.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true, zero sorry, axioms exactly propext/Classical.choice/Quot.sound. Python enumeration of all 1144066 ten-subsets of F_23 confirms every seed triple is hit 1 to 8 times (decoder count per seed, 312 seeds exactly once) and the joint maximum is 6."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x537Fe69eE121Aa928365199c3fB083D780659C9E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: skip-exponent construction search over below-Johnson parameters and fixed symmetric-sum choices, exhaustive Python verification of subset coverage, per-seed decoder counts, and joint agreement; Lean formalization with packed witness table and synthetic-division joint bound; duplicate check against all pq-theory PRs and the research tree."
+  },
+  "limitations": "Scope is one finite instance: full-domain RS(23,6) over F_23 and one explicit affine 3-space with its 12167 seeds. It does not prove a general below-Johnson affine-space threshold, a maximum 3-space gap over all generator quadruples or fields, or any WHIR/FRI soundness statement. The theorem formalizes at least one decoder per seed and the exact joint maximum 6 (no seven joint coordinates plus six attained); exact per-seed decoder counts (1 to 8, 312 seeds exactly once, by the subset enumeration) are verified in Python but are not part of the formal statement, and unlike the gap-3 RS(17,5) certificate a two-decoder floor does not hold here. The seed witnesses are packed into a private table checked by kernel decide, and the joint bound is proved by synthetic division (root bound for a monic sextic over F_23), not by enumerating seven-coordinate sets."
+}

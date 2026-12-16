@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact finite-seed threshold for subfield-linear Reed–Solomon pencils across a one-degree transition",
+  "claim": "Pencil.result. Let K ⊂ F have sizes s and Q=s^d with d≥4. On all of F evaluate polynomials of degree < k, 1≤k≤Q/s². A finite seed t passes if U+tV agrees with one such polynomial at ≥Q/s sites. For K-linear U,V admitting no pair of such polynomials fitting U and V on the same ≥Q/s sites, the maximum number of passing t is exactly s+1 for k≤Q/s³ and (Q−1)/(s−1) for larger k. Both maxima are attained in every indicated field and dimension. Every qualifying polynomial for a K-linear word becomes K-linear on subtracting its constant, even at k=Q/s².",
+  "novelty": "The residual period subgroup makes each nonperiod shift count a multiple of its order. This closes the endpoint counting argument and forces ordinary polynomial decoders to become subfield-linear after centering. Distinct passing seeds then give distinct hyperplane kernels. In the lower range, three interpolated residuals have at most s³ values, forcing polynomial equality. The resulting uniform upper bounds meet finite witnesses on both sides of the transition. The trace method and classical projective counting are prior mathematics.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "General Johnson-regime bounds provide context for the exact finite count under subfield-linearity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/135",
+      "relationship": "Prior three-seed bound on lines in a particular binary family. We treat all subfield-linear input pairs in the stated degree range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/535",
+      "relationship": "Exact large lists and intersections for a different structured pencil over quadratic extensions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/643",
+      "relationship": "The high-count witness has a cubic-extension predecessor. We claim no discovery credit for the underlying trace construction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/706",
+      "relationship": "Prior analysis of a single trace centre against affine decoders. Our count ranges over the seeds of a pencil."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/924",
+      "relationship": "Prior rigidity and list gap for one Frobenius centre with restricted degree. Our endpoint argument uses the period subgroup of an arbitrary qualifying residual."
+    },
+    {
+      "reference": "https://www.math.toronto.edu/swastik/rsld.pdf",
+      "relationship": "Subspace polynomials and Reed–Solomon lists precede our trace witness. The general proximity-gap setting is developed at https://opencryptology.org/2020/654 and https://www.math.toronto.edu/swastik/rs-proximity-gaps-2025.pdf."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1906.10590",
+      "relationship": "Csajbók et al. give finite-geometric background on scattered subspaces and small projective intersections."
+    }
+  ],
+  "research_direction": "Summit T5.1 and T5.3, exact correlated agreement and small-field thresholds for structured Reed–Solomon inputs",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/135",
+        "title": "Binary Frobenius plane decoder locus",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Prior three-seed bound on lines in a particular binary family. We treat all subfield-linear input pairs in the stated degree range.",
+        "priority_evidence": "Public pq-theory PR #135 available on 14 December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/643",
+        "title": "Cubic-extension Frobenius line",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "The high-count witness has a cubic-extension predecessor. We claim no discovery credit for the underlying trace construction.",
+        "priority_evidence": "Public pq-theory PR #643 available on 14 December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/706",
+        "title": "Trace centre agreement spectrum",
+        "authors": [
+          "Hayakt"
+        ],
+        "relationship": "Prior analysis of a single trace centre against affine decoders. Our count ranges over the seeds of a pencil.",
+        "priority_evidence": "Public pq-theory PR #706 available on 14 December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/924",
+        "title": "Quadratic-extension Frobenius centre",
+        "authors": [
+          "gqzy999"
+        ],
+        "relationship": "Prior rigidity and list gap for one Frobenius centre with restricted degree. Our endpoint argument uses the period subgroup of an arbitrary qualifying residual.",
+        "priority_evidence": "Public pq-theory PR #924 available on 14 December 2026."
+      }
+    ],
+    "discovery_basis": "Motivated by the cubic Frobenius and binary plane examples, we asked for the worst-case count over all subfield-linear inputs. The new step proposed here is the unrestricted decoder argument and the sharp change of maximum. Searches of the ledger, PRs and literature are limited by terminology and indexing. The proof is self-contained over Mathlib. Our #1294 studies interleaved locators under a separate rank hypothesis."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/subfield-linear-rs-exact-transition.json",
+    "reproduce": "Run the track-pinned Policy v7 Lean 4.36.0 verifier on this bundle. Inspect Pencil.result, rigidity, upper, lowSharp and highSharp."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xAbfc1b8Bd5dd1a9C3383cf60c9388f35558B9BAD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex"
+    },
+    "contributions": "alaminvyn with Codex assistance for the mathematical argument, formal proof and local verification. Cited results inform the problem and comparisons."
+  },
+  "limitations": "Only full-field evaluation, K-linear inputs, finite seeds and agreement Q/s are covered. The theorem leaves arbitrary input words, punctured domains and general proximity radii open. It implies no deployed security guarantee or enrolled milestone closure."
+}

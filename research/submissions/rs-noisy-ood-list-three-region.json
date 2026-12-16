@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact Reed–Solomon list-three ambiguity region with noisy out-of-domain samples",
+  "claim": "Over F41, take 36 evaluation sites and s disjoint out-of-domain sites. There exist a received word, OOD replies and three distinct degree-at-most-six decoders each matching at least a in-domain sites and b OOD replies if and only if s≤5, b≤s, a≤18, 3(a+b)≤54+s and a+2b≤18+s. More generally, for any field, disjoint blocks of sizes n,s, and m distinct degree-at-most-d decoders meeting both quotas, 2hma+2jmb ≤ nh(h+1)+sj(j+1)+m(m−1)d for every pair of natural integers h,j.",
+  "novelty": "Gives the entire attained two-block frontier, not only a collision estimate. With 16 in-domain matches, three perfect OOD matches are impossible, but three of four noisy replies can be matched simultaneously by all three decoders. Different decoders need not miss the same reply.",
+  "research_direction": "Summit T5.2–T5.4: finite Reed–Solomon list ambiguity after partial out-of-domain agreement.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #49, #61, #70; Arnon–Chiesa–Fenzi–Yogev, WHIR (2024/1586).",
+      "relationship": "These analyze exact OOD constraints, random collision probabilities or composition. Here the queries are distinct and the answers may disagree with each decoder on a different subset; the output is an attained deterministic list region."
+    },
+    {
+      "reference": "Classical Johnson pair-incidence bound; pq-theory #74, #82, #85.",
+      "relationship": "The pair count is classical. #85 bounds lists on generic domains; #74/#82 classify close seeds. Here integer tangents constrain separate hit quotas, and explicit triples attain every boundary on some domain."
+    }
+  ],
+  "limitations": "The converse is existential over domains and words, for three degree-at-most-six polynomials over F41. No universal capacity bound, folding theorem, or protocol acceptance probability is asserted.",
+  "dependencies": [],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Allocate pair coincidences separately across the two blocks, then construct polynomial triples with controlled shared and pair-only roots."
+  },
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Two-block bound, attained region, explicit finite-field constructions, and Lean formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-noisy-ood-list-three-region.json",
+    "reproduce": "Check the dependency-free artifact using the pinned pq-theory Lean 4.36 Policy v7 verifier."
+  }
+}

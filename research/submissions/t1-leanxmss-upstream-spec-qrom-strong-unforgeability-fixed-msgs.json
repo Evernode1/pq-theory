@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: leanXMSS as specified in leanVM's Statement.LeanXmss is strongly unforgeable in the QROM for messages fixed in advance",
+  "claim": "Theorem `leanxmss_upstream_qrom_strong_unforgeability` (Lean 4.36.0): leanXMSS as leanVM's `Statement.LeanXmss` specifies it (imported unchanged, at the leanVM commit the track pins, b813e679) is strongly unforgeable in the quantum random-oracle model for messages fixed in advance. A quantum adversary with q hash queries wins with probability at most (8 (2Q+1)^2 + 24 Q^2) / 2^128, Q = q + 226, with no factor of the 2^32 leaves, of the number of signatures or of the 2^32 grinding trials.\n\nThe scheme is upstream's at its real parameters and bytes: 32-byte keys and messages, 1,556-byte signatures, 64 chains of 4 positions with digit sum 133, a tree of height 32, the scheme seed hashed from the secret key, the public parameter, the chain starts (the two 128-bit halves of one hash) and the randomizer base derived from that seed, grinding over up to 2^32 randomizers, one leaf hash over all 64 chain ends, truncation to 128 bits, and upstream's layout of every hash input (formal/Statement/LeanXmss.lean: `thInput` 164, `hashDomainFields` 178, `keygenDomainFields` 194). `mkeygen`, `msign` and `mverify` are upstream's `keygen` (400), `sign` (420) and `Verification.verify` (315) with `keccakHash π` replaced by a hash `h` on byte lists; the first three conjuncts prove that, for every π, upstream's functions in the `Id` monad equal them at `h = keccakHash π`.\n\nThe game: `H` is a uniform function from byte strings of length at most `Lb` to 256 bits, queried in superposition (any group structure on the outputs); the secret key is 32 uniform bytes. `req` fixes, before the key is generated, which leaves sign which messages. The adversary is any quantum program with q queries to all of `H`. It receives the public key and every requested signature (none where grinding fails) and outputs a message and 1,556 signature bytes. It wins if they verify and no requested leaf with that message returned those bytes, the condition of upstream's `SignerReturnedForgery`, stated in the game. The only hypothesis is `Lb ≥ 1056`, the longest hash input.",
+  "novelty": "The credited T1 scheme bounds (#8, #13, #37, #58, #72, our #78 and #93) are about an abstract scheme: a sequential leaf fold, untruncated hash values, one abstract oracle cell per call. New here:\n1. The first QROM bound for leanXMSS as upstream specifies it, with one random oracle on upstream's hash-input bytes.\n2. `XmssUp.enc_inj`: upstream's layout is injective across its eight kinds of hash call (seed, parameter, chain starts, randomizer base, chain steps, leaf, tree nodes, message digest); a public key's fields are read back from its bytes and a signature's bytes are determined by its fields.\n3. `XmssUp.reprogram_fibres`: reprogramming on sets of cells tagged by secrets of any finite type. #78's lemma needs secrets of the oracle's output type, which 128-bit truncated chain values are not.\n4. `XmssUp.hop_le` with the exact resampling identity `resample_cells`: all secret-located cells (seed, scheme seed, chain values below the opened positions, leaves of keys that do not sign) are resampled at once and hidden by two applications of item 3, the secret key and then everything else; no hybrid over chain positions.\n5. `XmssUp.forge_hit`: every fresh accepted forgery contains a hash input the game never read whose truncated output is the honest value there (tree node, leaf, chain step or message digest).\n\nReused from #78: `qrom_stopping_set_preimage_bound`, applied once to item 5, and through it #37's classical-program tools. Proved again: #78's fibre reprogramming proof (after #37's), generalized in item 3; the copied helpers are marked in the source.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Upstream's specification of leanXMSS at the leanVM commit the track pins (with Statement/HashSignatures.lean). Imported unchanged: the theorem's scheme is built from its definitions and proved equal to its `keygen`, `sign` and `verify`."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_xmss/XmssSecurity.lean",
+      "relationship": "Upstream's own theorem `leanXmss_rpm_security`: adaptive SUF-CMA with bound (q + 2^10) / 2^127 against an adversary making classical queries to a random permutation, proved through a classical random-oracle step. Not imported and not used. Ours is for quantum superposition queries to a random oracle, with messages fixed in advance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Credited multi-user XMSS bound for an abstract scheme with a sequential leaf fold and untruncated values, with its compressed-oracle library. Its theorem is not used (the upstream scheme does not reduce to it); its classical-program tools `bindClassical` and `toInstr` are, through #78."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+      "relationship": "Our credited bound for the abstract scheme with grinding and seed-derived keys. Declared dependency: its `qrom_stopping_set_preimage_bound` bounds the reduced game here. Its fibre reprogramming lemma is proved again for secrets of any type."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/93",
+      "relationship": "Our credited adaptive bound for the abstract scheme with a randomized message hash (after #58's adaptive game). Not used; adaptive signing on the upstream specification stays open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/156",
+      "relationship": "A pull request by another account on the inversion of one tagged Winternitz chain against upstream's chain walk. Related, not used: it concerns a single chain, not the scheme or its game."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/904",
+      "relationship": "Ambainis, Hamburg, Unruh, Quantum security proofs using semi-classical oracles: the one-way-to-hiding technique behind the reprogramming lemma (through #37 and #78)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+      "relationship": "VCVio at the commit the track pins: quantum programs, the random-oracle runtime and the hybrid lemma under the reprogramming lemma. Imported unchanged."
+    }
+  ],
+  "research_direction": "Summit T1: an explicit QROM strong unforgeability bound for leanXMSS as the upstream Lean specification defines it",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS statement in leanVM (formal/Statement/LeanXmss.lean)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "The scheme, its parameters and its hash-input layout, imported unchanged.",
+        "priority_evidence": "Pinned leanVM commit b813e679 in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "One-way-to-hiding, the technique of the reprogramming step.",
+        "priority_evidence": "CRYPTO 2019 (ePrint 2018/904)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+        "title": "VCVio quantum oracle library",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "The QROM semantics and hybrid lemmas the proof imports.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-upstream-spec-qrom-strong-unforgeability-fixed-msgs.json",
+    "reproduce": "Run `pnp check research/submissions/t1-leanxmss-upstream-spec-qrom-strong-unforgeability-fixed-msgs.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack, or `pnp preflight` on the pull request."
+  },
+  "dependencies": [
+    {
+      "id": "pr-78-260af4d35a1f-db444da86d26",
+      "use": "The proof applies its `XmssGrind.qrom_stopping_set_preimage_bound` once, to the game whose hidden cells have been replaced by fresh values, with the cells that game reads as stopping set and the honest truncated values as targets. It also uses its `avg_le` and `evalDist₂_map_mono`, and, from its own dependency #37, `ClassicalProg`, `bindClassical` and `toInstr`.",
+      "importance": "It supplies the target-hitting bound that turns the forgery lemma into the probability bound, for a set of cells and targets that depend on the oracle. Without it that bound would have to be rebuilt from #37's oracle-patching simulator and relation bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the proof (cells and their byte encoding, the exact resampling of all hidden cells, the reprogramming lemma for secrets of any type, the forgery lemma and its use with the stopping-set bound) and formalized it in Lean 4 with AI assistance (Claude); checked locally with the six kernels and a mirror of the hosted stage check."
+  },
+  "limitations": "Signed leaves and messages are fixed before key generation; adaptive requests are covered by our #93 only for the abstract scheme, and upstream's own theorem (`XmssSecurity.leanXmss_rpm_security`, classical queries to a random permutation) is adaptive. The hash is a random oracle on bytes, not the Keccak sponge over a random permutation, so nothing follows about Keccak-256 or about upstream's `LeanXmssStronglyUnforgeable`; the three bridge conjuncts only fix which functions the game runs. The game's own hashing (key generation over 2^32 leaves, grinding, the final verification) is not charged to q, as upstream. Inputs longer than `Lb` hash to zero; the scheme reads none. The constants 8 and 24 come from two reprogramming steps that each double the bound. The bundle is 177 KB, so the source is not shown with the claim: the statement and this record carry the model."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: Guruswami-Sudan list decoding of Reed-Solomon codes at every multiplicity, over any field, up to the Johnson radius a^2 > n(k-1)",
+  "claim": "Theorem GSJohnson.gs_list_decoding (Lean 4.36.0, Mathlib, no dependency): the Guruswami-Sudan interpolation and root-finding argument at every multiplicity, over any field, up to the Johnson radius; all close codewords are roots of one interpolation polynomial. Let D be a set of n points of a field F, u : F -> F a received word, k the dimension (codewords: polynomials p of degree < k) and a an agreement; p is close when it agrees with u on at least a points of D.\n1. For all m, Dw, L with n m(m+1)/2 < sum_{j=0..L} max(0, Dw+1-j(k-1)) and Dw < a m, some nonzero Q in F[X][Y] of Y-degree at most L and (1,k-1)-weighted degree at most Dw (the coefficient of X^i Y^j is zero when i + j(k-1) > Dw) vanishes to order m at every (x, u(x)) with x in D (each Hasse-Taylor coefficient of Q there of total order below m is zero), and Q(X, p(X)) = 0, that is Y - p(X) divides Q, for every close p. So every set of close codewords has at most L elements.\n2. If k >= 2 and a^2 > n(k-1), then m = floor((a + n(k-1))/(a^2 - n(k-1))) + 1, Dw = a m - 1 and L = floor(Dw/(k-1)) satisfy the hypotheses of part 1. So at every agreement above the Johnson radius sqrt(n(k-1)) the close codewords lie on one curve Q = 0 and number at most L.\nExample: n = 100, k = 10, a = 31 (961 > 900) gives m = 16 and L = 55. At multiplicity 2 the coefficient count there is at most 245 < 3n = 300, so Sudan's multiplicity 2 does not reach this agreement.\nSummit T5 (rung T5.2, list decoding): the algebraic list decoder of Reed-Solomon codes, verified at every multiplicity up to the Johnson radius.",
+  "novelty": "New in this bundle:\n1. Guruswami-Sudan list decoding at every multiplicity m over any field: one nonzero interpolation polynomial with exact weighted-degree, Y-degree and multiplicity conditions has every close codeword p as a root (Q(X, p(X)) = 0), and the list bound L follows by counting the roots of Q in F[X][Y].\n2. Explicit parameters m, Dw, L that reach the exact Johnson radius a^2 > n(k-1) for every n, every k >= 2 and every a.\nThis closes gaps that two credited records of other accounts name: #368 (Sudan at multiplicity 2, the list on one curve) \"does not reach Johnson bound\"; #433 (the interpolation budget at general m over the rationals: existence and the threshold m t <= Dw) \"does not formalize factorization/list-size<=L ... or multiplicity over finite fields\".\nReused or proved again: the Hasse-Taylor coefficient (here tc) and the step \"(X - x)^m divides Q(X, p(X)) at an agreement point\" are copied from #17 (taylorCoeff2D, taylorCoeff2D_eq_sum_range, pow_X_sub_C_dvd_eval_of_taylorCoeff2D_eq_zero; same license). #17 also interpolates with multiplicities inside its correlated-agreement proof, for curves of words and with weights (1,k), and states no list bound. The method is Guruswami and Sudan's (1999).",
+  "limitations": "The list size L is the one the Guruswami-Sudan argument gives. It is weaker than the combinatorial Johnson bound |list| (a^2 - (k-1)n) <= n(a - (k-1)) that credited #22 proves (n = 100, k = 10, a = 31: 55 against 36), so the new content is the common interpolation polynomial, not a smaller list. The parameters of part 2 are one valid choice, not the best multiplicity. No decoding algorithm: Q is found by a dimension count and its roots are not computed. The word is a function on the field (its values outside D do not matter), and the list counts polynomials of degree < k. Not covered: list decoding beyond the Johnson radius, proximity gaps and correlated agreement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/368",
+      "relationship": "Credited PR #368 (another account): Sudan's argument at multiplicity 2; the list lies on one curve and has at most l elements when 3n < sum_j (D+1-j(k-1)) and D < 2a, which holds for a^2 > 1.5 n(k-1). Its limitations say it does not reach the Johnson bound; part 1 here is the same statement at every multiplicity, and part 2 reaches a^2 > n(k-1)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/433",
+      "relationship": "Credited PR #433 (another account): at general multiplicity, over coefficient lists of rationals in core Lean, the existence of the interpolation polynomial, the threshold m t <= D for a codeword with t agreements and its sharpness. It does not formalize the factorization or the list bound or work over finite fields; this record does both, over any field, and adds the Johnson parameters."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Credited PR #17 (another account): Johnson-regime correlated agreement for Reed-Solomon codes. Its internal lemmas interpolate a trivariate polynomial with multiplicities and weights (1,k); its Hasse-Taylor coefficient and its divisibility lemma (X - x)^m | Q(X, p(X)) are copied here. It states no list bound for one word."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/22",
+      "relationship": "Credited PR #22 (another account) proves the combinatorial Johnson list bound |list| (s^2 - (k-1)n) <= n(s - (k-1)) for (k-1)n < s^2, a smaller list than the L here; it gives no interpolation polynomial."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/384",
+      "relationship": "PR #384 (another account; open when this record was written): the same interpolation rigidity at order one for multiplicity codes (jet agreement), a different code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/480",
+      "relationship": "PR #480 (another account; open when this record was written): Guruswami-Wang linear-algebraic list decoding of folded Reed-Solomon codes beyond the Johnson radius, a different code and method."
+    },
+    {
+      "reference": "V. Guruswami and M. Sudan, Improved decoding of Reed-Solomon and algebraic-geometry codes, IEEE Transactions on Information Theory 45(6), 1999",
+      "relationship": "The interpolation with multiplicities and root finding formalized here, and the Johnson radius it reaches. Cited from memory and not re-read."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the parameters, the Lean formalization and the numerical checks. Two lemmas are copied from PR #17 (playfaculty)."
+  },
+  "research_direction": "Summit T5.2 (Reed-Solomon list decoding): the Guruswami-Sudan decoder verified at every multiplicity up to the Johnson radius",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/368",
+        "title": "T5: RS list lies on one algebraic curve (Sudan m=2 rigidity, formal)",
+        "authors": [
+          "news020702"
+        ],
+        "relationship": "The multiplicity-2 case of the same statement; this record extends it to every multiplicity and to the Johnson radius.",
+        "priority_evidence": "Credited on this track (PR #368, merged 2026-12-12)."
+      }
+    ],
+    "discovery_basis": "Searched the title, claim and limitations of the 254 credited records and the titles and texts of the PRs up to #644 of this track for Guruswami, Sudan, Johnson, interpolation and multiplicity: no list decoding at general multiplicity is stated (#368 stops at multiplicity 2, #433 before the factorization; #17 has the interpolation inside its correlated-agreement proof). Before the Lean proof, the parameter choice of part 2 was checked by computer for all n < 80, 2 <= k <= n and every a with a^2 > n(k-1), and the list bound against brute-force list maxima over the fields of 5 and 7 elements (k = 2, 3). Limit of the search: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-guruswami-sudan-every-multiplicity-up-to-johnson-radius.json",
+    "reproduce": "pnp check research/submissions/rs-guruswami-sudan-every-multiplicity-up-to-johnson-radius.json --lean"
+  }
+}

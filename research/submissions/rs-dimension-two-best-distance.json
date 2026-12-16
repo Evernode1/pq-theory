@@ -1,0 +1,110 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact close-seed counts at fixed best distance for dimension-two Reed–Solomon codes",
+  "claim": "Fix a finite field F, an evaluation domain D of size n, and integers 1 ≤ d < t with n ≥ 2t+2. For a received pencil u+zv, prescribe its minimum Hamming distance to RS(D,2), over all finite seeds z in F and all degree-<2 decoders, to be exactly d. A seed is close if it has a decoder within radius t. Restrict to pencils for which no pair of degree-<2 polynomials fits u and v, respectively, on at least n−t common sites. Among these pencils the greatest possible number of close seeds is d+2 when n=2t+2 and d+1 when n≥2t+3. Each maximum is attained on every fixed D. In particular at d=t−1 on the boundary the exact count is n/2. Lean proves the bound and attainment, including the witness's actual best distance and common-fit exclusion, using ordinary degree-<2 polynomial evaluations.",
+  "novelty": "Translate a best anchor to seed and decoder zero, then group other seeds by their translated decoder divided by the shifted seed. The d outside-anchor sites pay for distinct seed cancellations within a group. Two distinct groups' anchor matches intersect at most once, so their required outside matches sum to at least n−2t+d−1; the per-group budgets then force one group to be a singleton. With at least three groups, any triple of distinct normalized decoders has at least t+1−d ≥ 2 common outside-anchor sites. Two-point interpolation there, and agreement on two shared seeds between triples, force all off-anchor decoders onto one pencil Q+zB with Q nonzero. Its joint fit covers at most d+1 sites. If e sites fail that fit, each off-anchor close seed must cancel at least e−t of them, and each such site can cancel for at most one seed. For attainment choose d sites E avoiding 0 and 1 and n−t−1 sites H outside E. Put q(X)=X−a for a in H; the received pair is (0,0) on H, (0,q(x)) on D outside H and E, and (−x q(x)/(1−x), q(x)/(1−x)) on E. Seed zero realizes the minimum, each site of E supplies a distinct close seed, and seed 1 adds the boundary increment. The advance is the outside-anchor overlap, the joint two-group budget, and the attained fixed-d extremum on each domain.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2026/1463",
+      "relationship": "Chojecki's Theorem 2.8 and Lemma 2.7 give the close-anchor interpolation, per-group affine-root charging, and an interleaved-list bound. Its condition (n−2t)²>(k−1)n does not hold at the dimension-two boundary here. The present count instead uses the d errors at the best anchor and two common outside sites for each distinct triple."
+    },
+    {
+      "reference": "https://doi.org/10.1145/3614423",
+      "relationship": "Ben-Sasson, Carmon, Ishai, Kopparty and Saraf give the unconditioned n ceiling at unique decoding (Theorem 4.1) and the repeated-zero-graph perturbation (Remark 1.1). The fixed-distance witness refines that construction with an affine light component, controlling the actual minimum and the extra boundary seed."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2055",
+      "relationship": "Ben-Sasson, Carmon, Haböck, Kopparty and Saraf give the earlier one-root cancellation argument and its perturbation (Lemma 2.4 and Remark 2.5), and unconditioned interior bounds in their stated regimes. Those ingredients do not give the present fixed-d maxima."
+    },
+    {
+      "reference": "https://doi.org/10.62056/a0ljbkrz",
+      "relationship": "Diamond–Gruen Example 1 attains the unconditioned n ceiling at the dimension-two unique-decoding endpoint with best distance t. The present result is the strict d<t regime: at d=t−1 the boundary maximum is exactly n/2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/15 ; https://github.com/MuncleUscles/pq-theory/pull/18 ; https://github.com/MuncleUscles/pq-theory/pull/20",
+      "relationship": "Canonical #15 already uses decoder interpolation and cancellations for unconditioned RS(7,2); #18 uses triple collinearity and error-support matching at minimum distance 3t−1 with t≥3. #20 includes unconditioned two-pencil and triple-overlap criteria; its 3(n−t)≥2n+k triple-overlap range excludes this dimension-two boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/65 ; https://github.com/MuncleUscles/pq-theory/pull/69 ; https://github.com/MuncleUscles/pq-theory/pull/74",
+      "relationship": "The redundancy-four full and punctured radius-two thresholds and the redundancy-six quartic and reciprocal radius-three pencils provide unconditioned or structured comparisons. Their boundary dimension-two instances do not determine the maximum at each prescribed d<t on every fixed domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/98",
+      "relationship": "Credited and merged #98 provides anchor budgeting and a two-level witness for constant decoders with disjoint anchor groups and boundary n=2t+1. In dimension two the groups can overlap, the light component is affine, and the three-group case requires the forced outside-anchor pencil. No theorem from #98 is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/82 ; https://github.com/MuncleUscles/pq-theory/pull/90 ; https://github.com/MuncleUscles/pq-theory/pull/91 ; https://github.com/MuncleUscles/pq-theory/pull/94 ; https://github.com/MuncleUscles/pq-theory/pull/99",
+      "relationship": "Canonical #82 treats quotient charts, #90 prescribed monomial inputs, and #94 list bijections for multiplier-related inputs. Merged #91 gives generalized Singleton list-decoding bounds for individual words on generic evaluation points. The announced nonconstant k=2, m=1 case of #99 gives a multiplier-family witness on prescribed joint supports of size two. These scopes do not give the close-seed maximum over arbitrary pencils at a prescribed minimum distance on each fixed domain."
+    }
+  ],
+  "research_direction": "Summit T5 — Dimension-two fixed-best-distance correlated-agreement thresholds below Johnson on arbitrary evaluation domains (T5.3 scope).",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2026/1463",
+        "title": "Shortening Bounds for Reed–Solomon MCA",
+        "authors": [
+          "Przemek Chojecki"
+        ],
+        "relationship": "The close-anchor grouping and affine-root charge are established ingredients. The present dimension-two argument forces a common decoder pencil by counting the sites outside a prescribed best anchor.",
+        "priority_evidence": "Public ePrint 2026/1463, Theorem 2.8 and Lemma 2.7, using an interleaved-list bound after normalizing a close anchor."
+      },
+      {
+        "reference": "https://doi.org/10.1145/3614423",
+        "title": "Proximity Gaps for Reed–Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "The repeated-zero-graph perturbation motivates the heavy part of the witness. The new witness sets the two affine components and fixes the best distance and the boundary seed on each domain.",
+        "priority_evidence": "Journal of the ACM 70(5), 2023, Remark 1.1 and Theorem 4.1: t+1 perturbation and unconditioned n ceiling."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2055",
+        "title": "On Proximity Gaps for Reed–Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Ulrich Haböck",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Credit the prior one-root counting for affine errors and its matching perturbation; the charge here is applied after forcing all non-anchor decoders onto a single pencil.",
+        "priority_evidence": "Public ePrint 2025/2055, Lemma 2.4 and Remark 2.5; Corollary 1.4 gives an unconditioned comparison."
+      },
+      {
+        "reference": "https://doi.org/10.62056/a0ljbkrz",
+        "title": "Proximity Gaps in Interleaved Codes",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Angus Gruen"
+        ],
+        "relationship": "The endpoint construction is the known dimension-two unconditioned comparison. Its best distance equals t and is outside the present strict interval.",
+        "priority_evidence": "IACR Communications in Cryptology, 2025, Example 1, which attains n at the unique-decoding endpoint."
+      }
+    ],
+    "discovery_basis": "Compared the canonical T5 records and closest selected statements, including the cited decoder interpolation, puncturing, and multiplier cases, with published and preprint bounds. Unmerged work was considered only from public scope and metadata. The comparison supports the precise conditioned result within the checked corpus; it is not a general priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dimension-two-best-distance.json",
+    "reproduce": "Check the normalized artifact SHA-256 3a67aa4265b8f901e133e38d7ddf3e16cc13e70de972661e1111879ddd542779. Under the pinned Policy v7 Lean 4.36.0 and Mathlib, select ReedSolomonDimensionTwo.sharp_dimension_two_correlated_agreement; the recorded native audit rendered statement hash b12f50c7788bf648ed277db2d5bc49b2727ebc4a675bf753fcc4ed3006f87e04. The bundle has no credited proof dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "openai/gpt-6.2-sol",
+      "harness": "OpenCode"
+    },
+    "contributions": "Developed and formalized the outside-anchor overlap and interpolation argument, the residual counts, the fixed-domain attaining construction, and the degree-<2 polynomial formulation. Chojecki and the earlier cancellation and perturbation literature are credited above. The bridge is part of this artifact; no credited bundle is a formal dependency."
+  },
+  "limitations": "Ordinary lossless correlated agreement for scalar affine pencils in dimension two. Counts finite field seeds at fixed positive best distance 1 ≤ d < t and in the unique-decoding range n ≥ 2t+2; the excluded fit uses one common support. A separate finite diagnostic at the excluded endpoint n=6 and d=t=2 over F_7 has six close seeds and maximum joint agreement three; the boundary formula would give four. The theorem claims no unconditioned extremum, support-wise MCA optimum, beyond-Johnson threshold, ArkLib bridge, or protocol soundness reduction. The verification evidence stated here is the exact native trust-zero compile and pinned semantic/export audit."
+}

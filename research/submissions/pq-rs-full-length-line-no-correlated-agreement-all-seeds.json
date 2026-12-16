@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.4: on full-length RS(F_q,k) the line (x^(k+1), x^k) has all q seeds bad at agreement k+1 with no correlated agreement; char-2 dichotomy at k=q-3",
+  "research_direction": "T5.4 finite counterexample certificates / below-Johnson line batching for Reed-Solomon codes",
+  "claim": "Sfl.full_length_rs_line_batching_exact_threshold: for every finite field F with q >= 5 elements: (1) for every 2 <= k <= q-3 with (k+1) != 0 in F, on full-length RS(F, k) at agreement a = k+1 (radius q-k-1, beyond unique decoding since q-k < 2(q-k-1), and below the Johnson bound since (k+1)^2 < kq), every line has at most q bad seeds, the line u = x^(k+1), v = x^k has no correlated agreement k+1, yet all q seeds t are bad (u + t v has agreement k+1 with RS(F,k)), and no seed reaches agreement k+2; (2) at k = q-3 the same line has no correlated agreement, all q seeds are bad when 2 != 0, and when 2 = 0 the bad seeds are exactly the nonzero t (q-1 of them, t = 0 the unique good seed).",
+  "novelty": "#419 gives the single-word list size C(q,d+1)/q for degree-(d+1) centres; #545 and #630 give exceptional-seed counts for the fixed dimensions k = 3 and k = 4; #349 and #432 are single numeric counterexamples. None proves, for general (q, k), that a full-length RS line below Johnson attains the universal maximum of q bad seeds while having no correlated agreement, nor the characteristic-2 dichotomy (q versus q-1 bad seeds) at redundancy three.",
+  "limitations": "Requires (k+1) != 0 in F (covers all prime q >= 5 with 2 <= k <= q-3 and q = 2^s >= 8 with even k <= q-4). Only the canonical line (x^(k+1), x^k) is analysed; agreement threshold k+1 only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+      "relationship": "Single-word list size for degree-(d+1) centres (subset-sum equidistribution); here a line with all seeds bad and no correlated agreement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/545",
+      "relationship": "Exceptional seeds for RS(n,3) only; here general k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/630",
+      "relationship": "Exceptional seeds for RS(n,4) only; here general k and q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/349",
+      "relationship": "Single numeric counterexample RS(13,4); here an infinite family."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked whether a full-length RS line below Johnson can make every seed bad without correlated agreement; proved the (x^(k+1), x^k) family and the char-2 redundancy-3 dichotomy in Lean, and screened pq-theory T5 PRs through #719."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the counterexample family in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-full-length-line-no-correlated-agreement-all-seeds.json",
+    "reproduce": "pnp check research/submissions/pq-rs-full-length-line-no-correlated-agreement-all-seeds.json --lean"
+  }
+}

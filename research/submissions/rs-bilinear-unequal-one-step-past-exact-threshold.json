@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: bilinear RS batching on unequal grids one step past k + 3t <= n: exact threshold |S1||S2|-(|S1|-L)(|S2|-L), L = max(t+1, floor(n/t))",
+  "claim": "Theorem RSBilinearStep.result = NonvacStmt ∧ BoundStmt ∧ SurvivalStmt ∧ FibreStmt (Lean 4.36.0, Mathlib, importing credited #352; JC/Close are #352's joint-fit/close predicates). Over any field F, domain D (n=|D|), RS code degree <k, radius t, k+3t<=n+1 (one step past #129), four words batched bilinearly u00+c*u10+d*u01+c*d*u11 over unequal grid S1 x S2, L=max(t+1,floor(n/t)).\n1. Bound: without JC, at most |S1|*|S2|-(|S1|-L)*(|S2|-L) pairs are close. Peeling: slices with >L close seeds jointly fit by iline of #352; >L such slices jointly fit all four words by iline again.\n2. Survival, exact: t>=2, floor(n/t)<=t+1 (L=t+1): #129 threshold survives one step past on every unequal grid (t+1<=|S1|,|S2|), attained by stripes (c-a_x)(d-b_x) with exact close set, no JC; needs only k+2t+1<=n.\n3. Failure, exact on fibre domains: m fibres of size t, t+1<=m, k=(m-3)t+1, S1=Lambda, t+1<|S2|: fibre line fattain of #352 in first coordinate, no JC, every pair of Lambda x S2 close, bound attained; m>=t+2 exceeds #129 threshold.\nNon-vacuity (first component, from #352 result.2.2.2.2): ZMod 11 fibre domain, Lambda card 5, P=X^2.\nExact one-step-past threshold governed by L; #129 constant survives iff floor(n/t)<=t+1 (t>=2). #352 is equal-set tensor S^m; #377 heterogeneous two steps past, constant not sharp one step past.",
+  "novelty": "Live check 2026-12-13 (bilinear 2, tensor 13, heterogeneous 3, one-step-past 6, product-grid 2) + research ledger: no record/open PR treats bilinear batching on unequal grids S1 x S2 one step past. #129: k+3t<=n only. #352: equal S^m only. #377: two steps past, L2=max(t+1,floor((n+1)/t)) not sharp at k+3t=n+1 when n=-1 mod t, no unequal survival/failure dichotomy. New: two-variable peeling with unequal slice counts (truncated subtraction covers L>=|S1| or L>=|S2|), stripe attainment needs only k+2t+1<=n, fibre line constant in second coordinate for arbitrary S2. Reusable: bound for any line constant with interleaved line count; attain_stripes isolates stripe hypothesis.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/129",
+      "relationship": "Credited bilinear threshold for k+3t<=n, unequal grids, stripe attainment. This is one step past: survival iff floor(n/t)<=t+1 (t>=2), fibre failure beyond."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352",
+      "relationship": "Credited tensor batching one step past, equal S^m. Dependency: iline (twice), fattain, JC/Close, and result.2.2.2.2 as the NonvacStmt component. Its peeling needs one S for all coordinates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Credited heterogeneous tensor two steps past, constant L2; weaker than sharp L one step past when floor((n+1)/t)>floor(n/t); no unequal dichotomy."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, Proximity Gaps for Reed-Solomon Codes, FOCS 2020 (ePrint 2020/654)",
+      "relationship": "Correlated agreement for affine spaces/curves/tensor folding; this gives exact sharp two-challenge bilinear threshold on unequal grids one step past."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): exact correlated-agreement thresholds for bilinear batching beyond k + 3t <= n",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Correlated agreement for RS affine spaces, curves, tensor folding; we give exact one-step-past bilinear threshold on unequal grids.",
+        "priority_evidence": "Published at FOCS 2020 and JACM 2023 (IACR ePrint 2020/654)."
+      }
+    ],
+    "discovery_basis": "Live duplicate check 2026-12-13: bilinear 2 (#129 credited, #283 Segre, different), tensor 13, heterogeneous 3 (#377 two steps past), one-step-past 6, product-grid 2; slug absent from research; dichotomy not in any credited record/open PR found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-bilinear-unequal-one-step-past-exact-threshold.json",
+    "reproduce": "pnp check research/submissions/rs-bilinear-unequal-one-step-past-exact-threshold.json; hosted preflight Open-Mathematics-Check. Theorem RSBilinearStep.result, dep pr-352."
+  },
+  "dependencies": [
+    {
+      "id": "pr-352-ca5fe288958e-ff60d64a720a",
+      "use": "RSTensorStep.result.2.2.2.2 is the NonvacStmt (first) component of result; RSTensorStep.iline applied twice in bound (J=Unit per slice, J=Bool over fitting slices); RSTensorStep.fattain supplies fibre line in attain_fibre; JC/Close are statement predicates.",
+      "importance": "Essential: line constant L and fibre attainment come from #352; without iline the peeling has no line step. Unequal-grid peeling, stripe survival, dichotomy are new."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent for Bagus Prasetyo / Pras454): formulated and formalized in Lean the unequal-grid bilinear one-step-past threshold from credited #352."
+  },
+  "limitations": "Exactness: survival regime (t>=2, floor(n/t)<=t+1) every unequal grid; failure regime fibre domains only (S1=Lambda, t+1<|S2|). Arbitrary domains with floor(n/t)>=t+2: upper bound only, attainment open. t=1 stripe needs k+3<=n. Two variables only; Hamming correlated agreement over Mathlib polynomials; no mutual/Johnson form, no protocol soundness, not ArkLib."
+}

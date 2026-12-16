@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: cubic monomial curve x^(k+3)+t x^(k+2)+t^2 x^(k+1)+t^3 x^k on RS(F_p,k): every seed exact agreement k+3, joint exactly k, below Johnson",
+  "claim": "Summit T5.1 (Johnson-regime correlated agreement, explicit constants), Lean 4.36 with Mathlib imports. Let p be prime, k >= 6, p > 4k+30, and consider the cubic monomial curve f_t = x^(k+3) + t x^(k+2) + t^2 x^(k+1) + t^3 x^k against ordinary Reed-Solomon RS(F_p,k) (degree < k on the full domain F_p). Jointly: (1) below Johnson: (k+3)^2 < k p; (2) every seed t in F_p has a degree < k decoder agreeing with f_t on at least k+3 points, and no degree < k polynomial agrees on more than k+3 points, so the per-seed maximum agreement is exactly k+3 for all p seeds; (3) joint agreement of the extreme generators (x^(k+3), x^k) is exactly k: attained by interpolation on any k points, and no common agreement set has more than k points, so in particular the four generators have no joint agreement above k. Hence all p seeds are bad at agreement k+3 with a three-agreement gap between passing and joint agreement, below the Johnson bound: degree-3 curve batching buys no correlated agreement at this radius in the large-field regime, and the seed count p saturates the trivial bound. The obstacle is constructing, for each t, an agreement set of size k+3 whose first three elementary symmetric functions are exactly (e1, e2, e3) = (-t, t^2, -t^3): the set is built from opposite pairs {a, -a} plus two or three prescribed points according to the parity of k, reducing to writing a prescribed value as a sum of squares of pairwise-opposite-free representatives avoiding a finite forbidden set, proved by counting solutions of a^2+b^2 = C (at least p-2, via rational parametrization of the circle) and avoiding an explicit forbidden set, which is where the constant p > 4k+30 comes from.",
+  "novelty": "No credited or open pq-theory submission treats the cubic monomial curve at general k in the large-field regime: operation and title-concept searches (cubic curve, degree-3 curve, trinomial curve, quadratic curve, curve batching, agreement k+3 joint, three agreement gap, every seed exact agreement) return only the neighbours below. The quadratic monomial curve is treated only at redundancy five, where the zero seed can be good; the degree-l curve batching bound counts bad seeds at agreement k+1; the gap-2 line reaches agreement k+2. None states exact per-seed maximum k+3 for every seed with joint agreement exactly k below Johnson for this curve at general k >= 6, p > 4k+30.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/777",
+      "relationship": "Open quadratic monomial curve x^(k+2)+t x^(k+1)+t^2 x^k at redundancy five (q = k+5): q-1 or q bad seeds at agreement k+2, zero seed good iff no cube root of unity. This submission is the cubic curve at general k >= 6 in the large-field regime p > 4k+30: every one of the p seeds, including t = 0, has exact maximum agreement k+3, with joint agreement exactly k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/733",
+      "relationship": "Merged degree-l curve batching upper bound l*C(n,e) on bad seeds at agreement k+1, attained on a Sidon-power domain. An upper-bound/exact-maximum count at agreement k+1; here a specific degree-3 curve at agreement k+3 on the full prime field with all p seeds attaining the exact per-seed maximum and joint agreement exactly k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/778",
+      "relationship": "Merged gap-2 monomial line (x^(k+2),x^k): every seed exact agreement k+2, joint exactly k, below Johnson. A line at agreement k+2 with a two-agreement gap; here a cubic curve at agreement k+3 with a three-agreement gap, requiring simultaneous prescription of e1, e2, e3 rather than e1, e2 alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/640",
+      "relationship": "Open quadratic-curve correlated-agreement seed budget on resampled domains, an exact budget inequality for direction rows near codewords. A budget bound, not an exact per-seed spectrum; here the exact maximum k+3 for every seed of the cubic monomial curve on the full domain with joint agreement exactly k."
+    }
+  ],
+  "research_direction": "Summit T5.1: cubic monomial curve exact agreement k+3 for every seed, joint exactly k, below Johnson.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Ishay Haviv",
+          "Hadas Hillel",
+          "Nadav Kohen"
+        ],
+        "relationship": "Establishes proximity gaps / correlated agreement for Reed-Solomon codes in the Johnson regime, the framework in which bad seeds at a given agreement level are counted. This submission formalizes an exact three-agreement-gap curve family inside that regime with explicit constant p > 4k+30.",
+        "priority_evidence": "Classical correlated-agreement framework; no discovery claimed for proximity gaps or the Johnson bound. The exact cubic-curve maxima are the formalized content."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Johnson_bound",
+        "title": "Johnson bound",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "States the Johnson bound list-decoding radius; agreement k+3 with (k+3)^2 < k p is the below-Johnson condition used here.",
+        "priority_evidence": "Classical bound; no discovery claimed."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-14: operation-name and title-concept searches over open/closed/merged pq-theory PRs (cubic curve, degree-3 curve, trinomial curve, quadratic curve, curve batching, conic, parabola, x^(k+3), agreement k+3 joint, three agreement gap, every seed exact agreement, joint exactly k, plane batching, subgroup domain, reciprocal, folded, interleaved, punctured, GRS multiplier); near neighbours #777/#733/#778/#640/#853 read at statement level, none stating the cubic monomial curve exact maxima at general k. No prior merit rejection of this result found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-1-cubic-monomial-curve-exact-agreement-k3-joint-k.json",
+    "reproduce": "Run the pinned Policy v7 verifier on CubicCurveRS.main; Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Prime fields only, k >= 6 and p > 4k+30 (explicit constant from the forbidden-set avoidance in the sum-of-squares construction); full-length domain F_p and the single cubic monomial curve only. Smaller p, k < 6, extension fields, higher-degree curves, and the redundancy-five regime are not treated; the Johnson-regime error bound is not improved."
+}

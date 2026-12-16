@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact two-decoder query-subset budget for Reed-Solomon proximity tests: overlap correction, sharp phase at s=k",
+  "claim": "Summit T5 proximity-test query soundness. Self-contained core-only Lean 4.36 model (imports []): points 0..n-1, decoder agreement sets as masks A,B of sizes a,b with intersection size i, and qcount the number of s-query subsets contained in A or in B (accepted by at least one decoder). Main theorem RSQuery.rs_two_decoder_query_subset_budget: qcount + C(i,s) = C(a,s) + C(b,s) exactly, so qcount <= C(a,s)+C(b,s) with the overlap correction C(i,s) counting subsets lying in both agreement sets. If i<k<=s the correction vanishes and qcount = C(a,s)+C(b,s): for distinct dimension-k RS decoders (i<=k-1) the accepted s-query sets are disjoint exactly from s=k on, a sharp phase change, while for s<k the overlap is exact and non-negligible. When a=b, qcount + C(max(0,2a-n),s) <= 2*C(a,s) (intersection lower bound plus binomial monotonicity), and the budget is attained: explicit decoder functions over Rat (zero word versus the product word prodShift i vanishing exactly on the first i points) and a received word w have agreement sizes a,a, intersection i, and qcount + C(i,s) = 2*C(a,s). Total s-subsets are C(n,s), so the acceptance probability numerator is exact. The counting is by induction on the top point, splitting on whether it lies in A, in B, both, or neither; the both-case is where the overlap correction is born.",
+  "novelty": "Credited rs-fold-occupancy-exact-survival counts surviving challenge pairs after two honest folds, and rs-two-hit-sharp-budget gives a two-hit erasure budget on square-linked grids; neither counts s-query subsets accepted by two competing decoders, and no credited T5 submission treats query-subset sampling counts. Open PR #57 is a punctured-grid pigeonhole threshold (more than n crossings force a shared row), a different object. The new content is the exact overlap correction C(i,s) coupled to the RS intersection bound i<=k-1: disjointness of accepted query sets at s>=k is a sharp phase change, the s<k overlap is computed exactly rather than bounded away, the maximum over intersection sizes is identified, and attainment is by explicit decoder functions with prescribed agreement sets, not only mask combinatorics.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-fold-occupancy-exact-survival.json",
+      "relationship": "Credited: exact surviving challenge pairs after two honest RS folds. Fold-challenge counting, not query subsets accepted by two competing decoders; no overlap correction C(i,s) or s=k phase change."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-two-hit-sharp-budget.json",
+      "relationship": "Credited: sharp 2n-7 two-hit erasure budget on square-linked RS grids. A budget-law form in a grid/erasure setting; this submission is the two-decoder s-query subset budget with exact intersection correction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/57",
+      "relationship": "Open: punctured-grid query-count threshold by pigeonhole (more than n off-diagonal crossings force a shared row). Different object: deterministic crossing threshold, not the exact number of s-subsets contained in either of two agreement sets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-rs-coset-folding-multiround-iopp-soundness.json",
+      "relationship": "Credited: multi-round RS-IOPP query soundness background. This submission isolates the exact two-decoder query-subset count that such soundness bounds estimate, including the s<k overlap term."
+    }
+  ],
+  "research_direction": "Summit T5: exact query-subset acceptance budget for two competing Reed-Solomon decoders in proximity tests.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions and open PR titles/bodies on 2026-12-12: no credited submission counts query-subset sampling for two decoders (query/sample/hypergeometric absent from credited T5), and open #57 is a punctured-grid pigeonhole threshold. Formula and RS attainment construction verified by brute force over small parameters before formalization; independent core-only construction, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-decoder-query-subset-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RSQuery.rs_two_decoder_query_subset_budget (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Agreement sets are masks on points 0..n-1; the RS intersection bound i<=k-1 for distinct dimension-k decoders enters as the hypothesis i<k, not derived from a polynomial model. Attainment decoder functions are over Rat on the point set (zero word and product word), realizing prescribed agreement sizes and intersection; no claim that every mask pair arises from RS decoders. Two decoders only; the L-decoder disjointness at s>=k is not formalized here."
+}

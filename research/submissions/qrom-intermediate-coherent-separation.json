@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Compressed QROM intermediate budgets: exact fixed-allocation optimum and exponential coherent separation for exact k-edge chain atoms",
+  "claim": "Summit T1 compressed-oracle recording. For an exact k-edge chain atom (database with exactly k nonempty cells on the prescribed path), alphabet size m>=3 and intermediate query budget k<q<2k, the exact optimum over fixed-address allocations is P_fixed=a^(2k-q) b^(q-k) with a=1/m and b=4(m-1)^2/m^3, and there exists a coherent algorithm attaining P_coherent >= P_fixed * [9/4 (1-1/(m-1)^2)^2]^r >= (81/64)^r P_fixed > P_fixed, where r=min(q-k,2k-q): an exponential-in-r strict separation of coherent allocation over every fixed allocation. The construction pairs disjoint edges into two-edge blocks run with an explicit unitary (O,U,O,U,O sequence) whose exact success probability is 9(m-2)^2/(m^2 (m-1)^2), chained over disjoint blocks; the fixed-allocation optimum is proved exactly, not merely bounded. This closes the intermediate-budget regime k through 2k-1 left unoptimized by the q=2k endpoint result: at intermediate budgets the product formula suggested by classical allocation is not optimal, and coherent allocation strictly beats it.",
+  "novelty": "The q=2k endpoint exact optimum is credited (#330), whose limitations state the intermediate budgets k through 2k-1 are not optimized separately. This submission resolves that regime's allocation structure: the classical fixed-allocation optimum is computed exactly and shown to be strictly suboptimal, with an explicit coherent strategy beating it by a factor exponential in r=min(q-k,2k-q). The new obstacle is coherent allocation across paired edges, absent at both endpoints q=k and q=2k. No credited or open submission treats intermediate-budget coherent separation for exact chain atoms (checked credited index and open PRs 2026-12-13).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/330",
+      "relationship": "Credited: exact k-edge chain atom optimum at the endpoint budget q=2k; limitations explicitly leave intermediate budgets k through 2k-1 unoptimized. This submission closes that gap with the fixed-allocation exact optimum plus coherent separation."
+    }
+  ],
+  "research_direction": "Summit T1: compressed QROM recording, intermediate query budgets, coherent vs fixed allocation.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Gap identified from credited #330 limitations text. Product-formula conjecture for intermediate budgets was refuted by explicit counterexample (k=2,q=3,m=2 coherent strategy beats the classical product value); separation construction verified numerically by Gram SDP optimization and direct circuit simulation across parameter values before formalization. Independent construction with AI assistance; no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-intermediate-coherent-separation.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Main.coherentSeparation (VCVio library imports, dependencies [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "The fixed-allocation optimum covers arbitrary workspace entanglement with a predetermined query-address sequence; classical adaptive address selection based on intermediate measurement outcomes is not covered. The coherent bound is a separation lower bound, not the global coherent exact optimum, which remains open (SDP numerics suggest further headroom). Requires m>=3: at m=2 the separation factor degenerates. Scope is exact k-edge chain atoms; general database atoms are not claimed."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: one-block sponge preimage probe exact frontier, optimal direction by rate vs capacity, mixed splits never better",
+  "claim": "Summit T2.5 exact preimage frontier for a one-block sponge hash. Self-contained core-only Lean 4.36 model (imports []): the permutation acts on rate x capacity with R rate values and C capacity values (R,C >= 2), a one-block message m hashes to the rate part of pi(m,0), and the target digest t is fixed. A direct probe is forward on a message input (m,0) or inverse on a target output (t,y); a split uses a <= R distinct forward and b <= C distinct inverse probes, a+b = q. With fall x n the falling factorial, the failure probability over a uniform random permutation is N R C a b / fall (R*C) (a+b) for N R C a b = fall (R*C-C) a * fall (R*C-R) b, since after a forward and b inverse failures the next forward probe fails with conditional probability (R*C-C-a)/(R*C-a-b) and the next inverse probe with (R*C-R-b)/(R*C-a-b) (the recurrence conjuncts of Sp.result). Main theorem: the split optB R C q minimises the failure numerator over every feasible split of q probes, so optimal success is 1 - N R C (q-optB) optB / fall (R*C) q. If C <= R, optB = min q C (inverse-first: all q probes inverse while q <= C, then exhaust all C inverse probes before any forward probe); if R < C, optB = q - min q R (forward-first symmetrically). Every genuinely mixed split is at least as bad, the preferred direction flips exactly at R = C, and probing all R messages versus all C target outputs has identical failure probability (the no-preimage probability), by the endpoint identity N R C R 0 * fall (R*C) C = N R C 0 C * fall (R*C) R.",
+  "novelty": "Credited and open T2.5 sponge work treats collision/birthday distinguishers, squeeze support and prediction, keyed-sponge MAC forgery, transcript laws, and quantum sponge simulation; the only sponge preimage item is an open multi-block quantum bound. None gives the classical preimage probe optimum. The new exact step is the two-direction probe frontier for a fixed target digest: forward probes fail against the R*C-C non-target outputs and inverse probes against the R*C-R non-message inputs, the failure numerator is a product of two falling factorials whose split sequence is unimodal (ratio monotone), so the optimum is always an extreme direction-first split with the direction decided by R versus C, including the exhaustion regime q beyond the preferred direction where the two endpoint splits coincide in failure probability.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-all-pairs-exact-birthday-advantage.json",
+      "relationship": "Credited: exact advantage of the all-pairs sponge birthday collision distinguisher. Collision distinguishing between sponge and random function; here fixed-target preimage search with forward/inverse direct probes and optimal split."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-squeeze-support-threshold.json",
+      "relationship": "Credited: sharp support-test threshold for long sponge squeezes. Squeeze transcript support; here preimage success probability and probe-direction optimisation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/797",
+      "relationship": "Open: multi-block quantum sponge preimage bound with square-root verification cost. Quantum multi-block upper bound; here classical one-block exact optimal probe frontier with matching split classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/592",
+      "relationship": "Credited: exact optimal advantage of a two-call duplex distinguisher with one targeted inverse query. Duplex distinguishing with one inverse query; here arbitrary q direct probes in both directions for sponge preimage."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge security exact frontiers, classical preimage probe optimality in rate/capacity.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions in the research worktree at 2bff60c (347 slugs; sponge items are collision, squeeze, MAC, transcript and simulation results, preimage items are QROM bounds, no classical sponge preimage probe result), pnp bricks queries (sponge preimage, preimage probe sponge, inverse query sponge preimage, one-block sponge: 0 matches in 336 indexed), and GitHub open+closed PR titles plus search (sponge preimage only the open multi-block quantum PR #797; inverse probe only the credited two-call duplex distinguisher #592) on 2026-12-14. Failure formula verified by brute-force permutation enumeration at R=2,C=3,a=b=1 (288/720 = 0.4) and split optimality checked exhaustively for 2<=R,C<=8 before formalization; independent core-only construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-preimage-probe-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Sp.result (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local verification, with AI assistance."
+  },
+  "limitations": "One-block messages and direct probes only: forward probes on message inputs (m,0) and inverse probes on target outputs (t,y), all distinct, with a final guess counted as a probe; R,C >= 2 (the degenerate R=1 or C=1 cases have certain success in one direction). The probability model is the uniform random permutation sequential conditional failure law encoded by the falling-factorial numerator and denominator recurrences; along any adaptive failure path only the split (a,b) matters, since the conditional failure factors multiply to the same product in any order, but indirect probes on non-message inputs or non-target outputs, multi-block messages, keyed sponge variants, and quantum queries are not claimed."
+}

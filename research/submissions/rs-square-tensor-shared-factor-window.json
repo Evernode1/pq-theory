@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp shared-factor window for square Reed–Solomon product-code lists",
+  "claim": "Let d=n-k+1, for dimension-k Reed–Solomon on n distinct evaluation points, 2 ≤ k ≤ n. In the square product code, a radius-r list with 2r<d(d+1) shares a common left or right component-code factor after translation by any member. For every domain the conclusion can fail at r=d(d+1)/2. For a fixed left factor the exact matrix Hamming distance is a sum of weighted one-dimensional symbol costs with fixed terms on zero rows.",
+  "novelty": "This is a checked translation from pairwise low-rank differences to a single shared component of the entire list, including the exact first failure radius and the induced one-dimensional cost. The witness is p(x)p(y)(x-y) with k-2 roots on the evaluation domain and a received word splitting its support in half. The ordinary product distance, low-weight gap, and abstract clique geometry are credited as prior art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/863",
+      "relationship": "Product minimum distance and first ambiguous pair. The present result characterizes a whole list in the strictly larger one-factor window."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/475",
+      "relationship": "A zero-count theorem and equality at minimum weight for one word, not a description of every list after translation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/256",
+      "relationship": "High-rate rectangular radius-three list census, not a universal shared-component factor threshold."
+    },
+    {
+      "reference": "https://arxiv.org/abs/cs/0601095",
+      "relationship": "El-Khamy and Garello give the low-weight RS product-code gap. Neither that gap nor the standard generalized-support proof is claimed as new."
+    },
+    {
+      "reference": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tensor-interleave.pdf#page=23",
+      "relationship": "The proof of Lemma 6.10 bounds tensor weight by column-span support times row distance in its binary setting. We do not claim that its stated binary bound formally covers the Reed–Solomon instance, or novelty for the support-times-distance argument."
+    },
+    {
+      "reference": "https://cklixx.people.wm.edu/graph-matrices.pdf#page=4",
+      "relationship": "Huang et al., Lemma 2.4: the two fixed-factor forms of translated maximal rank-one-difference cliques over finite fields. The abstract matrix geometry is classical; the contribution joins it to the exact square RS threshold and component-code distance."
+    }
+  ],
+  "research_direction": "Summit T5.2: sharp product-code list structure just beyond unique decoding, with exact component-code reduction",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/cs/0601095",
+        "relationship": "El-Khamy and Garello give the low-weight RS product-code gap. Neither that gap nor the standard generalized-support proof is claimed as new.",
+        "title": "On the Weight Enumerator and the Maximum Likelihood Performance of Linear Product Codes",
+        "authors": [
+          "Mostafa El-Khamy",
+          "Roberto Garello"
+        ],
+        "priority_evidence": "arXiv:cs/0601095, Corollary 1."
+      },
+      {
+        "reference": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tensor-interleave.pdf#page=23",
+        "relationship": "The proof of Lemma 6.10 bounds tensor weight by column-span support times row distance in its binary setting. We do not claim that its stated binary bound formally covers the Reed–Solomon instance, or novelty for the support-times-distance argument.",
+        "title": "List Decoding Tensor Products and Interleaved Codes",
+        "authors": [
+          "Parikshit Gopalan",
+          "Venkatesan Guruswami",
+          "Prasad Raghavendra"
+        ],
+        "priority_evidence": "Proof of Lemma 6.10, PDF p.23."
+      },
+      {
+        "reference": "https://cklixx.people.wm.edu/graph-matrices.pdf#page=4",
+        "title": "Graphs associated with matrices over finite fields",
+        "authors": [
+          "Li-Ping Huang",
+          "Zejun Huang",
+          "Chi-Kwong Li",
+          "Nung-Sing Sze"
+        ],
+        "relationship": "Huang et al., Lemma 2.4: the two fixed-factor forms of translated maximal rank-one-difference cliques over finite fields. The abstract matrix geometry is classical; the contribution joins it to the exact square RS threshold and component-code distance.",
+        "priority_evidence": "Lemma 2.4 on PDF page 4 gives the earlier finite-field maximal-clique classification."
+      }
+    ],
+    "discovery_basis": "Derived the first nonzero-minor distance from a vanishing linear combination of columns, translated to a shared-factor family, and built an explicit threshold center. Independent F3 exhaustive lists and four small fields check the construction. No proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-square-tensor-shared-factor-window.json",
+    "reproduce": "Use pnp check research/submissions/rs-square-tensor-shared-factor-window.json --lean. Selected theorem RSTensor.sharp_square_tensor_list_transition."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research and approved publication. Codex assisted with derivation, formalization and independent checks.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Square tensor, 2≤k≤n. The theorem assumes a received word and an anchor list member; it neither discovers the factor nor proves a decoder runtime bound, an unrestricted proximity-gap bound, or a deployed protocol property. No enrolled milestone."
+}

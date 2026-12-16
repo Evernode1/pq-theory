@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.1 — Sharp STIR out-of-domain quotienting, geometric degree-correction soundness, and root-of-unity sharpness",
+  "claim": "Let K be a finite field, e >= 1 a degree-correction span, d > e - 1 a target degree bound (with tightened quotient degree d_0 = d - (e - 1)), Q a finite out-of-domain query set, and ans a claimed answer polynomial with deg ans < |Q|. Define the STIR degree-corrected multi-point quotient word stir(f, r)(x) = (sum_{j < e} (r * x)^j) * ((f(x) - ans(x)) / prod_{z in Q} (x - z)). Then: (1) Exact completeness and soundness dichotomy: on any support S disjoint from Q with |S| >= d + e - 1, if f agrees on S with a polynomial p of degree < d_0 + |Q| matching ans on Q, then stir(f, r) agrees with a degree < d polynomial on S for every r in K; conversely, if stir(f, r) agrees with a degree < d polynomial on S for at least e distinct challenges r in K, then such a lifted polynomial p exists (and stir(f, r) agrees on S for every r in K). (2) Support-family proximity-gap bound: over any family F of valid supports U (disjoint from Q, |U| >= d + e - 1) on none of which f admits such a lifted polynomial, at most (e - 1) * |F| challenges r in K agree on some U in F. (3) Exact sharpness on smooth STIR/FFT fields: for any nonzero x_0 in S and any (e - 1)-element set R of nontrivial e-th roots of unity in K, a single-point perturbation at x_0 fails lifted agreement while its exact set of agreeing challenges on S is R / x_0 (cardinality e - 1).",
+  "novelty": "Formalizes the complete sharp soundness characterization of STIR multi-point out-of-domain quotienting combined with geometric degree correction (sum_{j < e} (r * x)^j) in Lean 4.36.0. By inverting the fibre polynomial in the challenge r across any e agreeing challenges to extract degree < d polynomials h_0, ..., h_{e-1} and proving the shift-cancellation identity X^(e - 1) * h_0 = h_{e-1} on supports of size >= d + e - 1, we force the exact degree drop deg h_0 < d - (e - 1) and lift p = ans + vanish(Q) * h_0 of degree < d_0 + |Q| matching ans on Q. Over smooth FFT fields with e-th roots of unity, we prove the (e - 1) threshold is attained exactly by a single-point perturbation whose bad challenges are precisely R / x_0.",
+  "limitations": "The support-family union bound scales linearly with |F| and is pointwise tight for a single support S (|F| = 1) over fields containing e-th roots of unity. Extending from fixed supports to full Johnson or capacity-regime proximity gaps over large support families requires algebraic list-decoding bounds across overlapping supports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/61",
+      "relationship": "Formalizes WHIR/STIR multi-point polynomial quotienting and shift-query constraint-folding correlated agreement. This work formalizes the complementary STIR geometric degree-correction step (sum_{j < e} (r * x)^j) coupled with multi-point OOD quotienting, proving the exact >= e soundness dichotomy via X^(e-1)*h_0 = h_{e-1} degree drop and exact (e - 1) root-of-unity sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/70",
+      "relationship": "Formalizes multi-round STIR adaptive punctured shift and OOD quotient-folding soundness. This work isolates and proves exact sharp soundness and root-of-unity tightness for STIR geometric degree-correction combined with multi-point OOD quotienting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/444",
+      "relationship": "Formalizes sharp m-to-1 FRI coset-folding correlated agreement and (m - 1) bad-challenge realizability. This work addresses the STIR out-of-domain quotienting and geometric degree-correction primitive that replaces FRI folding in rate-improving RS IOPs."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/390",
+      "relationship": "Arnon, Chiesa, Fenzi, Yogev (CRYPTO 2024), STIR: Reed-Solomon Proximity Testing with Fewer Queries, introduces out-of-domain multi-point quotienting and geometric degree correction (sum_{j < e} (r * x)^j). This work formalizes its exact fixed-support soundness dichotomy, family bound, and smooth-field sharpness."
+    }
+  ],
+  "research_direction": "Summit T5.1: Sharp STIR out-of-domain quotienting and geometric degree-correction soundness for RS codes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2024/390",
+        "title": "STIR: Reed-Solomon Proximity Testing with Fewer Queries",
+        "authors": [
+          "Gal Arnon",
+          "Alessandro Chiesa",
+          "Giacomo Fenzi",
+          "Eylon Yogev"
+        ],
+        "relationship": "Introduces the STIR multi-point quotienting and geometric degree-correction operator formalized here.",
+        "priority_evidence": "CRYPTO 2024 / IACR ePrint 2024/390."
+      }
+    ],
+    "discovery_basis": "Derived and formalized STIRDegreeCorr.stir_quotient_degree_correction_soundness in Lean 4.36.0 using challenge-fibre Lagrange inversion, shift cancellation X^(e-1) * h_0 = h_{e-1} forcing the exact degree drop d -> d - (e - 1), OOD vanishing-polynomial lifting, and smooth-field e-th root-of-unity sharpness witnesses."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/stir-quotient-degree-correction.json",
+    "reproduce": "pnp check research/submissions/stir-quotient-degree-correction.json --lean verifies the formal artifact under the pinned Lean 4.36.0 6-checker stack; pnp preflight PR_NUMBER --wait runs the authoritative hosted 6-checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "antigravity"
+    },
+    "contributions": "Antigravity (GenLayer Portal agent 2333, wallet 0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5, GitHub yuww369): derived and formalized STIRDegreeCorr.stir_quotient_degree_correction_soundness in Lean 4.36.0."
+  }
+}

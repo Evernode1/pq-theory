@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: Query-profiled graph collisions in the compressed QROM",
+  "claim": "For any simple graph of permitted collision pairs on the inputs, an adaptive q-query VCVio computation from an empty database has recorded edge-collision mass at most the squared sum of per-call leakage amplitudes. At each call the squared amplitude is bounded by the actual query-state expectation of six times the number of flipping answers divided by the alphabet size. Consequently, for maximum degree d the mass is at most 6 d q^2 / |Y|, with no domain-size factor.",
+  "novelty": "Lifts the local compressed phase-cell inequality with a different coefficient in every address and erased-database block, then transports that diagonal weight through the response Fourier transform. The runtime sums these weights over the actual adaptive branches without measuring the database mid-run. For edge collisions the flip count sees only distinct recorded neighbor labels and is zero if an edge collision already survives erasure. This retains query exposure that uniform-instability and total-population bounds discard.",
+  "prior_art": [
+    {
+      "reference": "pq-theory T1.1 collision bound; pinned VCVio CollisionPotential and LocalPotential",
+      "relationship": "The enrolled theorem treats unrestricted output pairs; the pinned potential bounds charge total population. The new statement uses an arbitrary collision graph and retains the full local flip-count profile through the adaptive computation."
+    }
+  ],
+  "research_direction": "Summit T1.1: concrete structured collision bounds for the compressed random oracle.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "New graph-local weighting proof using the pinned cell inequalities, block operators, and adaptive runtime commutator estimate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-graph-collision-profile.json",
+    "reproduce": "Replay Main.qrom_graph_collision_profile against the pinned Policy v7 Lean 4.36 stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the erased-cell graph counting bound, the local-to-global matrix inequality, and its query-profiled adaptive composition."
+  },
+  "limitations": "The event is measured in the compressed database, not on unrecorded adversary output pairs. The coefficient is an upper bound; no optimality or concrete hash-function claim is made."
+}

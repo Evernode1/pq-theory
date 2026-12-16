@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Adaptive multi-user XMSS^MT strong unforgeability in the QROM with every upper certificate disclosed",
+  "claim": "adaptive_certified_xmss_mt_qrom proves honest verification and adaptive multi-user strong unforgeability for d+2 layers of height-h Merkle WOTS+C, for arbitrary d >= 0. There are U > 0 users. A public bijection labels the U * 2^((d+1)h) bottom trees by (user, upper address). Each bottom tree has 2^h signing leaves. Before any signing choices the adversary gets all top roots, all bottom roots AND every upper XMSS^MT signature certifying a bottom root. A single uniform additive oracle on disjoint address spaces serves the bottom trees, salted message hashes and upper hypertrees. Keys are independent uniform chain starts. A leaf signs H(tree,leaf,r,message) with a uniform per-leaf randomizer r in S. An incomparable encoding of Y into n chain positions in 0..w is used throughout.\n\nOver s stages a VCVio instrument adversary retaining a quantum register can stop or choose any bottom tree, leaf and message after seeing prior replies. Repeat leaf requests return none. The budget q is global, including the final program. Verification reconstructs the lower root from the proposed message, randomizer and bottom signature, then verifies the proposed upper certificate on that value against the user's top root alone. A verifying output wins unless the entire tuple was issued: the log stores lower responses and the corresponding fixed upper certificate is looked up by tree. Changing just that certificate counts.\n\nPut C(a)=4(2a+1)^2+8w^2 a^2 and v=nw+n+h. The probability over the keys, salts and oracle is at most [2(C(q+v)+2(2q+1)^2)+C(q+(d+1)v)]/|Y| + 8s^2 q^2/|S|. No user, tree or leaf count multiplies either term. The same theorem exhibits an antichain on 64 hexadecimal digits using 128 chains, checks the alphabet has 2^256 elements and proves the combined numerator is below 2^128 for d=3, h=10, n=128, w=15, s=2^20 and q=2^40. Thus with both cardinalities 2^256 the bound is below 2^-128, for 2^50 leaves per user. The numerical check concerns the formula, not enumeration of a game.",
+  "novelty": "The gap between #72 and #93 is that the messages at the bottom are adaptive but the verification key for each bottom tree is itself authenticated data, not a trusted public key. Simply applying #93 to the forest loses the case where an attacker changes the recovered key or replaces its certificate. Here a pointwise split retains both cases, including a certificate-only strong forgery on a previously issued tuple. Two opposite conditioning orders let the reductions use the entire query budget without guessing a user, subtree or stage. Fixing the upper oracle and keys, a simulator computes all certificates from the lower challenger's roots, simulates coherent queries stage by stage and projects away the certificate even on early stopping. Fixing the lower oracle and coins instead, every root is a fixed message for #72. The reducer supplies all honest upper certificates and computes the candidate root locally from the final answer, so extraction costs no extra upper queries. The public theorem spells out key generation, signing, verification, adaptivity and averages inline. The cost is additive in the two security bounds, not recursive in the number of layers.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/72",
+      "relationship": "Direct upper challenger. Its fixed-message hypertree bound handles the whole canopy at once. It does not allow the attacker to choose messages at signing time."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/93",
+      "relationship": "Direct adaptive challenger and source of the staged sub-oracle simulation and averaging library. Its single-tree users have trusted roots. Here their roots are certified and a forged verification path need not lead to the honest bottom root."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #37, #58 and #13 (merged single-layer XMSS results)",
+      "relationship": "#37 supplies the shared transitive VCVio and Merkle machinery and the non-adaptive baseline. #58 treats adaptive, unsalted single trees with a user/leaf loss; #13 treats one tree. Neither the adaptivity of #58 nor the single-tree primitives are claimed as new."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #78 and #239 (merged)",
+      "relationship": "These model signer details and upstream leanXMSS more closely for fixed messages. This theorem instead gives adaptive access and a multi-layer proof under independent seeds and uniform randomizers; it is not a refinement of the upstream implementation."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #2, #3, #5, #7, #8, #12, #32, #39, #88; open #1, #156, #355",
+      "relationship": "QROM collision, search, readout and WOTS+C results, including same-message and adaptive one-time variants. #1 and #355 concern collisions and #156 studies tagged chain inversion. The contribution is not a new single-chain or one-time bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #25, #211, #219; open #270, #298, #306, #307, #316, #322, #323 and #328",
+      "relationship": "Related Merkle binding, path, forest, chain and transcript recording results concern different events. Here the success event is a fresh verifying full signature in the adaptive VCVio game, not just paths or collisions present in a compressed database."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #299, #311, #324, #329-333; closed #36; ethereum/lean-sphincs issues #9 and #10",
+      "relationship": "Recording and refresh optima are distinct from the signing game. #36 addressed forest subset resilience, not a hypertree signer. The lean-sphincs issues motivate further work; this result does not implement FORS, a stateless scheme, or either permutation-model game."
+    },
+    {
+      "reference": "https://www.rfc-editor.org/rfc/rfc8391#section-4.2",
+      "relationship": "The XMSS^MT architecture authenticates lower tree roots by upper signatures. This idealized construction follows that architecture but uses the domain-separated primitives of #72 and the randomized message hash of #93."
+    }
+  ],
+  "research_direction": "Summit T1: explicit adaptive multi-user QROM strong unforgeability for the XMSS^MT hypertree extension of leanXMSS",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391#section-4.2",
+        "title": "XMSS: eXtended Merkle Signature Scheme (RFC 8391)",
+        "authors": [
+          "Andreas Hülsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "relationship": "Multi-tree structure and verification by recovering successive roots.",
+        "priority_evidence": "IRTF RFC 8391, May 2018."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/72",
+        "title": "Multi-user hypertree XMSS^MT QROM strong unforgeability for fixed messages",
+        "authors": [
+          "playfaculty (GitHub, pq-theory #72)"
+        ],
+        "relationship": "Provides the upper scheme, the fixed-message theorem and the indexing conventions used in the shared inline specification.",
+        "priority_evidence": "Credited pr-72-60fc3308aadd-12be48aa142d, building on #37."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/93",
+        "title": "Adaptive QROM SUF for multi-user XMSS with a randomized message hash",
+        "authors": [
+          "pyggie (GitHub, pq-theory #93)"
+        ],
+        "relationship": "Provides the adaptive single-tree theorem, stage and simulator lemmas, randomizer construction, and inline game conventions adapted here.",
+        "priority_evidence": "Credited pr-93-e1bdd3bf5e1f-f18eaf4964c8, building on #37 and the adaptive interface of #58."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-adaptive-xmss-mt-public-canopy.json",
+    "reproduce": "Run `pnp check research/submissions/t1-adaptive-xmss-mt-public-canopy.json --lean` with the pinned pq-theory Policy v7 Lean 4.36.0 verifier and credited dependency closure."
+  },
+  "dependencies": [
+    {
+      "id": "pr-72-60fc3308aadd-12be48aa142d",
+      "use": "Canopy.upper applies mu_xmss_mt_qrom_strong_unforgeability to the full set of upper addresses and the vector of lower roots, using the same encoding for certified and internal roots.",
+      "importance": "Bounds both a substituted bottom root and a different upper signature on the right root, without a union bound over the canopy or a reduction per layer."
+    },
+    {
+      "id": "pr-93-e1bdd3bf5e1f-f18eaf4964c8",
+      "use": "Canopy.lower uses mu_xmss_randomized_hash_adaptive_qrom_strong_unforgeability on the projected attack. Both reductions use the XmssAdapt stage simulator, probability and query-preservation lemmas.",
+      "importance": "Gives the adaptive lower bound with a retained register and a single global query cap, and lets a coherent joint oracle be simulated in either direction without doubling queries."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the public-canopy game, certificate and recovered-root split, paired conditional reductions, early-stop projection, shared inline specification and concrete encoding and numerator check with AI assistance. Reused the credited #72 and #93 results and their shared #37 library."
+  },
+  "limitations": "Stateful, one issuance per bottom leaf. The signing interface is classical and adaptive; only the common random oracle is queried in superposition. The budget is worst-case over public inputs and response functions, not expected cost. The game deliberately gives more information than ordinary signing: the whole directory of lower roots and upper certificates is public from the start. Certificates are fixed per tree, so the log need only store the randomized bottom response. The public bijection is fixed independently of the oracle. This is a split-domain hypertree model, not a proof of byte equivalence to RFC 8391, #72's exact address layout, deployed leanXMSS or upstream lean-sphincs. Independent chain seeds, independent uniform randomizers, antichain encoding, sequential leaf compression, same parameters on every layer and padded independent upper key arrays as in #72. No grinding, PRF expansion, key compromise, FORS, stateless address selection, sponge, Keccak, QRPM or security assertion for any concrete hash. The two challenger bounds add; no optimality claim. In particular the randomizer term is quadratic in both stages and queries. The concrete check uses a redundant complement code, not a deployed parameter recommendation."
+}

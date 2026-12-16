@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact pair-indexed decoding of quartic Reed–Solomon words on arbitrary punctured domains",
+  "claim": "For any field and finite set E of at least four evaluation sites, the affine RS codewords inside Hamming radius |E|-4 of the center x^4+u*x^3+v*x^2 are exactly the outputs of an unordered-pair join. The pair indexed by (s,r)=(a+b,a*b) seeks the unique possible unordered pair with key (t,h)=(-u-s,v-r-s*t). A disjoint match produces slope r*t+s*h and intercept -r*h, with exactly those four agreement sites. Lean proves soundness, completeness, key uniqueness up to orientation, and exact support.",
+  "novelty": "The leading-coefficient and distinct-root reduction is classical. This artifact proves a reusable sum-and-product index and per-center complementary-key decoder for arbitrary puncturings, with no characteristic restriction and with both normalized higher coefficients free. It outputs the full list at four agreements, unlike a maximum-agreement witness or the spectrum of a fixed center.",
+  "research_direction": "PQ Theory T5.2: exact finite-domain list certification for the quartic family at the four-agreement threshold.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/1806.00152",
+      "relationship": "Classical distance-distribution reduction to prescribed leading coefficients and distinct roots; not claimed as new."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1909.10898",
+      "relationship": "Finite-field distinct-coordinate equations and Reed–Solomon list sizes; used as classical context."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/30",
+      "relationship": "Prior symmetric root-pair construction for maximum agreement of a specific pencil on full prime fields. This contribution reconstructs every affine word on any punctured domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1114",
+      "relationship": "Full agreement spectrum for x^4 with only the zero coordinate punctured. This result gives one threshold for two free coefficients and arbitrary domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/819",
+      "relationship": "Full-field spectrum of a fixed quartic; not an arbitrary-domain pair index."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1079",
+      "relationship": "Counts normalized received centers with large lists at three agreements on two domains. This result enumerates codewords for each quartic center at four agreements."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1806.00152",
+        "title": "Distance Distribution to Received Words in Reed-Solomon Codes",
+        "authors": [
+          "Jiyou Li",
+          "Daqing Wan"
+        ],
+        "relationship": "Prior prescribed-leading-coefficient reduction; the new formal scope is a pair-indexed decoder on arbitrary domains.",
+        "priority_evidence": "Public research preprint from 2018."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1079",
+        "title": "Exact radius-three Reed–Solomon list tails on two six-point domains over GF(11)",
+        "authors": [
+          "mieayam9"
+        ],
+        "relationship": "Contrasting target: counts qualifying centers instead of reconstructing the per-center four-agreement codeword list.",
+        "priority_evidence": "Public PR predating this draft."
+      }
+    ],
+    "discovery_basis": "Group four root factors into two quadratics. Matching the cubic and quadratic coefficients determines the complementary pair key. A zero cubic residual closes the converse, and a cardinality argument connects the four agreements to the Hamming radius."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-quartic-exact-pair-decoder.json",
+    "reproduce": "Run pnp check research/submissions/rs-quartic-exact-pair-decoder.json --lean. Selected theorem QuarticRS.decoder_certificate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the contribution. Codex assisted with derivation, formalization, and independent reproduction.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This proves exact equality at radius |E|-4 for normalized monic quartic words and dimension-two affine codewords. It does not give a complete distance spectrum, characterize other centers, certify hash table runtime, or close a registered milestone."
+}

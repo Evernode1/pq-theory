@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge permutation derangement frontier for EthLib keccakF - no-fixed-point proportion beats random function iff q>=2",
+  "claim": "For q distinct queries to a uniform permutation on N sponge states, q<=N, let D N q count the injective transcripts with no fixed point (no query returns its own input state, the forbidden state-repeat event) out of fall N q injective transcripts. Then D N q=0 iff N=q=1, D N r=0 for r>N, and D N q<fall N q for q>=1. For q>=1 the hitting count is sandwiched exactly: fall(N-1,q-1)<=fall N q-D N q<=q*fall(N-1,q-1), stated cross-multiplied in the theorem. The deficit identity D N (q+1)+D (N-1) q=(N-q)*D N q and the step identity N*D N (q+1)=(N-1)*(N-q)*D N q+q*D (N-2) (q-1) hold for q+1<=N. Consequently the no-fixed-point proportion beats the random-function proportion ((N-1)/N)^q, with equality iff q<=1 and strict inequality (cross-multiplied (N-1)^q*fall N q<D N q*N^q) iff q>=2. Two permutation queries already give a strict fixed-point distinguisher advantage, with the opposite sign to a fixed forbidden-slice test. The frontier is bound to EthLib's Keccak-f[1600] permutation keccakF (EthLib.Cryptography.Hash.Keccak, EthLib@7e6e4b91): under keccakF injectivity, q<=2^1600 distinct sponge query states give an injective keccakF output transcript, and at the Keccak state count N=2^1600 the no-fixed-point count D (2^1600) q strictly beats the random-function proportion for q>=2.",
+  "novelty": "Prior T2.5 sponge distinguishers use capacity birthday collisions (#11, #127), squeeze support (#503), aligned output collisions (#513), PRP/PRF collision switching (open #594), multi-target inversion against a fixed target set (open #527), capacity reuse (open #647), two-call duplex rate labels (open #649), and indifferentiability programming fibres (open #1105). None counts the diagonal forbidden event that a permutation query returns its own input state. That event is not a fixed target set: each query forbids a different value, so the count is the partial derangement number, not a falling factorial of N-t. The new content is its exact frontier (vanishing classification, hitting sandwich, deficit and step identities) and the resulting sign classification against a random function: equality exactly for q<=1, strict permutation advantage exactly for q>=2. Three-gate search found zero derangement/forbidden-state/hitting hits in credited slugs, bricks, and open+merged PR titles. The root statement instantiates the frontier at EthLib keccakF itself (injective transcripts of distinct Keccak sponge states, N=2^1600), not an abstract permutation only.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #11 (credited): explicit sponge capacity birthday distinguisher, advantage >= 1/3 at q^2 ~ 2|C|",
+      "relationship": "Capacity-collision birthday test between distinct queries. It does not count fixed points of the permutation queries or compare the no-fixed-point proportion with a random function; the diagonal forbidden event here is disjoint."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #127 (credited): exact advantage of the all-pairs sponge birthday distinguisher",
+      "relationship": "Exact all-pairs collision advantage. Collisions between query outputs are a different event from a query output equalling its own input; no derangement count, deficit identity, or q>=2 sign classification is given."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #503 (credited): sharp support-test threshold for long sponge squeezes, least transcript mass (c-1)!(c!)^(r-1)",
+      "relationship": "Support size of squeeze transcripts. It does not address permutation fixed points on distinct absorb queries or the exact partial-derangement frontier proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #594 (open): adaptive PRP/PRF switching lemma exact, collision test optimal, advantage 1-fall(N,q)/N^q",
+      "relationship": "PRP/PRF switching via output collisions, advantage governed by fall(N,q)/N^q. The present test is the no-fixed-point event, whose permutation proportion exceeds ((N-1)/N)^q strictly for q>=2; different event, opposite comparison direction, exact derangement count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #527 (open): exact adaptive multi-target permutation-inversion query budget, failure fall(N-t,q+1)(N-q-1)!, sharp q=N-t",
+      "relationship": "Avoiding a fixed target set of size t, counted by a falling factorial. Here each of the q queries forbids its own distinct input value, so the avoid count is the partial derangement number D N q with its own recurrence, deficit identity and random-function sign classification; not a fixed-set falling factorial."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #647 (open): capacity reuse for one uniform random permutation, exact optimal advantage 1-(N)_{2q-s}/(N)_q^2",
+      "relationship": "Capacity-reuse test across two query batches sharing a permutation. It does not count single-batch fixed points or prove the equality-iff-q<=1 classification against a random function."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #649 (open): exact optimal advantage for distinguishing a random permutation from a random function in a two-call duplex with a labelled first rate",
+      "relationship": "Two-call duplex distinguisher with a labelled rate part. The present result is for every q<=N distinct permutation queries, the exact derangement frontier and strict advantage from q=2 onward, with no rate label."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1105 (open): sponge indifferentiability programming frontier, simulator assignment exists iff every hash fibre <= c",
+      "relationship": "Simulator programming feasibility by hash-fibre size. It gives no fixed-point transcript count and no permutation-versus-random-function sign classification."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge permutation derangement distinguisher for EthLib keccakF: exact no-fixed-point frontier, strict iff q>=2",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/CBO9780511804078",
+        "title": "Enumerative Combinatorics, Volume 1",
+        "authors": [
+          "Richard P. Stanley"
+        ],
+        "relationship": "Classical inclusion-exclusion and derangement enumeration: partial derangements of q distinguished points in an N-element set satisfy the recurrence formalized here. This submission formalizes the exact frontier (vanishing, hitting sandwich, deficit/step identities) in Lean over EthLib keccakF and derives the sponge-permutation versus random-function sign classification; the underlying derangement recurrence is classical.",
+        "priority_evidence": "Cambridge University Press, Enumerative Combinatorics Volume 1 (2nd ed. 2012); DOI 10.1017/CBO9780511804078."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14: credited ledger research slugs on MuncleUscles/pq-theory research branch (355 submissions), ethpq.org/bricks.json pq-theory bricks (336), and GitHub PR titles+heads (648 open, 355 merged) searched for derangement, forbidden, hitting, sponge, distinguisher, capacity, duplex, permutation, fixed point, falling, transcript and advantage. Derangement/forbidden-state/hitting: zero hits at all three gates. Closest hits #11, #127, #503 credited and #594, #527, #647, #649, #1105 open; none states the partial-derangement frontier or the q>=2 strict sign classification. Slug sponge-permutation-derangement-distinguisher-frontier is unused."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-permutation-derangement-distinguisher-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-permutation-derangement-distinguisher-frontier.json --lean. Locally the proof compiles against real EthLib@7e6e4b91 oleans with Lean 4.36.0 --trust=0, imports [EthLib.Cryptography.Hash.Keccak], and #print axioms gives propext and Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+merged PR collision scans, theorem statement, complete Lean proof (falling-factorial and partial-derangement definitions, private helper lemmas, EthLib keccakF instantiation conjunct), local Lean 4.36.0 --trust=0 compilation against EthLib@7e6e4b91 oleans and axiom check, and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "The model is q distinct non-adaptive queries to a uniform permutation on N states, compared with independent uniform random-function answers; adaptivity, inverse queries, and the internal Keccak-f[1600] round structure are not modelled. The keccakF conjunct assumes keccakF injectivity (its permutation property) rather than reproving it, and instantiates N=2^1600, the full Keccak state count; no concrete rate/capacity split is instantiated. The derangement count D is defined by its classical recurrence, whose counting semantics are stated in the artifact doc comment. Proportions are stated cross-multiplied over Nat to avoid division. This is a companion T2.5 distinguisher frontier, not a Keccak differential trail bound."
+}

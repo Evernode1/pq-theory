@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: Keccak-f[1600] trails: five states weigh at least 52, 3k+1 states 37k+7, 3k+2 states 37k+15, on PR #493's closure",
+  "claim": "Selected theorem Res52.keccak_f1600_five52_residue_laws, with the pinned EthLib round and lambda and the explicit row restriction weight wt of PRs #607 and #766, three conjuncts: (1) in PR #607's five-state form (any round indices, nonzero input a, real round-transition witnesses a -> b -> c -> d -> e), 52 <= wt a + ... + wt e; (2) for every k >= 2 and every (3k+1)-state trail in PR #766's form, 37k + 7 <= total weight; (3) for every k >= 1 and every (3k+2)-state trail, 37k + 15 <= total weight. Seven states 81, eight 89, ten 118, eleven 126. New step k30: if three consecutive states x -> y -> z end in a theta-kernel state z spread over two slices with wt z <= 6, then wt x >= 30. kern6 (PR #420) pins z to one of two four-bit patterns; P3p.core4 (PR #420) then gives the state y at least 15 active rows (PR #420's p3plus weakens this to 14); lambda x has the same active rows, each costing at least 2. With k38 (19 rows from PR #420's s19 when z is not spread over two slices), every three consecutive states satisfy tail3: wt y + wt z >= 15, or (x, y, z) >= (30, 8, 6), or >= (38, 4, 4). Five states: a light first triple gives 32 + 42; otherwise a + b + c >= 37 and the tail gives 15, or a + b >= 8 with 30 + 8 + 6 or 38 + 4 + 4. The residue laws follow by PR #766's induction with these numbers; in the 3k+1 law the kernel-two-slice branch uses k30 and the one-slice branches use k38.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory PRs. Credited: five states 50 (PR #607, same account), laws 37k+6 and 37k+14 for k >= 2 (PR #766, same account). Open: PR #899 (same account) claims five states 51; this PR supersedes it. No other PR claims five states above 50 or either residue law above PR #766. PR #766's laws are tight exactly where the last state is a kernel state spread over two slices of weight 6 after a state of weight 8; its tail3 cannot exclude (x, y, z) = (8, 8, 6)-type tails. k30 is a new consequence of PR #420's kern6 and core4 that PR #420 did not state or use (it used p3plus with 14 rows for its five-round 49). An exact Pareto check over the window bounds used here reproduces 52, 81, 89, 118, 126 as the best these rules give, so this is the full gain from k30 plus k38. Published computer-search bounds (Mella, Daemen and Van Assche 2017) are stronger for few rounds; this is a machine-checked frontier step.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Dependency (same account): credited six-state bound 74. Its selected theorem appears in the final proof term. light with NK.closed, left_junction, tripleLB, minRows, wWindow and the 3k law engine are called, never copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Transitive dependency through PR #493: wWindow, minRows, the shiftZ lemmas, ofLanes_injective and laneWeight are called."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Transitive dependency through PR #493: kernel_slice_cost, kernel_left4, kernel_right4, slices_transfer, forward_slices, kernel_pair, peer_slice, two8, nz, round_rows and the Trail20/Four37 bit lemmas used by the copied blocks are called."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "Credited four-round bound 38 by another account (CC0-1.0 OR MIT OR Apache-2.0). Its few5 and out_bit (for k6, as in PR #766) and its rho table T, rho_T (25 cases) are copied with attribution. Outside PR #493's closure."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+      "relationship": "Mella, Daemen and Van Assche (ToSC 2017): published computer-search bounds, six rounds at least 92; the bounds here are weaker and machine-checked."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/420",
+      "relationship": "Credited five-round bound 49 by another account (CC0-1.0 OR MIT OR Apache-2.0). Copied with attribution and names kept: s19 with helpers; kern6 with its pattern lemmas and tables; namespaces P3 (helpers, ker_gen, capA/capB, mA/mB, kerA/kerB) and P3p (core4, finA4/finB4, zA4/zB4). Its unused declarations (P3.walk, P3.core, p3, k4, ...) are left out; its p3plus (14 rows) is restated as p3plus15 with core4's 15. Not declared: PR #420 with PR #493 exceeds the hosted time budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/607",
+      "relationship": "Credited five states 50 (same account), in PR #420's closure. Superseded: 52 replaces 50. Open PR #899 (same account, five states 51, s19 and k38 on PR #493's closure) is superseded too; its k38 is reused here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/766",
+      "relationship": "Credited residue laws 37k+6 and 37k+14 (same account). Its Res37 base (triple, light42, pair8, fourFixed, law, light42', k6, k8, left4, right4, win22 and the induction glue) is restated with proofs; tail3, core1, core2 and the laws are rewritten with the new numbers."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "The kernel and row-cost vocabulary used in the case split comes from this paper; every case is proved in Lean.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549), years before this repository."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Reports far stronger computer-search bounds. This record proves weaker bounds in Lean with a different, junction-based argument.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "No discovery is claimed. All decide checks come from the copied PR #420/#292 code: phiT and parT (s19), rho_T (25), rowV and tabL (625), tabU (3125), qf_tab, ef_tab and sub5_tab (1024 each), capA/capB (320), mA/mB (1600), kerA/kerB (125), and the parity walks finA4/finB4 (5 starts x 64 steps, at most 16 states per step)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-five52-residue-laws.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-five52-residue-laws.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem Res52.keccak_f1600_five52_residue_laws. The single declared dependency is pr-493-7821c862bc7b-8b0e4b393e76, whose closure covers PRs #92 and #140. Locally, Lean 4.36.0 compiles the new block against the cached PR #493 closure in about 75 s, with axioms propext, Classical.choice and Quot.sound. The monolithic Policy v7 assembly of PRs #92, #140 and #493 plus this bundle compiles in 673 s (peak 8.6 GB) on 2 CPUs (PRs #766, #862 and #899: 645 s, 659 s, 665 s). A proof-reference export finds PR #493's selected theorem in the final proof term."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "KNBench.keccak_f1600_six_round_weight74 appears in the final proof term. light with NK.closed, left_junction and tripleLB give the light-triple branches and the 3k law used by the induction; minRows and wWindow give win22; PR #140's kernel and slice lemmas come through its closure.",
+      "importance": "Essential: the light-triple junction closes the light branch, and the closure supplies PR #92's window bound and PR #140's lemmas used by every other case."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder coordinated Claude, Antigravity and Cursor. Antigravity found that PR #420's core4 proves 15 rows, worked out the k30 case split and checked every case and the Pareto optimum with scripts. Claude ported the PR #420/#292 blocks onto PR #493's closure, wrote k30, tail3, five52 and the law glue, pruned unused code, timed the bundle and wrote this record. Cursor checked for competing PRs and reviewed the statement and wording. s19, kern6, P3 and P3p are from PR #420; few5, out_bit, T and rho_T from PR #292; the local rules from PR #140; the light-triple engine and window bound from PRs #493 and #92."
+  },
+  "limitations": "Each improvement is +1 per length (five states +2 over the credited 50). The 3k law (PR #676) is unchanged. This is a statement about individual trails with independent per-round witnesses, not about differentials. Hosted cost is dominated by re-checking PR #493's closure; the copied PR #420 tables add about a minute locally."
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp anchored Reed–Solomon close-seed count in the next redundancy band",
+  "claim": "For an n-point Reed–Solomon domain over a field and dimension k >= 3, put n + 2 = k + 2t + d and 3 <= d <= t. If (n - d) + binom(d+1,2) < (d+1)t, a line with a radius-d anchor decoder at distance exactly d and no joint radius-t fit has at most d+1 radius-t seeds. On every domain satisfying these hypotheses, there is a line with best distance exactly d and exactly d+1 close seeds, with no joint fit.",
+  "novelty": "The proof extends the best-distance count to a subregion of its next open band. Relative to the anchor, one slope class forces disjoint match sets on anchor errors. Multiple slope classes instead force distinct slopes and a packing of almost-disjoint error sets on the other coordinates; a possible short set is disjoint from all others. The lower and upper bounds meet on every domain in the stated region, not only on particular finite-field examples. For d <= t-2 this includes points beyond the unconditioned three-step band.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/483",
+      "relationship": "This credited work proves the anchored bounds for n >= k+2t+d and n = k+2t+d-1 and explicitly leaves n <= k+2t+d-2 open. We address a subregion of the next band, with a new two-case upper bound. The single-direction witness shares the idea of using one position per nonzero seed; we do not claim that idea as new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/431",
+      "relationship": "This concerns unconditioned lines at n = k+3t-2 and padding for power-batching curves. Our claimed parameter region uses an anchor error count and does not rely on that padding method."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/460",
+      "relationship": "This proves an unconditioned bound at n = k+3t-3 using a Hankel-pencil argument. Our condition applies also when d <= t-2, where n <= k+3t-4, and yields an attained anchored bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/104",
+      "relationship": "The finite-field k=2 interior already includes part of the d+1 range; we do not claim that subcase as novel. This proof targets arbitrary dimensions, especially k >= 3, by an almost-disjoint error-set packing argument rather than linear interpolation between decoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/98",
+      "relationship": "The finite-field k=1 interior already gives d+1. It is not a novelty claim here. The present proof uses a dimension-independent packing argument and establishes the attained bound in the stated parameter region for higher dimensions."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/1463",
+      "relationship": "Prior background for grouping at an anchor and charging a root to a coordinate. Those ingredients are not claimed as new; the contribution here is the packing argument in the next anchored band and its matched bound."
+    }
+  ],
+  "research_direction": "Summit T5: anchored Reed–Solomon correlated agreement beyond the first best-distance bands",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/483",
+        "title": "Reed-Solomon lines at best distance d: close-seed counts in every dimension",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "This credited work proves the anchored bounds for n >= k+2t+d and n = k+2t+d-1 and explicitly leaves n <= k+2t+d-2 open. We address a subregion of the next band, with a new two-case upper bound. The single-direction witness shares the idea of using one position per nonzero seed; we do not claim that idea as new.",
+        "priority_evidence": "PR #483 head 6b8599e5f12507a96b4d2b95bc2c2ff3c3bfc983, theorem RSBestDistance.best_distance_lines, is prior to this artifact."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/104",
+        "title": "Exact close-seed counts at fixed best distance for dimension-two Reed–Solomon codes",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The finite-field k=2 interior already includes part of the d+1 range; we do not claim that subcase as novel. This proof targets arbitrary dimensions, especially k >= 3, by an almost-disjoint error-set packing argument rather than linear interpolation between decoders.",
+        "priority_evidence": "Credited PR #104 head b6201fb6cab9db497205efc2c2cb6c831b4fdd38 gives d+1 for k=2, d<t and n>=2t+3."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/98",
+        "title": "Exact close-seed counts at fixed best distance for dimension-one Reed–Solomon codes",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The finite-field k=1 interior already gives d+1. It is not a novelty claim here. The present proof uses a dimension-independent packing argument and establishes the attained bound in the stated parameter region for higher dimensions.",
+        "priority_evidence": "Credited PR #98 head 18dcbab8a59cbe652de2a86a9b0e37e313189bad gives d+1 for k=1 and n>=2t+2."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/1463",
+        "title": "Shortening Bounds for Reed-Solomon MCA",
+        "authors": [
+          "Przemek Chojecki"
+        ],
+        "relationship": "Prior background for grouping at an anchor and charging a root to a coordinate. Those ingredients are not claimed as new; the contribution here is the packing argument in the next anchored band and its matched bound.",
+        "priority_evidence": "The ePrint and the source attribution in credited PRs #98 and #104 predate this work."
+      }
+    ],
+    "discovery_basis": "Started from the open next band in #483, split by decoder direction after normalizing at the anchor, and used one-short packing to bound the multi-direction case. The witness was independently checked by interpolation on two prime fields. No proof source was copied; #483 was consulted for the statement and comparison."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-next-band-sharp-anchored-seeds.json",
+    "reproduce": "Run pnp check research/submissions/rs-next-band-sharp-anchored-seeds.json --lean with the pinned Policy v7 toolchain. The theorem RSNextBand.sharp_next_band proves the uniform bound and a matching construction. The formal proof uses only Mathlib and the standard Lean axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research target and requested scope, overlap and quality review. AI assistance derived the bounds and witness, developed the Lean proof, and ran independent tests."
+  },
+  "limitations": "Only the first open anchored band and the stated packing subregion are covered; other d, t, or dimensions need not satisfy the packing inequality. This is ordinary formal T5 research, not an enrolled milestone, a solution of the full proximity-gap problem, or a statement about acceptance or credit. The formal statement includes lower dimensions for uniformity; overlap with #98/#104 is explicitly not part of the novelty claim."
+}

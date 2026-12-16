@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon permutation automorphisms on every evaluation set, every dimension: affine for 2 <= k <= n-2, an exact weight criterion at k = n-1",
+  "claim": "One Lean theorem, `RSAutomorphismFull.result`, no dependencies, no custom definitions in the statement. RS[x,k] is the code of polynomials of natDegree < k evaluated at pairwise distinct points x_i of a field K, i in a finite type. A permutation pi of the points is an automorphism when p o pi is a codeword for every codeword p (the statement form of credited #398). n is the number of points and w_i = prod over j != i of (x_i - x_j).\n\nPart G: every finite evaluation set in every field, finite or not.\n(G1) If 2 <= k and k + 2 <= n: pi is an automorphism iff x_(pi i) = a x_i + b for some a != 0, b.\n(G2) If k + 1 = n: pi is an automorphism iff w_(pi i) = c w_i for all i, with one constant c. The group is the stabilizer of the line through w. It can be larger than the affine group.\n(G3) If k <= 1 or n <= k: every permutation is an automorphism.\n\nPart A: closed form on the full field, q = |F|.\n(A1) 2 <= k, k + 2 <= q: automorphism iff affine. #398 proves this under 3 <= k and (k-1)^2 < q. Neither is needed.\n(A2) k <= 1 or q <= k + 1: every permutation is an automorphism.\n(A3) q >= 4: all automorphisms are affine iff 2 <= k <= q - 2.\n\nPart B: closed form on the n-th roots of unity of any field (zeta primitive, pi acts on exponents), the smooth domains of FRI and WHIR.\n(B1) 2 <= k, k + 1 <= n: automorphism iff pi i = (i + s) mod n for some s.\n(B2) n > 0 and (k <= 1 or n <= k): every permutation.\n(B3) n >= 3: all automorphisms are cyclic shifts iff 2 <= k <= n - 1.\n\nProof of G. By Lagrange interpolation the sum of G(x_i)/w_i is the coefficient of X^(n-1) of G when natDegree G < n (Mathlib, Lagrange.coeff_eq_sum). So f is a codeword iff the sums of f_i x_i^j / w_i vanish for j < n - k: the dual is the generalized Reed-Solomon code of the words h(x_i)/w_i, natDegree h < n - k. The inverse of an automorphism is an automorphism, so pi preserves the dual. Let P, of degree d <= k - 1, represent pi. There is u with u(x_i)/w_i = 1/w_(pi i), and for each j < n - k the product u P^j agrees on the points with a polynomial of natDegree < n - k. By induction on j the product has degree <= n - 2, so it is that polynomial. At j = n - k - 1 this reads deg u + (n-k-1) d <= n - k - 1, so d = 1. At k = n - 1 the dual is the line through 1/w, which gives (G2). #398 uses the single power P^(k-1), which needs (k-1)^2 < q. Parts A and B have their own proofs (powers P^t with t = ceil(k/d), then power sums); A1, and B1 for k <= n - 2, also follow from G1.\n\nChecked: the pinned six-checker pipeline passes locally on the exact artifact bytes (see evidence). Axioms: propext, Classical.choice, Quot.sound. No sorry. Brute force over all permutations agrees: G on 64 random sets in F_p (p from 5 to 8191, n = 4 to 7, every k; 371,088 cases), A for q = 4, 5, 7, 8, B for n = 3 to 8.",
+  "novelty": "On this track: credited #398 (0xC25C...) proves (A1) only for 3 <= k and (k-1)^2 < q. Its record says the range beyond is not classified and that exotic automorphisms exist there. This theorem shows there are none up to k = n - 2, on the full field and on every other evaluation set, and says exactly what happens at k = n - 1. No other credited record or open PR on pq-theory classifies Reed-Solomon automorphisms; credited #365 is about list sizes of 'automorphism words', open #409 (same author as #398) is about Schur powers.\n\nIn the literature the middle range is known, and no priority is claimed for it. Duer (1987) and Berger (1991) determine the group of the full-field code. Camps-Moreno, Lau, Lopez and Santos (arXiv:2601.00122, 31 Dec 2025) prove, for every evaluation set A in a finite field and 1 < k < n - 1, that the permutation group is the set of degree-one polynomials permuting A, using the representing polynomial and the dual code. That is (G1) over finite fields.\n\nNew as far as my search shows: (G2), the exact criterion at k = n - 1 on an arbitrary evaluation set. The arXiv paper says only that the answer there depends on A and gives one example found by computer (Example IV.9: q = 13, A = (0,1,4,6), group S_3). (G2) explains it: the weights are (2,2,2,8), so the group is S_3 on the first three points. The criterion is short once the dual is seen to be a line and may be folklore; I found no statement of it. Also new as checked statements: (G1) over any field, a kernel-verified proof with no hypothesis beyond the exact range, the boundary statements, and the closed forms A and B, including k = n - 1 on roots of unity.\n\nSearch, 2026-12-12 21:25 UTC: records and artifacts on research at b584add, heads of PRs up to #433, the evidence index, and a web search for the classical sources.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/398",
+      "relationship": "Credited (475 points). RSAutomorphismRigidity.result: automorphisms of RS[F,k] are the affine maps when 3 <= k and (k-1)^2 < |F|. A1 here has the same statement form and removes both hypotheses; G1 extends it to every evaluation set; A2, A3 and G2 give the exact boundary that its record leaves open. Not a formal dependency: its theorem is a special case of A1 and is not applied in the proof."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2601.00122",
+      "relationship": "Camps-Moreno, Lau, Lopez, Santos, 'The permutation group of Reed-Solomon codes over arbitrary points'. Theorem IV.6: for 1 < k < n - 1 the permutation group of RS(A,k), A in a finite field, is the set of degree-one polynomials that permute A. This is G1 over finite fields, with the same two ingredients. For k = n - 1 it says the answer depends on A (Example IV.9, by computer); G2 settles that case. Read as an arXiv HTML copy through summaries. Parts A and B were proved before I found it. Part G was proved after, by my own argument (induction on u P^j); nothing was transcribed."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0097-3165(87)90060-4",
+      "relationship": "A. Duer, 'The automorphism groups of Reed-Solomon codes', J. Combin. Theory Ser. A 44 (1987). The classical determination of the automorphism groups, by other methods. Known to me through citations only."
+    },
+    {
+      "reference": "T. Berger, A direct proof for the automorphism group of Reed Solomon codes, EUROCODE '90, LNCS 514, Springer 1991, pp. 21-29",
+      "relationship": "Cited by the arXiv paper as a proof that the automorphism group of the full-field code is the affine group. Known to me through that citation only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/365",
+      "relationship": "Open PR on this track: exact puncture losses for Reed-Solomon 'automorphism words' below Johnson. A list-size result for particular words; it does not classify the automorphisms of the code."
+    }
+  ],
+  "research_direction": "Summit T5: symmetries of Reed-Solomon codes on every evaluation domain, exact at every rate",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/398",
+        "title": "RS permutation automorphisms are exactly affine maps (formal iff)",
+        "authors": [
+          "pq-theory contributor 0xC25C6D0D971D09e33a5852e6E81baAB04F9b7704"
+        ],
+        "relationship": "Extended: same statement form, the two hypotheses 3 <= k and (k-1)^2 < |F| removed, every evaluation set of every field covered, the boundary classified.",
+        "priority_evidence": "Merged on MuncleUscles/pq-theory:research on 2026-12-12 and credited as PR 398 (evidence index, 17:47 UTC)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2601.00122",
+        "title": "The permutation group of Reed-Solomon codes over arbitrary points",
+        "authors": [
+          "Eduardo Camps-Moreno",
+          "Jun Bo Lau",
+          "Hiram H. Lopez",
+          "Welington Santos"
+        ],
+        "relationship": "States and proves the classification for evaluation sets in finite fields and 1 < k < n - 1. This artifact formalizes that range over any field with its own proof and adds the case k = n - 1, which the paper leaves open, and the closed forms.",
+        "priority_evidence": "arXiv:2601.00122v1, submitted 2025-12-31, predates this bundle."
+      }
+    ],
+    "discovery_basis": "Found on 2026-12-12 by reading the limitations of the credited record #398, which leaves (k-1)^2 >= |F| open. Parts A and B were proved first. The literature search came after and found the arXiv paper and the classical sources, which are cited. Part G and the criterion at k = n - 1 were proved last, prompted by the paper's remark that this case depends on the set. The search is dated (21:25 UTC) and not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-automorphisms-every-dimension.json",
+    "reproduce": "pnp check research/submissions/rs-automorphisms-every-dimension.json --lean, or pnp preflight PR_NUMBER --wait, on the pinned Policy v7 verifier (image ba418ed1). Selected theorem RSAutomorphismFull.result, no dependencies. A local run of scripts/verify_full_lean.py at protocol 8435d803 passed all six checkers in 146 s on 4 CPUs: axioms propext, Classical.choice, Quot.sound; rendered statement 31155 bytes; no definitions in the statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the open range in #398, the statements, the Lean proofs, the brute-force checks, the prior-art search and the local six-checker run. The mathematics of the middle range is due to Duer, Berger, and Camps-Moreno, Lau, Lopez and Santos; the statement form is that of #398."
+  },
+  "limitations": "The middle range (G1) is a formalization of known mathematics; a jury may discount it for that. (G2) is elementary once the dual code is identified and may be folklore. See novelty for the sources.\nPermutation automorphisms only. Monomial and semilinear automorphisms (coordinate scalings, Frobenius) and generalized Reed-Solomon codes are not treated.\n(G2) characterizes the group at k = n - 1 by a condition on the weights. It does not compute the group of a given set, beyond the two closed forms: every permutation on the full field, the cyclic shifts on roots of unity.\nThe result is structural. It bounds no proximity gap, list size or correlated-agreement error. Its relevance to Summit T5 is the one accepted for #398: the relabellings of the evaluation domain that map the code to itself, and so can carry a proximity, list or agreement statement from one word to another, are exactly the affine maps for 2 <= k <= n - 2, on every domain, cosets and non-smooth domains included.\nPart B takes the permutation on exponents i < n of a fixed primitive root. The shift s is not claimed unique in the statement, though it is unique modulo n.\n(A3) needs q >= 4 and (B3) needs n >= 3, because for smaller sizes every permutation is affine or a shift.\nThe rendered statement uses 31155 of the 32,768 bytes allowed."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.4: RS(37,3) monomial x^9 exact spectrum, list 36 at agreement 6 below Johnson, empty 7-8, 4 at 9",
+  "claim": "For the Reed-Solomon code RS(37,3) over F_37 on the full domain and centre word x^9, the exact agreement spectrum over all 50653 quadratic codewords is 18356, 19036, 9180, 3168, 864, 9, 36, 0, 0, 4 at agreements 0..9, with no codeword agreeing in 10 or more positions. The list size rises from 9 at agreement 5 to 36 at agreement 6 (below Johnson: 36 < 74), vanishes at agreements 7 and 8, and reappears as 4 at agreement 9, so the spectrum is non-monotone and not an interval below Johnson. Attaining constructions: g=x (agreement 5), g=9+x+9x^2 (agreement 6), g=1 (agreement 9; maximizers are constants 1, 6, 31, 36).",
+  "novelty": "Merged #476 (2026-12-13) gives an RS(37,3) list result for a different, simulated-annealing received word (exactly 13 quadratics at agreement 8, none at 9 or more); it does not cover the monomial centre x^9. This x^9 spectrum differs qualitatively: empty at agreements 7 and 8, 4 at agreement 9, and a non-monotone 9 -> 36 -> 0 -> 4 profile below/above Johnson. A title search on 2026-12-13 over 212 open and 284 merged pq-theory PRs found no x^9 monomial spectrum; nearest monomial spectra are #336 RS(31,3) x^6 and #379 RS(29,3) x^11.",
+  "prior_art": [
+    {
+      "reference": "pq-theory merged PR #476: RS(37,3) exact list 13 at agreement 8 below Johnson, agreement 9 empty (explicit simulated-annealing word)",
+      "relationship": "Same code RS(37,3), different centre word and result: #476 has 13 decoders at agreement 8 and none at 9; the x^9 centre has none at 7-8 and 4 at 9, with a non-monotone spectrum. Cited to distinguish, not restated."
+    },
+    {
+      "reference": "pq-theory open PR #336: RS(31,3) monomial x^6 list 56 at agreement 6, spectrum gap at 5",
+      "relationship": "Same monomial-spectrum genre, different parameters and centre; no two-level gap or list increase."
+    },
+    {
+      "reference": "pq-theory open PR #379: RS(29,3) monomial x^11 full spectrum, empty level 5",
+      "relationship": "Closest spectrum result; different field, centre degree, and gap structure."
+    },
+    {
+      "reference": "pq-theory merged PR #108: RS(19,3) exact list 13 at agreement 6 below Johnson",
+      "relationship": "Below-Johnson list cliff at smaller parameters; no non-monotone spectrum."
+    }
+  ],
+  "research_direction": "T5.4 finite certificate: Reed-Solomon proximity gaps / list-size spectrum below Johnson",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory PR titles on 2026-12-13 (212 open, 284 merged, 185 closed-unmerged, fully paginated) for RS(37,3), monomial and x^9 patterns; the only RS(37,3) hit was merged #476, whose body and artifact centre word were read and differ from x^9. Exact spectrum computed by independent Python brute force over all 37^3 codewords with factorial-moment identities, then formalized in core Lean. Search limits: title-level for other PRs; general results may subsume aspects at content level."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs37-monomial-x9-spectrum-gap.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs37-monomial-x9-spectrum-gap.json --lean. Locally also verified with Lean 4.36.0 lean --trust=0 (exit 0, axioms propext and Quot.sound) and independent Python brute force over all 37^3 codewords."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x04a9E1783fb7192C04eB785C3F7cBa1A9a4C70af",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-assisted work for msbanky: finite-instance selection, exact spectrum computation by brute force, core-Lean formalization as chunked kernel enumeration, novelty/prior-art search including merged #476, and submission packaging."
+  },
+  "limitations": "Single finite instance; it does not prove a general proximity-gap or correlated-agreement bound, and general monomial/rational-word results in the track may subsume aspects of the phenomenon. Merged #476 already covers a different RS(37,3) centre, so this is a distinct-centre spectrum, not the first RS(37,3) certificate. Proof is by chunked kernel enumeration (37 slices, decide +kernel), core Lean only, about 4.5 minutes locally."
+}

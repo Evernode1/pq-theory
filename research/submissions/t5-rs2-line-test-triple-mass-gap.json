@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS(F,2) line-test triple-mass gap: non-codewords at most C(q-1,3) collinear triples vs C(q,3) affine, equality iff spike off a line (formal)",
+  "claim": "Exact line-test triple-mass gap for RS(F,2) over an arbitrary finite field F with q = |F| >= 3 (theorem LineTestGap.result). Self-contained model: Agree f (m,c) is the set of points where the word f : F -> F equals the line m*x+c, T f = sum over all lines of C(|Agree f l|, 3) is the collinear-triple mass of the graph of f (equivalently the number of triples on which f is affine-interpolable, the order-3 agreement factorial moment), and Affine f means f is a codeword. Exact frontier: an affine word has T f = C(q,3); every non-affine word has T f <= C(q-1,3), so no word has triple mass in the open interval (C(q-1,3), C(q,3)) -- a proximity gap of width C(q-1,2) at the top of the spectrum; equality T f = C(q-1,3) holds iff some line agrees with f at exactly q-1 points (f is a one-point spike off a line), and the spike at x=1 attains it. In line-test terms a non-codeword passes a random-triple collinearity test with probability at most (q-3)/q, sharp. Proof: take a maximum-agreement line of size a (2 <= a <= q-1 for non-affine f); every other line meets it in at most one agreement point, so its agreement is at most min(a, q-a+1), and pair counting sum_l C(|Agree f l|,2) <= C(q,2) bounds the remaining triple mass, giving 6*T f <= a(a-1)(a-2) + (min(a,q-a+1)-2)(q(q-1)-a(a-1)) <= (q-1)(q-2)(q-3), strict for a <= q-2 when q >= 4, which yields the equality classification. Verbatim Lean definitions and statement (variables {F : Type*} [Field F] [Fintype F] [DecidableEq F], inside namespace LineTestGap):\ndef Agree (f : F → F) (l : F × F) : Finset F := univ.filter (fun x => f x = l.1 * x + l.2)\ndef T (f : F → F) : ℕ := ∑ l : F × F, (Agree f l).card.choose 3\ndef Affine (f : F → F) : Prop := ∃ m c : F, ∀ x, f x = m * x + c\ntheorem result (hq : 3 ≤ Fintype.card F) (f : F → F) :\n    (Affine f → T f = (Fintype.card F).choose 3)\n      ∧ (¬ Affine f → T f ≤ (Fintype.card F - 1).choose 3)\n      ∧ (T f = (Fintype.card F - 1).choose 3\n          ↔ ∃ l : F × F, (Agree f l).card = Fintype.card F - 1)\n      ∧ (T f ≤ (Fintype.card F - 1).choose 3 ∨ T f = (Fintype.card F).choose 3)\n      ∧ (∃ g : F → F, ¬ Affine g ∧ T g = (Fintype.card F - 1).choose 3) :=",
+  "novelty": "We determine the exact top of the order-3 agreement-moment spectrum for RS(F,2): the triple mass T f is either C(q,3) (f a codeword) or at most C(q-1,3), the interval between is empty, and the second value is attained exactly by one-point spikes off a line. This is the first non-codeword gap for the order-(d+1) moment: the credited factorial-moments result (#357) fixes moments only up to order d=2, and the open punctured-domain extension (#400) identifies the order-3 moment with the interpolable-triple count and its two extremes over all words (affine C(q,3), x^2 zero) but gives no bound for non-codewords, no forbidden interval, and no equality classification -- the spike value C(q-1,3) and the gap below C(q,3) do not follow from that identity. It is also distinct from list-size bounds at agreement three (#514 L_t*t(t-1) <= n(n-1), #646 cubic-centre maximum on a punctured domain), which count lines with agreement at least 3 rather than the C(agreement,3)-weighted mass (the spike has list size 1 but maximal non-codeword mass), and from the pencil list-mass identity (#24), which sums this mass over an affine pencil of seeds rather than bounding it for a single arbitrary non-codeword.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/400",
+      "relationship": "Open punctured-domain factorial moments: order d+1 moment equals the interpolable-(d+1)-subset count with extremes C(|D|,d+1) at w=0 and 0 at w=x^d. No non-codeword upper bound, forbidden interval, or equality classification; our C(q-1,3) gap for RS(F,2) is not implied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+      "relationship": "Credited exact factorial moments sum_a C(agree(a,w),k) = C(q,k) q^(d-k) for k <= d only; for d=2 the order-3 mass T f is exactly the first unfixed moment, whose non-codeword frontier we determine."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Credited pencil list-mass identity summing C(agreement,k+1) over seeds of an affine pencil w_z = a + z*b; a summed identity over a pencil, not a maximum/gap for one arbitrary non-codeword."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "Credited line-list bound L_t * t(t-1) <= n(n-1) counting lines with agreement at least t; unweighted list count, whereas T f weights each line by C(agreement,3) (spike: list 1, mass C(q-1,3))."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/646",
+      "relationship": "Credited exact maximum agreement-3 list size for a cubic centre on a punctured even domain; centre-specific list count in characteristic 2, not the triple-mass spectrum of arbitrary words over every finite field."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps: exact line-test / order-3 agreement-moment gap for RS(F,2) over every finite field.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/400",
+        "title": "Summit T5: exact factorial moments of Reed-Solomon agreement on punctured domains, sharp phase transition at order d+1",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Nearest open result: identifies the order-3 moment with the interpolable-triple count and its all-word extremes, without the non-codeword gap or spike equality classification proved here.",
+        "priority_evidence": "Open pull request #400 in MuncleUscles/pq-theory (checked 2026-12-14)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+        "title": "T5: exact factorial moments of RS agreement to any centre (formal)",
+        "authors": [
+          "news020702"
+        ],
+        "relationship": "Credited moments up to order d; the order-3 mass for d=2 is the first centre-dependent moment, motivating its exact frontier.",
+        "priority_evidence": "Merged pull request #357 in MuncleUscles/pq-theory, slug rs-agreement-factorial-moments on research branch (checked 2026-12-14)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-14: credited submissions on pq-theory research branch (354 slugs) contain no collinear/line-test/triple-mass/secant slug; GitHub search in repo:MuncleUscles/pq-theory for 'collinear triple line test', 'line test soundness acceptance', 'agreement three mass triple', 'proximity gap forbidden interval', 'collinear triple mass', 'triple mass proximity Reed Solomon' all 0 hits. Nearest neighbours #400/#357/#24/#514/#646 distinguished above. Exhaustive enumeration over F3, F5, F7 and GF(4) (826,807 words) confirms affine mass C(q,3), non-affine mass at most C(q-1,3), and equality iff maximum agreement q-1, before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs2-line-test-triple-mass-gap.json",
+    "reproduce": "Run the pinned verifier on LineTestGap.result. Local Lean 4.36.0 compile with --trust=0 exits 0; #print axioms LineTestGap.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Independent exhaustive enumeration over F3, F5, F7 and GF(4) (826,807 words: affine mass exactly C(q,3), non-affine mass at most C(q-1,3), equality iff some line agrees at q-1 points) agrees."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xABE9cf52AC05a873d06f27D75519F7376339274a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Dimension two, full domain F, and q >= 3 only: no claim for RS(F,k) with k != 2, punctured domains, or higher-order moments. The equality classification is for the top non-codeword value C(q-1,3) (spike off a line); the rest of the triple-mass spectrum below that value is not classified."
+}

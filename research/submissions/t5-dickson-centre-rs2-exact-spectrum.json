@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Dickson centre x+x^-1 vs RS(q,2): exact agreement spectrum, both parities (formal)",
+  "claim": "For a finite field F with q = |F|, centre f x = x + x^-1 (f 0 = 0) and RS(q,2) lines p = (a,b), let N_k be the number of lines agreeing with f at exactly k points. Theorem DicksonCentreRS2.result proves the exact spectrum in doubled form: if (2:F) != 0 then (2N_0, 2N_1, 2N_2, 2N_3) = ((q-1)^2, 5q-3, (q-1)(q-3), q-1); if (2:F) = 0 then (2N_0, N_1, 2N_2, N_3) = (q(q-1), q, q(q-1), 0). Mathlib-only, Lean 4.36.0, no sorry/native_decide/bv_decide.",
+  "novelty": "Exact agreement spectrum of the Dickson centre x+x^-1 against RS(q,2) in both parities, including the characteristic-2 collapse N_3 = 0. The new step is the falling-factorial moment evaluation: agreement is at most 3 because the slope between two nonzero agreement points x,y is forced to 1-(xy)^-1, and three distinct agreement points exist exactly for permutations of (0,r,-r) with r != -r, which fixes the third moment and hence the whole spectrum. Distinct from merged centre spectra for other centres (cubic/quartic/inverse/norm/trace/Legendre) and from Johnson-regime list-size bounds, which do not give this exact finite spectrum.",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Dickson_polynomial",
+      "relationship": "Dickson/Chebyshev centre background: x + x^-1 is the degree-2 Dickson-type centre whose line-agreement spectrum is computed exactly here."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+      "relationship": "Reed-Solomon code background; RS(q,2) is the code of affine lines over F_q, and agreement counts are the proximity quantities of the T5 ladder."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps: exact centre agreement spectra for RS(q,2).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Dickson_polynomial",
+        "title": "Dickson polynomial",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Centre background only; the spectrum statement and moment proof are self-contained over Mathlib.",
+        "priority_evidence": "Screening on 2026-12-14 found other centre spectra merged or open but the Dickson centre x+x^-1 unoccupied on this track."
+      }
+    ],
+    "discovery_basis": "Checked 2026-12-14 with pipeline screen: research/submissions and research/artifacts files for this slug return 404 on the research branch, 355 open PRs scanned with no title/body/file hits, verdict unclaimed. Search cannot see unpushed local work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-dickson-centre-rs2-exact-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-dickson-centre-rs2-exact-spectrum.json; hosted Lean 4.36.0 verifies DicksonCentreRS2.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA327beB65f7Fc9911889C272a2c015477671b632",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact RS(q,2) agreement spectrum of the Dickson centre x+x^-1 in both parities via forced-slope and incidence-moment counting."
+  },
+  "limitations": "RS(q,2) over the full evaluation domain F only; counts are stated in doubled form to avoid division, and no list-decoding or proximity-gap bound beyond this exact agreement spectrum is claimed. The result is a finite exact spectrum relevant to T5 small-field/Johnson-regime thresholds, not a proof of the T5 summit."
+}

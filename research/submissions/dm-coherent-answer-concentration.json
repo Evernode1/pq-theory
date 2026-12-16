@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp Davies-Meyer preimage concentration after coherent answer projection in a fresh compressed batch",
+  "claim": "Let Y be a finite abelian group of order m > 1 and fix q distinct addresses x_i in Y and t in Y. Contract the q fresh-query full-record block with arbitrary joint complex answer coefficients c(v). Its database amplitude at d is the sum over v of c(v) times the product of cellCompress(some d_i, some v_i) cellAmp. The fraction of squared mass recording some d_i + x_i = t is at most 1 - m^(-q). For every x and t a positive-mass contraction attains equality. Addition specializes to XOR on binary vectors.",
+  "novelty": "The answer paths interfere before squaring. Instead of counting uniform phase outcomes, the proof bounds every joint contraction by tensorizing a zero-sum slice inequality. Selecting the answer tuple t - x makes every off-target slice constant and saturates every step.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Action, compressedOracle_mulVec_single_of_eq_none",
+      "relationship": "Supplies the fresh nonempty transition coefficients. The theorem optimizes concentration in their tensor power."
+    },
+    {
+      "reference": "pq-theory PR 266, fixed-point or target recording in fresh Davies-Meyer phase batches",
+      "relationship": "Related feedforward predicate; here a joint answer projection can bias the records and the objective is conditional mass."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the centered columns of the pinned compression matrix using Cauchy-Schwarz. Comparison limited to supplied digest and pinned API; no claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dm-coherent-answer-concentration.json",
+    "reproduce": "Verify Main.feedforward with the pinned full Lean policy v7 checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof and verification."
+  },
+  "limitations": "Full-record sector of distinct fresh queries only. No bound on obtaining the projection, no adaptive algorithm reduction and no unconditional inversion claim."
+}

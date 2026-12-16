@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact multi-layer QROM detection of translated edits with parity batches",
+  "claim": "Fix any binary edit pattern on a finite abelian address group and hide it by a uniform translation. Let p be the largest odd-intersection fraction among the available batch shapes. After q coherent parity-query layers, the greatest one-sided detection probability is sin^2(min(pi/2, 2q arcsin(sqrt(p)))). The upper bound allows arbitrary workspace, coherent batch choices and interleaving unitaries; a single best shape and calibrated response amplitudes attain it, including perfect detection after saturation.",
+  "novelty": "Computes an attained depth frontier for correlated hidden edits from odd batch intersections, not the probability of touching any edit. Translation symmetry makes a maximizing shape attain the same overlap for every seed. A packed-state angle bound excludes any advantage from superposing shapes; mixing the two response modes tunes the exact final rotation.",
+  "prior_art": [
+    {
+      "reference": "arXiv:quant-ph/9711070 and quant-ph/0005055",
+      "relationship": "Exact quantum search and amplitude amplification; the formal objective here is one-sided oracle distinction with translated parity batches."
+    },
+    {
+      "reference": "pq-theory sharp one-query binary reprogramming and parallel second-preimage",
+      "relationship": "Those address a single-call acceptance gap and a multi-layer witness search, respectively, not the exact multi-layer parity test."
+    }
+  ],
+  "research_direction": "Summit T1: Sharp finite-depth one-sided QROM reprogramming detection.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof combining translated incidence counting, a geometric hybrid, and an explicitly calibrated two-dimensional rotation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-translated-parity-batches-exact.json",
+    "reproduce": "Replay the selected theorem with all six Policy v7 kernels and the unmodified semantic auditor."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact bound, attaining construction, formal proof, and six-kernel replay."
+  },
+  "limitations": "Pure coherent additive parity queries and a null-safe final projection. Does not cover arbitrary full-vector response batches, nonuniform translations, two-sided error, or concrete hash functions."
+}

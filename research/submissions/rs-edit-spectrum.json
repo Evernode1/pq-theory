@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Exact RS line-list change under one symbol replacement, including the new p+1 agreement tail",
+  "claim": "For affine-line decoding, write R(m,x) for the required intercept f(x)-m*x at each unchanged point. Change the symbol at the origin from 0 to any nonzero e. In the n by n slope/intercept table assume each old slope class has either every fibre of size one or all nonempty fibres of size p (p >= 3). Require the ordinary one-intercept incidence and unique slope through each unchanged point and each of the two origin symbols. Let D count slope classes whose line through the old origin has p hits. Then (p-1)D=n-1, p L_old(p)=nD, L_new(p)+D=L_old(p), p L_new(p+1)+1=D and no new line exceeds p+1. L(t) counts lines meeting at least t sites. The theorem also evaluates the explicit F9 cube graph at edit 0 to 1: 12 lines at threshold 3 become 8, exactly one reaches 4 and none reach 5.",
+  "novelty": "Puncturing only removes matches. Substitution also creates a pencil of potential new matches. Even knowing the loss D at threshold p does not by itself identify the new p+1 tail. Count incidences with the replacement pencil on the n-1 unchanged sites. The n-D singleton directions each contribute one. Every other contributing slope supplies p matches, so the remaining D-1 incidences give exactly (D-1)/p promoted lines. The proof derives the loss and promotion identities together from individual scores without assuming a global list count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "The sharp unedited Frobenius list and the pair-packing argument provide the baseline. Here both thresholds after a replacement are determined."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/365",
+      "relationship": "Counts loss under puncturing an automorphism graph. Restoring a different symbol adds a new pencil and creates the higher-agreement tail."
+    }
+  ],
+  "research_direction": "T5.2 Reed-Solomon list decoding beyond Johnson: local stability of extremal line lists under Hamming edits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared pq-theory open and archived PR titles, searched for Frobenius and single-symbol edits and read the RS line-list and puncture records. Derived the second pencil count independently. A separate Python enumeration checked every nonzero origin replacement for fields of sizes 9, 27, 81 and 125. No exhaustive literature priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-edit-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-edit-spectrum.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x083f342c872b945e7f1c6ecbf9c4bb0fa66ff5b8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex derived the incidence argument, wrote the Lean artifact and record, and independently tested the finite-field counts in Python for the contributor."
+  },
+  "limitations": "The generic formal result uses finite intercept tables. For the intended full-field Frobenius example, nonempty fibres of x^p-mx are translates of its kernel and a nonzero kernel element generates the kernel over the prime field. This field-to-table interpretation is explanatory, not a general Lean field instantiation. The explicit nine-symbol case checks the base-3 coordinate formula directly. The result covers a single substitution and dimension two. It does not establish the general proximity gap."
+}

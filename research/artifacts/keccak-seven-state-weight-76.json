@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Proofs.Hash.Keccak.BitsPermutation",
+    "EthLib.Cryptography.Proofs.Hash.Keccak.Linear",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Tactic"
+  ],
+  "source": "/-!\nSPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\n# Seven Keccak-f[1600] differential trail states weigh at least 76\n\nSummit T2 bound step. The credited six-state bound is 74 (PR #493); the\ncredited seven-state bound was 71 (PR #351). Charging the terminal state\nits minimum nonzero restriction weight of 2 (PR #140 `two_of_nz`, with\nnonzeroness propagated along the witnessed transitions by `nz`) lifts the\nseven-state frontier from 71 to 76.\n-/\n\nnamespace Seven76\n\nopen EthLib.Cryptography.Hash.Keccak EthLib.Cryptography.Models Finset\nopen B_ccb4829d4845569a32f624e73e73f7bac7ae5f370ec91016b04e92a9be7351fc\n\n/-- Seven consecutive compatible Keccak-f[1600] differential trail states\nweigh at least 76 in the explicit chi-row restriction-weight formula:\n74 from the credited six-state bound on the first six states, plus the\nterminal state's minimum nonzero weight 2. -/\ntheorem result :\n    let wt : State → Nat := fun a => ∑ p : Fin 5 × Fin 64,\n      let d := fun x : Fin 5 => (lambda a).bit (bitIndex x p.1 p.2)\n      let n := ∑ x : Fin 5, (d x).toNat\n      if n = 0 then 0 else if n = 1 then 2 else if n = 2 then 3 else if n = 3 then\n        (if (d 0 && d 1 && d 2) || (d 1 && d 2 && d 3) || (d 2 && d 3 && d 4) ||\n          (d 3 && d 4 && d 0) || (d 4 && d 0 && d 1) then 4 else 3) else 4\n    ∀ (r s t u v w : Fin ROUNDS) (a b c d e f g : State), a ≠ State.zero →\n      (∃ X, round r (X ^^^ a) ^^^ round r X = b) →\n      (∃ X, round s (X ^^^ b) ^^^ round s X = c) →\n      (∃ X, round t (X ^^^ c) ^^^ round t X = d) →\n      (∃ X, round u (X ^^^ d) ^^^ round u X = e) →\n      (∃ X, round v (X ^^^ e) ^^^ round v X = f) →\n      (∃ X, round w (X ^^^ f) ^^^ round w X = g) →\n      76 ≤ wt a + wt b + wt c + wt d + wt e + wt f + wt g := by\n  intro wt r s t u v w a b c d e f g ha ab bc cd de ef fg\n  have h6 := KNBench.keccak_f1600_six_round_weight74 r s t u v a b c d e f ha ab bc cd de ef\n  change 74 ≤ wt a + wt b + wt c + wt d + wt e + wt f at h6\n  have ng : g ≠ State.zero := B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8.Four37.nz fg (B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8.Four37.nz ef (B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8.Four37.nz de (B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8.Four37.nz cd (B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8.Four37.nz bc (B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8.Four37.nz ab ha)))))\n  have hg : 2 ≤ wt g := B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8.Four37.two_of_nz ng\n  omega\n\nend Seven76\n",
+  "theorem": "Seven76.result",
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "bundle_hash": "ccb4829d4845569a32f624e73e73f7bac7ae5f370ec91016b04e92a9be7351fc"
+    }
+  ]
+}

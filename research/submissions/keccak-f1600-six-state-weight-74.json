@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: six Keccak-f[1600] differential trail states weigh at least 74 (up from 64), formalizing Daemen and Van Assche",
+  "claim": "For any five round indices r, s, t, u, v and six Keccak-f[1600] state differences a, b, c, d, e, f with a nonzero, assume each of the five transitions is realized by its own witness, e.g. round r (X xor a) xor round r X = b. Let wt be the sum of chi row restriction weights after lambda, written explicitly as in #140. Then wt a + wt b + wt c + wt d + wt e + wt f is at least 74. The witnesses and round indices are independent. The statement concerns individual differential trails and does not bound a differential summed over trails.",
+  "novelty": "The credited six-state bound in this repository is 64 (#110, #177). This proof raises it to 74, the six-round trail bound of Daemen and Van Assche (FSE 2012). It is a machine-checked formalization of their bound over pinned EthLib, not a new discovery.\n\nThe proof splits the six states into two triples. If both weigh at least 37, the sum is at least 74. Otherwise one triple weighs at most 36. By kernel status of its first two states, the case falls into four branches. Lean shows N,N and N,K are impossible. It also shows that K,N and K,K leave nine cores up to z-translation, using a per-slice parity DP, run and window charge bounds, orbital-pair tables, and #140's single-slice exclusion. A junction lemma then forces at least 21 active rows in the adjacent state of the other triple, so that triple weighs at least 42, while the light triple weighs at least 32 by #92.",
+  "prior_art": [
+    {
+      "reference": "https://www.iacr.org/archive/fse2012/75490427/75490427.pdf",
+      "relationship": "Joan Daemen and Gilles Van Assche, Differential propagation analysis of Keccak, FSE 2012, establish the six-round trail weight bound of 74 by computer search. This submission formalizes that bound in Lean and claims no discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "The exact three-round minimum of 32, together with its bit model, row compatibility and kernel lemmas, supplies the light-triple bound and most of the case-analysis infrastructure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "The four-round bound of 37 supplies the witness convention, the single-slice exclusion used in the N,K branch, and the bridge to the explicit EthLib restriction weight."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/177",
+      "relationship": "The credited six-state bound of 64, via 3k compositions of the three-round bound. The present result raises the six-state value to 74."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/110",
+      "relationship": "The earlier credited six-round bound of 64 by the same composition approach. Its statement shape and witness convention match ours."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/351",
+      "relationship": "The credited seven-state bound of 71 is a separate frontier. Our six-state result does not change it directly."
+    }
+  ],
+  "research_direction": "Summit T2 — multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.iacr.org/archive/fse2012/75490427/75490427.pdf",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Daemen and Van Assche proved by computer-assisted search that every six-round Keccak-f[1600] differential trail has weight at least 74. We formalize that bound. Our triple split, kernel-branch classification and junction argument follow the structure of their trail-core analysis, but every case is proved in Lean rather than taken from their search.",
+        "priority_evidence": "Published in the proceedings of FSE 2012 (LNCS 7549) and archived by the IACR. It predates this repository by many years."
+      }
+    ],
+    "discovery_basis": "No discovery is claimed. The bound of 74 and its proof strategy come from Daemen and Van Assche (FSE 2012). Our Python searches only located the nine light-triple cores and sized the Lean case analysis. Every case used in the theorem is proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-six-state-weight-74.json",
+    "reproduce": "With the pinned pq-theory tools and both declared dependency bundles, run pnp check research/submissions/keccak-f1600-six-state-weight-74.json --lean. Inspect KNBench.keccak_f1600_six_round_weight74. Locally, Lean 4.36.0 replays the full file, including both dependencies compiled from source, in about 730 s under a 2-CPU, 8 GiB cgroup (peak 5.2 GiB). Two independent replays agree. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "We use KeccakTrail.Diff, lam, theta, Compatible, rowsOf, rc_mem_CL, rowsOf_compatible, c4_14, no_single_of_kernel, two_le_R_lam_of_kernel, c2_shape and lam_shiftZ. The final theorem applies keccak_three_round_trail_weight to the last triple when it weighs at least 42. The same three-round bound of 32 gives the light triple in the junction case.",
+      "importance": "The three-round minimum and the kernel and row lemmas drive every branch of the classification. The light-triple bound of 32 is a numerical premise of the final sum 32 + 42 = 74."
+    },
+    {
+      "id": "pr-140-d777f971c78a-0b5b5824db6b",
+      "use": "We use oneSlice32 in the N,K branch, plus Trail20 row weights, Four37.rowWeight_bridge, Four37.laneWeight_eq and lam_ofLanes. The final theorem applies keccak_f1600_four_round_weight37 when the last pair weighs at least 37.",
+      "importance": "oneSlice32 excludes single-slice cores in the N,K case. The weight bridge connects the bit-model classification to the explicit EthLib restriction weight and the five independent round witnesses."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder coordinated Codex and Claude on this formalization. Codex wrote most of the branch classification, junction and integration. Claude wrote the packed-DP soundness bridge and the first N,K lemma, and independently replayed every build. The bound and its proof strategy are due to Daemen and Van Assche (FSE 2012). The reused bit model, compatibility and kernel lemmas come from acastellana (#92). The weight bridge and single-slice exclusion come from filipmm (#140), including the Trail20 framework from #19."
+  },
+  "limitations": "This formalizes a published bound and makes no discovery claim. It is not shown to be tight in this repository. The bound applies to individual trails with independent per-round witnesses. It does not give a single message pair following the whole trail, and it does not bound the probability of a differential summed over trails. The seven- and eight-state frontiers (#351, #426) are not improved directly. The proof is a large kernel-checked case analysis whose cost is close to the hosted budget."
+}

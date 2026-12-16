@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: QROM queries supported in S learn nothing outside: guessing H on a disjoint finset T is exactly |Y|^-|T|",
+  "claim": "Summit T1.4 (reusable compressed-oracle/QROM library theorems), stated directly over the pinned VCVio declarations Quantum.qromSpec, Quantum.qromEvalDistMap, Quantum.QueriesWithin and QuantumComp.Lossless. Let X, Y be finite types with Y a finite additive group, x a lossless quantum program against the additive QROM oracle for a uniform random H : X -> Y, rho its input substate, S a set of inputs and T a finset disjoint from S. Assume every oracle call of x, for every H, receives an operator supported on query inputs in S (QueriesWithin I x S H rho for all H): the program may make arbitrarily many adaptive queries inside S. Then for any guess strategy gy reading only the classical leaf, the probability that gy agrees with H on every point of T simultaneously is exactly ofReal(tr rho) / |Y|^|T|; for a normalized input it is exactly |Y|^-|T|, with no constant-factor loss and no dependence on the number of queries inside S. The proof translates H on T by each c : T -> Y: the translated oracle agrees with H on S, so by the upstream EqOn joint-post-state theorem every leaf weight is unchanged, exactly one translation makes the guess correct, and averaging over all H gives the exact value. This is the sharp support-restricted baseline underneath the T1.2/T1.3 preimage and second-preimage bounds: queries elsewhere give zero information about unqueried points, jointly at any arity.",
+  "novelty": "Upstream VCVio proves the zero-query single-point guessing law (qromEvalDistMap_guess_zero, probability tr(rho)/|Y|) and separately the EqOn invariance of joint post-states for programs querying within S (jointPost_additiveOracleRuntime_eq_of_eqOn), but does not combine them: no upstream or credited pq-theory result records the exact guessing probability for a program that queries arbitrarily inside S and guesses outside S, at any arity |T|. Credited T1.2/T1.3 results are q-query upper bounds with constant factors (e.g. 8|T|(q+1)^2/|Y|) for finding preimages anywhere; they do not give the exact support-restricted value, and the exact value here is independent of q. Operation-name and title-concept searches (QueriesWithin, unqueried point, query support guessing, QROM guess exact, oracle only seen where queried) over open/closed/merged pq-theory PRs return no same statement. The new step is the translation averaging over T -> Y against the EqOn leaf-weight invariance, giving an equality, not a bound, for arbitrary query count inside S and arbitrary finite T disjoint from S.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Model.lean",
+      "relationship": "Pinned upstream VCVio QROM model: qromEvalDistMap_guess_zero gives exact single-point guessing tr(rho)/|Y| only for zero-query programs, and jointPost_additiveOracleRuntime_eq_of_eqOn gives leaf-weight invariance under changes of H outside the queried set S. The present submission combines them by translation averaging on a disjoint finset T to get the exact joint guessing probability |Y|^-|T| for programs querying arbitrarily inside S."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5",
+      "relationship": "Credited T1.3 multi-target second-preimage upper bound 8|T|(q+1)^2/|Y| for q-query programs searching anywhere. The present result is the exact support-restricted baseline: if all query support lies in S disjoint from T, the joint guessing probability on T is exactly |Y|^-|T| regardless of query count inside S, with no constant factor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/401",
+      "relationship": "Credited result that a q-query QROM program cannot distinguish a random oracle from a (2q+k)-wise uniform family. That is a distinguishing statement over query-bounded programs; the present submission is an exact guessing law under a query-support restriction (QueriesWithin S for every H), at arbitrary arity and arbitrary query count inside S."
+    }
+  ],
+  "research_direction": "Summit T1.4: reusable QROM library theorem, exact unqueried-finset guessing under query support in a disjoint set S.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1008.0931",
+        "title": "Random Oracles in a Quantum World",
+        "authors": [
+          "Dan Boneh",
+          "Ozgur Dagdelen",
+          "Marc Fischlin",
+          "Anja Lehmann",
+          "Christian Schaffner",
+          "Mark Zhandry"
+        ],
+        "relationship": "Defines the quantum random-oracle model in which H is uniform and queried in superposition; here the exact joint guessing probability on an unqueried finset T is |Y|^-|T| when all query support lies in a disjoint set S.",
+        "priority_evidence": "Classical QROM reference; no discovery claimed for the model. The exact support-restricted guessing formalization over pinned VCVio is the contribution."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying qromSpec, qromEvalDistMap, QueriesWithin and the EqOn joint-post-state invariance used in the statement and proof.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the translation-averaging exact law is the new step."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-15: operation-name searches (QueriesWithin, qromEvalDistMap, additiveOracleRuntime, unqueried point) and title-concept searches (QROM guess exact, query support guessing, oracle only seen where queried, second-preimage exact) over open/closed/merged pq-theory PRs, near neighbours read at statement level; none states the exact joint guessing probability on a finset disjoint from the query support for arbitrary query count inside the support."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-qrom-unqueried-finset-guessing-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on QromUnqueried.main; Lean 4.36.0 compile against pinned VCVio (VCVio.Quantum.Oracle.Model) is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Only lossless programs whose every call is supported inside S for every oracle H (QueriesWithin for all H), guessing H jointly on a finset T disjoint from S, are treated. Programs whose query support reaches T, partial-credit guessing (some but not all points of T), and lossy programs are not treated; the exact value is for the all-points-correct event."
+}

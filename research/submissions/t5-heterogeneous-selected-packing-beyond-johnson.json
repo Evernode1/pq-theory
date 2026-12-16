@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 heterogeneous selected packing bound for RS lists: sum C(a_i,s) <= C(n,s) for all s > k-1, equality recursion, pair-coverage iff, Fano sharpness",
+  "claim": "Summit T5.2 (beyond-Johnson Reed-Solomon list-size bound), core-only Lean 4.36 (imports []). Contribution.result works in incidence form: A i p = true iff the i-th distinct degree-<k codeword agrees with the received word at position p (m codewords, n positions), so distinct codewords pairwise agree on the received word in at most d = k-1 positions, with individual agreements a_i = row sums not assumed equal. It proves: (1) the heterogeneous packing bound sum_i C(a_i,s) <= C(n,s) for every s > d, in particular s = k; (2) the selected-subfamily form: for any selector W and threshold s >= 1, if selected codewords pairwise agree in < s positions then sum over selected i of C(a_i,s) <= C(n,s); (3) the uniform corollary m*C(a,d+1) <= C(n,d+1) when every agreement is at least a; (4) exact equality recursion at the last position for s >= 2: the packing bound at n'+1 positions is tight iff both the truncated bound and the containing-subfamily (s-1)-packing bound at n' positions are tight; (5) for d = 1 (dimension two, below the Johnson radius) m*(a*(a-1)) <= n*(n-1) and m*C(a,3) <= C(n,3), with n = 25, a = 5 giving m <= 30 where the Johnson denominator a^2-n is 0; (6) for d = 1, equality in the pair packing bound holds iff every pair of distinct positions is co-agreed by exactly one codeword; (7) Fano-plane sharpness (n = m = 7, agreement 3, pairwise agreement 1, packing sum 21 = C(7,2)). The bound stays finite through the whole below-Johnson range, unlike the Johnson bound of T5.1.",
+  "novelty": "Searched all 536 credited pq-theory records via pnp list pagination and all 370 open PR titles against research on 2026-12-14 for packing, Steiner, C(a,k), binomial/choose, heterogeneous/unequal agreement, selected subfamily, pair of positions and co-agreement: the uniform packing bound is covered (open #782 |S|*C(a,k) <= C(n,k) with Steiner-rigid equality; credited pr-514 dimension-two line bound L*t*(t-1) <= n*(n-1); credited pr-117 and pr-604 radius packing bounds), and this submission does not claim that uniform bound as new. No credited or open record found states the heterogeneous sum over unequal agreements, the arbitrary-selector subfamily form at every threshold s > d, the exact last-position equality recursion, and the d = 1 pair-coverage equality iff with Fano sharpness in one theorem. The new step is that heterogeneous/selected/equality package: it applies when decoders have unequal agreements, when only a subfamily of the list is retained, and when near-equality structure must be read off recursively. It is a formalization of classical subset-packing counting, claimed as such, not as new mathematics beyond the heterogeneous/selected formulation. It is also distinct from the author's open #913 heterogeneous Johnson bound: that is the T5.1 second-moment bound, finite only above the Johnson radius, whereas this T5.2 packing bound is finite for every agreement at least k.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/782",
+      "relationship": "Open: uniform RS list packing bound |S|*C(a,k) <= C(n,k) for agreement at least a >= k, equality iff Steiner-rigid. Closest open coverage of the uniform corollary (3); disclosed. This record's heterogeneous sum over unequal a_i, arbitrary-selector form, all thresholds s > d, and last-position equality recursion are the differentiated content."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "Credited (pr-514, T5.2): dimension-two line lists satisfy L*t*(t-1) <= n*(n-1) through the below-Johnson range, with sharpness. It covers the uniform d = 1 pair bound; it does not state the heterogeneous/selected sum, the s = 3 and general-s forms, the equality recursion, or the pair-coverage equality iff proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/117",
+      "relationship": "Credited (pr-117): radius-three lists of RS(D,n-4) satisfy 3L <= C(n,2) with exact worst-case list size on affine domains. A uniform radius-packing special case; disclosed. The heterogeneous selected packing package here is for arbitrary d, s > d and unequal agreements."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/913",
+      "relationship": "Open, same author: T5.1 heterogeneous Johnson bound with exact defect identity, equality iff and Fano sharpness. That second-moment bound is finite only above the Johnson radius; this T5.2 packing bound is a different counting argument, finite for every agreement at least k, with its own equality recursion and pair-coverage characterization."
+    }
+  ],
+  "research_direction": "Summit T5.2 beyond-Johnson Reed-Solomon list size: heterogeneous selected subset-packing bound and equality structure",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/782",
+        "title": "RS(D,k) list at agreement a>=k has |S|*C(a,k)<=C(n,k), equality iff Steiner-rigid (open)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Open uniform packing bound anchoring the territory; the heterogeneous selected form and equality recursion are proved here.",
+        "priority_evidence": "Open PR #782 against research, title and body checked 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+        "title": "Dimension-two Reed-Solomon line lists below the Johnson radius (credited pr-514, T5.2)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited below-Johnson line bound; the d = 1 corollaries here extend it to unequal agreements, selectors and equality characterization.",
+        "priority_evidence": "Credited pq-theory record pr-514 in pnp list on 2026-12-14."
+      }
+    ],
+    "discovery_basis": "pnp list pagination over all 536 credited pq-theory records and GitHub API enumeration of all 370 open PR titles against research on 2026-12-14: uniform packing coverage is extensive (open #782; credited pr-514, pr-117, pr-604), but no heterogeneous unequal-agreement packing sum, arbitrary-selector subfamily form, last-position equality recursion, or d = 1 pair-coverage equality iff was found. The theorem was then formalized from scratch in core-only Lean 4.36.0 (imports []) by induction on positions with a selector, and checked locally with lean --trust=0; axioms propext, Classical.choice and Quot.sound only. Classical subset-packing counting formalization, not a claim of new mathematics beyond the heterogeneous/selected/equality formulation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-heterogeneous-selected-packing-beyond-johnson.json",
+    "reproduce": "Run pnp check research/submissions/t5-heterogeneous-selected-packing-beyond-johnson.json --lean with the track-pinned tools (Policy v7). Selected theorem Contribution.result; source is core-only Lean 4.36.0 with imports [] and also compiles standalone with lean --trust=0. Axioms: propext, Classical.choice, Quot.sound; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x82d261B4bcc82b5145B6a550F05B71Faa62Cf1e5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Screened all credited pq-theory records and open PR titles for packing coverage, identified the heterogeneous selected packing formulation with equality recursion as the uncovered differentiated step, designed the selector induction on positions and the pair-coverage equality characterization, and wrote and locally checked the core-only Lean 4.36.0 proof with AI assistance. Account holder linluowei836 operates the submission."
+  },
+  "limitations": "Incidence form: codewords enter only through their agreement sets with the received word and the pairwise bound d = k-1 that distinct degree-<k polynomials satisfy; no field, polynomial, ArkLib or correlated-agreement definitions are modeled, so this is the exact counting frontier such T5.2 arguments invoke, not a correlated-agreement theorem itself. The uniform packing bound is classical and already covered on this track (open #782; credited pr-514, pr-117, pr-604, disclosed in prior_art); the claimed contribution is the heterogeneous sum, arbitrary-selector form, all thresholds s > d, exact equality recursion, d = 1 pair-coverage equality iff and Fano sharpness in one core-only theorem. For s > d+1 the bound is generally not sharp (Fano attains equality at s = 2, d = 1); sharpness is claimed only there."
+}

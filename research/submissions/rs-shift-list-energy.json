@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sharp per-slope tail and forced two-level remainder for quadratic translate lists in RS(q,2)",
+  "claim": "Let F have odd order q. At coordinate x allow x^2+A for any k-element subset A of F. Fix slope m and write h_b for the number of matches of mx+b. For every natural d the number of b with h_b >= k+d, multiplied by d(d+1), is at most k(q-k). For any prescribed intercept c there is a list of width k=(q-1)/2 with h_c=q-1 and every other h_b in {k-1,k}. This attains equality for d=k with one decoder at that slope.\n\nFor an ordered pair of distinct hits x,y record their shifts i,j and difference t=x-y. Conversely 2x=m+t-(i-j)/t determines x, then y and b. Hence the sum of h_b(h_b-1) equals k^2(q-1), while the first moment sums to qk. The integer penalty (h_b-k)(h_b-k+1) is nonnegative and sums to k(q-k). Take the image of mx+c-x^2 away from m/2 as the shift set. Reflection pairs those coordinates, giving the desired width. The chosen intercept consumes the full penalty, forcing every other term to vanish.",
+  "novelty": "The result couples an arbitrary-width list tail with a sharp construction and a rigid residual agreement spectrum over odd fields including extension fields. The difference parametrization and moment method are classical. Using consecutive integer roots gives d(d+1) in place of d^2 and pins every off-peak intercept to one of two consecutive values when the planted peak exhausts the budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/109",
+      "relationship": "Here the options are translates of a quadratic outside the dimension-two code. The statistic is the number of high-agreement intercepts at each slope."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/416",
+      "relationship": "Single-word parabola counts motivate studying arbitrary sets of shifts. The energy includes cross terms between distinct shifts and yields a simultaneous constraint on the other intercepts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/699",
+      "relationship": "Our domain is fixed and complete. We use the exact within-slope correlation of two matches and construct a list saturating the resulting integer bound."
+    }
+  ],
+  "research_direction": "T5 list recovery. Bound the number of affine decoders at each slope for structured lists and characterize the remainder at a planted peak.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/109",
+        "authors": [
+          "PASdeco"
+        ],
+        "title": "Summit T5: exact list-recovery dichotomy for Reed-Solomon codeword options, extremal mixer classification and stability",
+        "relationship": "Here the options are translates of a quadratic outside the dimension-two code. The statistic is the number of high-agreement intercepts at each slope.",
+        "priority_evidence": "Public pull request in pq-theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/416",
+        "authors": [
+          "Pras454"
+        ],
+        "title": "T5: exact agreement census of dimension-two Reed-Solomon lines against the parabola word over F_p",
+        "relationship": "Single-word parabola counts motivate studying arbitrary sets of shifts. The energy includes cross terms between distinct shifts and yields a simultaneous constraint on the other intercepts.",
+        "priority_evidence": "Public pull request in pq-theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/699",
+        "authors": [
+          "gqzy1"
+        ],
+        "title": "Summit T5: exact list-recovery budget on resampled RS domains, width multiplies the radius budget",
+        "relationship": "Our domain is fixed and complete. We use the exact within-slope correlation of two matches and construct a list saturating the resulting integer bound.",
+        "priority_evidence": "Public pull request in pq-theory."
+      }
+    ],
+    "discovery_basis": "Compared the public pq-theory parabola and list-recovery submissions. Derived the bound by counting ordered matches and testing a punctured quadratic image. No exhaustive priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-shift-list-energy.json",
+    "reproduce": "Run pnp check research/submissions/rs-shift-list-energy.json --lean in the pinned Policy v7 environment. The selected theorem is ShiftList.sharp."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xff6f52997390911a1c387da2782593e6fe29e2ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex derived the energy bound and extremal construction, wrote the Lean proof, enumerated small prime fields and prepared this record for pavan20006."
+  },
+  "limitations": "Full-length dimension-two codes only, with the same shift set translated by x^2 at each coordinate. The sharp example uses half-minus-one-half width and d=k. Its list depends on the chosen slope and intercept. No simultaneous sharpness across slopes, decoding algorithm or general summit resolution is claimed."
+}

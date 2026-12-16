@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: quartic centre x^4 vs RS(q,2) agreement-3 gap iff -2 nonsquare, exact double-root count, (q-1)/3 list at agreement 4 below Johnson",
+  "claim": "QuarticCentreGap.quartic_centre_spectrum_gap. Let F be a finite field, (2:F)!=0, (3:F)!=0, |F|>16, agree a b = #{x in F : x^4 = a*x+b} for the dimension-two Reed-Solomon code of affine lines on all of F against the quartic centre x^4 (agreement 4 is below Johnson since 4^2=16<|F|). Then (1) every line has agree a b <= 4; (2) agree a b = 3 implies -2 is a square in F; (3) if -2 is a square, exactly |F|-1 lines have agreement exactly 3, namely the double-root lines a=4r^3, b=-3r^4 for r!=0; (4) if omega!=1 with omega^3=1 exists, at least (|F|-1)/3 lines have agreement exactly 4 (the cube lines b=0, a=c^3). Hence when -2 is a nonsquare and cube roots of unity exist (e.g. q=79) the agreement spectrum has a gap at 3 below a list of size at least (q-1)/3 at agreement 4, and the gap is sharp: it fills with exactly q-1 lines iff -2 becomes a square.",
+  "novelty": "Neighbours: the quartic pencil result for p=5 mod 12 (maximum agreement 4, joint agreement 2) does not classify agreement 3 or give a spectrum gap; the quartic-cubic RS(n,3) line exceptional-seed result and specific RS(37,2)/RS(47,2) monomial spectra are different centres/dimensions/instances; the dimension-two line-list bound bounds list size but not the agreement-3 spectrum. This paper gives an infinite-family dichotomy: the agreement-3 level is empty iff -2 is a nonsquare, with exact count |F|-1 and double-root classification on the other side, plus a (q-1)/3 agreement-4 list lower bound below Johnson.",
+  "prior_art": [
+    {
+      "reference": "Quartic Reed-Solomon pencil over prime fields p=5 mod 12, exact agreement four versus two (credited on this track)",
+      "relationship": "Different statement and congruence: maximum/joint agreement for x^4+z x^3 seeds; no agreement-3 classification, spectrum gap, or double-root count."
+    },
+    {
+      "reference": "Dimension-two Reed-Solomon line lists below Johnson, L_t t(t-1) <= n(n-1) (credited on this track)",
+      "relationship": "List-size upper bound for arbitrary centres; does not determine which agreement levels occur for the quartic centre."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding below Johnson, finite-family spectrum gap certificate",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background on Reed-Solomon codes and list decoding; the quartic-centre spectrum dichotomy is proved here from first principles.",
+        "priority_evidence": "Classical background; no priority claimed for Reed-Solomon codes."
+      }
+    ],
+    "discovery_basis": "Searched all 553 pq-theory PR titles (open+closed+merged) for quartic, x^4, biquadratic, monomial, Legendre and RS(n,2) instances, plus gh search for quartic centre Reed Solomon, monomial list agreement, agreement exactly three line quartic: nearest neighbours are the p=5 mod 12 quartic pencil, quartic-cubic RS(n,3) seeds, and specific RS(37,2)/RS(47,2) spectra; no same result and no prior merit rejection of this dichotomy found. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quartic-centre-agreement-three-gap.json",
+    "reproduce": "Run pnp check research/submissions/quartic-centre-agreement-three-gap.json --lean under Policy v7. Select QuarticCentreGap.quartic_centre_spectrum_gap; its four conjuncts are the agreement bound, the gap implication, the exact agreement-3 count, and the agreement-4 list lower bound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the quartic-centre agreement spectrum dichotomy: fourth-root classification of agreement-3 lines, exact double-root count, and cube-line agreement-4 list lower bound."
+  },
+  "limitations": "Finite field of characteristic not 2 or 3 with |F|>16; dimension-two code on the full field only; the agreement-4 list size is a lower bound (cube lines), not an exact count, and the cube-root hypothesis is needed only for that conjunct."
+}

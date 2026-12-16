@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi circulant complete-mapping frontier - EthLib chi XOR L_K permutes iff K in {0,5,24,29}, spectral gap 26/32",
+  "claim": "Let chi be the Keccak chi row map on 5-bit rows, chi(x)_i = x_i XOR ((NOT x_{i+1}) AND x_{i+2}) (indices mod 5), identified in the root statement with the pinned EthLib declaration EthLib.Cryptography.Hash.Keccak.chi: for every 5-bit row x, the table chi x equals the packed first row of EthLib chi applied to the state whose first five lanes carry the bits of x. For a 5-bit mask K let L_K be the circulant (rotation-invariant) linear map XORing the rotations of x selected by K. Theorem Contribution.chi_circulant_complete_mapping_frontier proves: chi maps rows to rows and is a permutation; chi XOR L_K is a permutation iff K in {0,5,24,29} (exactly 4 of 32 circulant perturbations preserve bijectivity, the two rotation pairs {5,29} = 1+4 and {24} = 8+16 alongside 0); the image size of chi XOR L_K equals 32 for exactly the same four masks, and there is a spectral gap: every other mask has image size at most 26, so no circulant perturbation is near-bijective (sizes 27..31 never occur). In particular chi itself (K=1, the identity perturbation, i.e. the displacement chi(x) XOR x) is not a complete mapping, and no other rotation-invariant linear perturbation repairs this except the four listed masks.",
+  "novelty": "New structural family for T2: complete mappings / orthomorphisms of the Keccak chi row under rotation-invariant (circulant) linear perturbations, as opposed to the track's differential, linear, integral, algebraic and propagation spectra of chi, none of which asks when chi XOR L remains a permutation. Three-check collision sweep 2026-12-14: (1) credited ledger research branch 355 submission slugs - circulant/orthomorphism/complete-mapping: 0 hits; (2) live bricks index (ethpq.org/bricks.json, generated 2026-12-14T11:04Z) - circulant/orthomorphism/complete mapping: 0 hits; (3) GitHub pq-theory 584 open + 354 merged PR titles and issue body search - circulant/orthomorphism/complete mapping: 0 hits. The exact permutation iff, image spectrum and complete-mapping fiber census are not stated in any of these.",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory keccak-chi-joint-differential-spectrum; open PR #14/#1137 chi differential uniformity",
+      "relationship": "Difference distribution of chi; complete-mapping failure is the diagonal DDT condition chi(x) XOR x not bijective, and the circulant perturbation classification is not a DDT statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #372: exact Keccak chi-layer boomerang law, BCT spectrum, uniformity 16",
+      "relationship": "Boomerang connectivity table; distinct from permutation preservation under linear perturbation."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PRs #423 (chi Walsh spectrum), #1150 (chi derivative-rank), #1140 (chi SAC/BIC/propagation), #1152 (chi propagation criterion), #1158 (chi linear hull zero-correlation)",
+      "relationship": "Linear/derivative/propagation spectra of chi components; none classifies which circulant L make chi XOR L a permutation or gives its image spectrum."
+    },
+    {
+      "reference": "Mehrdad, Mella, Grassi, Daemen, Differential Trail Search in Cryptographic Primitives with Big-Circle Chi, IACR Trans. Symmetric Cryptology 2022(2)",
+      "relationship": "Chi differential propagation via DDTs; no complete-mapping/orthomorphism classification."
+    },
+    {
+      "reference": "Credited pq-theory keccak-theta-kernel-exact-classification and t2-keccak-iota-rc-separation",
+      "relationship": "Theta/iota layer structure; this result is about the chi row's interaction with rotation-invariant linear maps."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1291: exact Keccak chi orthomorphism frontier, displacement image exactly the 11 independent sets of C5",
+      "relationship": "Nearest neighbour, disclosed: #1291 classifies the single displacement map chi(x) XOR x (K=1) and its 11-element image. The present theorem classifies all 32 circulant perturbations chi XOR L_K: which masks preserve bijectivity (iff K in {0,5,24,29}) and the full image-size spectrum. The K=1 image-size value 11 appears only as one entry of that spectrum; no displacement-image classification is claimed."
+    }
+  ],
+  "research_direction": "T2 Keccak-f[1600] differential/sponge theory: chi row complete mappings and circulant linear perturbations",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://tosc.iacr.org/index.php/ToSC/article/view/9721",
+        "title": "Differential Trail Search in Cryptographic Primitives with Big-Circle Chi: Application to Subterranean",
+        "relationship": "Chi S-box differential properties background; no complete-mapping classification.",
+        "authors": [
+          "Mehrdad",
+          "Mella",
+          "Grassi",
+          "Daemen"
+        ],
+        "priority_evidence": "IACR Trans. Symmetric Cryptology 2022(2):253-288: chi S-boxes on 5-bit circles, differential propagation evaluated via difference distribution tables."
+      }
+    ],
+    "discovery_basis": "Three-check sweep 2026-12-15: research-branch credited slugs (410) 0 for circulant/orthomorphism/complete-mapping; live bricks index 0 for circulant/orthomorphism; GitHub open+merged PR search circulant 0, complete mapping 0, linear perturbation chi 0, orthomorphism 1 (open #1291, displacement only, disclosed in prior_art). Own open PRs in pq-theory: 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-circulant-complete-mapping.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-keccak-chi-circulant-complete-mapping.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDb77a532c41D155bD011cFb56ea8Aeee11994D1A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the 5-bit chi table with pinned EthLib.Cryptography.Hash.Keccak.chi in the root statement and proved in one conjunction: chi is a row permutation, chi XOR L_K permutes iff K in {0,5,24,29}, image size 32 iff the same four masks, and the spectral gap (all other masks have image size at most 26)."
+  },
+  "limitations": "Single chi row (5 bits) and circulant (rotation-invariant) linear perturbations only; no claim for arbitrary linear maps, the full 1600-bit chi layer interaction with theta/rho/pi, or differential trail weights. Chi is formalized by its 32-entry table rather than the bitwise formula (the table entries are the formula's values, stated in the source doc comment). The finite classification is proved by kernel decide over the 32 rows and 32 masks."
+}

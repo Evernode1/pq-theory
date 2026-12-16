@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.5: Adaptive strong unforgeability of binary WOTS+C with a single-round sponge in the bidirectional QRPM",
+  "claim": "qrpm_sponge_wotsc_adaptive_strong proves honest verification and a one-signature SUF-CMA bound in the quantum random permutation model. Sample one uniform bijection P of Y × Z and independent uniform secret words sk : J → Y. For injective one-block padding, H_i(x) is the Y projection of P(pad(i,x)). Publish the tips H_i(sk_i). A binary antichain code selects sk_i on zero and the tip on one. After seeing the public key and making up to r quantum queries, the adversary chooses a classical message, keeps its quantum register, gets the signature and makes up to s further queries. Each call can coherently select either P or its exact inverse at any full state. Success requires verification and a message/signature pair different from the returned pair, including a different signature on the signed message.\n\nFor |Y| ≤ |Z| and 2|J| ≤ |Y||Z| the success probability is at most |J|(8 + 64(r+s)^2)/|Y|. It is strictly below 2^-128 for 512 chains, 256-bit digests and r+s ≤ 2^56. The theorem also witnesses the antichain and injective padding for a 256-bit message space and a 1600-bit state (256 output bits, 1344 unobserved bits).",
+  "novelty": "The reduction works directly with a uniform permutation rather than replacing the sponge by a random function. For a proposed preimage x, transpose its padded address with a partner outside the honest key inputs. Every such transposition preserves uniformity. The two changed forward addresses and two inverse addresses form two pairs. Summing the first pair's query mass over guesses and the other pair's mass over unseen output suffixes bounds the entire search rectangle. Excluding the honest inputs costs at most a factor two, without conditioning the quantum program on a successful guess.\n\nThis gives two uses of the same switching inequality: second-preimage binding even with the key available to the reduction, and recovery of a hidden secret word given its projected tip. For the latter, exact equality of the accepting instrument branches permits a dummy secret in the adaptive signer. Both reductions retain the joint bidirectional oracle across signing. No table-size statistical distance term or query to a separate ideal hash is needed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/978-3-031-68391-6_7",
+      "relationship": "Carolan and Poremba study single-round sponge one-wayness with invertible permutations. This formalization uses a direct transposition and query-mass argument for a signing game with correlated targets, adaptive disclosure and same-message substitution. No claim of first sponge one-wayness is made."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/778",
+      "relationship": "The fixed-sum Winternitz principle behind WOTS+C. Here radix two gives a single hash step and the code can be any binary antichain; complementary bit pairs give the concrete constant-sum case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "Credited QROM WOTS+C proof. Its reusable additive-oracle hybrid and event lemmas apply to deterministic tables. This proof instantiates them on a direction-tagged permutation table, not on a random function."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/58",
+      "relationship": "Adaptive XMSS in the QROM. The accepting-branch argument informs the simpler single-signature censoring proof here. No XMSS game or random-function security theorem is assumed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/154 and https://github.com/MuncleUscles/pq-theory/pull/193",
+      "relationship": "Offline permutation sponge simulation and distinguishing bounds, not query-dependent signature bounds. Here the adversary queries the permutation itself and the signer does not call a simulator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/189 and https://github.com/MuncleUscles/pq-theory/pull/359",
+      "relationship": "The former treats sponge preimages for a random function; the latter treats adaptive hypertree authentication in the QROM. Neither gives this bidirectional permutation signing experiment."
+    },
+    {
+      "reference": "https://github.com/ethereum/lean-sphincs/issues/10",
+      "relationship": "Motivates the quantum permutation model. This is a T1.5 one-time component, not a resolution of the upstream stateless signature question."
+    }
+  ],
+  "research_direction": "Summit T1.5: adaptive one-time authentication from a truncated quantum random permutation, toward permutation-based leanXMSS.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-031-68391-6_7",
+        "title": "Quantum One-Wayness of the Single-Round Sponge with Invertible Permutations",
+        "authors": [
+          "Joseph Carolan",
+          "Alexander Poremba"
+        ],
+        "relationship": "Prior work on the single-round sponge inversion problem with access to both directions of the permutation.",
+        "priority_evidence": "Advances in Cryptology – CRYPTO 2024, Springer LNCS."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/778",
+        "title": "SPHINCS+C: Compressing SPHINCS+ With (Almost) No Cost",
+        "authors": [
+          "Mikhail Kudinov",
+          "Andreas Hülsing",
+          "Eyal Ronen",
+          "Eylon Yogev"
+        ],
+        "relationship": "The WOTS+C fixed-sum code idea, used here in its one-step binary specialization.",
+        "priority_evidence": "IACR Cryptology ePrint Archive, report 2022/778."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+        "title": "One WOTS+C signature is unforgeable in the QROM",
+        "authors": [
+          "acastellana (GitHub)"
+        ],
+        "relationship": "CellHybrid adapts the PqHyb and PqGame deterministic table hybrid, total cell mass, event union and key-coordinate averaging proofs from the CC0-licensed source. The registered theorem in #32 is about a random function and is not invoked here.",
+        "priority_evidence": "Credited pq-theory contribution pr-32-d333c95e01f0-a4d565012d0f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/58",
+        "title": "Adaptive multi-user QROM strong unforgeability of height-h Merkle WOTS+C",
+        "authors": [
+          "Lord-Bogdanoff (GitHub)"
+        ],
+        "relationship": "Model for the branch-equality technique used to hide a coordinate while preserving the accepted part of the adaptive signing experiment.",
+        "priority_evidence": "Previously merged as pq-theory pull request 58."
+      }
+    ],
+    "discovery_basis": "The new proof pairs a forward location with its inverse label. A permutation transposition then admits orthogonal summations over input guesses and suffixes while preserving the other public tips."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrpm-bidirectional-sponge-wotsc.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrpm-bidirectional-sponge-wotsc.json --lean with the track-pinned Policy v7 verifier. The self-contained bundle imports VCVio and QuantumFoundations."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the bidirectional switching bound, adaptive binary signing game, two reductions and concrete specialization with AI assistance. Adapted the general-purpose helper proofs of acastellana (#32, identified in CellHybrid) and the accepting-branch method of #58. No dependency credit is claimed for their QROM signature theorems."
+  },
+  "limitations": "One user, one classical signing request, radix two (one hash per chain), independent uniform secrets and direct antichain encoding. The binary constant-weight instance is Lamport-like; there are no longer chains, message grinding, seed derivation, compressed public key, Merkle authentication or FORS. Queries use the additive evaluation interface for both directions, not a signing oracle in superposition. The primitive is a uniform ideal permutation with injective single-block inputs and truncated output; the 1600-bit example is a state width, not a proof for Keccak-f, a prescribed padding codec or a deployed Ethereum parameter set. No multi-user or full leanSPHINCS claim."
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: Order-d multiplicative character chi_d vs RS(q,2) exact spectrum, dichotomy, empty cliff, 2d+1 collision, list d above Johnson",
+  "claim": "Over every finite field F_q (any characteristic) equipped with a surjective order-d multiplicative character chi : F_q^* -> mu_d (extended by chi(0) = 0, d = |mu_d| >= 2), consider the character centre chi against the Reed-Solomon code RS(F_q, 2) of linear polynomials a + b*x. MultCharCentreRS2.result proves in pure Lean 4.36.0 with zero imports: (1) Constant-line exact spectrum: every a in mu_d achieves exact agreement (q - 1)/d, a = 0 achieves 1, and all other constants achieve 0; every non-constant line with a != 0 has agreement <= d. (2) Exact chi|_{mu_d} dichotomy on homogeneous lines b*x (b != 0): when chi restricts to the identity on mu_d (equivalently (q-1)/d = 1 mod d), agreeCount 0 b = d + 1 iff chi(b) = 1 and 1 otherwise; when chi is trivial on mu_d (equivalently d^2 | (q - 1)), every homogeneous line has exact agreement 2. (3) Empty cliff & exact list size d: for every t >= d + 2 with t != (q - 1)/d, listSizeAt t = 0; whenever (q - 1)/d >= d + 2, listSizeAt ((q - 1)/d) = d. (4) Exact agreement-(d+1) list size and 2d+1 collision law: when (q - 1)/d >= d + 2, listSizeAt (d + 1) = (q - 1)/d in the identity-on-roots regime and 0 in the trivial-on-roots regime (widening the empty cliff down to d + 1); at the collision point (q - 1)/d = d + 1 (q = d^2 + d + 1) in the identity-on-roots regime, the d constants and d + 1 homogeneous lines collide to exact list size 2*d + 1. (5) Above-Johnson inequality: for every d >= 2 and q with d | (q - 1) and d + 1 <= (q - 1)/d, q < ((q - 1)/d)^2, placing the d-element list strictly above sqrt(q).",
+  "novelty": "Generalizes the quadratic-character (d = 2, odd characteristic) spectrum of #785 to arbitrary order d >= 2 multiplicative characters chi_d : F_q^* -> mu_d in arbitrary characteristic (including binary fields when d is odd, e.g. d = 3 in F_{2^{2m}}). Establishes the general chi|_{mu_d} = id vs chi|_{mu_d} = 1 (d^2 | q - 1) dichotomy on homogeneous lines, the exact 2d + 1 collision law at q = d^2 + d + 1, the empty cliff from d + 2 (or d + 1) up to (q - 1)/d, and the above-Johnson list-d frontier for all d >= 2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/785",
+      "relationship": "Credited d = 2 odd-characteristic Legendre centre spectrum. This theorem strictly generalizes #785 to arbitrary multiplicative character order d >= 2 in any characteristic, establishing the general chi|_{mu_d} dichotomy, the 2d + 1 collision law at q = d^2 + d + 1, and list size d above the Johnson bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/norm-centre-rs2-spectrum.json",
+      "relationship": "Credited exact spectrum for the norm centre x^(r+1) vs RS(r^2, 2). Distinct family: arbitrary order-d multiplicative characters onto mu_d with list size d above Johnson and 2d + 1 collision law."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.4 exact spectrum, dichotomy, 2d+1 collision law, and above-Johnson list-d frontier for order-d multiplicative character centres vs RS(q, 2).",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Extending the quadratic Legendre character centre (#785) to arbitrary order-d multiplicative characters chi : F_q^* -> mu_d in any characteristic reveals that homogeneous-line agreement is governed by the endomorphism omega |-> chi(omega) * omega^{-1} on mu_d, yielding a sharp dichotomy between agreement d+1 (list (q-1)/d, colliding to 2d+1 at q = d^2+d+1) and agreement 2 (widening the empty cliff to d+1).",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/785",
+        "title": "Summit T5.2/T5.4: Legendre centre chi vs RS(q,2) exact spectrum, q mod 4 dichotomy at agreement 3, empty cliff to (q-1)/2, list 2 above Johnson",
+        "authors": [
+          "kamaledeng"
+        ],
+        "relationship": "Establishes the d = 2 odd-characteristic base case generalized here to arbitrary order d >= 2 and arbitrary characteristic.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ]
+  },
+  "attribution": {
+    "contributions": "Formalized the general order-d multiplicative character centre spectrum, chi|_{mu_d} dichotomy, empty cliff, 2d + 1 collision law at q = d^2 + d + 1, and above-Johnson list-d frontier against RS(q, 2) over every finite field in pure Lean 4.36.0 with zero imports.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA084a1B97D21d6Ab43BA60e60A484005C5376A60"
+  },
+  "limitations": "Covers RS(F_q, 2) (dimension k = 2) for surjective order-d multiplicative characters (d >= 2). Does not classify intermediate endomorphism regimes where chi|_{mu_d} is neither the identity nor trivial, or higher-dimension RS(F_q, k) for k >= 3.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-mult-char-order-d-centre-rs2-spectrum.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit MultCharCentreRS2.result (imports: none; axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

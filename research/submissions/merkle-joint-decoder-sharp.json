@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp adaptive Merkle root second-preimage recording after coherent joint decoding of fresh children",
+  "claim": "For N digest values, k fresh child answer queries and an arbitrary joint isometry from their answers into a proposed child tuple x and private register j, make a nonzero phase query controlled by (x,j) at fresh parent (x,s(x)). Given old parent inputs B with root labels H, the maximum compressed mass recording every child as proposed and the new parent in H[B] is |H[B]|/N times (1-1/N)^(2k). Coherent answer forwarding with fixed junk attains it. The formal event is the sum of squared successful branch amplitudes in VCVio cell coordinates.",
+  "novelty": "The parent address depends on a quantum decoding of all child responses. A tensor projection argument bounds the diagonal energy after any joint isometry, so even coherent collective decoding with private workspace cannot outperform feeding the answers straight into the parent. Duplicate old roots count once.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Action and Phase",
+      "relationship": "Uses the fresh response coefficients of compressedOracle_mulVec_single_of_eq_none and the phaseCell column, not an assumed classical distribution on child records."
+    },
+    {
+      "reference": "tagged-merkle-recording-product",
+      "relationship": "That result addresses tagged double openings. Here the optimization concerns consistency of proposed children with fresh records and a final adaptive target hit."
+    }
+  ],
+  "research_direction": "Adaptive quantum Merkle parent recording",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by tensoring the centered child compression block and bounding its decoded diagonal. Comparison limited to the provided research digest and pinned library; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-joint-decoder-sharp.json",
+    "reproduce": "Check RootBind.sharp with the pinned Lean 4.36 Policy v7 full proof verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted derivation and Lean formalization of the bound and attaining isometry.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Two-stage fresh-cell model for a Merkle parent with k queried children and one sibling. Not arbitrary-depth adaptive QROM security, a full program-to-cell reduction, or a bound on unrecorded openings."
+}

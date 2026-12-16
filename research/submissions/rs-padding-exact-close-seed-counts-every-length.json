@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Padding Reed-Solomon correlated-agreement configurations: exact close-seed counts at every length for curves s steps past and lines two steps past",
+  "claim": "Selected theorem RSPadExact.result (Lean 4.36.0, Mathlib, dependencies: credited #353 and #295; axioms propext, Classical.choice, Quot.sound), three parts. (1) Padding lemma, over any field: let D and R be disjoint finite domains, k + 2t <= |D|, and u_0, ..., u_d words with at least d + 1 close seeds (u_z = sum_j z^j u_j agrees with a polynomial of degree < k off at most t points of D) and no joint fit (no set B of at most t points off which every u_j agrees with a polynomial of degree < k). Multiply every word by Q_R, the vanishing polynomial of R, and read it on D u R with dimension k + |R|. Then every close seed stays close with the same error set and decoder Q_R p, and there is still no joint fit. Proof: for a joint fit (U_j) of the padded words off B, unique decoding (|D u R| - 2t >= k + |R|) gives sum_j z^j U_j = Q_R p_z for each close seed z, so sum_j z^j U_j(x) = 0 at every x in R for d + 1 distinct z; hence every U_j vanishes on R, U_j = Q_R W_j with deg W_j < k, and the W_j are a joint fit of the original words off B n D. (2) Power-batched curves s steps past k + (d+2)t <= n with 2s <= d + 1: for all d, t, s >= 1 and every length n with m = floor((n + s - 1)/t) > d(t + 1), some prime field carries a domain of exactly n points, k with k + (d+2)t = n + s, and a curve with no joint fit and m close seeds, and no set of close seeds of that curve has more than m elements. #353 proved this only for n = m t + 1 - s. Lines one step past (d = s = 1, the regime of #184) are a special case. (3) Lines two steps past (n = k + 3t - 2), t >= 3: for every n with m = floor((n + 1)/t) >= t + 1, some prime field carries a domain of exactly n points and a line without joint fit whose largest set of close seeds has exactly m elements. #295 proved exactness only for t m - 1 <= n <= t m. Construction for (2) and (3): the fibre domains of X^t over a prime p = 1 mod t, with one spare fibre from which the padding points R are taken; the extremal words of #353 and #295 on the punctured fibres, padded by Q_R. Upper bounds come from #353 part (1) and #295 part (1).",
+  "novelty": "Checked on 2026-12-12 against all pq-theory records and open PRs. The credited exact close-seed counts beyond k + 3t <= n are proved only on special lengths: #184 (lines one step past) when t divides n, #295 (lines two steps past, all t >= 3) for t m - 1 <= n <= t m, #228 (t = 3) for 3m - 1 <= n <= 3m, #353 (curves s steps past) for n = m t + 1 - s; each record lists the other lengths as open (only the upper bound). No record pads a configuration with points outside the fibres. The padding lemma is general (any field, any degree d, any radius with k + 2t <= |D|) and settles every remaining length for these families: the maxima max(d(t+1), floor((n+s-1)/t)) and max(t+1, floor((n+1)/t)) are exact at every n where the fibre count exceeds the small term.",
+  "limitations": "Exactness at every length is proved for #353's curve family (2s <= d + 1, m > d(t+1)) and #295's lines (t >= 3, m >= t + 1); at lengths where the small term d(t+1) or t + 1 dominates, nothing new is claimed. The curves two steps past of #337 at (d, t) with 2s > d + 1 and the t = 2 line case (#210, already exact at every length) are not restated. The padding lemma needs unique decoding (k + 2t <= |D|) and at least d + 1 close seeds; it is stated for power-batched curves, not for affine spaces or tensors. Witnesses are over prime fields given by Dirichlet's theorem (as in #293), not over a prescribed field. Ordinary correlated agreement only: no mutual form and no protocol soundness statement.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/353",
+      "relationship": "Credited curves s steps past k + (d+2)t <= n: upper bound max(d(t+1), floor((n+s-1)/t)) and attainment for n = m t + 1 - s. Its selected theorem gives the bound and the extremal curve used here; this record makes the count exact at every length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/295",
+      "relationship": "Credited lines two steps past for all t >= 3: bound max(t+1, floor((n+1)/t)) and attainment for t m - 1 <= n <= t m. Its selected theorem gives both; this record covers the intermediate lengths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Credited curves one step past; its fibre-domain existence lemma (fibres) is used through #353 to build the domains with a spare fibre."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited lines one step past with exactness when t divides n; part (2) at d = s = 1 gives exactness at every length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/228",
+      "relationship": "Credited t = 3 lines two steps past, exact for 3m - 1 <= n <= 3m; part (3) at t = 3 covers n = 3m + 1."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines correlated agreement for Reed-Solomon lines and curves, whose exact close-seed counts the credited records and this record study.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "The limitations of #184, #295, #228 and #353 all leave lengths between fibre multiples open. Multiplying the extremal words by the vanishing polynomial of extra points keeps their close seeds and error sets, and with d + 1 close seeds a joint fit of the padded words must vanish on the extra points, so it descends to the original words."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-padding-exact-close-seed-counts-every-length.json",
+    "reproduce": "Run pnp check research/submissions/rs-padding-exact-close-seed-counts-every-length.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: RSPadExact.result (dependencies pr-353, pr-295)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-353-de6548153ce3-ae8bcefa7878",
+      "use": "Its selected theorem curve_steps_past is applied in part (2): part (2) of it gives the extremal curve on the punctured fibre domain, and part (1) the upper bound on the padded domain. Its definitions Close and Joint (from #293) state parts (1) and (2), and #293's fibres builds the domains.",
+      "importance": "Supplies the curve family, the upper bound and the extremal curve that the padding lemma extends to every length."
+    },
+    {
+      "id": "pr-295-83af5db18b00-40729107addb",
+      "use": "Its selected theorem RSLineAllRadiiTwoPast.result is applied in part (3): part (2) of it gives the extremal line on the punctured fibre domain, part (1) the upper bound on the padded domain; its definitions IsClose and HasJointFit state part (3).",
+      "importance": "Supplies the two-steps-past line bound and extremal line for all t >= 3."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Proved the padding lemma (pad_close, pad_no_joint, with coeffs_zero and nodal_dvd), the translation between the line and curve vocabularies, the spare-fibre domains, and the exactness corollaries. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

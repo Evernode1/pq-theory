@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: Simultaneous height-32 leanXMSS path recording with selectable interior checkpoints",
+  "claim": "In the user-separated compressed oracle, record one complete Merkle authentication path per public key, with at least b interior nodes per path matching a fixed address-indexed digest table. For K=u(b+1), squared operator norm from empty is zero for q<32u and otherwise at most choose(q,K)^2 (6/2^128)^K. Leaf indices, sibling paths and matching levels may all depend on the final database. Setting b=0 requires only the public roots.",
+  "novelty": "Combines a full-height support obstruction with a checkpoint-sensitive exponent without enumerating paths or checkpoint subsets. Distinct user-level tags force separate occupied cells even for coincident digests; the root is charged separately. A one-cell support proof and a binary cross-block estimate give the operator recurrence for arbitrary database-preserving contractions.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.BinaryPartition and Action",
+      "relationship": "Uses the pinned one-query instability bound and compressed basis action; derives the multi-query recurrence here."
+    },
+    {
+      "reference": "pq-theory T1.4 multi-user XMSS and PR #202 on distinct target labels",
+      "relationship": "Different event from signature forgery or depletion: simultaneous path occupancy and address-specific matches, not distinct output labels."
+    }
+  ],
+  "research_direction": "Multi-user compressed-oracle lower bounds for checkpointed Merkle authentication",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Compared the local merged and queued digest and pinned Lean sources. No exhaustive literature search or global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-canopy.json",
+    "reproduce": "Run the pinned full Lean audit on Canopy.forest in the bundled artifact."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Formulated the recording event and supplied its Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fixed keys and targets independent of the oracle. Tagged ideal queries with pinned node bytes, not Keccak, honest key generation, WOTS validity, or a signature security game."
+}

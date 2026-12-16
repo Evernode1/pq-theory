@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: DeepFold multi-point DEEP quotienting, OOD-locked 2-to-1 RS folding CA, and exact |S|^d-(|S|-1)^d multi-round soundness",
+  "claim": "Proves DeepFold.rs_deepfold_ood_quotient_and_folding_soundness (Lean 4.36.0, Mathlib only, zero custom axioms, zero dependencies) over any field F (including binary fields of characteristic 2): (1) Multi-point DEEP out-of-domain quotienting and OOD list disambiguation: for any OOD set Z with |Z| <= k and polynomials P, U of degree < k, P agrees with U on Z iff there exists Q of degree < k - |Z| with P(x) - U(x) = prod_{z in Z}(x - z)*Q(x), preserving exact t-closeness on any domain D disjoint from Z via the DEEP quotient word (w(x) - U(x))/prod_{z in Z}(x - z); moreover, any finite list L of degree-<k polynomials collides pairwise on at most |L|(|L|-1)(k-1)/2 points (2|A| <= |L|(|L|-1)(k-1)). (2) DEEP-coupled 2-to-1 RS folding correlated agreement and sharp 1-exception OOD locking: in the unique-decoding regime k + 3t <= |C| over any 2-to-1 quadratic fiber a_i + b_i = s, a_i*b_i = c, strictly more than t + 1 close folded challenges force 2t-closeness to Q(X) = (1 - X)*P_0(X(s - X)) + X*P_1(X(s - X)) and unique folded decoders (1 - r)*P_0 + r*P_1; for any z != s - z, false claim v != Q(z), and sibling value vsib, at most 1 challenge r in S passes twin-point OOD folding foldVal(z, s - z, v, vsib, r) = g_r(z(s - z)), attained for every rStar in S \\ {z}. (3) Sharp multi-round DeepFold OOD-chained soundness: along any d-level tower with OOD orbit z_{i+1} = z_i(s_i - z_i), z_i != s_i - z_i, any false claim v != P(z_0) is accepted on at most |S|^d - (|S| - 1)^d challenge tuples in S^d under arbitrary adaptive sibling strategies, and whenever |S| >= 2 an explicit adaptive strategy attains the exact count |S|^d - (|S| - 1)^d.",
+  "novelty": "Formalizes the core Reed-Solomon proximity and out-of-domain soundness architecture of DeepFold (multi-point DEEP quotienting, OOD list disambiguation, 1-exception OOD-locked 2-to-1 quadratic-fiber correlated agreement, and exact multi-round OOD-chained soundness) uniformly across all field characteristics including char(F) = 2. Unlike the loose union bound d*|S|^(d-1) or the 2*d*|S|^(d-1) quadratic Sumcheck bound, proves the exact tight multi-round OOD-chaining threshold |S|^d - (|S| - 1)^d together with a constructive matching adaptive strategy attaining equality for every d and |S| >= 2.",
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, multi-point DEEP quotienting, and exact DeepFold OOD-chained folding soundness",
+  "prior_art": [
+    {
+      "reference": "Ben-Sasson, Goldberg, Kopparty, Saraf (ITCS 2020, https://eprint.iacr.org/2019/336)",
+      "relationship": "Introduces DEEP-FRI out-of-domain sampling and quotienting to strengthen RS proximity soundness; Part 1 formalizes multi-point DEEP quotient distance preservation and OOD list disambiguation in Lean 4.36.0."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf (BCIKS20, https://eprint.iacr.org/2020/654)",
+      "relationship": "Establishes proximity gaps and correlated agreement for RS codes; Part 2 couples unique-decoding 2-to-1 quadratic-fiber CA with exact 1-exception OOD locking."
+    },
+    {
+      "reference": "Guo, Liu, Huang, Qu, Tao, Zhang (2024): DeepFold — Efficient Multilinear Polynomial Commitment from Reed-Solomon Code and Its Application to Zero-Knowledge Proofs",
+      "relationship": "Combines DEEP out-of-domain evaluation with 2-to-1 RS folding for multilinear commitments; this artifact formalizes its multi-point DEEP quotienting, 1-exception OOD folding lock, and exact |S|^d - (|S| - 1)^d multi-round soundness."
+    },
+    {
+      "reference": "Credited pq-theory PR #49 (pr-49-021c1ef32d1b-023cd785d504)",
+      "relationship": "Formalizes OOD disambiguation and coset-folding IOPP soundness under multiplicative coset folding; this work formalizes multi-point DEEP quotienting, field-agnostic 2-to-1 quadratic-fiber OOD locking, and exact |S|^d - (|S| - 1)^d multi-round attainment."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2019/336",
+        "title": "DEEP-FRI: Sampling Outside the Domain Improves Soundness",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Lior Goldberg",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Introduces DEEP out-of-domain quotienting and OOD list disambiguation; formalized in Part 1 over arbitrary fields.",
+        "priority_evidence": "IACR ePrint 2019/336; published at ITCS 2020."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Establishes RS correlated agreement; coupled with 1-exception OOD locking in Part 2.",
+        "priority_evidence": "IACR ePrint 2020/654; published at FOCS 2020 and JACM."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/1705",
+        "title": "BaseFold: Efficient Field-Agnostic Polynomial Commitment Schemes from Foldable Codes",
+        "authors": [
+          "Hadas Zeilberger",
+          "Binyi Chen",
+          "Ben Fisch"
+        ],
+        "relationship": "Establishes field-agnostic 2-to-1 quadratic-fiber multilinear RS encoding; extended here with DeepFold OOD-chained soundness and exact |S|^d - (|S| - 1)^d attainment.",
+        "priority_evidence": "IACR ePrint 2023/1705; published at CRYPTO 2024."
+      }
+    ],
+    "discovery_basis": "Checked all merged submissions and open PRs in MuncleUscles/pq-theory for DeepFold and multi-point DEEP quotienting: none existed. Formalized multi-point DEEP quotienting, pairwise OOD list disambiguation, 1-exception OOD-locked 2-to-1 folding CA, and exact |S|^d - (|S| - 1)^d multi-round OOD-chained soundness with matching attainment in Lean 4.36.0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-deepfold-ood-quotient-folding-soundness.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-deepfold-ood-quotient-folding-soundness.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4A6F57DC09e43678Edd35F4ED198D18d6aA2FF7d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the three-part DeepFold Summit T5 theorem in Lean 4.36.0, proving multi-point DEEP quotient distance preservation, pairwise OOD list disambiguation, 1-exception OOD-locked 2-to-1 RS folding correlated agreement, and the exact sharp |S|^d - (|S| - 1)^d multi-round OOD-chaining soundness bound with constructive attainment."
+  },
+  "limitations": "2-to-1 folding correlated agreement in Part 2 is proved in the unique-decoding regime k + 3t <= |C| over arbitrary fields; extending DeepFold OOD-locked folding correlated agreement to the Johnson list-decoding regime 1 - sqrt(rho) and proving full adaptive query-phase soundness remain open directions for future work."
+}

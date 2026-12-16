@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: every monomial centre x^e vs RS(q,2) - exact free-orbit reduction of the spectrum to the seeds c*x^e = x+1, gcd laws",
+  "claim": "MonomialCentreOrbit.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Let F be any finite field (every characteristic), q = |F|, e >= 2 any exponent, agree e a b = #{x in F : x^e = a + b*x} the agreement of the monomial centre x^e with the affine line a + b*x of the dimension-two Reed-Solomon code RS(q,2) on all of F, lines e t = #{(a,b) : agree e a b = t}, and seed e c = #{x in F : c*x^e = x + 1}. The theorem proves, for every F and every e >= 2 at once: (1) agree e a b <= e for every line. (2) Scaling transport: for a, b != 0, agree e a b = seed e (a^(e-1)/b^e); the scaling x -> lambda*x acts freely on generic lines and its orbits are exactly the fibres of c = a^(e-1)/b^e. (3) Exact spectrum decomposition: for every t, lines e t = (q-1)*#{c != 0 : seed e c = t} + #{a : agree e a 0 = t} + #{b != 0 : agree e 0 b = t}. (4) Hence for every t the number of generic lines (a, b both nonzero) at agreement t is divisible by q-1. (5) Constant lines: agree e 0 0 = 1, and for a != 0, agree e a 0 = gcd(e, q-1) if a is an e-th power and 0 otherwise. (6) Homogeneous lines: for b != 0, agree e 0 b = 1 + gcd(e-1, q-1) if b is an (e-1)-th power and 1 otherwise. (7) Exact counts: #{nonzero e-th powers} * gcd(e, q-1) = q-1 and #{nonzero (e-1)-th powers} * gcd(e-1, q-1) = q-1. So the complete RS(q,2) agreement spectrum of x^e is determined by the one-parameter trinomial family c*x^e = x+1 (q-1 seeds instead of q^2 lines) plus two closed-form gcd orbits, and every list size lines e t is congruent mod q-1 to the explicit constant/homogeneous contribution: (q-1)/gcd(e,q-1) lines at agreement gcd(e,q-1), (q-1)/gcd(e-1,q-1) lines at agreement 1+gcd(e-1,q-1). In the Lean statement the counts in (3), (4) and (7) are the named definitions seeds, constLines, homLines, generic and powers (Nat.card of the corresponding subtypes, equal to the Finset counts above).",
+  "novelty": "Credited and open monomial-centre results on this track are fixed-exponent or fixed-field: cubic x^3 full spectrum (credited #628), quartic x^4 (#556, #669, #672), quintic agreement four (#784), sextic agreement five (#897), GF(16) monomial profiles (#114), and dozens of open single-instance PRs (for example x^15 vs RS(71,2) list 5 at 15, x^12 vs RS(73,2) list 6 at 12, x^5 vs RS(41,2) list 18 at 5). The fixed-exponent proofs use scaling ad hoc inside one exponent. This submission proves the general structural law for every exponent e >= 2 and every finite field in one theorem: the free scaling action with the explicit invariant c = a^(e-1)/b^e and the exact decomposition lines e t = (q-1)*#{seeds at t} + constant + homogeneous parts, with the constant and homogeneous parts in closed gcd form. It explains the top lists of the single-instance PRs as orbit counts (e.g. x^15 over F_71: homogeneous lines reach 1+gcd(14,70)=15, exactly 70/14 = 5 of them; constants reach gcd(15,70)=5) and forces every generic agreement class to come in blocks of q-1. Closest related: credited #75 (pencil x^(n+1)+z x^n, joint agreement max(2, gcd(n,q-1))) studies a correlated-agreement pencil, not the line spectrum of x^e; credited #874/#785 treat character centres, not monomials.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/628 (credited: cubic centre x^3 vs RS(q,2) exact spectrum)",
+      "relationship": "Fixed exponent e = 3 full spectrum. This submission does not recompute the cubic spectrum; it proves the exponent-uniform orbit decomposition that every such spectrum satisfies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/669 (credited: quartic centre x^4 exact spectrum) and #556 (quartic agreement-three gap)",
+      "relationship": "Fixed exponent e = 4, characteristic not 2 or 3; its n_3 = q-1 or 0 and the (q-1)/3 cube lines are instances of the free-orbit law (4) and the constant-line gcd law (5) proved here for all e."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/784 (credited: quintic centre agreement four) and #897 (merged: sextic centre agreement five)",
+      "relationship": "Fixed exponents e = 5, 6 using scaling inside one exponent; their list q-1 or 0 outcomes are instances of the general divisibility law proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/75 (credited: RS pencil x^(n+1) + z x^n, joint agreement max(2, gcd(n, q-1)))",
+      "relationship": "Uses n-th roots and gcd(n, q-1) for a correlated-agreement pencil; different object (pencil joint agreement, not the line spectrum of a monomial centre)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/874 (credited: order-d multiplicative character centre vs RS(q,2))",
+      "relationship": "Character centres chi_d; the monomial x^((q-1)/d) agrees with chi_d off 0, but the general monomial x^e (any e) and its orbit decomposition are not covered there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357 (credited: factorial moments of RS agreement to any centre)",
+      "relationship": "General moment identities for any centre; they do not give the orbit decomposition or the gcd classification of constant and homogeneous lines."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: exact RS(q,2) agreement spectra of monomial centres for every exponent and field, orbit reduction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background on Reed-Solomon codes and list decoding; the orbit decomposition is proved here from first principles.",
+        "priority_evidence": "Classical background; no priority claimed for the background theory or for the classical count of solutions of x^n = a in a cyclic group."
+      }
+    ],
+    "discovery_basis": "On 2026-12-14 searched the local research branch (347 merged submissions), the ledger list (570 records) and all 1074 pq-theory PR titles plus GitHub PR search for general-exponent monomial centres, orbit reductions and gcd laws; found only fixed-exponent or fixed-field monomial results and the pencil result #75. Before formalizing, the full statement (decomposition for every t, transport, gcd laws, counts, bound) was brute-force checked over all prime fields q < 60 and 2 <= e <= 15: 2261 spectrum cases, 0 mismatches. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monomial-centre-rs2-orbit-reduction.json",
+    "reproduce": "Run pnp check research/submissions/monomial-centre-rs2-orbit-reduction.json --lean under Policy v7 and audit MonomialCentreOrbit.result (Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Conjuncts: agreement bound, scaling transport, exact decomposition, q-1 divisibility, constant-line and homogeneous-line gcd laws, power counts."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x318845423d544183fC850B8b5186A5595DD0671F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "cursor"
+    },
+    "contributions": "AI-assisted (agent run for cruzlxyz): chose the statement, brute-force checked it over prime fields, and wrote the Lean 4.36.0 formalization (free scaling bijection (c, lambda) -> (lambda^e/c, lambda^(e-1)/c), fibre counts via the cyclic unit group and powMonoidHom kernel, root bound via Polynomial.roots)."
+  },
+  "limitations": "Dimension-two code RS(q,2) on the full field only. The theorem reduces the generic part of the spectrum to the one-parameter seed family c*x^e = x+1 but does not evaluate #{c : seed e c = t} in closed form for general e (that needs exponent-specific algebra or character-sum bounds, as in the fixed-exponent results). No claim for RS(q,k) with k >= 3 or for evaluation domains smaller than F."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: absolute-value centre min(x,p-x) vs RS(p,2) exact spectrum {0,1,2,(p+1)/2}, census, list 2 above Johnson (formal)",
+  "claim": "For prime p=2m+1 with m>=2 (p>=5), the folded absolute-value centre f(x)=min(x,p-x) on representatives x in [0,p) (f(x)=x for x<=m, f(x)=p-x for x>m) against all p^2 affine lines (a,b) of RS(p,2), agreement #{x<p:(a*x+b)%p=f(x)}, the artifact proves in core Lean with no imports the complete exact spectrum: agreement takes only values 0,1,2,m+1=(p+1)/2; the numbers of lines at these levels are exactly m(m+2), 2m^2+2m-1, m^2 and 2; agreement m+1 holds iff (a,b)=(1,0) or (a,b)=(p-1,0), i.e. exactly the two piece lines y=x and y=-x; hence levels 3..m are empty, agreement >=3 forces agreement (p+1)/2, and the list size above the Johnson agreement scale sqrt(p) is exactly 2 while max agreement is (p+1)/2. This is a finite exact T5 proximity/list instance, not a general proximity-gap claim.",
+  "novelty": "The interval-folded absolute-value centre has zero hits for absolute-value/absolute value across all 356 research-branch submission slugs, the bricks index (2391 bricks), and 634 open + 574 closed (355 merged) PR titles on pq-theory rechecked 2026-12-14. Algebraic centres (monomial, Legendre, trace, norm, inverse, subfield, cubic/quartic) are a different family: this centre is defined by the representative fold min(x,p-x), is two-to-one onto [0,m] except 0, and its two pieces are the lines y=x on [0,m] and y=-x on [m+1,p-1] with unequal piece sizes m+1 and m. The contribution is the complete census at every level, not only a list bound: the exact counts m(m+2), 2m^2+2m-1, m^2, 2 and the empty 3..m cliff, proved by slope classification plus first and second factorial moments over all p^2 lines.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #1161 piecewise-polynomial RS centre list frontier (open)",
+      "relationship": "General partition into pieces: non-piece agreement at most sum min(part,t) and list above m*t consists of pieces. It states no exact spectrum or census for any centre; here the specific two-piece absolute-value centre over F_p gets the full level-by-level census including levels 0,1,2 and the exact empty cliff, which the frontier bound does not determine."
+    },
+    {
+      "reference": "pq-theory PR #1080 signed-identity centre chi(x)*x exact spectrum (open)",
+      "relationship": "Centre split by Legendre symbol (squares vs non-squares), an algebraic/multiplicative partition. Here the split is the interval fold [0,m] vs [m+1,p-1] from min(x,p-x); the centre function, its fibres and the maximiser geometry are different, and no Legendre symbol or quadratic-residue structure is used."
+    },
+    {
+      "reference": "pq-theory PR #830 sawtooth word t mod m vs RS(Bm,2) over Rat interval (open)",
+      "relationship": "Periodic sawtooth over the rationals on an interval domain with B blocks, not a centre over the prime field F_p against RS(p,2) lines modulo p; here agreement is modulo a prime and the fold has exactly two pieces of sizes m+1,m."
+    },
+    {
+      "reference": "pq-theory PR #1031 arbitrary m-subset indicator 1_S vs RS(q,2) complete spectrum (open)",
+      "relationship": "0/1-valued indicator centre; here the centre is multi-valued (values 0..m, each nonzero value twice), with piece lines y=+-x attaining (p+1)/2, a different spectrum mechanism."
+    },
+    {
+      "reference": "pq-theory credited/open monomial, Legendre, trace, norm, inverse, subfield centre spectra (e.g. t5-legendre-centre-rs2-spectrum, trace-centre-rs2-spectrum, norm-centre-rs2-spectrum, inverse-centre-rs2-spectrum slugs)",
+      "relationship": "Algebraic centres defined by powers, character, trace, norm or inversion in extension fields; none is the representative absolute-value fold, and their spectra/censuses do not imply this census."
+    },
+    {
+      "reference": "pq-theory PR #876 few-valued centre proximity frontier (merged)",
+      "relationship": "Constant pieces only; here pieces are the nonconstant lines x and -x and the result is an exact census, not a cap."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity: exact agreement spectra/censuses for structured centres above Johnson, here the absolute-value fold.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact spectrum found from the two-piece structure (slopes a not in {1,-1} meet each piece at most once; piece slopes give the two maximisers) plus first and second factorial moments sum agree=p^2 and sum agree(agree-1)=p(p-1) over all lines, solving for the census. Spectrum verified in Python for all primes 5<=p<100 before formalising. Prior-art search 2026-12-14: all 356 research-branch submission slugs, ethpq.org bricks index (2391 bricks, generated 2026-12-14T11:04Z), 634 open and 574 closed PR titles on pq-theory; absolute-value zero hits, nearest neighbours #1161/#1080/#830/#1031 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-absolute-value-centre-rs2-exact-spectrum.json",
+    "reproduce": "Core Lean 4.36.0, imports []: lean --trust=0 on the bundle source exits 0; #print axioms Contribution.result gives exactly propext, Classical.choice, Quot.sound. Also run pnp check research/submissions/t5-absolute-value-centre-rs2-exact-spectrum.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered the absolute-value centre exact spectrum and census, verified it computationally for primes p<100, proved everything in self-contained core Lean (no imports, arithmetic encoding of lines/agreement as Nat sums), ran the three-way prior-art search and packaged the submission. AI agent work under human direction; no dependencies on credited bundles."
+  },
+  "limitations": "Dimension-2 exact instance only: prime p=2m+1>=5, centre defined via least representatives min(x,p-x); p=3 is excluded (levels 2 and m+1 merge). No general RS proximity gap, higher-dimension RS(p,k) spectrum, or extension-field analogue is claimed."
+}

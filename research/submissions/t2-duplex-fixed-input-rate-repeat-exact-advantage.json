@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: fixed-input duplex rate-repeat exact advantage, positive iff 2<=q<r, capacity-free sign (formal)",
+  "claim": "Ideal-permutation duplex on rate/capacity alphabets of sizes r,c>=1: absorb the same block m before each of q calls from a fixed initial state s0, and accept iff the q+1 squeezed rates (including the initial rate) are pairwise distinct. The exact number of accepting permutations is (prod_{i<q} c*(r-1-i))*(rc-q)!, and the exact number of accepting functions is (prod_{i<q} c*(r-1-i))*(rc)^(rc-q), with the same numerator product in both models. Hence, in cleared-denominator form, the permutation acceptance mass strictly exceeds the function acceptance mass iff 2<=q<r, and the two masses are exactly equal otherwise; the sign of the advantage is independent of the capacity size c. Theorem DuplexRepeat.duplex_rate_repeat_exact, Lean 4.36.0, Mathlib only, no dependencies.",
+  "novelty": "New sequential duplex distinguisher structure on this track: a fixed input block is re-absorbed before every call and the test is pairwise distinctness of the whole rate transcript including the initial rate. The trajectory-tuple fibre count gives one shared numerator prod_{i<q} c*(r-1-i) for both the permutation and function models, so the advantage sign collapses to the exact dichotomy 2<=q<r with no dependence on capacity size. Prior duplex/sponge results use two calls, inverse queries, output feedback, replay/forgery, parallel messages or final-rate-only release; none counts fixed-input iterated rate transcripts or states this capacity-free sign frontier.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#592 (credited): exact optimal advantage of a two-call duplex distinguisher with one targeted inverse query.",
+      "relationship": "Two calls plus an inverse-permutation query and an optimal-test analysis; no fixed-input iteration over q calls, no whole-transcript rate-distinctness count, and no capacity-free sign dichotomy."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1121 (open): exact optimal advantage of output-feedback duplex sponge, 2-torsion resonance frontier.",
+      "relationship": "The absorbed block is the previous output, not a fixed block re-absorbed each call; the resonance frontier is about output feedback, not pairwise rate distinctness of an iterated trajectory."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#656 (open): delayed XOF release after q iterations of a uniform permutation, exact optimal advantage via first-return divisors.",
+      "relationship": "Only the final rate is revealed after iterating the bare permutation with no absorb step; here every intermediate rate is observed, an absorb translation precedes each call, and the comparison model is a uniform function."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#127 (credited, t2-sponge-all-pairs-exact-birthday-advantage): all-pairs sponge birthday distinguisher over parallel one- and two-block messages.",
+      "relationship": "Parallel independent messages with a reset block; collisions are across messages, not along one sequential duplex trajectory with state carried between calls."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#771 (open): duplex replay forgery exact frontier, optimal success (r+c-2)/(rc-1).",
+      "relationship": "A forgery game after one observed tag with an adversary-chosen second block; no q-call fixed-input transcript count and no permutation-versus-function advantage sign classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#649 (open): permutation-versus-function advantage in a two-call duplex with a labelled first rate.",
+      "relationship": "Exactly two calls and a label of the first rate; the present result is q sequential calls with the full rate transcript and an exact threshold in q versus r."
+    },
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, 'Duplexing the sponge: single-pass authenticated encryption and other applications', SAC 2011.",
+      "relationship": "Introduces the duplex construction and its security intuition; it does not give the exact finite rate-repeat acceptance counts or the 2<=q<r sign dichotomy proved here."
+    },
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, 'On the indifferentiability of the sponge construction', EUROCRYPT 2008.",
+      "relationship": "Asymptotic indifferentiability bounds for sponge hashing; no exact finite-sample duplex transcript count or capacity-independent advantage sign."
+    }
+  ],
+  "research_direction": "Summit T2.5 (B3): exact finite-sample sponge/duplex distinguisher frontiers in the ideal-permutation model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the ResearchV6 ledger get_config (sole milestone a1-qrom-collision-bound-capped already claimed_by pr-2, none retired), all 354 credited research-branch slugs, the live bricks index (336 pq-theory bricks; duplex query returns only PR #592), and all 1,133 open+merged PR titles (561 open) for duplex, rate-repeat, fixed-input, iteration, cycle and return keywords. No credited slug, brick, or PR title states fixed-input duplex rate-transcript distinctness; closest items are differentiated in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-duplex-fixed-input-rate-repeat-exact-advantage.json",
+    "reproduce": "Run pnp check research/submissions/t2-duplex-fixed-input-rate-repeat-exact-advantage.json; locally compiled with Lean 4.36.0 --trust=0 against the pinned Mathlib, exit 0, axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbC480bc18a15f4e3dBf35B923FB731222a536619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after ledger, credited-slug, bricks and open/merged PR collision scans; derived the shared-numerator fibre count and capacity-free sign dichotomy; stated and proved it in Lean 4.36.0 with Mathlib only and no dependencies. Prepared with AI agent assistance."
+  },
+  "limitations": "Ideal permutation versus ideal function, classical queries, one fixed absorbed block, fixed initial state, rate-only observation, and the specific pairwise-distinctness test; this is not an optimal-test claim over all transcript tests, not an indifferentiability bound, and not a claim about concrete Keccak-f[1600]. Equality outside 2<=q<r includes the pigeonhole regime q>=r where both acceptance counts are zero."
+}

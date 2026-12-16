@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: extension-field affine batching of base-field RS words is exact at every threshold iff (1, alpha) is K-independent, with an explicit witness",
+  "research_direction": "T5 Reed-Solomon proximity gaps: correlated agreement for batched (interleaved) RS codes over field extensions",
+  "claim": "Sca.subfield_affine_batching_exact_threshold: for any field extension L/K, finite domain D in K, k < |D| and any m: (1) for base-field words u_0..u_m and every threshold a, correlated agreement with RS_L(D,k)^{m+1} holds iff it holds with RS_K(D,k)^{m+1}; (2) for every alpha in L^m, the batched word u_0 + sum alpha_i u_i has agreement a with RS_L(D,k) exactly when (u_0..u_m) has correlated agreement a, for all base-field tuples and all thresholds a (no radius restriction, including beyond Johnson), if and only if (1, alpha_1, ..., alpha_m) is K-linearly independent; when it is dependent, the explicit words u_j(x) = c_j x^k batch to the zero word (full agreement |D|) while their correlated agreement is at most k; (3) for finite K and L the number of such alpha is prod_{i=1}^m (|L| - |K|^i); (4) consequently a base-field tuple without correlated agreement a has at most |L|^m - prod_{i=1}^m (|L| - |K|^i) bad challenges.",
+  "novelty": "#388 gives exact unique-decoding correlated agreement for same-field affine spaces (2e < n-k+1 only); #632 and #518 treat single-word list sizes under extension of scalars at agreement k and k-1. None characterizes which extension-field challenge tuples make affine batching of base-field words exact. The new content is the iff (exactness at every threshold, with no radius restriction, exactly for K-independent (1, alpha)) and the explicit witness u_j = c_j x^k for every dependent tuple; the forward direction uses coefficientwise K-linear functional projection of L[X] to K[X]. The count of independent tuples in (3) is the standard count of linearly independent vectors and is included only to make the bad-challenge bound explicit.",
+  "limitations": "Base-field words and base-field evaluation domain only; the challenges range over the extension field. The bound in (4) counts dependent tuples and is not claimed to be tight for a particular tuple. Requires k < |D| for the witness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/632",
+      "relationship": "Single-word RS lists under extension of scalars at agreement k and k-1; here correlated agreement of batched tuples at every threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/518",
+      "relationship": "Extension-valued centres as erasures for single-word list size; not batching."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "Exact unique-decoding correlated agreement for same-field affine spaces; here extension-field challenges at all radii, characterized exactly."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked which extension-field challenges make affine batching of base-field RS words exact for correlated agreement; proved the iff via K-linear functional projection, built the dependent-tuple witness in Lean, and screened pq-theory T5 PR titles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the characterization in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-subfield-affine-batching-exact-challenges.json",
+    "reproduce": "pnp check research/submissions/pq-rs-subfield-affine-batching-exact-challenges.json --lean"
+  }
+}

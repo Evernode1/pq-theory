@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Exact conflict counts for Reed–Solomon lists on two prescribed supports",
+  "claim": "Let a finite field have size Q, let P be a set of m poles with monic vanishing polynomial D, and consider every rational received word A/D with deg A < m. Fix supports S and T avoiding P, each of size at least the positive Reed–Solomon dimension k, and assume |S union T| ≤ k+m. Write d=k+m−|S union T| and e=max(0,k−|S intersection T|). Exactly Q^(d+e) numerators admit a degree-below-k decoder on both supports. Exactly Q^d (Q^e−1) of them have distinct decoders. Thus conflicts occur precisely when the overlap has fewer than k points, and the conditional collision probability among the numerators that decode on both supports is Q^(−e).",
+  "novelty": "This counts the second-order overlap of two prescribed decoding events and separates compatible and conflicting decoders. The overlap below k leaves e free coordinates for the decoder difference. A degree-bounded interpolation correction realizes every such difference, and the vanishing polynomial of the union supplies d additional coordinates. This gives an exact count even at |S union T|=k+m and when one support alone has the minimum k points.",
+  "limitations": "The rational family uses a common square-free denominator, and the two supports avoid the poles. The interpolation construction requires |S union T| ≤ k+m. The theorem counts numerators for a prescribed pair of supports and does not bound the full list at an arbitrary received word or settle the general proximity-gap conjecture.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/356",
+      "relationship": "The single-support theorem counts the space of numerators decodable on one prescribed support by monic division. This work treats separate decoders, including overlap below k where the two polynomials may differ, and counts the exact size of that conflicting part."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+      "relationship": "PoleSieve classifies exact agreement supports for a fixed rational received word. The present result varies the numerator while fixing two supports and counts the resulting instances with both decoders."
+    }
+  ],
+  "research_direction": "Summit T5.2. Exact joint list sizes and decoder conflicts for rational Reed–Solomon received words.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/356",
+        "title": "Exact rank of common agreement for rational Reed–Solomon words",
+        "authors": [
+          "amzar1st"
+        ],
+        "relationship": "Uses the same rational received-word model and monic quotient and remainder reconstruction. The new interpolation correction and decoder difference parameter handle two distinct supports.",
+        "priority_evidence": "The earlier single-support theorem merged as pq-theory PR #356."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+        "title": "Exact Reed–Solomon lists and extremal list mass for rational received words",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "The rational family and exact support perspective originate in the PoleSieve result.",
+        "priority_evidence": "Merged as pq-theory PR #42."
+      }
+    ],
+    "discovery_basis": "The difference q−p of the two decoders vanishes on the intersection. Multiply its free factor by that vanishing polynomial, then interpolate the discrepancy A−Dp with values zero on S and D(q−p) on T. Dividing the resulting discrepancy by D recovers A and p. Conversely, uniqueness of each decoder recovers both coordinates. Exhaustive tests compared both predicted counts against direct enumeration for 9,362 support pairs over four prime fields."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-support-decoder-conflicts.json",
+    "reproduce": "pnp check research/submissions/rs-two-support-decoder-conflicts.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3ee7bb1c0ed0b12ce76c659e20970cefa4c12baf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex derived the two-support enumeration, tested the formulas over small fields, and formalized the argument in Lean for the GitHub contributor of record."
+  }
+}

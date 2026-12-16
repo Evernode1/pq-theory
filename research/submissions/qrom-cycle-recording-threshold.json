@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact tightness threshold for simple k-cycle recording in coherent fresh compressed phase queries",
+  "claim": "For k positive and any normalized finite superposition of labelled branches, each making q distinct fresh nontrivial phase queries over a finite abelian group of size N, the squared amplitude mass recording some simple directed k-cycle is at most (q falling k)/(k N^k). Equality holds if and only if q < 2k. Addresses and characters may depend on the branch.",
+  "novelty": "The event ranges over all injectively placed cycles, not a prescribed path. Starting vertices count the ordered witnesses exactly. A common vertex forces agreement up to rotation, whereas two disjoint cycles give a strictly positive gap starting at q = 2k.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase and CommutatorBound",
+      "relationship": "Uses the existing phaseCell fresh column and normalization; the orbit count and strictness argument are separate."
+    },
+    {
+      "reference": "pq-theory #270, seeded hash-chain recording",
+      "relationship": "Here the seed is not fixed, all cycle vertices must be distinct, and cyclic rotations are counted only once."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by counting embeddings and comparing the first moment with the union event. Checked the supplied queue digest and pinned APIs, not a comprehensive literature search; no priority claim for classical cycle counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-cycle-recording-threshold.json",
+    "reproduce": "Check OrbitMass.cycle_recording with the pinned Lean 4.36 policy 7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem formulation, Lean proof and verification."
+  },
+  "limitations": "One fresh phase batch with retained branch labels, not an unrestricted adaptive algorithm. This concerns exact period k, not all periods dividing k. Above the equality threshold it proves strictness, not an exact probability formula."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lines two steps past k + 3t <= n for every t >= 3: at most max(t + 1, floor((n + 1)/t)) close seeds, disjoint error sets, attained by fibers",
+  "claim": "Selected theorem RSLineThree.result, three parts, for Reed-Solomon codewords of degree below k on a finite domain D of size n over any field F with k + 3t = n + 2 (two steps past the line-lemma hypothesis k + 3t <= n) and t >= 3, and an affine line u + z v with no joint fit (no set B of at most t points off which u and v both agree with polynomials of degree below k). (1) Upper bound: the number of seeds z for which u + z v agrees with a degree-below-k polynomial off at most t points of D is at most max(t + 1, floor((n + 1) / t)). Proof: with at least t + 2 close seeds take exact error sets; two of them have union at least 2t - 1 (else the pair lemma gives a joint fit). If two meet, they meet in one point x, and every other error set avoids their union (by the three-term relation it would otherwise contain both differences, 2t - 2 > t points). Each other decoder differs from the line U + z V through the pair by W = gamma times the vanishing polynomial of A minus its error set (A the common correct set; W = 0 gives a joint fit off {x}), so the degree-t locators of the other error sets take prescribed values on the two differences and at x, and a divided-difference combination of three of them vanishes on 2t - 2 > t points but not at x. So the error sets are pairwise disjoint, of size t except at most one of size t - 1, and |Z| t <= n + 1. (2) Attainment: if P has degree t >= 2, every value in Lambda (|Lambda| = c >= 3) has exactly t preimages in D and D lies over Lambda, then for every y in D the punctured domain D minus y satisfies |D minus y| + 2 = k + 3t with k = (c - 3) t + 1 and carries explicit words with c close seeds and no joint fit; so the bound is exact for n = ct - 1. (3) Non-vacuity: over F_19 with P = X^3 and five cube classes the hypotheses of (2) hold, giving 5 > t + 1 = 4 close seeds at (n, k, t) = (14, 7, 3). Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-12 against all pq-theory records and open PRs. Two steps past k + 3t <= n the credited results are #18 (t + 1 for t >= 3 under the length condition n < (t + 2) t - floor((t + 2) / 2)), our #210 (t = 2: n or n - 1 seeds, triangles) and #228 (the exact count at t = 3 only, via a 4 x 4 Hankel pencil). This record proves the exact two-step bound max(t + 1, floor((n + 1) / t)) and the disjointness rigidity for every t >= 3, by a locator-pencil and divided-difference argument that does not depend on t; for t >= 4 nothing beyond the #18 length condition was known. It also extends the t + 1 range of #18 to every n <= t^2 + 2t - 2. An exhaustive syndrome-space search at t = 3 over F_17 and F_19 for n = 8..17 matched the formula, with pairwise disjoint error sets on every line with 5 or more close seeds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/228",
+      "relationship": "Credited exact count at t = 3, n = k + 7; this record proves the same formula for every t >= 3 by a different, t-independent argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/210",
+      "relationship": "Our credited two-step count at t = 2, where the answer differs (triangles)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Our credited one-step count; its pair lemma and fiber construction are reused (inlined), the construction punctured here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18",
+      "relationship": "Credited t + 1 at k + 3t = n + 2 for t >= 3 under a length condition, which this record removes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited tensor threshold under k + 3t <= n."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exhaustive syndrome-space search at t = 3, n = k + 7 over F_17 and F_19 (n = 8..17): maxima max(4, floor((n + 1)/3)) with pairwise disjoint error sets on every line with at least 5 close seeds; this suggested the disjointness rigidity, proved here for every t >= 3."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-two-past-every-t-disjoint.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-two-past-every-t-disjoint.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 27216811). Selected theorem: RSLineThree.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the formula by computer search, proved the disjointness rigidity by the locator-pencil argument, the count and the punctured-fiber construction, and wrote all Lean in the artifact. Work done by AI coding agents (Claude) operated by the account holder.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "t >= 3 and n = k + 3t - 2 only (t = 2 is #210, with a different answer). Exactness is proved for n = ct - 1 (punctured fibers of a degree-t polynomial, which needs c full fibers in F); for other n only the upper bound is proved. Ordinary correlated agreement for scalar affine lines."
+}

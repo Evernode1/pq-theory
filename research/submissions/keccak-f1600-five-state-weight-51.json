@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: every five-state Keccak-f[1600] differential trail has weight at least 51 (up from 50), on PR #493's closure alone",
+  "claim": "Selected theorem Five51.keccak_f1600_five_state_weight51, in PR #607's statement form (pinned EthLib round and lambda, the explicit row restriction weight wt, any round indices, nonzero input a, real round-transition witnesses a -> b -> c -> d -> e): 51 <= wt a + wt b + wt c + wt d + wt e. New step k38: if a state e is not spread over two slices, the state c two before it weighs at least 38. The state d between is outside the theta kernel with lambda d in one slice (PR #140 slices_transfer, forward_slices, kernel_pair), so it has at least 19 active rows (s19, from PR #420); lambda c has the same active rows, each costing at least 2. PR #420 states s19 with a weight hypothesis stateChiWeight (lambda d) <= 14 that its proof never uses; it is dropped here. Proof of 51: a light first triple (<= 36) gives 32 + 42 (PR #493 left_junction). Otherwise a + b + c >= 37 and the last two states need 14. e outside the kernel: d + e >= 22 (PR #92 wWindow, win22), total 59. e in the kernel and spread over two slices: e >= 6 (k6) and d >= 8 (k8, PR #140 kernel_slice_cost), total 51. e in the kernel in one slice: a + b >= 8, c >= 38 (k38), d >= 4, e >= 4 (kernel_left4, kernel_right4), total 54. This last case is where PR #766's tail3 (with oneSlice32's 32) stops at 48.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory PRs. The best credited five-state bound is 50 (PR #607, same account, in PR #420's closure); before it 49 (PR #420) and 48 (PR #766's fiveFixed form on PR #493). No open PR claims five states above 50. The weight vector [4, 9, 24, 4, 9] meets every credited window bound of length at most 4 (2: 8, 3: 32, 4: 41) and PR #493's light-triple rule (its triples weigh 37), yet totals 50, so 51 needs a new local fact. The kernel tail [4, 4, 32, 4, 4] (48) meets PR #140's local rules and PR #766's tail3; k38 lifts its middle state to 38. The method is new for five states: PR #607 reached 50 from PR #420's engine, while this proof needs only PR #493's closure plus PR #420's 200-line s19 (which PR #420 used for a different case split). Published computer-search bounds (Mella, Daemen and Van Assche 2017) are far stronger, so this is a formalization step for the repository's machine-checked frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Dependency (same account): credited six-state bound 74. Its selected theorem appears in the final proof term. light with NK.closed, left_junction, tripleLB, minRows, wWindow and stepLane are called, never copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Transitive dependency through PR #493: wWindow, minRows, the shiftZ lemmas, ofLanes_injective and laneWeight are called."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Transitive dependency through PR #493: kernel_slice_cost, kernel_left4, kernel_right4, slices_transfer, forward_slices, kernel_pair, peer_slice, two8, nz and round_rows are called; s19 calls slice_separate, active_cost, lam_bit, colParity_theta, odd_of, even_of_not_odd, bit_of_parity, step_exists, pred_succ and succ_ne."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "Credited four-round bound 38 by another account (CC0-1.0 OR MIT OR Apache-2.0). Its few5 and out_bit (about 50 lines, using only PR #140) are copied with attribution for k6. PR #292 is outside PR #493's closure."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+      "relationship": "Mella, Daemen and Van Assche (ToSC 2017): published computer-search bounds, six rounds at least 92; the bounds here are weaker and machine-checked."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/420",
+      "relationship": "Credited five-round bound 49 by another account (CC0-1.0 OR MIT OR Apache-2.0). Its s19 with helpers (nrows, rows_weight, rows_same, four_le_univ_sum and namespace S19, about 210 lines using only PR #140 and one 1024-case decide) is copied with attribution; the unused weight hypothesis is dropped. PR #420 is outside PR #493's closure and is not declared (declaring it with PR #493 exceeds the hosted time budget)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/607",
+      "relationship": "Credited five states 50 (same account), in PR #420's closure. Superseded: 51 replaces 50, with a different case split on PR #493's closure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/766",
+      "relationship": "Credited residue laws (same account). k6, k8, left4, right4 and win22 are restated from it with their proofs (light42, pair8 and triple come from PR #684 through it); its fiveFixed gave 48 on the same closure."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "The kernel and row-cost vocabulary used in the case split comes from this paper; every case is proved in Lean.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549), years before this repository."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Reports far stronger computer-search bounds. This record proves weaker bounds in Lean with a different, junction-based argument.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "No discovery is claimed. The only decide checks are PR #420's phiT (1024 single-slice parity cases) and parT (125 cases), copied with s19."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-five-state-weight-51.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-five-state-weight-51.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem Five51.keccak_f1600_five_state_weight51. The single declared dependency is pr-493-7821c862bc7b-8b0e4b393e76, whose closure covers PRs #92 and #140. Locally, Lean 4.36.0 compiles the new block against the cached PR #493 closure in under a minute, with axioms propext, Classical.choice and Quot.sound. The monolithic Policy v7 assembly of PRs #92, #140 and #493 plus this bundle compiles in 665 s (peak 8.6 GB) on 2 CPUs, the same order as PRs #684, #766 and #862 (659 s, 645 s, 659 s). A proof-reference export finds PR #493's selected theorem in the final proof term."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "KNBench.keccak_f1600_six_round_weight74 appears in the final proof term. light with NK.closed, left_junction and tripleLB give the light-triple branch; minRows and wWindow give win22; PR #140's kernel and slice lemmas come through its closure.",
+      "importance": "Essential: the light-triple junction closes the light branch, and the closure supplies PR #92's window bound and PR #140's lemmas used by every other case."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder coordinated Claude, Antigravity and Cursor. Antigravity found that PR #420's s19 does not use its weight hypothesis and that it closes the five-state kernel case. Claude wrote k38 and five51, assembled the bundle, timed it and wrote this record. Cursor reviewed the statement and wording. s19 and its helpers are from PR #420; few5 and out_bit from PR #292; the local rules from PR #140; the light-triple engine and window bound from PRs #493 and #92."
+  },
+  "limitations": "Improves only n = 5 (50 -> 51); a +1 step. Longer lengths are unchanged (PR #766's laws and PR #676 already exceed what 5: 51 adds by concatenation). This is a statement about individual trails with independent per-round witnesses, not about differentials. Hosted cost is dominated by re-checking PR #493's closure."
+}

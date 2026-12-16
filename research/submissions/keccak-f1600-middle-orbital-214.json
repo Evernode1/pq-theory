@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4 — Sharp four-round Keccak-f[1600] trail weight of 214 for a two-bit orbital at the second chi input",
+  "claim": "For any three round indices r, s, t and four Keccak-f[1600] round-input differences a, b, c, d with a nonzero, assume each transition has its own witness, e.g. round r (X xor a) xor round r X = b. Let wt be the sum of chi row restriction weights after lambda, as in #140. Suppose lambda b has exactly two set bits at (i,j,q) and (i,k,q), with j different from k. No restriction is placed on the compatible output c. Then wt a + wt b + wt c + wt d is at least 214.\n\nEquality holds if and only if i = 4, {j,k} = {0,4}, wt a = 162, c = lambda b and d = lambda c. For every choice of r, s, t the proof gives states and three explicit witnesses attaining weights (162,4,4,44) at q = 0. A four-round search below 214 can therefore discard every trail with this second chi input.",
+  "novelty": "The low cost of the middle pair in #260 leaves open how cheaply a trail can extend on both sides. This proof determines the exact extension cost even when the second chi output is free. Translation along z reduces the input to 50 orientations. Inverting lambda fixes the preceding chi output b. Minimizing its predecessor cost row by row gives 162 in the winning orientation. For each other orientation a count of active rows alone proves a cost above 214.\n\nIn the winning orientation, 15 of the 16 choices for c force at least 25 distinct active rows in lambda d. Their total weight is at least 162 + 4 + 50 = 216 even before counting wt c. The remaining choice leaves 16 possible final differences. Exactly one reaches the minimum. Lean checks the lane images and forced bits and replays the attaining round witnesses.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/260",
+      "relationship": "The weight-eight minimizers under the even-column condition motivate the two-bit orbital. Here only the second chi input is fixed. The proof covers all 16 compatible outputs and both adjoining transitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "The exact three-round minimum is 32. This proof uses the same bit model, row compatibility relation and translation lemmas to analyze extensions of a prescribed second chi input."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "The four-round bound of 37 supplies the round-witness convention and the bridge from the bit model to the explicit EthLib lane weight."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "The unconditional four-round bound of 38 uses the same explicit weight and independent witnesses. Its proof also illustrates the dependency-reference convention used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/376",
+      "relationship": "The four-round claim of 39 concerns the unrestricted family. The present theorem isolates a subfamily whose exact minimum is much higher."
+    }
+  ],
+  "research_direction": "Summit T2.4 — conditional four-round Keccak-f[1600] differential trail weight bounds and exact minimizers",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/260",
+        "title": "Keccak-f[1600] kernel differential trails: all weight-eight minimizers and a three-step weight split",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "The weight-eight minimizers under the even-column condition motivate the two-bit orbital. Here only the second chi input is fixed. The proof covers all 16 compatible outputs and both adjoining transitions.",
+        "priority_evidence": "The public pq-theory PR #260 was opened on 2026-12-12 and predates this extension."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+        "title": "Keccak-f[1600] 3-round differential trails (T2.3): every nontrivial trail has weight at least 32, and a trail of weight 32 exists",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "The exact three-round minimum is 32. This proof uses the same bit model, row compatibility relation and translation lemmas to analyze extensions of a prescribed second chi input.",
+        "priority_evidence": "The public pq-theory PR #92 was opened on 2026-12-11 and predates this extension."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+        "title": "Summit T2.4: every four-round Keccak-f[1600] differential trail has weight at least 37 (up from 36)",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "The four-round bound of 37 supplies the round-witness convention and the bridge from the bit model to the explicit EthLib lane weight.",
+        "priority_evidence": "The public pq-theory PR #140 was opened on 2026-12-11 and predates this extension."
+      }
+    ],
+    "discovery_basis": "We screened the pq-theory credited ledger and T2 submissions through PR #384. The two-bit equality case in #260 suggested fixing the second chi input. A Python search over the 50 translation classes found the value 214. We then checked the other middle outputs and formalized both the lower bound and attainment over pinned EthLib. The search was limited to this project and this family of trails. We make no claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-middle-orbital-214.json",
+    "reproduce": "With the pinned pq-theory tools and both declared dependency bundles, run pnp check research/submissions/keccak-f1600-middle-orbital-214.json --lean. Inspect Orbital.keccak_f1600_middle_orbital_214 for the lower bound, equality criterion and attaining witnesses."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "We use KeccakTrail.Diff, lam_injective, lam_shiftZ, compatible_shiftZ, rc_mem_CL and two_mul_card_le_chiWeight. The final term pairs KeccakTrail.keccak_three_round_trail_weight with the proof and projects out the new result, following #292. The numerical three-round bound of 32 is not used in the inequality.",
+      "importance": "The compatibility tables restrict the allowed row outputs. Injectivity fixes the predecessor and translation reduces the search to 50 cases. The active-row lemma turns the forced-bit certificates into weight bounds."
+    },
+    {
+      "id": "pr-140-d777f971c78a-0b5b5824db6b",
+      "use": "We use Trail20.rowWeight, Trail20.round_diff_eq_chi_diff, Four37.rowWeight_bridge, Four37.lam_ofLanes and Four37.laneWeight_eq. The final term includes keccak_f1600_four_round_weight37 through the same conjunction and projection as #292. Its bound of 37 is not a numerical premise.",
+      "importance": "These lemmas connect the certificate checks to the explicit restriction weight and EthLib round equations. They also let us replay the concrete witnesses uniformly over all round indices."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder coordinated Codex and Claude on the orbital extension search, certificate generation, Lean proof, packed verification and independent replay. The reused bit model and compatibility lemmas come from acastellana (#92). The weight bridge comes from filipmm (#140), including the Trail20 framework from #19. Lord-Bogdanoff's #260 motivated the orbital case. The formal dependency links follow #292."
+  },
+  "limitations": "This is a conditional family bound. The two-bit condition applies to lambda b, the second chi input. It need not hold for b itself. The unconditional four-round frontier of 38/39 is unchanged. The theorem gives no new six-round bound. Each transition has its own witness, so attainment does not establish a single message pair following the entire trail or an exact multi-round differential probability."
+}

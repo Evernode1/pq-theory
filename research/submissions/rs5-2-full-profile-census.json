@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.3/T5.4: RS(5,2) over F_5 has exactly five list-decoding profiles; census of all 3125 words, list 10 below Johnson, list 2 sharp",
+  "claim": "Rs52ProfileCensus.result proves, in core Lean 4.36.0 with imports [] and no dependencies, the complete list-decoding census of the full-domain Reed-Solomon code RS(5,2) over F_5: the 25 words x -> (a*x + b) % 5 on the coordinates 0..4. A received word is indexed by n < 5^5 = 3125 through its base-5 digits, and its profile is (L1, L2, L3, L4, L5), where Lt is the number of codewords agreeing with it in at least t coordinates. The kernel decide check establishes: (1) agreement 2 is strictly below the Johnson threshold of this code in the convention used on this track, 2^2 = 4 < 5 = n*(k-1); (2) two distinct codewords agree in at most one coordinate; (3) every one of the 3125 received words has exactly one of five profiles, namely (17, 6, 2, 0, 0), (16, 8, 1, 0, 0), (18, 5, 1, 1, 0), (15, 10, 0, 0, 0), (21, 1, 1, 1, 1), and no other profile occurs; (4) each of the 25 blocks of 125 consecutive word indices contains exactly 60, 40, 20, 4, 1 and 0 words of these profiles, so the global counts are 1500, 1000, 500, 100, 25 and 0. Consequences read off from the profiles: the maximum list size at agreement 2 (below Johnson) is exactly 10, attained by exactly 100 words, none of which has any codeword within distance 2, so the covering radius of RS(5,2) is 3; at agreement 3 the list size is at most 2, the elementary bound Lt <= n + (k-1)*binom(L,2), and exactly 1500 words (48 percent of the space) attain list size 2; at agreement 4 decoding is unique for exactly 525 words and the 25 codewords are the only words with a codeword at distance 0.",
+  "novelty": "Title and keyword sweep on 2026-12-13 over all 224 records merged on research and all open pull requests of pq-theory for RS(5, F_5, ZMod 5, 3125, census, profile and Hamming: no record or open PR states a census over the whole Hamming space for any Reed-Solomon code. Existing below-Johnson certificates (for example RS(19,3) list 13, RS(23,3) list 19, RS(37,2) list 14, the GF(16) and RS(31,3) monomial lists) exhibit one explicit received word and its decoder list. Open PR #520 proves for general parameters that the covering radius is n-k with nearest-codeword census C(n,k) for the monomial deep hole; it does not classify the remaining words. New here: the exhaustive classification of every received word of one code into exactly five profiles, the exact count of words attaining the maximum below-Johnson list size (100 words with list 10 at agreement 2), and the exact count of words on which the Johnson-regime list bound is attained (1500 words with list 2 at agreement 3). The sweep was by title and keyword only; PR bodies were not all read.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited t5-2-rs19-list13-below-johnson-cliff and the other single-word below-Johnson list certificates",
+      "relationship": "Each exhibits one explicit received word, its exact decoder list below Johnson and an empty list one agreement step higher. This result instead classifies all 3125 received words of RS(5,2) by their complete profile at every agreement."
+    },
+    {
+      "reference": "pq-theory open PR #520 (covering radius n-k, deep holes and nearest-codeword census)",
+      "relationship": "General covering-radius statement with census C(n,k) for monomial deep holes. The present census agrees with it at n=5, k=2 (radius 3, ten nearest codewords) and adds the full distribution of all received words, which that PR does not give."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding: complete small-field profile census of RS(5,2) (rungs T5.2, T5.3, T5.4)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Computed the census in Python by enumerating all 3125 received words against all 25 codewords on 2026-12-13, then cross-checked the block counts and the encoding (base-5 digits, codeword (a,b) = (i/5, i%5)) with a second script before writing the Lean statement. Duplicate check by title and keyword against the merged records and open PRs of pq-theory; bodies of open PRs #520 and #536 were read. No external source is claimed; the Johnson convention follows the one used in the track's earlier certificates."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs5-2-full-profile-census.json",
+    "reproduce": "pnp check research/submissions/rs5-2-full-profile-census.json --lean under Policy v7. The exhaustive census uses 25 independently kernel-checked blocks of 125 words. Profiles are classified by an injective base-26 numeric code; the canonical theorem and definitions measure 29,402 bytes with the official exporter, below the 32,768-byte limit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cb140Efc704D92abdc57293B2069d9908Cb518B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Kimi K3.1 Pro",
+      "harness": "opencode"
+    },
+    "contributions": "AI-assisted: Python enumeration and cross-check of the census, duplicate check against pq-theory titles and keywords, authoring of the self-contained Lean statement, splitting the computation into 25 independent block proofs, and compacting profile classification with an injective base-26 code after official-exporter measurement."
+  },
+  "limitations": "Scope is one small code: full-domain RS(5,2) over F_5. The result is an exact finite census obtained by kernel evaluation; it is not a general theorem about RS(p,2), a bound for other parameters, or a correlated-agreement or proximity-gap statement, and it says nothing about FRI, STIR or WHIR soundness. The counting argument that explains why exactly these five profiles occur is not formalised. The novelty check covered titles and keywords of merged records and open PRs, not every PR body."
+}

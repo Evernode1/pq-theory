@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Random Reed-Solomon capacity by coordinate resampling: list size ≤ 8 at radius 640,000 and exact worst-case size 4 throughout 589,825–600,000",
+  "claim": "RandomRS.random_rs_capacity (T5.2). Over any finite field F, take ANY finite family U of length-n evaluation tuples. Suppose each coordinate, with every other coordinate fixed at any tuple in U, has at least q allowed values. Let k+s ≤ n. There is one exceptional set E ⊆ U with |E| q^(s+1) ≤ 2^((n+1)(L+1)) (2n²)^(s+1) |U|. Outside E, for every received word and m distinct polynomials of degree < k, 2 ≤ m ≤ L+1, the sum of Hamming distances is strictly greater than (m−1)(n−k−s). In particular each radius r with (l+1)r ≤ l(n−k−s) has list size at most l, simultaneously for 1 ≤ l ≤ L. No independence, subfield or characteristic assumption. The proof also covers repeated sites; usual RS sampling takes injective tuples.\n\nFor length 1,048,576 and dimension 262,144, sample an ordered tuple of distinct points uniformly over any finite field of cardinality at least 2130706433^6 (including a sextic extension of KoalaBear). With failure probability strictly below 2^−128, both guarantees hold simultaneously: every received word has list size ≤ 8 at radius 640,000, and the worst-case list size is exactly 4 at every integer radius from 589,825 through 600,000. These radii exceed the rate-1/4 Johnson radius of 524,288. Exactness is ListLe 4 and not ListLe 3, using the attaining common-root construction of #91. The probability is over code selection, not a cryptographic soundness error.",
+  "novelty": "#91 uses a product over configurations to prove the generic average-radius Singleton bound and needs an exponentially large alphabet to infer existence. For n > 0, rate R = k / n and L ≥ 1, our theorem bounds the list size by L at normalized decoding radii\n\nr / n <= (L / (L + 1)) * (1 - R - s / n).\n\nFor fixed L and fixed positive slack fraction s/n, taking q to be a sufficiently large constant times n^2 makes the failure bound exponentially small in n: the decay of (2n²/q)^(s+1) dominates the growth of 2^((n+1)(L+1)). This applies even to dependent sampling because q counts allowed coordinate replacements. Taking s/n small and L large approaches capacity 1 - R. This is an interpretation of the finite bound, not a separately formalized asymptotic limit theorem.\n\nFor a fixed bad support pattern and EACH erased set J of size ≤ s, I change the centre on J to preserve one decoder, spending (m−1)|J|. #91's selection then supplies one GM-MDS minor forbidding all completions. Every matrix entry is affine along an axis, so even after charging repeated points at most 2n replacements fail on a nontrivial axis. Splice a bad tuple towards a passing point. At a crossing coordinate charge all admissible neighbors: the post-crossing hybrid is fixed throughout each fiber, bounding its multiplicity. Repeat on the expanded set using certificates for one more erasure. This gives s+1 factors of 2n²/q without a union over erasures or determinants. At rate 1/4 and length 2^20, (L, s) = (8, 66000) gives list size ≤ 8 at radius 640,000. Combining (4, 36432) with #91's converse gives exact worst-case list size 4 throughout 589,825–600,000. This is a formalization of the polynomial-alphabet capacity phenomenon, not a claim to a new asymptotic record.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Generic Singleton at all list sizes, generalized GM-MDS and a converse. Explicitly leaves polynomial-size fields open. Its combinatorial selection, polynomial matrix infrastructure and two parts of its main theorem are used directly."
+    },
+    {
+      "reference": "https://doi.org/10.1109/FOCS57990.2023.00019 (Guo and Zhang, FOCS 2023)",
+      "relationship": "Polynomial-alphabet random puncturing capacity is known mathematics. Here the tail is proved via coordinate resampling on a finite family and the error-set reduction from #91."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2304.09445 (Alrabiah, Guo, Guruswami, Li and Zhang)",
+      "relationship": "Stronger linear-alphabet asymptotics for ordinary random RS are known. My formal result uses a quadratic alphabet scale, allowing arbitrary families with local replacement bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/466",
+      "relationship": "#466 gives an integer-radius converse for arbitrary distinct evaluation sets under its dimension and redundancy hypotheses, not a probability upper bound. The concrete interval here is deliberately inside the range of the older #91 converse; no rounding improvement is claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/463 and #443",
+      "relationship": "These concern folded evaluation blocks and correlated agreement or packing. This theorem concerns ordinary scalar RS, random evaluation tuples, and worst-case average-radius lists, not folding or seed counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/85 and #392",
+      "relationship": "Generic list two and Johnson defect accounting respectively. Neither provides the high-probability all-list-size capacity guarantee over polynomial alphabets proved here."
+    }
+  ],
+  "research_direction": "Summit T5.2: beyond-Johnson average-radius list bounds for random scalar RS with constrained evaluation sampling",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/FOCS57990.2023.00019",
+        "title": "Randomly Punctured Reed-Solomon Codes Achieve the List Decoding Capacity over Polynomial-Size Alphabets",
+        "authors": [
+          "Zeyu Guo",
+          "Zihan Zhang"
+        ],
+        "relationship": "Known polynomial-field capacity theorem motivating this formalization. The proof here uses axis crossings, charging and robust projections; not a line-by-line port or an assertion of identical constants.",
+        "priority_evidence": "FOCS 2023, DOI 10.1109/FOCS57990.2023.00019."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+        "title": "Generic Reed-Solomon codes meet the generalized Singleton bound at any list size",
+        "authors": [
+          "pyggie (GitHub)"
+        ],
+        "relationship": "Proof dependency. Adapted parts of indep_gen to test_generic and test_spans, list_of_avg to lists, and the reindexing argument of avg_of to cover. Uses the credited selection, spanning and GM-MDS machinery.",
+        "priority_evidence": "Credited pr-91-ec051af71cca-81056c4c7901, merged in ce92a44."
+      }
+    ],
+    "discovery_basis": "Compared the research artifacts, the credited generic-point proof, and PR titles across the track including the open integer converse and recent folded results. Checked literature metadata for polynomial and linear alphabet results. This is not an exhaustive priority search; no novelty claim for random RS capacity itself."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-random-rs-capacity.json",
+    "reproduce": "pnp check research/submissions/t5-random-rs-capacity.json --lean with the pinned Policy v7 verifier and credited #91 dependency."
+  },
+  "dependencies": [
+    {
+      "id": "pr-91-ec051af71cca-81056c4c7901",
+      "use": "Use the generalized GM-MDS conjunct of rs_generic_points_reach_generalized_singleton_bound to show each selected minor is nonzero and the converse conjunct to attain four. Also use select, equal_of_spans, reindex, the a_mat API, gen_inj and gen_exists.",
+      "importance": "This supplies the algebraic certificate for every erasure-modified pattern and the attaining lower bound. The new compression argument needs nonvanishing of individual minors, not the exponential field-size count."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the coordinate-resampling proof, formalized the robust pattern reduction, specialized the credited GM-MDS machinery, and proved the concrete simultaneous bounds with AI assistance."
+  },
+  "limitations": "This is list decoding, not correlated agreement, an efficient decoder, FRI/WHIR soundness or the full T5 summit. Uniform on U is essential to the counting interpretation. A fixed FFT domain need not have any useful resampling freedom. q counts available replacements, not necessarily field elements in the whole field. The bound can be vacuous at small q; it does not reach the best known linear field-size scale. The KoalaBear-size statement quantifies over fields by cardinality, not an implemented extension representation. No optimality claim for the tail or interval endpoints."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact Guruswami-Sudan multiplicity interpolation budget: coefficient count vs tri(m)n, agreement threshold m*t<=D, boundary attained",
+  "claim": "Summit T5 Reed-Solomon list decoding, Guruswami-Sudan interpolation at general multiplicity m, with the polynomial structure inside the theorem. Core-only Lean 4.36 (imports []): polynomials are coefficient lists over Rat, ev is evaluation, Q is a list of coefficient polynomials Q_j, e2 Q x z=sum_j Q_j(x)z^j, bd k D 0 Q is the (1,k-1)-weighted degree bound length(Q_j)<=D+1-j(k-1), ct k D 0 (L+1) is the exact coefficient count sum_{j=0}^L (D+1-j(k-1))_+ (truncated), tr m=m(m+1)/2 (proved as 2*tr m=m(m+1)), and tc a y i j 0 Q is the Taylor coefficient of total order (i,j) of Q at (a,y): sum_t binom(t,j)y^(t-j) times the i-th Hasse coefficient of Q_t at a. G.main, for all m,k,D,L, proves jointly: (1) existence: if n*tr m < ct k D 0 (L+1) for n received points, there is a coefficient-nonzero Q satisfying bd and tc a (y a) i j 0 Q=0 for all i+j<m at every point -- multiplicity-m interpolation; (2) exact agreement budget: if such a Q (bd, multiplicity m at every point of a nodup A) has e2 Q x (f x) nonzero somewhere for a codeword f of length<=k (1<=k), then m*t<=D where t is the number of agreements y a=f a on A; equivalently D<m*t forces e2 Q x (f x)=0 for all x, so every t-agreeing codeword lies on Q=0; (3) sharpness: for 1<=m, k-1<=t, m<=L, at D=m*t there are nodup A of length t+1, y, and Q satisfying bd k (m*t) 0, multiplicity m at every point of A, exactly t agreements with f=0, yet e2 Q x 0 nonzero somewhere -- the threshold m*t<=D is attained and cannot be improved. The obstruction is genuinely polynomial: weighted degree bounds the length of Q(X,f(X)), multiplicity m at each agreement forces root multiplicity m there, and the count m*t<=D is the exact budget; the sharp family is Q=(P(X)-Y)^m padded, P the locator of the t agreement points, with one further point where y=P.",
+  "novelty": "Credited T5 work includes Sudan multiplicity-2 curve rigidity (3n<sum_j(D+1-j(k-1)), D<2a, list<=l) and Johnson correlated agreement; open items checked 2026-12-13 include a Johnson defect budget and multiplicity-code jet rigidity. None gives the general-multiplicity interpolation law with the exact coefficient count ct, the exact threshold m*t<=D for every m, and attainment at D=m*t with an error point present. The new content is this exact general-m budget law and its sharp boundary, formalized from scratch core-only (own homogeneous-system lemma, Taylor coefficients, root-multiplicity counting).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-list-algebraic-curve-rigidity.json",
+      "relationship": "Credited T5: Sudan m=2 rigidity, 3|D|<sum_j(Dd+1-j(k-1)), Dd<2a, list<=l. Fixed multiplicity 2, no exact m*t<=D threshold or attainment; present law is general m with sharp boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-1-rs-johnson-correlated-agreement.json",
+      "relationship": "Credited T5.1: Johnson-regime correlated agreement. Correlated-agreement form; no interpolation coefficient count, multiplicity budget, or sharpness family."
+    }
+  ],
+  "research_direction": "Summit T5: exact general-multiplicity Guruswami-Sudan interpolation budget for Reed-Solomon list decoding.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (170 in research tree) and open PR titles (213 open) 2026-12-13: credited interpolation work is Sudan m=2 curve rigidity; open items are Johnson defect, multiplicity-code jets, Hasse-jet budgets; none is the general-m exact budget with attainment. Guruswami-Sudan interpolation is known mathematics; the exact threshold/attainment statement and the core-only formalization (homogeneous lemma, Taylor coefficients via Hasse derivatives, multiplicity root counting, (P-Y)^m sharp family) are independent, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-guruswami-sudan-multiplicity-interpolation-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on G.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: coefficient lists over Rat, length as degree bound (trailing zeros allowed); abstract nodup points, not a finite-field/coset domain; deterministic worst-case counts, no probability or correlated agreement. The theorem proves interpolation existence, the exact agreement budget, and sharpness; it does not formalize factorization/list-size<=L, an interpolation algorithm, or multiplicity over finite fields. Sharpness assumes 1<=m, k-1<=t, m<=L (the regime where the Y^m coefficient fits the weighted bound); existence is stated for arbitrary point lists with the strict count hypothesis."
+}

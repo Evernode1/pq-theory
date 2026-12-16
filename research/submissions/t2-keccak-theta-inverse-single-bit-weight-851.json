@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact theta-inverse single-bit weight 851, period-15 parity dichotomy for Keccak-f[1600]",
+  "claim": "Summit T2 Keccak differential-trail infrastructure, core-only Lean 4.36 (imports []): a state is given by columns A z x<32 (slice z<64, column x<5, bits by row y), cvec A z packs the five column parities of slice z, and thetaCol A z x xors the full column 31 into A z x iff bit x of rotL (cvec A z) ^^^ rotR (cvec A (z-1)) is set, i.e. D[x,z]=C[x-1,z] xor C[x+1,z-1]. Main theorem KeccakThetaInverse.theta_inverse_single_bit_exact proves: (1) every A with theta(A) equal to the single bit at (x,y,z)=(0,0,0) has total weight exactly 851 of 1600, first slice weight 6, last slice weight 15, every interior slice 1<=z<=62 weight exactly 10 or 20 (so all 64 slices are active and backward theta diffusion is maximally non-sparse), cvec A 0=9, cvec A 63=21, and the parity vectors are 15-periodic on interior slices, cvec A (z+15)=cvec A z for 1<=z, z+15<=62; (2) such a preimage A exists (explicit witness). Mechanism: the packed parity equation c z ^^^ rotL (c z) ^^^ rotR (c (z-1)) = delta z forces even parity below slice 63 and the closed-form step c z = c (z-1) ^^^ rotL (rotL (c (z-1))) of exact period 15; the z=0 boundary equation forces c 0=9.",
+  "novelty": "Credited trail-weight work already uses theta^{-1}(e_q) density, but only through a three-slice argument giving weight at least 28 for the corresponding difference, with the explicit limitation that the preimage is in fact much heavier and stronger counting of the dense slices would lift the result. This submission closes that stated limitation exactly: the single-bit theta preimage has weight exactly 851, with exact slice profile (6, then 10-or-20 interior, 15 last) and period-15 parity vectors. It is the backward (difference) counterpart to forward theta-kernel classification and slice-mask adjoint laws, and is not a chi-row table or an RS agreement statistic. Collision searches (theta inverse, theta preimage, backward diffusion Keccak, single-bit preimage, period-15 theta, theta density, inverse diffusion, 851) over open/closed/merged pq-theory PRs on 2026-12-13 returned no hits; neighbours read at statement level (theta kernel, theta-chi restriction weight, theta-adjoint slice mask weight, four-round trail weight) state none of this.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/55",
+      "relationship": "Credited four-round trail weight >=32 whose theta-inverse density argument uses only three slices (weight >=28) and explicitly notes the preimage is much heavier; this submission proves the exact weight 851 and full slice profile, closing that limitation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/381",
+      "relationship": "Credited exact theta-kernel (fixed-point) classification: all column parities equal, 2^1281 states. Forward fixed space; this submission is the inverse image of a single bit, a different observable with exact weight and period-15 parity dynamics."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/437",
+      "relationship": "Open theta-adjoint weight law for slice-supported linear masks (forward mask propagation). This submission propagates a single-bit difference backward through theta; no adjoint mask weight is restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "relationship": "Open theta-chi restriction-weight budget w(a)+w(theta a)>=8. Forward restriction cost; this submission gives the exact inverse-diffusion weight 851, not a restriction budget."
+    }
+  ],
+  "research_direction": "Summit T2: exact backward theta diffusion for differential trail weight accounting in Keccak-f[1600].",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions on research and open/closed/merged PR titles on 2026-12-13; collision double search by operation name and title concept (theta inverse, theta preimage, backward diffusion, single-bit preimage, period-15 theta, theta density, inverse diffusion, 851) returned zero hits. The exact weight was first computed by GF(2) linear algebra (851, slice weights 6/10/20/15, parity period 15), then proved structurally from the packed parity recurrence with finite checks only over 5-bit words; local Lean 4.36.0 compile clean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-theta-inverse-single-bit-weight-851.json",
+    "reproduce": "Run the pinned Policy v7 verifier on KeccakThetaInverse.theta_inverse_single_bit_exact (core-only, imports []); local Lean 4.36.0 compile is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Single-bit theta output at (0,0,0) in a self-contained column model: translation symmetry gives the same weight at every position, but that reduction and any bridge to EthLib Keccak state machinery are not formalized here. This is exact backward diffusion through one theta step; it does not by itself improve a multi-round trail bound, since rho/pi and chi intervene between theta steps. Finite checks are over 5-bit parity words and 64 slices only."
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 Unknown signs at the Reed–Solomon boundary: four decoders sharp for odd degree, six possible for degree two",
+  "claim": "Write d=k−1. On any set D of exactly 2d points of a field, consider all degree-at-most-d polynomials evaluating to w(x) or −w(x) at each site. For any three matches from different global sign classes, twice the number of sites where all three agree is d. Thus for odd d every list is contained in {p,−p,q,−q}. For every positive d over a field with 2 ≠ 0, any such D admits a centre with two inequivalent, non-self-negative matches. Negating preserves a match, so the four-word upper bound is attained for odd d. At d=2 the proof gives three inequivalent classes on four sites in F7.",
+  "novelty": "PR 937 proves uniqueness up to sign at 2d+1 and gives a rational ambiguity example at 2d. It leaves the maximum at 2d open. At the boundary, every pair from distinct classes agrees at exactly d sites. Summing three pairwise counts forces an exact triple-intersection law, yielding a parity obstruction not supplied by the two-polynomial argument. The proof also gives sharpness on arbitrary domains in odd characteristic and a finite even-degree counterexample.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/937",
+      "relationship": "The earlier pairwise threshold and split-locator example motivate the new exact boundary classification for odd d."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1143",
+      "relationship": "Studies lists with p(x)^2=x. Here the centre is arbitrary and the count concerns simultaneous matches on a fixed support."
+    },
+    {
+      "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Lagrange.html",
+      "relationship": "Uses degree and vanishing properties of nodal polynomials for the arbitrary-domain construction."
+    }
+  ],
+  "research_direction": "Summit T5.2 Reed–Solomon list recovery with per-position sign uncertainty at 2(k−1) sites",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/937",
+        "title": "Unknown-sign list threshold",
+        "authors": [
+          "PQ Theory PR 937 contributors"
+        ],
+        "relationship": "The earlier pairwise threshold and split-locator example motivate the new exact boundary classification for odd d.",
+        "priority_evidence": "Available before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1143",
+        "title": "Square-root fibre lists",
+        "authors": [
+          "PQ Theory PR 1143 contributors"
+        ],
+        "relationship": "Studies lists with p(x)^2=x. Here the centre is arbitrary and the count concerns simultaneous matches on a fixed support.",
+        "priority_evidence": "Available before this submission."
+      },
+      {
+        "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Lagrange.html",
+        "title": "Lagrange nodal polynomials",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Uses degree and vanishing properties of nodal polynomials for the arbitrary-domain construction.",
+        "priority_evidence": "Available before this submission."
+      }
+    ],
+    "discovery_basis": "Examined the first nonunique support size in the sign-uncertainty problem, then counted agreements for triples instead of pairs. Found an explicit F7 witness by interpolating two even sign patterns on plus/minus one and two."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-sign-boundary-parity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-sign-boundary-parity.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa proved the triple count, parity bound, sharpness and F7 witness. The split-locator construction is inspired by the public description in PR 937."
+  },
+  "limitations": "All candidates match on the same 2d positions. No bound is claimed for varying agreement supports or for the general maximum at even d. The example establishes at least six matches by closure under negation."
+}

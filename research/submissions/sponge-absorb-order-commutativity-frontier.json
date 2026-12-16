@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge absorb block-order frontier - commutativity iff capacity-separated translation, associativity iff identity (formal)",
+  "claim": "Summit T2.5 sponge absorb algebra, Lean 4.36 over the pinned upstream EthLib Keccak-256 sponge (imports [EthLib.Cryptography.Hash.Keccak]): a sponge absorb step XORs a rate block into the rate part of a (rate, capacity) state and applies a bijective permutation f, absorb f s x = f (s.1 ^^^ x, s.2). Main theorem SpongeAbsorbOrder.absorb_order_frontier proves the exact block-order frontier: (1) one-step absorb collision absorb f s A = absorb f t B holds iff the capacities agree, s.2 = t.2, and the rate parts differ by exactly the block XOR, t.1 = s.1 ^^^ A ^^^ B; (2) absorb associativity absorb f (absorb f s A) B = absorb f s (A ^^^ B) for all states and blocks iff f is the identity; (3) block-order commutativity absorb f (absorb f s A) B = absorb f (absorb f s B) A for all states and blocks iff f is capacity-separated affine, f (r, c) = (r ^^^ h c, g c) for some h and bijective g - the capacity output never depends on the rate input and the rate output is a translation depending only on the capacity; (4) consequently any rate-to-capacity diffusion, (f (x, c)).2 differing for two rate inputs x, x' at one capacity c, forces order dependence at some state and blocks; (5) sharpness - f (r, c) = (r ^^^ c, c) commutes but is not associative, and the rate/capacity swap f (r, c) = (c, r) does not commute; (6) Keccak-256 anchor to the pinned upstream EthLib.Cryptography.Hash.Keccak.RATE_256 (=136), .blockCount and .pad (EthLib@7e6e4b91): m full rate blocks pad to exactly m+1 absorbed blocks, blockCount RATE_256 (RATE_256*m) = m+1, and every message satisfies (pad RATE_256 msg).size = RATE_256 * blockCount RATE_256 msg.size. No sorry/native_decide/bv_decide; axioms propext, Classical.choice and Quot.sound only.",
+  "novelty": "Credited and open T2.5 sponge work covers capacity-collision distinguishers and birthday advantage, squeeze/absorb optimal tests, duplex inverse probes and replay, keyed-sponge MAC forgery, herding diamonds, Sakura tree framing, expandable messages, feed-forward absorb (open PR #1178), position-tagged absorb (closed PR #1187), the inner-collision dichotomy (open PR #578) and absorb/squeeze fiber budgets (open PR #499). None of them classifies the absorb operators themselves: when two absorbed blocks commute, when absorb is associative, or what either law forces on the permutation. The new content is that complete classification - commutativity for all states/blocks iff the permutation is capacity-separated affine with bijective capacity part, associativity iff identity, zero-block identity iff identity, the exact one-step collision condition, the diffusion-forces-order-dependence corollary, and sharp witnesses separating commutativity from associativity and from non-commutativity - as one Lean theorem over arbitrary bijective permutations, anchored to the pinned upstream EthLib Keccak-256 RATE_256/blockCount/pad block counts. Prior-art search 2026-12-15: all 402 credited submission slugs on the pq-theory research branch, all 1540 open+closed PR titles (685 open, 855 closed, 429 merged) via the authenticated GitHub API, and the bricks index (2567 bricks) were scanned for absorb order, block order, commutativity, associativity and capacity-separated; no absorb-order result was found (commutativity hits were commutative-ring Reed-Solomon only).",
+  "prior_art": [
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, Keccak sponge function family (sponge absorb/squeeze construction)",
+      "relationship": "Classical sponge construction whose absorb step XORs a rate block into the rate part before applying the permutation; no priority for the construction is claimed. This submission classifies exactly when two absorb steps commute or associate and what those laws force on the permutation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1178",
+      "relationship": "Feed-forward sponge absorb frontier: unique fixed state, collision law and affine identity/negation dichotomy for a feed-forward absorb variant. That is a different absorb construction; here the standard sponge absorb operators are classified by block-order commutativity and associativity, with capacity-separated affine permutations as the exact commutative class."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1187",
+      "relationship": "Position-tagged sponge absorb frontier: position/block binding and no common-suffix merging when absorb calls carry position tags. Tagging there, untagged standard absorb algebra here; neither the commutativity classification nor the associativity classification is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/578",
+      "relationship": "Sponge collision dichotomy: inner capacity collision or immediate capacity separation for sponge hashing. That dichotomy concerns hash collisions across messages; part (1) here is the exact one-step absorb collision condition, and the main content is the permutation classification forced by block-order laws, which the dichotomy does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/499",
+      "relationship": "Sponge capacity fiber budget: squeeze fibers are capacity-sized and absorb fibers are r^k full-state versus c*r^k rate-only. Fiber counting there; exact algebraic laws of the absorb operators and their permutation classification here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/894",
+      "relationship": "Overwrite-sponge collapse: rate history erased and c+1 distinct states force a full-state collision. Overwrite absorb there, standard XOR-absorb here; history recovery here is exact and unique for every block, the opposite regime from overwrite erasure."
+    },
+    {
+      "reference": "EthLib@7e6e4b91 EthLib/Cryptography/Hash/Keccak.lean (EthLib.Cryptography.Hash.Keccak.RATE_256, .blockCount, .pad)",
+      "relationship": "Pinned upstream Keccak-256 sponge definitions used as the root-statement anchor: rate 136 bytes, blockCount rate len = len/rate+1, pad10*1 padding. Upstream defines these objects; it does not state the absorb block-order classification. This submission proves the classification and the exact bridge from rate-block counts to upstream padded block counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1568",
+      "relationship": "Closed reserve candidate on two-block absorb-order anagram ambiguity for distinct blocks from the zero state: swap equality iff an image-difference condition, with a permutation probability count. That is a single-pair swap criterion and counting result; this submission classifies the absorb operators for all states and blocks -- commutativity iff capacity-separated affine, associativity iff identity, and the exact one-step collision condition. Neither classification is stated there."
+    }
+  ],
+  "research_direction": "T2.5: exact sponge absorb operator algebra and block-order structure for sponge distinguishers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scanned all 402 credited submission slugs on the pq-theory research branch and all 1540 open+closed PR titles (685 open, 855 closed, 429 merged) via the authenticated GitHub API plus the bricks index (2567 bricks) on 2026-12-15; absorb order, block order, associativity and capacity-separated matched nothing, commutativity matched only commutative-ring Reed-Solomon. Statement designed from the standard sponge absorb step, proved in Lean 4.36.0 by XOR algebra and anchored to the pinned upstream EthLib@7e6e4b91 Keccak-256 definitions RATE_256/blockCount/pad (module EthLib.Cryptography.Hash.Keccak, verified verbatim via the GitHub API at the pinned commit); verified locally with lean --trust=0 against a verbatim stub of those upstream definitions; axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-absorb-order-commutativity-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-absorb-order-commutativity-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the sponge absorb operator model, proved the one-step collision condition, the associativity identity classification, the block-order commutativity classification as exactly the capacity-separated affine permutations with bijective capacity part, the diffusion-forces-order-dependence corollary, sharp separating witnesses, and the bridge to the pinned upstream EthLib Keccak-256 RATE_256/blockCount/pad block counts in Lean 4.36.0 (lean --trust=0, axioms propext/Classical.choice/Quot.sound). AI-assisted formalization."
+  },
+  "limitations": "Operator-algebra theorem only: the state is modelled as a (rate, capacity) pair of natural numbers with XOR absorb into the rate part and an arbitrary bijective permutation, so it classifies absorb laws for every such permutation rather than computing a distinguishing advantage for Keccak-f[1600] itself; in particular it does not prove that the concrete Keccak permutation diffuses rate into capacity, only that any permutation with that diffusion has order-dependent absorb somewhere, and any order-independent sponge permutation must be capacity-separated affine. Part (6) formalises the Keccak-256 rate-block/padding identification (padded length = RATE_256 * blockCount); identifying abstract rate blocks with concrete absorbed Keccak-256 message blocks remains by the absorb model."
+}

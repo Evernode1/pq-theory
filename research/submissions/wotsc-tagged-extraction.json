@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: Tagged WOTS+C multi-chain forgery extraction, strong-unforgeability collision reduction, and target-sum necessity",
+  "claim": "WotsCTaggedExtraction.result. For an n-chain position-tagged WOTS+C scheme with chain length L, per-position hash F i j : X -> X, secret sk, and public endpoints chain F i 0 L (sk i): (1) One-time forgery extraction dichotomy -- given an honest signature on target-sum encoding d1 and any valid signature sig2 on a distinct target-sum encoding d2 (sumPrefix d1 n = sumPrefix d2 n, d1 != d2), either there exists a chain i and exact step j in [d2 i, L) with a same-position collision F i j u = F i j v (u != v), or there exists a chain i with d2 i < d1 i where sig2 i strictly inverts the tagged chain backwards by d1 i - d2 i >= 1 steps to the honest signature node chain F i 0 (d1 i) (sk i); (2) Same-encoding strong unforgeability -- any distinct valid signature sig2 != sig1 on the same encoding d1 forces a same-position step collision in [d1 i, L) with no preimage branch; (3) Sharpness and necessity -- explicit concrete witnesses establish that each extraction branch occurs independently (including collision-free strict preimage inversion on globally injective F) and that dropping the target-sum constraint allows trivial forward-hash forgeries with neither collision nor preimage inversion.",
+  "novelty": "Existing T1.5 submissions on pq-theory address QROM/QRPM query bounds or untagged single-chain iterate binding without multi-chain composition or target-sum encoding. This submission formalizes the complete classical multi-chain position-tagged WOTS+C reduction core in pure Lean 4: step-localized collision extraction in [d2 i, L), target-sum antichain incomparability, one-time forgery extraction dichotomy, pure-collision strong unforgeability for same-encoding forgeries, and concrete necessity witnesses showing target-sum cannot be omitted.",
+  "prior_art": [
+    {
+      "reference": "A. Huelsing, W-OTS+ -- Shorter Signatures for Hash-Based Signature Schemes, AFRICACRYPT 2013; RFC 8391 (XMSS)",
+      "relationship": "Standard position-tagged Winternitz chain construction; no priority claimed for the scheme. The formalization proves the exact classical multi-chain extraction dichotomy and sharpness witnesses."
+    },
+    {
+      "reference": "D. Khovratovich, M. Kudinov, B. Wagner, Hash-Based Multi-Signatures for Post-Quantum Ethereum (WOTS+C / target-sum encoding), 2025",
+      "relationship": "Defines the target-sum WOTS+C encoding used in leanXMSS; formalized here as the exact antichain condition forcing step-localized collision or strict preimage inversion."
+    }
+  ],
+  "research_direction": "T1.5: WOTS+C unforgeability for leanXMSS; classical multi-chain position-tagged extraction dichotomy and strong-unforgeability reduction under Summit T1",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://datatracker.ietf.org/doc/html/rfc8391",
+        "title": "XMSS: eXtended Merkle Signature Scheme",
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "relationship": "Position-tagged WOTS+ chain specification; multi-chain target-sum extraction formalized from first principles.",
+        "priority_evidence": "Published IETF RFC 8391 (2018)."
+      }
+    ],
+    "discovery_basis": "Checked research/submissions on MuncleUscles/pq-theory and open PRs (including PR #547 single-chain untagged Winternitz binding, whose limitations explicitly exclude multi-chain composition and checksum/target-sum encoding). No prior formalization of position-tagged multi-chain WOTS+C extraction dichotomy + same-encoding strong unforgeability + target-sum necessity counterexample found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-tagged-extraction.json",
+    "reproduce": "Run pnp check research/submissions/wotsc-tagged-extraction.json --lean under Policy v7. Select WotsCTaggedExtraction.result; its five conjuncts prove multi-chain forgery extraction, same-encoding strong unforgeability, and three concrete sharpness/necessity witnesses with zero external imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD91053D00d3838495d417C731Fed619428CEb5BE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the position-tagged multi-chain WOTS+C forgery extraction dichotomy, same-encoding strong-unforgeability collision reduction, target-sum antichain incomparability, and concrete sharpness/necessity witnesses in pure Lean 4."
+  },
+  "limitations": "Classical exact extraction reduction for position-tagged WOTS+C chains only; does not establish QROM/QRPM query bounds, adaptive multi-key security, or Merkle-tree authentication path binding."
+}

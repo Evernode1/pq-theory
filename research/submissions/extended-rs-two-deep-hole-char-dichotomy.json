@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: full-length extended RS(q,2) deep holes exist iff characteristic two, nearest list exactly q(q+1)/2",
+  "claim": "SELECTED THEOREM `extended_rs_two_deep_hole_dichotomy` (self-contained, Mathlib only, no submission dependencies). For an arbitrary finite field K with q = |K|, coordinates are Option K (none is the point at infinity, length q+1) and codewords are (a,b) |-> fun o => o.elim a (fun x => a*x+b), the full-length extended Reed-Solomon code RS(q,2) of dimension 2 and minimum distance q. Agreement of a received word w with a codeword is the cardinality of the Finset of agreeing coordinates, written out in the statement. The theorem proves three things in one statement: (1) covering: every word agrees with some codeword in at least 2 positions, so the covering radius is at most q-1; (2) the existence dichotomy: a deep hole (a word agreeing with every codeword in at most 2 positions, hence at distance exactly q-1, attaining the covering radius) exists if and only if (2:K) = 0; in characteristic two the witness is x |-> x^2 with infinity value 0, and in odd characteristic no word is deep, by a slope-product obstruction: after shearing by the infinity value, deepness forces both the sheared word and its slope map x |-> (v x - v 0)/x to permute K and K\\{0}, so the product of slopes equals both 1 and, by Wilson's theorem, -1, forcing 1 = -1; (3) census: every deep hole has exactly q(q+1)/2 nearest codewords, stated as 2*count = q*(q+1), one per pair of coordinates.",
+  "novelty": "Credited pr-549 characterises deep holes of extended RS(n,2) over Rat by distinct shifted values and no collinear triple, with census n(n+1)/2, and states no finite-field claim; over Rat the criterion is satisfiable, so it cannot decide existence at full length n = q over a finite field. This submission settles exactly that satisfiability question: at n = q existence is equivalent to characteristic two. The odd-characteristic direction is the new step: a global slope-product/Wilson obstruction showing the pr-549-style criterion (sheared word injective, slopes injective and nonzero) is unsatisfiable over a finite field of odd characteristic, because the slope map would permute K\\{0} with product simultaneously 1 and -1. The characteristic-two witness x^2 and the pair census are included so the statement is a complete covering-radius determination (radius q-1 attained iff characteristic two, with exact nearest list), not a bare non-existence lemma. Open pr-520 treats the non-extended code, where x^k is always a deep hole for arbitrary field and evaluation set: the infinity coordinate is precisely what creates the characteristic dichotomy here. Open pr-577 states a divided-difference iff for extended RS(n+1,k) over a general evaluation set; it does not decide whether any deep word exists at full length over a finite field, which is the content proved here for k = 2, n = q.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/549",
+      "relationship": "Credited extended RS(n,2) deep-hole iff (distinct shifted values, no collinear triple) and nearest census n(n+1)/2 over Rat, dimension 2, with an explicit no-finite-field scope statement. This submission answers the finite-field full-length existence question that criterion leaves open: satisfiable iff characteristic two, via a slope-product Wilson obstruction in odd characteristic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/520",
+      "relationship": "Open non-extended Reed-Solomon covering radius / deep-hole census / list maximum for arbitrary field and evaluation set, where the monomial x^k is always deep. The extended code treated here differs by the infinity coordinate, which is exactly what makes existence characteristic-dependent; no covering-radius or census claim for the non-extended code is repeated as new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/577",
+      "relationship": "Open divided-difference deep-hole iff and census C(n+1,k) for extended RS(n+1,k) over a general evaluation set and dimension. An iff criterion does not decide existence; this submission proves existence at full length n = q, k = 2 over a finite field is equivalent to characteristic two. The census value q(q+1)/2 agrees with C(q+1,2) and is reproved here only as part of the complete radius determination."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/556",
+      "relationship": "Credited quartic centre x^4 versus RS(q,2) agreement-3 gap iff -2 is a nonsquare (odd characteristic, q > 16). A single-centre agreement spectrum for the non-extended code; it does not address existence of deep holes of the extended code or the characteristic-two case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/416",
+      "relationship": "Open exact agreement census of dimension-two lines against the parabola word x^2 over F_p for the non-extended full-length code. Single-word, prime-field, no infinity coordinate; here x^2 with infinity value 0 is only the characteristic-two witness inside an existence iff over every finite field."
+    }
+  ],
+  "research_direction": "Summit T5 small-field thresholds: exact covering radius and deep-hole existence for full-length Reed-Solomon codes over finite fields.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Gap check on 2026-12-14 against the credited set of pq-theory (230 bricks in the local index generated 2026-12-13T13:51Z; 1,970 bricks across all tracks) and all 180 open research-base PR titles read live via gh. Title and formal-statement searches for deep hole, covering radius, extended RS and characteristic: the only credited deep-hole theorem is pr-549 (Rat, dimension 2, no finite-field claim); no credited formal statement mentions characteristic. Open deep-hole PRs are pr-520 (non-extended), pr-577 (divided-difference iff, general evaluation set and k) and pr-588 (lacunary {1,t,t^3} code); none states finite-field full-length existence or a characteristic dichotomy. The slope-product obstruction was derived for this submission after exhaustive small-field checks (existence for q = 2,4,8,9,16 and non-existence for q = 3,5,7,11,13, with census q(q+1)/2 verified) confirmed the dichotomy before formalisation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/extended-rs-two-deep-hole-char-dichotomy.json",
+    "reproduce": "Run pnp check research/submissions/extended-rs-two-deep-hole-char-dichotomy.json for static diagnostics; hosted Lean verification runs after the signed claim is submitted. The source also compiles standalone under Lean 4.36.0 with the ten listed Mathlib imports, and #print axioms gives only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the finite-field full-length existence gap left by the credited Rat criterion, verified the characteristic dichotomy by exhaustive small-field search, derived the slope-product/Wilson obstruction for odd characteristic, and wrote the complete self-contained Lean 4.36.0 + Mathlib proof (covering, dichotomy, census) with the coordinate model written out in the theorem statement."
+  },
+  "limitations": "Dimension 2 and full length n = q only: no claim for general dimension k, shortened evaluation sets, or the non-extended code. The coordinate model is the standard extended RS(q,2) written self-containedly (Option K coordinates, infinity value = slope a); no FRI/WHIR proximity-gap or list-decoding consequence is claimed, and the result does not advance the general T5 proximity-gap summit beyond this exact small-field threshold. The census value coincides with the general C(n+1,k) formula at k = 2, n = q; the new content is the existence dichotomy and its odd-characteristic obstruction. Characteristic two includes q = 2, where the statement is checked directly by the same proof."
+}

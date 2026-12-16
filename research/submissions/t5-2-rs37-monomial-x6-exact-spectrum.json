@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: RS(37,3) monomial word x^6 exact agreement spectrum, list 60 at agreement 6 below Johnson, agreement 7 empty",
+  "claim": "For the monomial received word w(x)=x^6 over F_37 against RS(37,3) (evaluations of polynomials of degree at most 2, normalized coefficients in 0..36), the complete agreement spectrum is exact: 18372 quadratics agree in 0 coordinates, 18928 in 1, 9396 in 2, 3024 in 3, 864 in 4, 9 in 5, exactly 60 in 6, and none in 7 or more. Hence the maximum agreement is exactly 6, the agreement-6 list has exactly 60 codewords, and the agreement-7 list is empty: a 60-to-0 list cliff at the maximum agreement. Agreement 6 is below the Johnson threshold since 6^2=36 < 74=37*2. This is a finite beyond-Johnson list-size certificate on Summit rungs T5.2 and T5.4, with the full spectrum rather than only the top two levels; 6 divides 36=|F_37^*|, which is why the monomial word has this large list.",
+  "novelty": "Checked 2026-12-14 against all 219 open and 279 merged pq-theory PR titles against research, the 280 credited submissions on the research branch, and bodies of same-family PRs. The monomial x^6 spectrum is credited/open only at other parameters (RS(23,3) open #469 list 11, RS(31,3) open #336 list 56 with an agreement-5 gap); RS(37,2) open #553 is an explicit-word dimension-2 certificate, RS(37,4) open #691 is the x^12 cube-root centre, and credited RS(37,3) #476 is an annealed explicit word with list 13 at agreement 8, a different word and law. No record or open PR gives the x^6 spectrum against RS(37,3), where agreement 5 is nonempty (9 codewords) unlike the RS(31,3) gap. General monomial results (#354 list C(q,d) against RS[q,d]; #464 top-level locator obstruction over Rat) do not evaluate this finite-field spectrum.",
+  "prior_art": [
+    {
+      "reference": "Open pq-theory PR #336, RS(31,3) monomial word x^6 exact list 56 below Johnson, agreement-5 gap",
+      "relationship": "Closest same-family certificate at a different prime; this result is the length-37 case with its own full spectrum (agreement 5 nonempty with 9 codewords, list 60 at agreement 6), not a restatement."
+    },
+    {
+      "reference": "Credited pq-theory PR #476, RS(37,3) exact list 13 at agreement 8 below Johnson",
+      "relationship": "Same code parameters but an annealed explicit received word and a top-level cliff only; here the word is the structured monomial x^6 and every agreement level is counted exactly."
+    },
+    {
+      "reference": "Open pq-theory PR #464, monomial deep-hole frontier x^(k+s) vs dimension k",
+      "relationship": "General rational-domain locator obstruction for the top agreement level; it does not count finite-field list members or lower spectrum levels, which this certificate evaluates exactly for RS(37,3)."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: finite beyond-Johnson list-size certificates and exact monomial spectra (T5.2/T5.4)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 219 open and 279 merged pq-theory PR titles against research and the 280 credited research-branch submissions for RS(37, monomial and x^6; read bodies of same-family PRs #336, #464, #469, #476, #553, #691. Spectrum first computed by independent exact enumeration in Python over all 37^3 normalized quadratics, then formalized in core Lean as a single kernel decide over per-(b,c) residue histograms. Local Lean 4.36.0 compile clean in about 3 minutes (37 split kernel decide checks, one per quadratic coefficient c), no sorry, axioms [propext] only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-2-rs37-monomial-x6-exact-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/t5-2-rs37-monomial-x6-exact-spectrum.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: RS37MonomialSpectrum.result (core Lean, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-assisted work for Hayakt: anti-duplicate survey of pq-theory open/merged PRs and credited records, exact Python enumeration of the x^6 agreement spectrum, core-Lean formalization as a packed histogram kernel decide, and submission packaging."
+  },
+  "limitations": "Finite certificate for one monomial word and one parameter set only; it does not prove a general beyond-Johnson list-size bound, correlated agreement, or proximity-gap statement for RS codes. The proof is a kernel decide split by quadratic coefficient c into 37 checks over the 37^2 residue histograms, each digit counting agreements for one constant coefficient."
+}

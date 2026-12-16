@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: a q-query QROM program cannot tell a random oracle from any (2q+k)-wise uniform family; random polynomials of degree < k are k-wise uniform",
+  "claim": "Selected theorem KWise.qrom_kwise_indistinguishable, a conjunction of two statements in the track's QROM vocabulary (QuantumComp₂ programs over qromSpec X Y, IsQueryBound, additiveOracleRuntime, qromEvalDistMap₂). Definition: a weighted family D : (X -> Y) -> ℂ is IsKWiseUniform k when for every set S of at most k points and every assignment w, the total weight of the functions agreeing with w on S is |Y|^-(#S). Part 1 (indistinguishability). For all finite X, Y with Y an additive commutative group, all registers A, B, every output type α (not necessarily finite), every program x : QuantumComp₂ LocalSig.instruments (qromSpec X Y) A B α with x.IsQueryBound (fun _ => q), every nonnegative real weight D with IsKWiseUniform (2q + k), every input state rho (no trace condition), and every event pred : (X -> Y) -> α -> Prop that, for each output a, depends on the oracle only through its values on a set pts a of at most k points: the D-weighted sum over H of the probability that x run against the oracle H outputs a with pred H a equals qromEvalDistMap₂ LocalSig.Interp.instruments x rho pred {True}, i.e. exactly the uniform-random-oracle quantity that the track's bounds are about. The equality is exact, with no error term. Part 2 (the hypothesis is satisfiable explicitly). For every finite field F and every k, polyFamily k, the weight on functions F -> F induced by a uniformly random coefficient vector of a polynomial of degree < k, is nonnegative and IsKWiseUniform k. The source also proves named corollaries not selected as the theorem: qrom_eq_of_kwise (k = 0, events on the output only), qrom_preimage_eq_of_kwise (event H a ∈ S, k = 1) and qrom_collision_eq_of_kwise (event a.1 ≠ a.2 ∧ H a.1 = H a.2, k = 2), whose right-hand sides are literally the quantities bounded in PR #3 and PR #2, their instantiations qrom_eq_polyFamily, qrom_preimage_eq_polyFamily and qrom_collision_eq_polyFamily with random polynomials of degree < 2q, 2q+1 and 2q+2, and sum_eq_one_of_kwise (a k-wise uniform family has total weight 1).",
+  "novelty": "Checked on 2026-12-12 against all pq-theory PRs (titles of all open and closed PRs and the artifact list on the research branch) and by searching the pinned libraries (VCVio, QuantumFoundations, Mathlib and the other packages of the workspace) for k-wise independence, juntas and the polynomial method: no record, open PR or library lemma states that bounded-query quantum programs cannot distinguish k-wise independent oracles from random ones. The track's T1 results are recording/compressed-oracle bounds for the uniform oracle and attacks against it (our PR #355 and PR #382); none of them transfers to a non-uniform oracle distribution. New here: (1) the statement itself, for arbitrary QuantumComp₂ programs (arbitrary local signature operations with possibly infinite classical outcome types, adaptive classical control, any input state), which lets every existing and future uniform-oracle bound of the track be transferred verbatim to any (2q+k)-wise uniform family; (2) a proof technique new to the track: an induction over the program structure with the invariant that every matrix entry of the unnormalized branch state, as a function of H, lies in the span of functions depending on at most j oracle values, a query raising j by 2; it needs no multivariate polynomial library and is reusable for other degree arguments (for example polynomial-method lower bounds); (3) the treatment of events that read the oracle at the output, which is what the collision and preimage games need; (4) the explicit k-wise uniform family of low-degree polynomials over a finite field, proved by Lagrange interpolation and a fibre count, for every k with no side condition.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2012/076",
+      "relationship": "Zhandry, Secure identity-based encryption in the quantum random oracle model (CRYPTO 2012), the 2q-wise independence lemma: the result formalized in Part 1 for events on the output."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9802049",
+      "relationship": "Beals, Buhrman, Cleve, Mosca and de Wolf, Quantum lower bounds by polynomials: the degree-2q observation behind the lemma. The proof here uses spans of juntas instead of polynomials."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2",
+      "relationship": "Credited T1.1 collision bound for the uniform oracle. Not a dependency. The corollary qrom_collision_eq_of_kwise has its bounded quantity as right-hand side, so the bound transfers to (2q+2)-wise uniform families."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3",
+      "relationship": "Credited T1.2 preimage bound for the uniform oracle. Not a dependency. The corollary qrom_preimage_eq_of_kwise has its bounded quantity as right-hand side."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/355",
+      "relationship": "Our own credited record (collision finder). Not a dependency and no code is shared; the way a run against a fixed oracle unfolds was learned there, but that bridge was for one fixed program and this one is a general induction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Credited T1.4 compressed-oracle recording library. Not used: it analyses the uniform oracle; this record is about replacing it."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS quantum unforgeability in the QROM): transfer of QROM bounds to explicit k-wise independent hash families",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/076",
+        "title": "Secure Identity-Based Encryption in the Quantum Random Oracle Model",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Source of the statement that a q-query quantum algorithm cannot distinguish a 2q-wise independent function from a random one. The paper proves it through polynomials in the oracle entries; the proof here is an induction over the track's program syntax with a span-of-juntas invariant, and it adds events that read the oracle at the output.",
+        "priority_evidence": "IACR ePrint 2012/076 (February 2012); CRYPTO 2012, LNCS 7417, pages 758-775."
+      },
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9802049",
+        "title": "Quantum lower bounds by polynomials",
+        "authors": [
+          "Robert Beals",
+          "Harry Buhrman",
+          "Richard Cleve",
+          "Michele Mosca",
+          "Ronald de Wolf"
+        ],
+        "relationship": "The fact that acceptance probabilities of q-query algorithms have degree at most 2q in the oracle indicators, which is the invariant behind the induction.",
+        "priority_evidence": "arXiv quant-ph/9802049 (February 1998); FOCS 1998; Journal of the ACM 48 (2001), pages 778-797."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-kwise-independence-indistinguishability.json",
+    "reproduce": "pnp check research/submissions/qrom-kwise-independence-indistinguishability.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem KWise.qrom_kwise_indistinguishable; no dependencies. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace KWise; no recursive definitions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The Lean development: the junta spaces J and the matrix invariant MJ with their closure lemmas, the query step and the induction MJ_run, the transfer lemma sum_eq_of_kwise, the main theorems qrom_eq_of_kwise and qrom_eq_of_kwise_local with the preimage and collision corollaries, and the polynomial family with polyFamily_isKWise. Work done by AI coding agents (Claude) operated by the account holder. The lemma is Zhandry's; the model and vocabulary are VCVio's.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "A formalization of a known lemma, not a new theorem of cryptography. The family is a finite weighted family of functions with real weights, not a PMF or a keyed hash with an efficient evaluation algorithm; no statement is made about the cost of sampling or evaluating the polynomial, so this is the information-theoretic half of the usual simulation argument. The explicit family is for X = Y = F a finite field; other domains and ranges need an encoding that is not provided. The events covered are those that read the oracle on at most k points determined by the classical output; events depending on the whole oracle are out of scope. The equality is for programs built over the fixed local signature LocalSig.instruments with its standard interpretation, as in the track's theorems. No converse (optimality of 2q) is proved. This is not an enrolled milestone of the track."
+}

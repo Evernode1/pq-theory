@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Intermediate Reed–Solomon agreement sets and sharp pencils on prescribed domains",
+  "claim": "Let f be monic of degree d with 2 ≤ d < k. Let V_S be the vanishing polynomial of a finite set S. The words h and f h jointly agree with degree-below-k polynomials on S exactly when h agrees there with (V_S r) div f + u, with degree r below k+d−|S| and degree u below k−d. The zero polynomial satisfies a degree cutoff of zero. For |S| ≥ k+d the criterion reduces to agreement of h with a degree-below-(k−d) polynomial. The bound is sharp on every prescribed S of size k+d−1 in a domain D of size at least k+2d. A constructed word has joint maximum k+d−1, fails the reduced-dimension agreement condition on S, and gives a pencil whose nonzero directions all lie outside the degree-below-k code on D.",
+  "novelty": "The quotient criterion describes the intermediate agreement sets between k and k+d. The witness V_S + (V_S div f) reaches the upper end of this interval for every prescribed set of size k+d−1 and every monic multiplier. Its two words are linearly independent modulo the code on the surrounding domain.",
+  "limitations": "The characterization handles pairs related by a polynomial multiplier of degree strictly below the code dimension. The independent-pencil sharpness statement assumes |D| ≥ k+2d. The general T5 proximity-gap problem remains open.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/90",
+      "relationship": "This merged contribution establishes an exact criterion for the linear multiplier X+z on a monomial word. Its root-counting argument motivates the higher-degree question."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/94",
+      "relationship": "This merged contribution proves the list and mass identity for arbitrary multipliers at t ≥ k+d and exhibits a sharp instance over F_11. The present result gives an explicit quotient criterion within the intermediate band and an independent-pencil witness on every prescribed set satisfying the hypotheses."
+    }
+  ],
+  "research_direction": "Summit T5. Sharp correlated-agreement thresholds and explicit obstructions for Reed–Solomon codeword pencils.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/90",
+        "title": "Exact joint agreement for the linear Reed–Solomon pencil on arbitrary domains",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "The prior proof treats a degree-one multiplier and a monomial received word. The new statement covers arbitrary monic higher-degree multipliers and arbitrary received words. The Lean degree-conversion idiom follows the prior artifact.",
+        "priority_evidence": "Merged as pq-theory PR #90 and published on the research branch."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/94",
+        "title": "Summit T5: exact joint list and mass identity for Reed-Solomon multiplier systems (p*u, u) and triangular multipliers at every threshold, sharp below",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "This merged contribution proves the list and mass identity for arbitrary multipliers at t ≥ k+d and exhibits a sharp instance over F_11. The present result gives an explicit quotient criterion within the intermediate band and an independent-pencil witness on every prescribed set satisfying the hypotheses.",
+        "priority_evidence": "Merged as pq-theory PR #94. Its two-row list identity and sharp example are published on the research branch."
+      }
+    ],
+    "discovery_basis": "For simultaneous codewords p and q, factor the discrepancy f q−p by the vanishing polynomial of the agreement set. Dividing the resulting product by f exposes the reduced-degree freedom. Taking the vanishing polynomial itself as the discrepancy yields the sharp witness. Exhaustive arithmetic checks over F_7 covered 1,715 combinations of a four-point set and a monic quadratic."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-polynomial-multiplier-window.json",
+    "reproduce": "pnp check research/submissions/rs-polynomial-multiplier-window.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3ee7bb1c0ed0b12ce76c659e20970cefa4c12baf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex developed the quotient criterion and sharpness construction, checked finite-field examples, and wrote the Lean proof for the GitHub contributor of record."
+  }
+}

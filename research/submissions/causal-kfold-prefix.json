@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp k-way recording and forced active prefixes in causal fresh compressed phase trees",
+  "claim": "For q fresh addresses per path, a finite abelian answer group Y and normalized complex branch amplitudes, let addresses and characters depend on the preceding tape. Use the compressed phase cell column at none, padding trivial queries with a uniform dummy symbol. The squared mass recording k distinct addresses with one common value is at most the fraction of Y^q tapes with a fiber of size at least k. All nontrivial characters attain this. Equality holds exactly when every such tape on every supported branch still records a hit. For any tape with one fiber of size k and all others smaller, equality forces a nontrivial character at each member of that fiber on every continuation of its preceding prefix.",
+  "novelty": "The forced decision concerns a whole prefix class, even continuations that never collide. It uses causal control rather than a fixed batch mask and does not require k to be a majority.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses phaseCell_zero and phaseCell_some_none to derive the path weights."
+    },
+    {
+      "reference": "pq-theory #263 and #271",
+      "relationship": "Related frontier and fresh batch bounds; here the active cells can change with earlier symbols."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by coupling all branches to uniform tapes and propagating pivotal fiber constraints along prefixes. Comparison limited to the supplied digest and pinned phase API."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/causal-kfold-prefix.json",
+    "reproduce": "Check Main.sharp under Lean 4.36 with the pinned policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted mathematical formulation, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Orthogonal retained paths with fresh cells only. No circuit realization of database-dependent control, arbitrary interfering QROM algorithm bound or repeated-address claim."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp first capacity repeat for adaptive sponge absorption with matching compressed records",
+  "claim": "For rate and capacity group sizes r,c with N=rc>1, consider q+1 successive absorptions from any IV. Each transcript selects a rate block and an arbitrary unit complex response vector. Count branches where the measured answer matches the new compressed record at every step and the first repeated capacity (including the IV) occurs at the final step. With p=(1-1/N)/N the maximum mass is (q+1)rp times the product of (c-i)rp for i=1,...,q with truncated subtraction. Every adaptive block rule attains it using the normalized centered delta response.",
+  "novelty": "The queried address depends on the preceding measured state, not on a preselected batch. A fresh-cell matrix entry turns coherent response preparation into a centered linear functional. A capacity invariant propagates the tight local optimum through all histories without assuming global freshness or charging a union bound.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Action",
+      "relationship": "Uses the pinned computational-basis action on an empty cell to derive the matching-record functional."
+    },
+    {
+      "reference": "pq-theory #259",
+      "relationship": "A first zero return in a fresh Fourier batch differs from a repeat of any earlier inner state under measured feedback."
+    }
+  ],
+  "research_direction": "Adaptive compressed QROM sponge recording",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned action formula and a first-repeat recursion. Comparison limited to available track digest titles and library signatures, not a complete priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-sponge-matched-repeat.json",
+    "reproduce": "Replay Absorb.sharp with the pinned full Lean v7 bundle verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Formulated the trajectory game and proved the sharp upper bound and attaining policy in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Measured feedback and fresh response preparations only. Counts matching records, not unrestricted coherent QROM success or arbitrary final database collisions."
+}

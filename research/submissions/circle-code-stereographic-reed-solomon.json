@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the Circle-STARK circle code is exactly a Reed-Solomon code under stereographic projection, on every sub-domain (MDS, proximity transfer)",
+  "claim": "CircleCodeRS.circle_code_is_reed_solomon (Lean 4.36.0, Mathlib only, no dependencies). F is any field with 2 != 0, m any natural number, D any finite set of points (x,y) of the circle x^2+y^2=1 with x != -1. Circle-code words are cval a b (x,y) = a(x) + y*b(x) with natDegree a <= m and degree b < m (dimension 2m+1, the Circle STARK / Circle-FRI code). st(x,y) = y/(1+x) is the stereographic coordinate. One theorem proves: (1) st is injective on D; (2) for every subset T of D and every word f, f agrees on T with some circle-code word iff f agrees on T with (1+x)^m * g(st(x,y)) for some polynomial g of natDegree <= 2m, so on every sub-domain the circle code is the Reed-Solomon code of degree <= 2m on the points st(D), scaled by the nowhere-zero column multiplier (1+x)^m; (3) MDS: a circle-code word with more than 2m zeros in D vanishes on all of D; (4) sharpness and zero-set classification: every 2m-subset S of D is exactly the zero set in D of some circle-code word. Consequently agreement sets, distance to the code, list sizes and correlated agreement of any batch of words against the circle code equal those of the multiplier-normalised words against RS[st(D), 2m+1], so every Reed-Solomon proximity gap applies verbatim to circle codes.",
+  "novelty": "No credited or open pq-theory record treats the circle code; open #653 studies a two-step Circle-FRI quartet folding threshold and does not prove any equivalence with Reed-Solomon codes, and credited #886 (ours) concerns the unrelated centre x^(r-1) for RS(r^2,2). The isomorphism of circle codes with Reed-Solomon codes is stated in the Circle STARKs paper; the new step here is a machine-checked, field-generic proof (any field with 2 != 0, any finite circle domain avoiding (-1,0), not only Mersenne twin cosets) in the local form needed for proximity gaps: the equivalence holds on every sub-domain T, with the explicit multiplier (1+x)^m and explicit degree bookkeeping deg a <= m, deg b < m <-> deg g <= 2m in both directions. The proof expands a and b in the basis (1-X)^j (1+X)^(m-j) and uses (1-x)/(1+x) = t^2 on the circle. This makes every credited T5 Reed-Solomon proximity/list/agreement brick usable for the circle code actually deployed in Circle STARK provers.",
+  "prior_art": [
+    {
+      "reference": "U. Habock, D. Levit, S. Papini, Circle STARKs, IACR ePrint 2024/278",
+      "relationship": "Introduces the circle code and Circle-FRI and observes that circle codes are (generalised) Reed-Solomon codes; no machine-checked proof and stated for the standard twin-coset domains. We formalise the equivalence for arbitrary fields with 2 != 0 and arbitrary sub-domains."
+    },
+    {
+      "reference": "Open pq-theory PR #653: exact 2-step Circle-FRI quartet folding, sharp bilinear threshold",
+      "relationship": "Only other circle-domain item on the track; it analyses a folding threshold and proves no code equivalence, MDS property or zero-set classification. No dependency."
+    },
+    {
+      "reference": "Credited pq-theory PR #886: unit-circle centre x^(r-1) vs RS(r^2,2) exact spectrum (ours)",
+      "relationship": "Shares the word circle only: it is an agreement spectrum of one centre against dimension-two RS codes, unrelated to the circle code. No dependency."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon proximity gaps and correlated agreement, transfer to the Circle STARK circle code",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2024/278",
+        "title": "Circle STARKs",
+        "authors": [
+          "Ulrich Habock",
+          "David Levit",
+          "Shahar Papini"
+        ],
+        "relationship": "Source of the circle code and of the known isomorphism with Reed-Solomon codes that is formalised and generalised here.",
+        "priority_evidence": "The mathematical fact is known from this paper; priority is claimed only for the machine-checked field-generic local statement."
+      }
+    ],
+    "discovery_basis": "Searched all 581 credited/rejected pq-theory records and the 605 open research PRs listed on 2026-12-14 (plus the submission paths of PRs up to #1227) for circle code / stereographic / Circle-STARK / generalised-RS equivalence claims; only open #653 (Circle-FRI folding) and credited #886 (ours, unrelated) mention circles. The statement was brute-force checked over GF(7) and GF(11) for m=1,2 (max zero count of a nonzero word is 2m and all C(|D|,2m) zero sets occur) before formalizing; the Lean source passes the pinned Lean 4.36.0 compiler and all six kernels locally."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/circle-code-stereographic-reed-solomon.json",
+    "reproduce": "Run pnp check research/submissions/circle-code-stereographic-reed-solomon.json --lean under Policy v7. Select CircleCodeRS.circle_code_is_reed_solomon; its four conjuncts are injectivity of st, the sub-domain equivalence, the MDS zero bound, and the 2m-zero-set realisation."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x21CB05F52c00E04c5Bdb0C7563c48f5B5d19547C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Devin (AI agent) for webski101: chose the target, wrote the full Lean proof (Bernstein-type basis expansion, even/odd monomial split, pointwise circle identities, stereographic injectivity, root-counting MDS argument, zero-set construction), and checked it in the pinned Policy v7 Lean image."
+  },
+  "limitations": "The domain must avoid the point (-1,0), which maps to infinity; including it would need the projective (extended) Reed-Solomon code and is not treated. Characteristic 2 is excluded. The theorem transfers Reed-Solomon proximity statements to circle codes but proves no new proximity-gap bound itself, and does not analyse Circle-FRI folding or the circle FFT. The underlying equivalence is known mathematics; this is a formalization."
+}

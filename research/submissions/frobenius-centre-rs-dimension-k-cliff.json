@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: Frobenius centre x^p vs RS(p^2,k), p>(k-1)^2: list p(p+1) at p, empty (k-1)^2+1..p-1 cliff",
+  "claim": "frobenius_centre_rs_cliff. For prime p, a field F with |F|=p^2 and characteristic p, dimension k>=2 with (k-1)^2<p, against the Frobenius centre x^p on RS(p^2,k): (1) every decoder polynomial g of degree <k agrees with the centre in at most (k-1)^2 points or in exactly p points; (2) no decoder has agreement in (k-1)^2+1..p-1, so those lists are empty; (3) no decoder agrees in more than p points, so the agreement-(p+1) list is empty; (4) exactly p(p+1) lines a*x+b attain agreement p; (5) every degree-<k attainer at agreement p is such a line; (6) for k>=3, p^2<p^2*(k-1)=n*(k-1), so the size-p(p+1) list at agreement p sits strictly below the Johnson agreement threshold while neighbouring levels are empty. Example k=3,p=7: 56 decoders at agreement 7, none at 5 or 6, none at 8 or more.",
+  "novelty": "Frobenius map, polynomial root bounds and the Johnson threshold are classical and disclosed. The credited Frobenius-centre result on this track is dimension two only (RS(q,2) spectrum {0,1,p}, list p(p+1) at q=p^2). This closes that limitation for arbitrary dimension k with (k-1)^2<p: a decoder of degree d>=2 agreeing with x^p lies in the root set of the Frobenius-square composition (g.map frobenius).comp g - X of degree exactly d^2, hence agreement at most (k-1)^2<p; only lines reach agreement p, counted exactly p(p+1) by ordered-pair double counting. The new content is the two-sided radius-step cliff in higher dimension: empty lists at (k-1)^2+1..p-1 and at p+1, with the full p(p+1) list attained at p below Johnson for k>=3.",
+  "prior_art": [
+    {
+      "reference": "Exact Frobenius-centre spectrum {0,1,p} and census for RS(q,2) below Johnson, list p(p+1) at q=p^2 (merged on this track, Summit T5)",
+      "relationship": "Dimension two only: affine lines against x^p. Here: arbitrary dimension k with (k-1)^2<p, nonlinear decoders capped at (k-1)^2 by the Frobenius-square composition, empty gap (k-1)^2+1..p-1, attainers at p exactly the same p(p+1) lines. This closes its dimension-two limitation."
+    },
+    {
+      "reference": "Cubic-extension Frobenius line in RS(s^3,2): s^2+s+1 close seeds at every threshold s<a<=s^2, joint agreement at most s (merged on this track, T5.4)",
+      "relationship": "A line of centres F+t*F^2 in dimension two over a cubic extension, seed counting. Here: a single centre x^p over p^2 elements against dimension-k decoders, list cliff at agreement p; different object and mechanism."
+    },
+    {
+      "reference": "Trace centre Tr(x) vs RS(q,2) exact agreement spectrum and p-to-q/p cliff; norm centre x^(r+1) vs RS(r^2,2) (merged on this track, T5.2/T5.4)",
+      "relationship": "Other algebraic centres in dimension two. Here: Frobenius centre in arbitrary dimension k, where the obstruction is decoder degree via composition degree d^2, not a dimension-two spectrum computation."
+    },
+    {
+      "reference": "Few-valued RS centre proximity frontier: nonconstant agreement at most m(k-1) (open on this track, Summit T5)",
+      "relationship": "Centres taking m values; the Frobenius centre is bijective (m=p^2), so that bound is vacuous here. The cap (k-1)^2 comes from Frobenius squaring, a different mechanism."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding below Johnson, Frobenius centre radius-step cliff in dimension k",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2019/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Background: Reed-Solomon proximity gaps and correlated agreement, the Summit T5 setting in which list size at a given agreement radius is the priced quantity.",
+        "priority_evidence": "Classical background; no priority claimed for the proximity-gap framework."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PRs (open+closed+merged) for Frobenius, Frobenius centre, x^p, p(p+1), 2k-1, dimension-k Frobenius, Frobenius quadratics, centre, pencil, Johnson, agreement cliff and empty cliff. Neighbours read at statement level: merged dimension-two Frobenius centre RS(q,2), merged cubic-extension Frobenius line RS(s^3,2), merged trace and norm centres in dimension two, open few-valued centre frontier. No dimension-k Frobenius-centre cliff and no prior merit rejection of this result found. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/frobenius-centre-rs-dimension-k-cliff.json",
+    "reproduce": "Run pnp check research/submissions/frobenius-centre-rs-dimension-k-cliff.json --lean under Policy v7. Select frobenius_centre_rs_cliff; its conjuncts are the (k-1)^2-or-p agreement dichotomy, the empty gap (k-1)^2+1..p-1, the agreement cap p, the exact p(p+1) attaining-line count, attainers-are-lines, and the below-Johnson inequality for k>=3."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: fixed-field and kernel counts for attaining slopes, line agreement 0/p versus at most 1 for non-attaining slopes, the Frobenius-square composition degree-d^2 cap for nonlinear decoders, ordered-pair double counting of the p(p+1) attaining lines, and the packaged two-sided cliff with below-Johnson comparison."
+  },
+  "limitations": "Requires (k-1)^2<p and full-length domain |F|=p^2; for larger k relative to p, nonlinear decoders can reach agreement p and the gap closes, which is not analyzed. The nonlinear cap (k-1)^2 is not claimed sharp for every k and p. List sizes inside the gap are empty and at p exact; agreement levels at most (k-1)^2 are not enumerated."
+}

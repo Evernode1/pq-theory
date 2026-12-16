@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: Inv6, Persp7 and Cyc8 are independent - explicit eight-point domains with exactly one configuration each (formal)",
+  "claim": "Full independence of the three list-size-four configurations of merged #816. Theorem ConfigIndep.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Definitions restated exactly as in #816/#642 over Q: Inv6 D = three disjoint pairs of D satisfying one relation p*(x*x')+q*(x+x')+r=0 with (p,q,r) nonzero; Persp7 D = seven distinct points o,r1,r2,r3,s1,s2,s3 with (o-r2)(r1-r3)(o-s3)(s1-s2)=(o-r3)(r1-r2)(o-s2)(s1-s3); Cyc8 D = eight distinct points r1,r2,r3,r4,x13,x23,x24,x14 with (x13-r3)(x23-r2)(x24-r4)(x14-r1)=(x13-r1)(x23-r3)(x24-r2)(x14-r4). Jointly: (1) D={-21,44,34,-11,35,38,37,-35/4} has Cyc8 but neither Inv6 nor Persp7; (2) D={1,12,2,6,3,4,100,101} has Inv6 (pairs of product 12) but neither Persp7 nor Cyc8; (3) D={0,1,4,9,16,25,36,49} has Persp7 but neither Inv6 nor Cyc8. So no one of the three configurations in the #816 criterion implies another, even on eight-point domains. Negative parts are proved by symmetry-normalised finite checkers verified in Lean (kernel decide on the checker, soundness lemmas for the loops, group symmetries of each equation used to normalise tuples); Inv6 negatives go through the determinant of the three pair rows. Python exhaustive verification over all tuples of the three domains: 167,202 checks, FAILS 0.",
+  "novelty": "Collision searches 2026-12-14 over open+merged pq-theory PRs: 'Cyc8 independence', 'Cyc8 without Inv6', 'three configurations independent' and 'Inv6 Persp7 Cyc8 independent' return zero hits; 'Cyc8' and 'Persp7' return only merged #816, 'Inv6' returns #642/#692/#744/#816/#678. Merged #816 (+382) states the limitation verbatim: the three configurations are not shown to be independent in the formal statement, except Persp7 without Inv6, and Cyc8 without the other two was checked numerically only. This submission proves the full independence formally with explicit eight-point domains realising exactly one configuration each, a different result class from the #816 classification (separating examples versus the iff criterion). No code or dependency is taken from #816 or #642; definitions are restated.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/816",
+      "relationship": "Merged list-size-four criterion (+382): five lines at the generalized Singleton radius exist iff the domain has Inv6, Persp7 or Cyc8. Its stated limitation is that the three configurations are not shown independent in the formal statement (only Persp7 without Inv6, Cyc8 without the others checked numerically only). This submission closes exactly that limitation with formal separating eight-point domains for all three. Different statement and proof mechanism (symmetry-normalised finite checkers); no code or dependency taken."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+      "relationship": "Merged list-size-three criterion defining Inv6 as three disjoint pairs of one involution Rel p q r x x' := p*(x*x')+q*(x+x')+r=0. The Inv6 definition here is restated from it so the independence statement matches the credited configuration; nothing else is taken and there is no dependency."
+    }
+  ],
+  "research_direction": "Summit T5.2 list-size-four configurations: independence of Inv6, Persp7 and Cyc8.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/816",
+        "title": "Summit T5.2: five lines at the generalized Singleton radius exist iff the domain has one of three configurations; explicit tight domains for list size four",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Gap source: #816 credits the Inv6/Persp7/Cyc8 criterion and states the configurations are not shown independent in the formal statement, with Cyc8 without the other two checked numerically only. This submission proves full independence with explicit eight-point separating domains, formalised via symmetry-normalised finite checkers with proved soundness.",
+        "priority_evidence": "Merged pq-theory PR #816 (+382) on research, read 2026-12-14; independence searches zero hits same day."
+      }
+    ],
+    "discovery_basis": "HUNT85/HUNT86 gap mining across pq-theory (2026-12-14) found merged #816 stating the Inv6/Persp7/Cyc8 independence limitation verbatim; the Inv6 definition was read from the #642/#816 artifacts (Rel p q r x x' := p*(x*x')+q*(x+x')+r=0, three disjoint pairs) and separating eight-point domains were verified exhaustively in Python under the true definitions (167,202 checks, FAILS 0) before formalising. Novelty rechecked 2026-12-14: 'Cyc8 independence' and related searches zero hits, 'Cyc8'/'Persp7' only #816. Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-14."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/inv6-persp7-cyc8-independence.json",
+    "reproduce": "Run pnp check research/submissions/inv6-persp7-cyc8-independence.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): explicit separating domains for Inv6/Persp7/Cyc8, symmetry-normalised finite checkers with soundness lemmas, determinant criterion for Inv6 negatives."
+  },
+  "limitations": "Independence is shown by three explicit eight-point rational domains, one per configuration; no classification of separating domains, no minimal-size analysis below eight points (Persp7 needs seven, Cyc8 eight, so eight is the smallest common size), and no statement about domains over finite fields, where the same examples may collapse in small characteristic. Definitions are restated over Q matching #816/#642 rather than imported from their bundles."
+}

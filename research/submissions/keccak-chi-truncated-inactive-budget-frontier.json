@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2: exact truncated-differential inactive-position budget frontier for Keccak chi row and 320-row layer",
+  "claim": "Contribution.result settles the exact truncated-differential inactive-position frontier for Keccak chi, core Lean imports []. A row is a 5-bit word x<32, chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}), and for a nonzero input difference a and inactive mask S, cnt a S counts row inputs whose output difference vanishes on all of S. (1) Row spectrum: cnt a S <= bound (pop S) = 32,32,32,16,8,0 for pop S = 0,1,2,3,4,5: at most two output positions can be guaranteed inactive, each further inactive position costs at least one bit of probability, and five inactive positions are impossible. (2) Every bound is attained, by the single-bit difference a=1. (3) Attainment classification: for 2<=pop S<=4, equality holds iff a is a single-bit difference, S contains its two guaranteed-inactive positions rot a 1 ||| rot a 2, and S excludes the active position a itself, whose output difference is always 1. (4) Layer budget: for any list of rows with nonzero input differences, 2^budget * layerCnt <= 32^length, where budget charges one bit per inactive position beyond two per row; so a truncated differential through one chi layer (320 rows in Keccak-f[1600]) has probability at most 2^(-budget). (5) Sharp at 320 rows: 320 copies of the extremal row (1,14) give layerCnt = 16^320, budget = 320, equality.",
+  "novelty": "New structural family for T2: the unconditional truncated-differential inactive-position spectrum with exact attainment classification and a sharp whole-layer probability budget. Credited chi work covers the joint two-differential kernel spectrum (750/120/60), differential uniformity and multi-round trail weights; none states how many output positions can be forced inactive, the one-bit-per-extra-position cost, or which differences attain it. The open conditional-differential condition-budget PR conditions on input coordinates to make the differential deterministic, a different quantity from the unconditional inactive-mask probability bounded here. Three-way collision check 2026-12-14 (352 research slugs, bricks index 336, open+merged PR titles): truncated/inactive chi differential zero hits.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/keccak-chi-joint-differential-spectrum.json",
+      "relationship": "Credited joint two-differential kernel spectrum 750/120/60; it measures ambiguity under two simultaneous full differences, not the truncated inactive-mask spectrum, attainment classification or layer probability budget proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1106",
+      "relationship": "Open conditional-differential condition budget: conditions on input coordinates for determinism. Here no conditioning: the exact unconditional count of inputs with output difference vanishing on an inactive mask, classified and lifted to a sharp layer budget."
+    },
+    {
+      "reference": "research/submissions/t2-keccak-trail-weight-sponge-projection-gap.json",
+      "relationship": "Credited trail-weight/sponge projection gap for full output differences; the present result is the row/layer truncated (partially specified output) frontier that truncated trail search consumes, with exact spectrum 32/32/32/16/8/0."
+    }
+  ],
+  "research_direction": "T2 Keccak differential cryptanalysis: exact truncated-differential inactive-position budgets for chi row and layer.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited 2026-12-14: all 352 pq-theory research-branch submission slugs, bricks index (336 bricks, truncated/chi-differential queries), and GitHub open+merged PR title searches (truncated differential chi, inactive chi, inactive differential Keccak: zero hits). Nearest neighbours are the credited joint differential spectrum and the open conditional-differential condition budget, distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-truncated-inactive-budget-frontier.json",
+    "reproduce": "Run pnp check on the record. Contribution.result bundles the row spectrum bound, sharpness at every t, the iff attainment classification, the layer budget inequality by induction, and 320-row sharpness. Locally verified with Lean 4.36.0 lean --trust=0 exit 0, imports [], axioms exactly propext/Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf5D34Ac3eFda02AC5B057bA7c1D386F8004A716B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient): chose the truncated inactive-position target after three-way collision audit, derived the exact spectrum and attainment classification, proved the layer budget and 320-row sharpness, wrote and checked the core Lean proof."
+  },
+  "limitations": "One chi layer only: the budget does not by itself bound multi-round truncated trails, where theta/rho/pi move inactive positions between rows and rows cease to be independent. The layer count is the product of per-row survivor counts, matching independent uniform row inputs; correlated row inputs from earlier rounds are not modelled. Attainment is classified for 2<=pop S<=4; pop S<=1 attainment is not classified and pop S=5 is impossible for every nonzero difference."
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon curves two steps past k + (d+2)t <= n for all dt >= 3: exact count max(d(t+1), floor((n+1)/t)), disjointness, and sharp (2,1) boundary",
+  "claim": "Selected theorem RSCurveTwoPast.result (Mathlib only, 8 specific imports, zero sorry, zero dependencies, axioms: propext, Classical.choice, Quot.sound). For degree-d Reed-Solomon power-batched curves u_0 + z u_1 + ... + z^d u_d on any finite domain D of size n over any field F with no joint t-fit and k + (d+2)t <= n + 2: (1) Upper bound & disjointness rigidity (d >= 1, t >= 1, k >= 1, d*t >= 3): |Z| <= max(d(t+1), floor((n+1)/t)); whenever |Z| > d(t+1), exact error sets {E_z : z in Z} are pairwise disjoint, every |E_z| in {t-1, t}, and at most one seed has |E_z| = t-1. Proved uniformly over all characteristics via Lagrange interpolation, double counting, and a 5-factor divided-difference ring identity. (2) Unconditional prime-field attainment (d >= 1, t >= 1, d*t >= 2, m >= d+2): for every (d,t,m), there exists a prime p (proved elementarily via Polynomial.cyclotomic t Int), a punctured X^t-fiber domain D in ZMod p of size n = m*t - 1, and an explicit curve with k = (m-d-2)t + 1 (k + (d+2)t = n+2), no joint t-fit, and m = floor((n+1)/t) close seeds. (3) Sharpness of d*t >= 3 at (d,t) = (2,1): over ZMod 11 on D = {3,4,7,8} (n=4, k=2), u_0 = X^2, u_1 = -X^3, u_2 = X^2 has no joint 1-fit and 8 close seeds (8 > max(4,5) = 5).",
+  "novelty": "Generalizes PR #293 (curves 1 step past k + (d+2)t <= n) to 2 steps past, and generalizes PR #228/#294/#295 (lines d=1 two steps past for t >= 3) to all curve degrees d >= 1 and radii t >= 1 with d*t >= 3 (including d >= 2, t = 2 and d >= 3, t = 1), proves unconditional prime-field attainment for all (d,t,m), and proves d*t >= 3 is exact via the (2,1) ZMod 11 counterexample (complementing PR #210 at (1,2)).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Proved exact seed count max(d(t+1), floor(n/t)) for RS curves one step past k + (d+2)t <= n; this work advances to two steps past (k + (d+2)t <= n + 2) for all d*t >= 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/294",
+      "relationship": "Settled RS lines (d=1) two steps past k + 3t <= n for t >= 3; this work generalizes to all curve degrees d >= 1 and radii t >= 1 with d*t >= 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/210",
+      "relationship": "Treated RS lines (d=1) two steps past at t=2 (d*t=2), where overlapping error pairs form triangles; this work proves d*t >= 3 is the exact boundary via a (2,1) ZMod 11 counterexample."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2025/169/",
+      "relationship": "Ben-Sasson et al. (ECCC TR25-169) establish Reed-Solomon proximity gaps and curve-batching frameworks; this work determines the exact close-seed count two steps past k + (d+2)t <= n."
+    }
+  ],
+  "research_direction": "Summit T5: exact below-Johnson Reed-Solomon curve correlated-agreement thresholds two steps past k + (d+2)t <= n",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Extending the divided-difference locator identity from RS lines (d=1, t>=3) to degree-d power-batched curves revealed that the 5-factor ring identity holds for arbitrary d >= 1 whenever d*t >= 3, while at (d,t) = (2,1) overlapping error singletons allow 8 close seeds on n=4 points over ZMod 11."
+  },
+  "evidence": {
+    "reproduce": "Run pnp check research/submissions/rs-curve-two-steps-past.json and pnp preflight PR_NUMBER --wait on pinned pq-theory Policy v7 (Lean 4.36.0, Mathlib only). Selected theorem: RSCurveTwoPast.result.",
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-curve-two-steps-past.json"
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "antigravity"
+    },
+    "contributions": "Proved and formalized in Lean 4.36.0 (Mathlib only) the exact close-seed count max(d(t+1), floor((n+1)/t)) and disjointness rigidity for RS curves two steps past k + (d+2)t <= n for all d*t >= 3, unconditional prime-field fiber attainment via elementary cyclotomic primes, and the sharp (2,1) ZMod 11 counterexample.",
+    "wallet": "0x3c6f132a4ce3bde618d0d183a1a495d2c508ccb0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Treats ordinary lossless correlated agreement for power-batched RS curves up to two steps past k + (d+2)t <= n; three or more steps past, mutual correlated agreement, and multi-round IOPP soundness are not claimed.",
+  "schema_version": 3,
+  "problem": "pq-theory"
+}

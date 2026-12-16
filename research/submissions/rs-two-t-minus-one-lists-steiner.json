@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon radius-t lists at distance 2t-1: trinomial t-sets, pair packing, and Steiner equality on subfield-affine domains",
+  "claim": "For every field F, finite evaluation set D with n = |D|, and integer t >= 2 with 2t <= n, consider the Reed-Solomon code of polynomials of degree < k = n+2-2t on D (minimum distance 2t-1) and radius-t lists. (1) Packing: for every received word w : F -> F the radius-t list is finite and C(t,2)*|list| <= C(n,2). (2) Exact list at the center Y = N_D /m X^t, where N_S = prod_{x in S}(X - x): the list size equals the number of t-subsets E of D whose nodal polynomial is a trinomial, N_E = X^t + aX + b (coefficients of X^2..X^(t-1) vanish); the bijection sends E to Y - N_{D\\E}, whose error set is exactly E. (3) Saturation: at Y, C(t,2)*|list| = C(n,2) holds if and only if every pair of distinct points of D lies in a trinomial t-subset of D, i.e. the trinomial t-sets form a Steiner system S(2,t,D). (4) Attainment: if K is a finite subfield of F with |K| = t (CharP F p, |K| = p^m) and D is closed under x + c(y-x) for x, y in D and c in K, then equality holds, so the list at Y has exactly n(n-1)/(t(t-1)) codewords; the key identity is prod_{c in K}(X - x - cb) = (X - x)^t - b^(t-1)(X - x). Outside the Lean statement, by direct computation: radius t exceeds the Johnson radius n - sqrt(n(k-1)) exactly when n > t^2, so on a K-subspace D of dimension >= 3 the exact list n(n-1)/(t(t-1)) sits beyond Johnson. Lean theorem RsSteiner.rs_two_t_minus_one_lists_steiner; axioms propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Extends merged #117 (rs-radius-three-affine-rigidity), which proves the packing bound 3L <= C(n,2) and an exact count by error triples at radius three, with saturation classified in characteristic three. Here the radius is arbitrary: the center list is identified with trinomial t-sets for every t >= 2 over every field, equality is characterised as a Steiner-system covering condition, and equality is attained on every domain closed under affine lines over a subfield of order t, in any characteristic (t = p^m). Open #327 (radius n-k-1) meets this setting only at t = 3. Merged #514 (rs-line-lists) proves the analogous pair-packing bound and equality at t = p for dimension-2 codes (lines); here the code has dimension n-2t+2 instead. Closed #136 and #223 use subfield pencils and nodal-product profiles for different statements (#223 at distance 2t+1). The equality construction via subspace polynomials is close to known RS list-decoding limits (Ben-Sasson-Kopparty-Radhakrishnan; possibly Justesen-Hoholdt 2001), so the contribution is the exact characterisation and its machine-checked proof, not the existence of large lists. Rigidity (which domains saturate) is not proved here, unlike #117 at t = 3.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #117, rs-radius-three-affine-rigidity (merged)",
+      "relationship": "The t = 3 case: packing 3L <= C(n,2), exact count by error triples, and characteristic-three rigidity. This artifact generalises the packing and exact count to every t, replaces the triple-sum condition by the trinomial-locator condition, and adds subfield-line attainment for t = p^m; it does not generalise the rigidity converse."
+    },
+    {
+      "reference": "pq-theory PR #514, rs-line-lists (merged)",
+      "relationship": "Pair-packing L_t t(t-1) <= n(n-1) for dimension-2 RS codes (lines) with equality at t = p for x^p. Same packing idea in a different regime: here the code dimension is n-2t+2 and the list is at radius t."
+    },
+    {
+      "reference": "pq-theory PR #327, rs-quartic-peak-rigidity (open)",
+      "relationship": "Radius n-k-1 lists with (k+1)|L| <= C(n,k); at k = n-2t+2 this radius equals t only when t = 3, so the overlap is limited to the t = 3 case."
+    },
+    {
+      "reference": "pq-theory PRs #136 (rs-subfield-pencil-inside-johnson) and #223 (grs-anchor-profile), both closed",
+      "relationship": "Use subfield cosets and nodal-product profiles as tools for different statements (pencil counterexamples; anchored lists at distance 2t+1); no overlapping theorem."
+    },
+    {
+      "reference": "E. Ben-Sasson, S. Kopparty, J. Radhakrishnan, Subspace polynomials and limits to list decoding of Reed-Solomon codes, IEEE Trans. Inf. Theory 56(1), 2010",
+      "relationship": "Uses subspace polynomials to show large RS lists; the subfield-line identity in part (4) is of this type. Not re-read for this submission; cited as likely related."
+    },
+    {
+      "reference": "J. Justesen, T. Hoholdt, Bounds on list decoding of MDS codes, IEEE Trans. Inf. Theory 47(4), 2001",
+      "relationship": "Gives list-size examples for RS codes over subfield structures; the equality case here may be classical there. Not read for this submission; cited so reviewers can check priority."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon list-decoding limits: exact list structure at distance 2t-1 for every radius t",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/117",
+        "title": "Sharp radius-three Reed-Solomon packing and affine-domain rigidity",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Proves the t = 3 packing bound and exact center count; its CC0/MIT/Apache Lean helpers (polynomial_eq_on_large, uniqueness, nodal lemmas) were adapted here with 3 replaced by t.",
+        "priority_evidence": "Merged into pq-theory research on 2026-12-11T16:04:16Z; record research/submissions/rs-radius-three-affine-rigidity.json."
+      }
+    ],
+    "discovery_basis": "Checked the claims of pq-theory records and PRs #117, #514, #327, #136, #223, #181 and #365 on 2026-12-13 and found no record of the general-t trinomial bijection or the Steiner-equality criterion. No literature search beyond this was done; Ben-Sasson-Kopparty-Radhakrishnan and Justesen-Hoholdt were not read, and the equality construction may be known there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-t-minus-one-lists-steiner.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-two-t-minus-one-lists-steiner.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Lean 4.36.0 / Mathlib fc4f59e proof of the general-t statement: pair double counting via a disjoint biUnion of 2-subsets, padding of error sets, the division identity N_D /m X^t - N_{D\\E} = ((N_E - X^t) N_{D\\E}) /m X^t and its degree analysis, the center-list bijection, and the subfield-line identity via a degree-and-roots argument with sub_pow_char_pow. Written and machine-checked with an AI coding agent; helpers adapted from #117."
+  },
+  "limitations": "Only the center Y = N_D /m X^t is counted exactly; for other words only the packing bound is proved. Equality is proved sufficient for subfield-affine-closed D with |K| = t; the converse rigidity (which D saturate) is not proved, unlike #117 at t = 3. Requires 2 <= t and 2t <= n. The beyond-Johnson remark is a hand computation, not part of the Lean statement. Proves list structure only; no proximity-gap or correlated-agreement statement. T5 rung fit is unconfirmed."
+}

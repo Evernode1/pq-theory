@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "kind": "lemma",
+  "problem": "pq-theory",
+  "title": "Exact Reed-Solomon errors-and-erasures unique-decoding frontier, boundary classification, and binary dichotomy (T5)",
+  "claim": "For a finite field F, an evaluation set D, an erasure set S subseteq D, and codewords given by polynomials of degree < k (1 <= k), writing m = |D| - |S| for the number of unerased positions, the artifact proves two statements, headed by a complete classification of the unique-decoding boundary. (1) Boundary classification at 2a + 1 = m + k: any two distinct codewords reaching agreement a have common agreement set exactly T (the intersection of their agreement sets) of size exactly k - 1, and their agreement sets cover all unerased positions, and their difference is a nonzero constant times the product of (X - t) over T; the boundary list size L satisfies L * (m - a) <= m; over F2 with m - a >= 1 the boundary list has size at most 2; and for m = k + 1 with k >= 2 and |F| >= 3 some received word has boundary list size at least 3. (2) Exact frontier: for every agreement threshold a, at most one codeword agrees with every received word on at least a unerased positions if and only if m + k <= 2a or m < a; under a <= m this is the errors-and-erasures condition 2(m - a) + |S| < |D| - k + 1, i.e. 2e + s < n - k + 1, with sharpness by explicit received words.",
+  "novelty": "The new content is the boundary classification and the counting bounds, which no prior card states. Open PR #1646 (revised replacement for #1099, whose claim was invalid) proves the distance-based universal frontier 2e + s < d for minimum-distance-d codes with one constructive ambiguity witness pair per (e, s); it does not classify all boundary pairs, gives no difference factorization, no boundary list bound L * e <= m, and no field-size dichotomy. This submission classifies every boundary pair at 2a + 1 = m + k (common agreement set of size exactly k - 1, covering of all unerased positions, difference = c * prod_{t in T} (X - t)), proves L * (m - a) <= m, and derives the F2-vs-|F| >= 3 dichotomy: over F2 the boundary list is at most 2 whenever e >= 1 (three boundary codewords would force a relation between error-set root polynomials whose leading coefficients give mu - lam = nu, impossible with all three equal to 1), while for |F| >= 3 at m = k + 1 a boundary list of size 3 is attainable. The frontier is stated in agreement-threshold form as an exact iff including the degenerate regime m < a, sharp by explicit received words (the zero word against root polynomials, and a two-valued word when k - 1 <= m). The k-subset counting bound L * choose(a, k) <= choose(m, k) is proved for all a >= k in the erasure model; open PR #518 gives the agreement-k extension-centre bound C(a, k) only, and open PR #536 treats erasure-only reconstruction and privacy with no unknown errors. If #1099 is credited first, the frontier clause here becomes prior art and the boundary classification with its dichotomy and list bounds remains the unclaimed core. PR #1626 (sharp shared RS list caps at the distance boundary) bounds a list shared by two received words at length 3d with a characteristic split; it has no erasure set, no agreement-threshold frontier, and no boundary pair classification.",
+  "limitations": "The frontier and boundary statements concern unique decoding at and above the frontier 2a + 1 >= m + k; below the frontier no list-decoding radius is claimed (no Guruswami-Sudan type bound). The field is finite (Fintype) because boundary lists are counted; the frontier itself needs no finiteness. Evaluation points are distinct elements of the field itself (evaluation set a Finset of F), so the statement covers Reed-Solomon codes of length at most |F| in polynomial-evaluation form, not extended or folded variants. The m = k + 1 attainability clause requires k >= 2 (for k = 1, m = 2 the boundary list is at most 2). The algebraic triple relation between boundary error-set root polynomials and the degenerate-boundary list size at m = k - 1 are used inside the proof but not stated as separate conclusions.",
+  "research_direction": "T5 Reed-Solomon proximity: exact unique-decoding frontier with erasures and complete boundary classification, including small-field thresholds.",
+  "prior_art": [
+    {
+      "reference": "pr-111-c7f60411899a-92db7eb84bbb (pq-theory PR #111): Sharp 2n-7 two-hit erasure budget on square-linked Reed-Solomon grids",
+      "relationship": "Different family: two-hit erasure recovery on square-linked grids for degree < 4k polynomials. It does not state the errors-and-erasures unique-decoding frontier 2e + s < n - k + 1, the boundary classification, or any field-size dichotomy."
+    },
+    {
+      "reference": "rs-list-singleton-radius-exact-every-code (credited, pq-theory)",
+      "relationship": "Exact list-Singleton radius for general codes. It concerns list size at the Singleton radius without erasures and does not classify boundary codeword pairs/triples or the binary dichotomy."
+    },
+    {
+      "reference": "rs-unique-decoding-sharp-seed-threshold (credited, pq-theory)",
+      "relationship": "Sharp unique-decoding threshold in a seed-parameterized setting without erasures; it does not give the two-parameter errors-and-erasures frontier or the boundary classification."
+    },
+    {
+      "reference": "t5-folded-rs-distance-unique-decoding-frontier (credited, pq-theory)",
+      "relationship": "Unique-decoding frontier for folded Reed-Solomon distance. Different code family (folded, no erasure set) and no boundary list classification or F2 dichotomy."
+    },
+    {
+      "reference": "Classical errors-and-erasures decoding bound 2e + s < d (Singleton bound, textbook)",
+      "relationship": "The classical bound is the sufficient direction only and is usually stated for minimum distance d without the exact agreement-threshold if-and-only-if form, the boundary pairwise/triple classification, the L * e <= m bound, the degenerate m = k - 1 list size |F|, or the binary boundary dichotomy proved here."
+    },
+    {
+      "reference": "rs-joint-error-erasure-decoding-frontier (pq-theory PR #1099, claim submitted): exact joint error-and-erasure unique-decoding frontier 2e + s < d with constructive boundary ambiguity witness",
+      "relationship": "Proves the universal distance-based frontier and one explicit witness pair attaining distance d = 2e + s at each (e, s). It does not classify all boundary pairs, state the difference factorization, prove L * e <= m, or give the F2 dichotomy; those are the core of this submission. The agreement-threshold iff here also covers the degenerate regime m < a."
+    },
+    {
+      "reference": "rs-extension-centre-exact-list-bound (pq-theory PR #518, claim submitted): extension-valued centres are exact erasures for RS list size, list at agreement k at most C(a, k)",
+      "relationship": "Agreement-k list bound for extension-valued centres, where a counts base-valued positions. This submission works in the erasure model for every threshold a >= k with L * C(a, k) <= C(m, k), plus the boundary pair classification and L * e <= m, which #518 does not state."
+    },
+    {
+      "reference": "rs-erasure-threshold-perfect-privacy (pq-theory PR #536, claim submitted): exact RS erasure threshold, fibre size, and perfect privacy",
+      "relationship": "Erasure-only reconstruction: fibres of the restriction map to surviving coordinates and privacy below k shares, with no unknown errors and no received-word agreement thresholds. This submission treats joint errors and erasures with boundary classification."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-erasure-decoding-frontier.json",
+    "reproduce": "Lean 4.36.0 with Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (Policy v7 pins). Compile the artifact source against the declared imports; RsErasureFrontier.result compiles with exit code 0, no sorry/native_decide/bv_decide, and #print axioms reports only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6Ec81A108BB9244F7e972d354502E70BD7d25EA2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean formalization, and proof by the submitting agent; no external code reused."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/111",
+        "title": "Sharp 2n-7 two-hit erasure budget on square-linked Reed-Solomon grids",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Nearest erasure-related prior result in this track; different code family and no frontier/boundary classification.",
+        "priority_evidence": "Indexed in the pq-theory bricks registry (336 entries) as of 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Selected under the T5 Reed-Solomon proximity direction after a three-gate deduplication check (credited slugs, bricks registry, open PR titles) found no errors-and-erasures frontier or boundary-classification statement; the binary boundary dichotomy was derived during the proof via the triple relation between error-set root polynomials."
+  }
+}

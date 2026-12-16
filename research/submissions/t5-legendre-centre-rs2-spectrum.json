@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: Legendre centre chi vs RS(q,2) exact spectrum, q mod 4 dichotomy at agreement 3, empty cliff to (q-1)/2, list 2 above Johnson",
+  "claim": "Over every finite field F_q of odd order q (characterized by OddFinField with 2 != 0), consider the quadratic-character (Legendre) centre chi : F_q -> F_q defined by chi(0) = 0, chi(x) = 1 on nonzero squares, and chi(x) = -1 on non-squares, against the Reed-Solomon code RS(F_q, 2) of linear polynomials a + b*x. LegendreCentreRS2.result proves: (1) Among the q constant lines (b = 0), a = 1 and a = -1 achieve exact agreement (q - 1)/2, a = 0 achieves agreement 1, and all other constants achieve 0; every non-constant line with a != 0 has agreement <= 2. (2) Exact (-1)-square (q mod 4) dichotomy on homogeneous lines b*x (b != 0): when -1 is a square (q = 1 mod 4), every homogeneous line has exact agreement 2; when -1 is a non-square (q = 3 mod 4), b*x has exact agreement 3 iff b is a nonzero square and 1 iff b is a non-square. (3) Empty cliff & exact list sizes: for every t >= 4 with t != (q - 1)/2, listSizeAt t = 0; for every q >= 9, the maximum-agreement list at (q - 1)/2 has exact size 2 ({1, -1}). (4) Exact agreement-3 list size: 0 when -1 is a square and q >= 9 (widening the empty cliff to 3 .. (q - 3)/2), exact (q - 1)/2 when -1 is a non-square and q >= 9, and exact collision list size 5 (= 2 constants + 3 square-slope lines) at q = 7. (5) For every odd q >= 7, (q - 1)/2 strictly exceeds the Johnson threshold sqrt(q) (q < ((q - 1)/2)^2), exhibiting an explicit above-Johnson list-2 centre separated by a linear-width empty cliff from the linear-size list at agreement 3 (for q = 3 mod 4) or from agreement 2 (for q = 1 mod 4).",
+  "novelty": "Credited Summit T5.2/T5.4 spectrum theorems characterize the cubic, quartic, inverse, trace, and norm centres against RS(q, 2). The quadratic-character (Legendre) centre chi(x) = x^((q-1)/2) is a canonical high-degree centre not covered by those families, and it exhibits a sharp q mod 4 (Legendre(-1)) dichotomy at agreement 3, an exact list-5 collision at q = 7, an empty cliff of width (q - 7)/2 (or (q - 9)/2), and an exact list of size 2 at (q - 1)/2 strictly above the Johnson bound for every odd q >= 7, all proved uniformly over every odd finite field without external imports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/norm-centre-rs2-spectrum.json",
+      "relationship": "Credited exact agreement spectrum and empty cliff for the norm centre x^(r+1) vs RS(r^2, 2). Our result settles the distinct quadratic-character (Legendre) centre chi(x) = x^((q-1)/2) vs RS(q, 2) over every odd finite field F_q, establishing the q mod 4 dichotomy at agreement 3 and the above-Johnson list-2 frontier at (q-1)/2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/inverse-centre-rs2-spectrum.json",
+      "relationship": "Credited exact spectrum for the inverse centre x^(q-2) vs RS(q, 2). Distinct centre: chi takes only {-1, 0, 1} and attains agreement (q-1)/2 well above the Johnson bound with an empty cliff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/trace-centre-rs2-spectrum.json",
+      "relationship": "Credited exact spectrum for the trace centre vs RS(q, 2). Distinct centre and mechanism: multiplicative quadratic character with (-1)-square dichotomy and exact q = 7 list-5 collision."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.4 exact agreement spectrum, list sizes, and empty cliff of the Legendre centre chi against RS(q, 2) over all odd finite fields.",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Analyzing the quadratic character chi(x) = x^((q-1)/2) against linear polynomials a + b*x over odd F_q shows constant lines +-1 attain agreement (q-1)/2 above Johnson while non-constant lines hit {-1,0,1} at most once each, forcing a sharp (-1)-square (q mod 4) dichotomy at agreement 3 and an empty cliff up to (q-1)/2.",
+    "sources": []
+  },
+  "attribution": {
+    "contributions": "Formalized the complete exact agreement spectrum, (-1)-square dichotomy at agreement 3, empty cliff, q = 7 list-5 collision, and above-Johnson list-2 frontier for the Legendre centre chi vs RS(q, 2) over every odd finite field in pure Lean 4.36.0 with zero imports.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA084a1B97D21d6Ab43BA60e60A484005C5376A60"
+  },
+  "limitations": "Covers RS(F_q, 2) (dimension k = 2) over all finite fields of odd characteristic (2 != 0). Does not classify higher-dimension RS(F_q, k) for k >= 3 or affine lines through chi.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-legendre-centre-rs2-spectrum.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit LegendreCentreRS2.result (imports: none; axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

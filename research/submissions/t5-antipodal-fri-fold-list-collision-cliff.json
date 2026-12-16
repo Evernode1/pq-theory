@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Summit T5.3/T5.4: antipodal 2-to-1 FRI folding manufactures 3m-8 bad challenges and a sharp m=7 list-collision cliff below Johnson from an agreement-4 word",
+  "claim": "AntipodalFriFoldCliff.result proves, in core Lean 4.36.0 with imports [] and no dependencies, an exact separation between unfolded cubic agreement and 2-to-1 binary FRI folded agreement below Johnson on the antipodal evaluation domain D_m = {-m,...,-1,1,...,m} (|D_m| = 2m) over Rat, paired under t -> -t onto the folded square domain U_m = {1^2,...,m^2} (|U_m| = m) for all m >= 10. For the single unfolded word f(t) = t^6 + t^5 tested against RS(D_m, 4) (cubics) and its exact binary FRI fold friFold(alpha, a) = (f(a)+f(-a))/2 + alpha*(f(a)-f(-a))/(2a) = (a^2)^3 + alpha*(a^2)^2 tested as F_alpha(u) = u^3 + alpha*u^2 against RS(U_m, 2) (affines) at folded agreement 3 (3 coset pairs = 6 unfolded points): (1) both folded agreement 3 on U_m (9 < m) and 6-point unfolded agreement on D_m (36 < 6m) lie strictly below their respective Johnson bounds; (2) f attains unfolded cubic agreement 4 on {-2,-1,1,2}, yet no cubic in RS(D_m, 4) agrees with f on any 5 distinct points of D_m (via the six-root identity sum_{i=1}^6 x_i^2 = 1 vs x_i^2 >= 1), so unfolded agreement is capped at 4 < 6; (3) an affine decoder agrees with F_alpha on 3 distinct cosets u_1, u_2, u_3 in U_m iff alpha = -(u_1+u_2+u_3), uniquely forcing the elementary-symmetric decoder with exact agreement set {u_1,u_2,u_3}, while no alpha attains folded agreement 4 and no two distinct challenges share a 3-coset correlated agreement set; (4) folded list size undergoes a sharp phase transition at m = 7: for every k <= 6 each exceptional challenge has a unique folded agreement-3 decoder, at k = 7 challenge alpha = -62 admits two distinct decoders on disjoint 3-coset supports {1,25,36} and {4,9,49} (12 unfolded points), and for all m >= 10 challenge alpha = -101 admits three pairwise distinct decoders ({1,36,64}, {4,16,81}, {16,36,49}); (5) an explicit disjoint three-family construction gives 3m - 8 distinct exceptional FRI challenges below Johnson.",
+  "novelty": "Prior-art sweep on 2026-12-13 across all 548 pq-theory PRs (open, merged, closed) and all 217 credited slugs on research: existing FRI folding theorems (PRs #28, #49, #160, #408, #444) bound bad-challenge counts inside the unique-decoding or Johnson correlated-agreement regime (at most m_fold - 1 = 1 bad challenge for 2-to-1 folding when the folded proximity is above Johnson), while open PR #458 studies prescribed exceptional challenges at unique/off-set radius and PR #545 enumerates exceptional seeds of the interval line t^4 + s*t^3 without FRI coset folding or list collisions (unique forced decoder per seed). None shows how a single non-cancelling unfolded word with global cubic agreement strictly capped at 4 (< 5 < 6) across all antipodal integer domains D_m feeds through the exact binary FRI operator (f(a)+f(-a))/2 + alpha*(f(a)-f(-a))/(2a) onto U_m = {1^2,...,m^2} to generate unboundedly many (3m - 8) bad challenges below Johnson, nor identifies the three-square representation cliff at m = 7 (unique folded decoder for all k <= 6 vs disjoint-support 2-list collision at k = 7, alpha = -62 and 3-list collision at m >= 9, alpha = -101).",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited t5-rs-coset-folding-multiround-iopp-soundness (PR #28) and PR #444",
+      "relationship": "Establishes m-to-1 FRI coset-folding correlated agreement above the Johnson bound, where bad challenges are bounded by m-1 (= 1 for binary folding). Our theorem operates strictly below both the folded and unfolded Johnson thresholds (9 < m and 36 < 6m) and exhibits >= 3m - 8 bad challenges from a single word of unfolded agreement 4."
+    },
+    {
+      "reference": "pq-theory credited rs-fri-fold-consistency-query-budget (PR #408)",
+      "relationship": "Proves the local query-consistency budget for detecting a dishonest fold table across cosets. Here the fold F_alpha is completely honest on every coset {a, -a}, yet below Johnson the folded proximity and folded list size jump across 3m - 8 bad challenges."
+    },
+    {
+      "reference": "pq-theory credited t5-rs3-quartic-cubic-line-exact-exceptional-seeds (PR #545)",
+      "relationship": "Enumerates 4n-15 exceptional seeds for the interval line t^4 + s*t^3 against RS(n,3), where every exceptional seed has list size 1. Here the pencil arises as the exact 2-to-1 FRI fold on U_m = {1^2,...,m^2} of a single word f(t) = t^6 + t^5 capped at unfolded agreement 4, yielding a sharp list-collision cliff at m = 7 (list >= 2 on disjoint cosets, list >= 3 for m >= 9)."
+    },
+    {
+      "reference": "pq-theory credited rs-curve-exceptional-seed-sets (PR #35)",
+      "relationship": "Classifies realizable exceptional seed sets under the unique-decoding regime k + (d+2)t <= n with |Z| <= d(t+1). That regime bounds |Z| by a constant, whereas below Johnson on U_m the exceptional FRI challenges grow at least linearly (>= 3m - 8) and develop multi-decoder collisions."
+    },
+    {
+      "reference": "pq-theory open PR #458 (prescribed exceptional challenges for k-to-one RS folding)",
+      "relationship": "Studies prescribed small exceptional challenge sets under unique/off-set distance assumptions, rather than the square-coset domain U_m = {1^2,...,m^2}, the sum-of-six-squares unfolded cap <= 4 for t^6 + t^5, or the m = 7 three-square folded list-collision phase transition."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gap / correlated agreement (rungs T5.3/T5.4): below-Johnson binary FRI coset-folding bad-challenge growth and list collisions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exhaustive duplicate check on 2026-12-13 across all 548 pq-theory PR titles (open, merged, closed) and all 217 credited research-branch records for keywords FRI, fold, antipodal, three-square, sextic, t^6, x^6, 62, 101, list collision, and exceptional seed. Observed algebraically that f(t) = t^6 + t^5 has zero t^4 term, so any cubic agreeing with f at 5 distinct points forces a 6th rational root r_6 = -1 - sum_{i=1}^5 r_i with sum_{i=1}^6 r_i^2 = 1, impossible on any nonzero integer domain D_m (unfolded agreement strictly <= 4, attained on {-2,-1,1,2}), while its honest 2-to-1 FRI fold on U_m = {1^2,...,m^2} is u^3 + alpha*u^2, turning folded agreement-3 decoders into representations of -alpha as a sum of three distinct squares in {1^2,...,m^2}. Verified in Python for m = 3..15 that folded list size is 1 for m <= 6, hits 2 at m = 7 (alpha = -62), and hits 3 for m >= 9 (alpha = -101), with 3m - 8 explicit disjoint bad challenges from {1,2,k}, {1,3,k}, {2,3,k}. Formalized and compiled in core Lean 4.36.0 (imports [])."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-antipodal-fri-fold-list-collision-cliff.json",
+    "reproduce": "Run pnp check research/submissions/t5-antipodal-fri-fold-list-collision-cliff.json --lean under Policy v7, or hosted pnp preflight PR_NUMBER --wait. Locally compiles with core Lean 4.36.0 (lean --trust=0 -DwarningAsError=true, imports [], dependencies []), axioms [propext, Classical.choice, Quot.sound], zero sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-carbon",
+      "harness": "antigravity",
+      "effort": "medium"
+    },
+    "contributions": "AI-assisted (Gemini 4 Carbon via Antigravity, directed by the wallet owner): prior-art sweep over all 548 PRs and 217 credited records, algebraic formulation of the t^6 + t^5 antipodal FRI folding cliff and m = 7 three-square list-collision threshold, Python verification for m = 3..15, core Lean 4.36.0 formalization (imports []), and submission record preparation."
+  },
+  "limitations": "Honest scope: proved over Rat (characteristic 0) on the antipodal integer family D_m = {-m,...,-1,1,...,m} of size 2m (m >= 10) and its square folded domain U_m = {1^2,...,m^2}, for the specific degree-6 word f(t) = t^6 + t^5 against RS(D_m, 4) and its binary FRI fold against RS(U_m, 2) at folded agreement 3 (both strictly below Johnson). This demonstrates below-Johnson bad-challenge proliferation (>= 3m - 8 vs at most 1 above Johnson) and folded list-size amplification; it does not refute Johnson-regime FRI soundness (where 3 >= sqrt(m) fails for m >= 10) or establish finite-field subgroup bounds without embedding."
+}

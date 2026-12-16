@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Two-level Merkle root preimage recording in a fresh compressed phase batch: exact equality criterion",
+  "claim": "For a finite additive abelian output group of order N, fix a root r and q=l+s+k nonzero-character fresh phase cells: l>0 left leaves, s>0 right leaves and k distinct queried parent addresses in Y x Y. The squared amplitude mass where some parent has both coordinates among the corresponding leaf outputs and its output equals r is at most (k/N)(1-(1-1/N)^l)(1-(1-1/N)^s). Equality holds iff each pair of different parent addresses differs on a side with exactly one leaf. In particular for l=s=1 the exact mass is k/N^3 for every placement.",
+  "novelty": "Counts repeated leaf hits once per parent rather than union bounding over leaf pairs. Characterizes every lossless placement by constructing simultaneous records whenever the singleton-side separation test fails.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed, phaseCell_some_none and norm_cellAmp_sq",
+      "relationship": "These give individual fresh cell weights, not the joint tree event or its equality cases."
+    },
+    {
+      "reference": "pq-theory tagged-merkle-recording-product and PR #270",
+      "relationship": "Double openings and seeded chains differ from a fixed-root inversion event joining two independently populated child lists."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by factoring a parent event and testing overlap via two prescribed leaf values. Comparison restricted to the supplied digest and pinned API; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-root-fresh-separation.json",
+    "reproduce": "Run the pinned Policy v7 full Lean verifier on the version 2 bundle for TreeBatch.rootRecording."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fixed fresh tensor batch with disjoint query domains, not arbitrary adaptive algorithms or decompressed output success. The bound can be strict and is not a placement optimum for every split."
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact adaptive r-way collision recording optimum for binary compressed phase oracles",
+  "claim": "For nonempty finite address and work spaces, any q at most the number of addresses, any r and a nontrivial binary character, the greatest mass recording at least r copies of some bit is 2^(-q) times the sum of choose(q,j) over j with max(j,q-j) >= r. Each round applies an arbitrary work unitary then a coherently controlled VCVio phase cell. The theorem proves both the upper bound and attainment from an empty database.",
+  "novelty": "Repeated or superposed addresses can erase records. A signed amplitude invariant survives arbitrary work mixing and revisits, forcing uniform colors within each support. The proof derives a mixture of exact binomial tails, couples adjacent support sizes and constructs a maximizing run. The union counts overlapping tails only once.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #182, #271, #316",
+      "relationship": "Distinguishes all-order barriers, fresh-batch multicollisions and adaptive binary causal chains from this exact adaptive occupancy optimum."
+    }
+  ],
+  "research_direction": "Summit T1.1: sharp finite-query recording laws for coherent hash adversaries.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio Quantum Oracle Compressed: Phase and LocalPotential",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses phaseCell entries and unitarity to prove the adaptive binary optimization theorem.",
+        "priority_evidence": "These modules are already present in the pinned Lean image."
+      }
+    ],
+    "discovery_basis": "Compared the supplied track digest and pinned library signatures; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-binary-multicollision.json",
+    "reproduce": "Run pnp check research/submissions/adaptive-binary-multicollision.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted design, Lean proof construction and verification of the recording optimum."
+  },
+  "limitations": "Binary outputs only. This is a database measurement theorem, not a bound on producing classical collision witnesses or signature forgery."
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and list decoding: classical coding bounds dual to Johnson/Delsarte list-size estimates.",
+  "dependencies": [],
+  "title": "Orthogonal array characterization of dual distance: strength-t uniformity iff dual distance > t, exact p-ary form",
+  "claim": "Proves orthogonal_array_iff_dual_distance: a nonempty additive code C over ZMod p has dual distance greater than t (every nonzero word character-orthogonal to all of C has weight > t) if and only if C is an orthogonal array of strength t: for every coordinate set S with |S| <= t and every pattern a, p^|S| * #{c in C : c agrees with a on S} = |C|, stated division-free. This is the Delsarte design-theoretic characterization behind the Rao bound on the T5 ladder.",
+  "novelty": "Screening of pq-theory PRs (2026-12-14) found zero hits for orthogonal array, design strength, and uniform projection; existing track work proves the Rao bound inequalities (even/odd strength) but not the uniformity characterization. The theorem is classical (Delsarte); the contribution is the machine-checked exact finite form in the pinned Policy v7 stack.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory Rao bound PRs (screened 2026-12-14)",
+      "relationship": "Track Rao work bounds |C| from dual distance; the orthogonal-array uniformity equivalence was not found among credited or open work."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Orthogonal_array",
+      "relationship": "Classical orthogonal arrays and their dual-distance characterization; here proved for additive codes over ZMod p via character sums."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4",
+        "title": "Mathlib mathematical library",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Proof uses pinned Mathlib finset counting, roots of unity and polynomial algebra.",
+        "priority_evidence": "Mathlib pinned at fc4f59e5 in pq-theory Policy v7; local verification compiled against that pin."
+      }
+    ],
+    "discovery_basis": "Screened pq-theory PRs for orthogonal array, expurgated, Levenshtein, Lloyd, Gleason and Wei duality before proving (2026-12-14); proof written independently."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-orthogonal-array-dual-distance.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-orthogonal-array-dual-distance.json --lean."
+  },
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the complete Lean proof: additive-character machinery over ZMod p (character sum over an additive code is |C| on the dual, 0 off it), pattern character sum p^|S| at zero and 0 elsewhere by one-coordinate translation invariance and factorization over the coordinate set, forward direction by double counting character sums over codewords and patterns supported in S, reverse direction by grouping codewords by their projection pattern and using uniformity to force the orthogonal character sum to vanish."
+  },
+  "limitations": "Additive codes over ZMod p for arbitrary p >= 1 (no primality); dual is defined by character orthogonality, which for additive codes matches the usual dual distance notion. Uniformity is stated division-free as p^|S| * count = |C|."
+}

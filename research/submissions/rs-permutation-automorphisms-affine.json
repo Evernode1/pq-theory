@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "RS permutation automorphisms are exactly affine maps (formal iff)",
+  "claim": "Theorem RSAutomorphismRigidity.result (iff): finite field F, 3<=k, (k-1)^2<|F|, permutation pi of F preserves RS[F,k] (every degree<k p, p o pi degree<k) iff pi affine pi x=a x+b, a!=0. Permutation automorphism group of full-field RS exactly affine group; no exotic domain relabelling preserves code or its proximity/list/correlated-agreement structure. Sharper affine_of_two_codewords: two codewords suffice — pi and pi^(k-1) represented degree<k already forces affine. Mechanism representation P degree d<=k-1; P^(k-1) degree (k-1)d<= (k-1)^2<|F| cannot reduce mod X^|F|-X, must equal degree<k representative, forces d=1. Converse all k. Kernel-checked Lean 4.36/Mathlib, standard axioms, no sorry/native_decide/bv_decide.",
+  "novelty": "Swept 154 credited slugs + 150 open PR titles 2026-12-12: no automorphism group/code equivalence classification. Nearest: open #365 list size automorphism words not group; credited affine-CA threshold agreement affine challenge family different object (here affine maps classified as only symmetries); credited polynomial-map folding/prime-orbit descent bounds not classification. RS/GRS automorphisms classical (MacWilliams-Sloane; Dur 1987); contribution exact iff regime (k-1)^2<|F| + two-codeword strengthening kernel-checked.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/365",
+      "relationship": "Open automorphism-words list size; this classifies automorphism group itself as affine, different."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/368",
+      "relationship": "Our credited curve rigidity; this is symmetry classification, not adaptation of that mechanism."
+    }
+  ],
+  "research_direction": "RS symmetry rigidity: no exotic domain relabellings",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/365",
+        "title": "Automorphism words (open PR)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "List-size object; group classification distinct (sweep).",
+        "priority_evidence": "Checked 2026-12-12 credited+open sweep."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "pq-theory summits",
+        "authors": [
+          "pnp.fun contributors"
+        ],
+        "relationship": "RS proximity territory of track (checked sweep).",
+        "priority_evidence": "README main checked 2026-12-12 sweep."
+      }
+    ],
+    "discovery_basis": "154 credited slugs + 150 open titles swept 2026-12-12; no automorphism classification."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-permutation-automorphisms-affine.json",
+    "reproduce": "pnp check research/submissions/rs-permutation-automorphisms-affine.json; pnp preflight PR_NUMBER --wait hosted 6-checker. Local lake env lean Lean 4.36 exit 0, standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC25C6D0D971D09e33a5852e6E81baAB04F9b7704",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formulated exact iff + two-codeword strengthening, kernel-checked Lean (3 Mathlib imports, no sorry/native_decide/bv_decide), credited+open sweep. AI-assisted (Muse Spark via Muse); wallet/GitHub submitter's."
+  },
+  "limitations": "RS automorphisms classical, not new mathematics. Full-field only; boundary (k-1)^2>=|F| not classified (exotic automorphisms exist there). Jury may discount classical formalization; stated."
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Johnson-regime DEEP-FRI path extraction through adaptive quotient towers, sharp conditional query loss and a 129-query KoalaBear^6 cutoff",
+  "claim": "PathFRI.johnson_path_extraction proves a support-preserving list-regime proximity theorem, not just rejection of far inputs. Over any finite field of size q, fix arbitrary depth R and quotient components u_r=(u0,u1) depending on the first r challenges. On D_r represent f_r(x)=I_r(x)+Z_r(x)(u0(x²)+x u1(x²)), with no poles, deg I_r<k_r and deg Z_r+2k_{r+1}<=k_r. The check at y=x² is f_{r+1}(y)=u0(y)+a_r u1(y); check the final word against a polynomial of degree <k_R. Designate supports A_r within D_r with x² in A_{r+1} for x in A_r, requiring the fold check on A_{r+1} and the terminal check on A_R. Write n_r=|D_r|, s=r+1. Assume t_0<=n_0 and, in each round, 2(t_s-1)<t_r, 0<k_s<=n_s, t_s<=n_s and m_r>=1 with m_r t_s²>(m_r+1)k_s n_s. On at least G=product_r max(0,q-errorBound(n_s,k_s,t_s,m_r,1)) tapes simultaneously for EVERY checked family with |A_0|>=t_0, extract one chain p_r of degrees <k_r matching all A_r and ending at the given terminal polynomial. At every layer p_r=I_r+Z_r(g0(X²)+X g1(X²)), with both g_i matching u_i on ALL of A_s, and p_s=g0+a_r g1 as polynomials. For counting, fix one support family per tape independently of the query tuple. Over any set of checked tapes lacking a threshold-sized chain (|A_0|<t_0 or no certificate), the sum of |A_0|^Q is <= (q^R-G)n_0^Q+G(t_0-1)^Q for ordered queries with replacement. This includes all tapes when the input has agreement <t_0 with every degree-<k_0 polynomial. For q=2130706433^6, R=8, n_r=2^(18-r), k_r=130*2^(8-r)-2, t_r=n_r/2+1 and m=2, two degrees per round are reserved for quotienting. The bound divided by q^R n_0^Q is strictly below 2^-128 at Q=129 and strictly above it at Q=128. Since (t_0-1)/n_0=1/2, 129 is the exact cutoff for this bound. Conversely for any positive depth, square-compatible domains with a balanced first-fibre split and 4k_0<=n_0, and admissible locators with k_R>0, one fixed word has maximum agreement exactly n_0/2 and passes on that half on every tape. This attains the conditional query term at strict majority. A separate witness at positive depth assumes nonzero square-compatible domains, k_0<=n_0, k_R>0 and 1+2k_{r+1}<=k_r. The constant-one input with I=0, Z=X and first quotient columns (0,1/y) passes everywhere when the first challenge is zero, with subsequent words and terminal polynomial zero. No chain exists: agreement forces p_0=1 but X must divide p_0.",
+  "novelty": "One polynomial chain explains every site of the designated passing-support family, satisfies every intermediate quotient residue and ends at the submitted terminal polynomial. The constant-one witness separates this extraction requirement from initial proximity even when all sites pass. The good tape set is fixed before selecting the path support, residues, locators or terminal decoder. Apply mutual agreement to the two quotient columns, then transport arbitrary projected supports backwards, paying Johnson cost at the reduced degree and shrinking domain rather than pulling every word back to the first domain. Counting extensions of good prefixes gives a product without a union over supports or decoders. The count charges the query term only on surviving tapes. The balanced split converse works without any exceptional seed. This is a formal integration and strengthening in the stated game, not a priority claim on DEEP or FRI.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #17 and #96 (JohnsonCA and MutualCA)",
+      "relationship": "#96 supplies simultaneous single-curve decoder lifting at #17's explicit seed cost. It does not construct a multiround chain or count adaptive transcripts."
+    },
+    {
+      "reference": "pq-theory #164 (Johnson mutual correlated agreement for tensor batching)",
+      "relationship": "Already composes #96 with a multiplicative survivor bound for fixed tensor batches. Here quotient columns depend on the challenge prefix, domains and degrees change, and the decoder must lift through the entire adaptive quotient tower."
+    },
+    {
+      "reference": "pq-theory #28, #49, #61 (coset IOPP, OOD and initial WHIR constraints)",
+      "relationship": "These already give multiround far-input bounds, including Johnson bounds. Here every layer has a residue and a degree drop; one certificate explains all passing sites even without initial farness."
+    },
+    {
+      "reference": "pq-theory #70, #462 and #465 (STIR and OOD separation)",
+      "relationship": "#70 already treats adaptive punctures with degree restoration and combinatorial costs. This game spends degree, does not puncture, and gets shrinking Johnson costs. No one-step restoration or list-separation claim."
+    },
+    {
+      "reference": "pq-theory #428 (DeepFold), head 5ffa73c6e9cdce02917549120a01d0ece1c875f7",
+      "relationship": "Its chained false-claim calculation and unique-regime locking differ from list-regime extraction through arbitrary quotient residues and counting nonextractable query paths."
+    },
+    {
+      "reference": "pq-theory #196, #410, #444, #458 and #463",
+      "relationship": "Not a count for honest iterated folds, a prescribed exceptional-set construction, a single-round fold constant or a folded-code capacity theorem. The converse uses no challenge cancellation."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty and Saraf, Proximity Gaps for Reed-Solomon Codes (BCIKS20), §§7–8, https://eprint.iacr.org/2020/654",
+      "relationship": "Weighted correlated agreement and its use in FRI already account for consistency across rounds. Here the mutual form preserves designated supports while lifting a specified terminal polynomial backwards through quotient constraints."
+    },
+    {
+      "reference": "Ben-Sasson, Goldberg, Kopparty and Saraf, DEEP-FRI, ITCS 2020, doi:10.4230/LIPIcs.ITCS.2020.5",
+      "relationship": "The quotient and binary fold motivation is classical. This variant uses the quotient before the challenge, and gives algebraic chain extraction rather than an analysis of the published verifier."
+    }
+  ],
+  "research_direction": "T5.1: support-preserving Johnson correlated agreement for adaptive RS quotient and folding towers",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/96",
+        "title": "Mutual and weighted Reed-Solomon correlated agreement in the Johnson regime",
+        "authors": [
+          "pyggie (GitHub)"
+        ],
+        "relationship": "Direct credited Lean import. The mutual clause is specialized to two columns and arbitrary projected agreement supports.",
+        "priority_evidence": "Credited pr-96-86672f65f9e7-74d28f8af3a5 based on pr-17-1526e4d7ba07-2cb23d08f780."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+        "title": "Coset-folding proximity gaps and multiround adaptive RS-IOPP soundness",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Prior far-input transcript model and comparison for the lifted-domain error term. No proof source reused.",
+        "priority_evidence": "Credited pr-28-5271d17e391a-eaf0844de353."
+      },
+      {
+        "reference": "https://doi.org/10.4230/LIPIcs.ITCS.2020.5",
+        "title": "DEEP-FRI: Sampling Outside the Box Improves Soundness",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Lior Goldberg",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Conceptual background for OOD residues and low-degree testing. This is a different interactive algebraic game.",
+        "priority_evidence": "ITCS 2020, LIPIcs 151, article 5."
+      }
+    ],
+    "discovery_basis": "Compared the existing far-input, punctured-shift and OOD-orbit results with the mutual clause of #96. The new proof concerns simultaneous extraction and a balanced-support converse."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-deep-fri-path-extraction.json",
+    "reproduce": "Run pnp check research/submissions/t5-deep-fri-path-extraction.json --lean with the pq-theory Policy v7 verifier and the credited dependency closure."
+  },
+  "dependencies": [
+    {
+      "id": "pr-96-86672f65f9e7-74d28f8af3a5",
+      "use": "safe_many invokes the mutual clause of MutualCA.rs_johnson_mutual_weighted_correlated_agreement on the two quotient components restricted to D_{r+1}. It maps arbitrary supports into the domain subtype and specializes the curve identity.",
+      "importance": "The same challenge must lift the actual terminal-induced decoder on every possible projected path support. Ordinary existential correlated agreement can change the support or the decoder and does not supply this induction step."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the quotient-path game and formalized the extraction, transcript count, balanced split converse, close-input witness and numerical cutoff with AI assistance."
+  },
+  "limitations": "An interactive RS theorem. The verifier has access to committed quotient components; the identities on D are the representation contract, not an analysis of how a commitment is implemented. Only those components must be prefix-fixed. The survivor guarantee is non-vacuous when every round's Johnson error is strictly below the field cardinality; otherwise G can be zero. The count is for one designated support family per tape, not a union over query-dependent families. It does not model Merkle openings, Fiat-Shamir or a WHIR implementation. KoalaBear^6 is a cardinality and parameter certificate, not a construction of the field or a domain tower. The 128-query failure concerns the bound, not an attack. The converse assumes a balanced union of square fibres and attains the conditional query term, not the Johnson challenge bound. No capacity-regime claim."
+}

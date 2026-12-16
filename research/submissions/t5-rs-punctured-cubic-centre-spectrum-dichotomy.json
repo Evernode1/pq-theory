@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact punctured cubic-centre spectrum for RS(q-1,2), puncture-at-zero versus puncture-elsewhere dichotomy",
+  "research_direction": "Summit T5: Reed-Solomon proximity and correlated agreement, exact agreement counts for dimension-two codes on punctured domains",
+  "claim": "Over any finite field of characteristic not 2 or 3 with q elements, for the cubic centre x^3 against dimension-two Reed-Solomon lines a+b*x on the punctured domain F\\{u}: if u=0 then 6L3=(q-1)(q-5), 2L2=3(q-1), 2L1=(q-1)^2, 6L0=(q+1)(2q+1); if u is nonzero then 6L3=q^2-6q+11, 2L2=3(q-3), 2L1=q^2-2q+7, 6L0=2q^2+3q-5; in both cases L_s=0 for s>=4, where L_s counts lines agreeing with x^3 in exactly s punctured-domain points.",
+  "novelty": "Complete exact spectrum on the canonical punctured (multiplicative) domain F*, plus the puncture-location dichotomy: puncturing at 0 and puncturing anywhere else give different closed-form spectra, because the forbidden-value set in the zero-sum triple fiber collapses at exactly three coordinates precisely when u is nonzero. The full-domain cubic spectrum and punctured factorial moments do not give these centre-specific punctured counts; for q>10 the agreement-3 count is the exact below-Johnson list size on F*.",
+  "limitations": "Dimension two and the cubic centre only, one puncture, characteristic not 2 or 3. It is an exact-count step toward T5 proximity results on punctured domains, not the proximity gap itself.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/623",
+      "relationship": "Full-domain cubic-centre spectrum against RS(q,2); the present result punctures one domain point and shows the spectrum depends on whether the puncture is at zero."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/628",
+      "relationship": "Full-domain cubic-centre spectrum in every characteristic; no punctured-domain counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/400",
+      "relationship": "Factorial moments on arbitrary punctured domains; moments alone do not determine this centre-specific exact spectrum or the puncture dichotomy."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Compared merged and open T5 exact-count submissions; no punctured cubic-centre spectrum was present. Formulas verified by brute force for prime fields q=5,7,11,13,17,19,23 and every puncture location before formalization.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "pq-theory T5 Reed-Solomon exact-count submissions",
+        "authors": [
+          "MuncleUscles contributors"
+        ],
+        "relationship": "Genre and territory: exact Reed-Solomon counts under Summit T5.",
+        "priority_evidence": "Open full-domain cubic-centre spectrum PRs 623 and 628 checked 2026-12-13; neither punctures the domain."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-punctured-cubic-centre-spectrum-dichotomy.json",
+    "reproduce": "Run the pinned pnp check research/submissions/t5-rs-punctured-cubic-centre-spectrum-dichotomy.json; Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only, no sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x258C5D5a7C0Cc4d8bF1cBdD43749360edE154049",
+    "contributions": "Marcell (Mrcl1998), assisted by Muse, derived the punctured spectrum formulas and dichotomy, verified them by brute force, and formalized the complete proof in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}

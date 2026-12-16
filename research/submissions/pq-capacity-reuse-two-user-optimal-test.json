@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: exact optimal test and advantage for detecting capacity reuse between two users of one uniform random function",
+  "research_direction": "T2.5 tightness of the sponge bound: explicit optimal distinguishers for multi-user capacity reuse",
+  "claim": "Reuse.optimal: let F be a uniform function on R x C (r = |R|, c = |C|), averaged over the full function space in Lean. Public maps A : C -> R x C and B : R x C -> R x C give two users: draw i, j uniform in C, read a = rate F(A i), then b = rate F(B(a, i)) if the users share the capacity and rate F(B(a, j)) if they are independent. For every Boolean test D on (a, b), r^2 * reads(shared, D) <= r^2 * reads(independent, D) + advantage, and the explicit test chooseTest attains equality, where advantage = c^2 * sum over (a, b) of the positive part of the shared-minus-independent transcript mass. Reuse.criterion (r >= 2): chooseTest(a, b) is true iff, for a = b, the independent meeting count M_i(a) is below the shared count M_s(a), and for a != b, M_s(a) < M_i(a), where M_s(a), M_i(a) count pairs (i, j) whose two primitive addresses coincide. So the exact optimal advantage is (r-1) sum_a |M_s(a) - M_i(a)| / (r^2 c^2), and the optimal rule reverses (guess sharing on inequality) when sharing makes addresses meet less often.",
+  "novelty": "Screened pq-theory PR titles through #597. #594 studies adaptive switching, #566 first-block permutation outputs, #578 deterministic collisions, #584 public primitive probes, #592 a targeted inverse query. None treats two users of one primitive that differ only in whether the hidden capacity is shared, with feedback-dependent second initialization; here the transcript law is derived in Lean from the sum over all functions R x C -> R x C (rate-swap involutions count one and two cells), and the optimal test and exact advantage follow, including the regime where the optimal rule guesses sharing on unequal outputs.",
+  "limitations": "Random-function model, not a random permutation. Two users, one exposed rate per user, no primitive oracle for the test. Normalization to probabilities (division by r^2 c^2 and the function-space size) is arithmetic outside Lean; the closed form (r-1) sum_a |M_s(a)-M_i(a)| is obtained from the proved advantage and Reuse.criterion by summing cell differences.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/594",
+      "relationship": "Adaptive switching distinguisher; different coupling between worlds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/566",
+      "relationship": "First-block permutation outputs; single user."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/578",
+      "relationship": "Deterministic collisions; not a two-user reuse test."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/584",
+      "relationship": "Public primitive probes; this test has no primitive oracle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/592",
+      "relationship": "Targeted inverse query in a two-call duplex; different question."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked what exactly a test sees when two users of one random function share a hidden capacity; derived the transcript law from the full function space by rate-swap involutions, proved the optimal test in Lean, and screened pq-theory PR titles through #597."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the optimal test in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-capacity-reuse-two-user-optimal-test.json",
+    "reproduce": "pnp check research/submissions/pq-capacity-reuse-two-user-optimal-test.json --lean"
+  }
+}

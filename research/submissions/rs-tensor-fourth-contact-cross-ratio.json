@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Exact fourth-contact certificate for coupled Reed–Solomon grids",
+  "claim": "Given three prescribed grid contacts with distinct horizontal and vertical coordinates, there is a determinant-nonzero bidegree-(1,1) word vanishing at them. For every such word, an additional grid point is a zero if and only if the cross-multiplied cross-ratio equation on the two coordinates holds. This gives an exact conditioned agreement set uniformly over all punctured product domains without division-by-zero exceptions.",
+  "novelty": "The cross-ratio invariance of projective maps is classical. This formalization derives the exact additional-contact test directly in the four tensor-code coefficients, with existence, all-word rigidity and no partial evaluations. In F_7 the same 4×4 domain cardinalities can permit four or only three determinant-nonzero contacts, depending on the cross-ratio orbits of the two evaluation sets.",
+  "limitations": "This is the coupled bidegree-(1,1) stratum with three contacts in separate rows and columns. It does not classify rank-one words or higher bidegrees. The F_7 examples are independent exhaustive checks of the formal criterion.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/475",
+      "relationship": "The proposed product-grid zero budget studies rank-one maximizers of unconditional zero counts. This proof conditions on three contacts and exactly recovers the remaining support in the determinant-nonzero stratum."
+    },
+    {
+      "reference": "https://www.mdpi.com/2227-7390/9/5/578",
+      "relationship": "Uses PGL(2) and Reed–Solomon geometry. The algebraic invariance is prior art; the focus here is an explicit denominator-free tensor contact certificate checked in Lean."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.4. Exact contact rigidity and sharp topology dependence under tensor Reed–Solomon puncturing.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/475",
+        "title": "Tensor Reed–Solomon grid frontier and locator-product rigidity",
+        "authors": [
+          "halihalibt"
+        ],
+        "relationship": "The proposed product-grid zero budget studies rank-one maximizers of unconditional zero counts. This proof conditions on three contacts and exactly recovers the remaining support in the determinant-nonzero stratum.",
+        "priority_evidence": "The cited public record describes the related result."
+      },
+      {
+        "reference": "https://www.mdpi.com/2227-7390/9/5/578",
+        "title": "A Topological View of Reed-Solomon Codes",
+        "authors": [
+          "Alberto Besana",
+          "Cristina Martínez"
+        ],
+        "relationship": "Uses PGL(2) and Reed–Solomon geometry. The algebraic invariance is prior art; the focus here is an explicit denominator-free tensor contact certificate checked in Lean.",
+        "priority_evidence": "The cited public record describes the related result."
+      }
+    ],
+    "discovery_basis": "The difference between the vertical coordinates at two contacts, multiplied by both row coefficients, equals the horizontal difference times the coefficient determinant. Pair these identities to cancel the row factors. A canonical bilinear equation realizes the cross-multiplied relation, and a zero normalized slope forces an anchored difference polynomial to vanish. Enumeration of every coefficient tuple in F_7 distinguished the two 4×4 grids."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-tensor-fourth-contact-cross-ratio.json",
+    "reproduce": "pnp check research/submissions/rs-tensor-fourth-contact-cross-ratio.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3ee7bb1c0ed0b12ce76c659e20970cefa4c12baf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex developed the argument, wrote the Lean proof and checked the finite examples for the GitHub contributor of record."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2 — Exact Reed–Solomon decoder list-size differences on a doubly punctured two-pole pencil",
+  "claim": "Let p be prime and g an injective additive-to-multiplicative character from Z/pZ into a field F, with g(0)=1. Take evaluation positions x_i=(1−g(i))⁻¹ for i≠0,1. For the rational received word w_z(x)=(1+(g(z)−1)x)/(x(x−1)), take the Reed–Solomon code of polynomials of degree <j−1, where 2≤j<p. Let L_z be its list at at least j agreements. Then |L_u|−|L_v|=(-1)^j (1_{u∈[0,j]}−1_{v∈[0,j]}). Both the Reed–Solomon decoder predicate and its list cardinality occur in the Lean statement. The proof shows that the positions are distinct and avoid both poles, no decoder has more than j agreements, and the list is in bijection with the j-subsets of the evaluation indices with sum z.",
+  "novelty": "The formal decoder-support correspondence specializes the extremal two-pole criterion and connects it inside Lean to the nonuniform two-puncture residue distribution. This gives the exact variation in actual list sizes across the numerator pencil. In a directly enumerated example over F_103 with p=17 and j=3, the 15 positions have lists of size 26 for the four distinguished residues and 27 for the other thirteen. Here 3²<15(2−1), strictly beyond the usual Johnson agreement threshold. The example is a separate finite check; the list-size difference is proved uniformly in Lean.",
+  "limitations": "This concerns two poles and the extremal j=k+1 agreement threshold, with an injective prime-order ratio parametrization and the two specified punctures. It does not give a general proximity-gap theorem or predict lower-threshold lists.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+      "relationship": "PoleSieve proves a general extremal support criterion and aggregate mass. The present proof extracts a per-residue list-size difference for the structured punctured domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/534",
+      "relationship": "The earlier submission formalizes only the additive residue identity. This bundle retains that intermediate calculation and proves, in Lean, the correspondence with the Reed–Solomon lists at the target agreement threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "The earlier pencil result gives an aggregate list-mass identity and an unpunctured uniformity example. This result gives the exact nonuniformity after the two prescribed punctures."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1909.10898",
+      "relationship": "Li and Yu study Reed–Solomon list and distance distributions through constrained subset-counting. The present calculation concerns the explicit two-pole ratio product and its doubly punctured cyclic domain."
+    }
+  ],
+  "research_direction": "Summit T5.2. Exact list sizes beyond Johnson on a structured Reed–Solomon evaluation domain.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+        "title": "Exact Reed-Solomon lists and extremal list mass for rational received words",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "General extremal rational-word support criterion and aggregate mass.",
+        "priority_evidence": "Public merged research record."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/534",
+        "title": "Exact two-level pole-residue lists on two-punctured cyclic domains",
+        "authors": [
+          "amzar1st"
+        ],
+        "relationship": "Earlier additive residue identity reused as an intermediate result.",
+        "priority_evidence": "Public earlier submission. The adjudication requested a formally verified connection to RS decoding."
+      }
+    ],
+    "discovery_basis": "For a candidate polynomial f, the residual numerator A_z−x(x−1)f has degree at most j. Its j-point locator determines it up to a scalar, which is fixed by evaluating at 0. Evaluating at 1 gives the character of the sum of the exponents. Conversely the normalized locator yields a numerator difference divisible by both poles and hence a unique decoder of the correct degree. Translate full cyclic subset fibers and apply two puncture recurrences to evaluate the differences."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-hole-rational-decoder-spectrum.json",
+    "reproduce": "pnp check research/submissions/rs-two-hole-rational-decoder-spectrum.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3ee7bb1c0ed0b12ce76c659e20970cefa4c12baf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex developed the argument, wrote the Lean proof, and independently enumerated the concrete finite-field example for the GitHub contributor of record."
+  }
+}

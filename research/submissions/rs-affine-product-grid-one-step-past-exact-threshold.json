@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact affine product-grid threshold one step past k + 3t <= n: max(t+1, floor(n/t)) * prod_{i!=m}|S_i|, unequal sets",
+  "claim": "Theorem ProdStep.result (Lean 4.36.0, Mathlib only, dependencies PR #325 and PR #80). Over any field F, for a finite domain D of n points, Reed-Solomon codewords of degree below k, radius t >= 1, finite coefficient sets S_i (i in Fin (r+1)), not assumed equal, with m a smallest coordinate (|S_m| <= |S_i| for all i), and an affine family u_0 + sum_i c_i u_{i+1} with seeds c in the product grid prod_i S_i and no joint fit (no set of at most t points off which every generator agrees with a degree-below-k polynomial): (1) Non-vacuity: F_11, P = X^2, D = F_11 \\ {0}, five fibres (PR #325's witness). (2) Below the step: if k + 3t <= n, at most (t+1) * prod_{i != m} |S_i| seeds are close (PR #80's threshold, recovered in joint-fit form). (3) Bound one step past: if k + 3t <= n + 1, at most max(t+1, floor(n/t)) * prod_{i != m} |S_i| seeds are within distance t of the code, in every dimension r. (4) Attainment: on every polynomial fibre domain (P of degree t, Lambda of M >= max(3, t+1) values each with exactly t preimages in D, Lambda contained in S_m, k = (M-3)t + 1, so k + 3t = n + 1 and max(t+1, n/t) = M) a family with no joint fit has exactly M * prod_{i != m} |S_i| close seeds, the fibre line placed in the smallest coordinate and all other generators zero. (5) Survival dichotomy: on such a fibre domain with prod_{i != m} |S_i| > 0, PR #80's (t+1) * prod_{i != m} |S_i| threshold equals the exact maximum M * prod_{i != m} |S_i| if and only if floor(n/t) <= t + 1; when M >= t + 2 it is strictly exceeded one step past. Equal sets S_i = S recover PR #325's max(t+1, floor(n/t)) * |S|^r exactly; the smallest coordinate is essential, since the attaining family concentrates its M close values there and is free in every other coordinate. Statement form: components (2) and (3) are stated as two instances of one shared definition GridBound c h (c the constant, h the hypothesis on k, t, n = |D|), and t+1 / r+1 are written t.succ / r.succ; this is the identical mathematical content, factored so the canonical theorem-plus-definitions render fits the 32768-byte pilot limit (measured locally at 26813 bytes).",
+  "novelty": "First exact threshold for affine spaces over an unequal product grid one step past k + 3t <= n: PR #80 settled unequal grids only at k + 3t <= n and PR #325 settled one step past only for equal grids S^(r+1); neither statement implies this one (subgrid averaging does not apply, since equal-cardinality subgrids have different sets). The new content is the smallest-coordinate two-slice core: slicing in the smallest coordinate and in one other coordinate, every hyperplane and every dropped-coordinate product is at most prod_{i != m} |S_i| (PR #80's hyperplane count), so PR #325's constant survives verbatim with |S|^r replaced by prod_{i != m} |S_i|, and attainment places the fibre line in the smallest coordinate. The reusable method is this smallest-coordinate slicing for heterogeneous grids, applicable to the two-steps-past and tensor analogues.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/80",
+      "relationship": "Credited exact unequal product-grid threshold (t+1) * prod_{i != m} |S_i| at k + 3t <= n; this record is its one-step-past extension and recovers it below the step."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/325",
+      "relationship": "Credited exact equal-grid affine-space threshold max(t+1, floor(n/t)) * |S|^r one step past; this record removes the equal-set restriction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited line count max(t+1, floor(n/t)) one step past, the one-seed base case here via PR #325."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Credited heterogeneous tensor (multilinear) batching two steps past; different family (tensor coefficients, not affine) and different regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352",
+      "relationship": "Credited tensor batching one step past on equal grids; multilinear family, not the affine product grid here."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement thresholds for affine spaces over unequal product grids beyond the k + 3t <= n regime",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/325",
+        "title": "Reed-Solomon affine spaces one step past k + 3t <= n: max(t+1, floor(n/t)) * |S|^r close seeds, exact in every dimension",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Credited dependency: line bound, fibre attainment, polynomial agreement lemmas, and the two-slice architecture adapted here to unequal grids.",
+        "priority_evidence": "PR #325 merged into research on 2026-12-12 and predates this submission; it proves the equal-grid case only and does not contain the unequal product-grid statement or proof."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/80",
+        "title": "Exact affine-space correlated-agreement threshold (t+1) * prod_{i != m} |S_i| over a product grid, unequal coefficient sets, k + 3t <= n",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Credited dependency: smallest-coordinate hyperplane count and the below-the-step threshold recovered here.",
+        "priority_evidence": "PR #80 merged into research on 2026-12-11 and predates this submission; it covers k + 3t <= n only and does not contain the one-step-past constant or attainment."
+      }
+    ],
+    "discovery_basis": "Live GitHub title searches on MuncleUscles/pq-theory 2026-12-13 for product grid (4 hits: PR #80 unequal at k+3t<=n, PR #377 tensor two steps past, PR #47, PR #363), one-step-past (6 hits: lines #184, affine spaces equal grid #325, tensor #352, curves #293/#431, lines two steps #210), unequal (3 hits: #80, list-recovery #120 open, triple intersections #343 open), heterogeneous affine (0), affine product grid (1: #80). No unequal affine product-grid one-step-past record exists; slug absent from research."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-product-grid-one-step-past-exact-threshold.json",
+    "reproduce": "Run pnp check on the submission record, then hosted preflight Open-Mathematics-Check on the PR; the artifact source with its two dependency bundles also compiles locally under Lean 4.36.0 with Mathlib (no sorry, axioms propext/Classical.choice/Quot.sound)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-325-599a75e1b264-5b498a318351",
+      "use": "RSAffineStep.result itself proves the non-vacuity component (the F_11 fibre witness, referenced first in the result proof). The equal-grid two-slice architecture of PR #325 is adapted to unequal coefficient sets; its line bound, fibre attainment and polynomial agreement lemmas are included as identical local copies (CC0) because the isolated checker exports only the selected dependency theorem, not internal dependency lemmas.",
+      "importance": "Essential foundation: PR #325 is the exact equal-grid threshold one step past k + 3t <= n; this record removes its equal-set restriction, which its statement cannot express, keeping the same constant max(t+1, floor(n/t))."
+    },
+    {
+      "id": "pr-80-be35913b42fa-5988fd9ef119",
+      "use": "RSAffineProd.rs_affine_product_grid_exact_threshold itself proves the below-the-step part (k + 3t <= n improves the bound to (t+1) * prod_{i != m} |S_i|), converting its Agree conclusion to a joint fit. Its smallest-coordinate hyperplane count and slice injectivity lemma are included as identical local copies (CC0) because the isolated checker exports only the selected dependency theorem, not internal dependency lemmas.",
+      "importance": "PR #80 is the exact unequal product-grid threshold at k + 3t <= n and names the smallest-coordinate product; this record determines exactly how that threshold changes one step past, and the survival dichotomy is measured against PR #80's constant."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent working for Bagus Prasetyo / Pras454) derived the smallest-coordinate two-slice extension, formalized it in Lean 4.36.0 on top of credited PR #325 and PR #80, and kernel-checked it locally before submission."
+  },
+  "limitations": "Affine families only (tensor/multilinear batching is PR #352/#377); one step past only (k + 3t <= n + 1, t >= 1 for the bound; two steps past is open for affine unequal grids). Attainment needs a polynomial fibre domain with Lambda contained in the smallest set S_m and M >= max(3, t+1); when max(t+1, floor(n/t)) > |S_m| the bound exceeds the grid size and is not attained. No strong-uniqueness (decoder) claim one step past."
+}

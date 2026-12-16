@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact three-codeword Reed-Solomon agreement threshold over every 27-element field",
+  "claim": "For any field F with 27 elements, any 1 <= k <= 27, and any natural t, there exist a received word y : F -> F and three distinct polynomials of degree < k each agreeing with y on at least t field points iff t <= min (9 + (k - 1)) ((27 + (k - 1)) / 2). In particular, at k = 9 the exact maximum common agreement is 17, so radius 9 rules out list size 3 while radius 10 attains it.",
+  "novelty": "Gives an exact full-domain iff classification of three-codeword agreement across every dimension 1 <= k <= 27 over any field of cardinality 27, combining the exact inclusion-exclusion upper bound with explicit kernel-verified base-three quotient-field witnesses transported to arbitrary 27-element fields.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/102",
+      "relationship": "Treats RS(8, k) over GF(8) at radius 3 for list size 6; does not classify three-codeword agreement thresholds across all dimensions over GF(27)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/108",
+      "relationship": "Treats RS(19, 3) list-13 below Johnson; disjoint field, dimension range, and list-size regime."
+    }
+  ],
+  "research_direction": "T5 exact finite-field Reed-Solomon list-decoding thresholds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Combines pairwise root-intersection cardinality bounds with explicit base-three quotient arithmetic and isomorphism transport to any 27-element field."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-gf27-three-codeword-threshold.json",
+    "reproduce": "Verify RS27.rs_three_agreement_iff under pinned pq-theory Policy v7 (Lean 4.36.0, Mathlib fc4f59e5, 6 checkers and semantic audit, zero local semantic definitions)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact iff bound, constructed and verified the explicit GF(27) witness family, and proved the field-isomorphism transport in Lean 4.36."
+  },
+  "limitations": "Full-domain 27-element fields only; does not cover punctured subsets, larger list sizes, or generic proximity gaps."
+}

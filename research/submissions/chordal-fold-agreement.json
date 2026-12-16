@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Sharp multi-round correlated agreement for sequential binary folds with chordal challenge exclusions",
+  "claim": "Let C be any linear code of distance >3t on at least t+1 sites, t positive. Start with arbitrary 2^r received rows having no simultaneous decoding outside t common erasures. At round j interpolate each pair at z from S, excluding the values seen at any specified earlier neighbors H(j). At least the product over j<r of max(0,|S|-|H(j)|-t-1) legal transcripts finish farther than t from C. This holds for every ordered graph. If earlier neighbors form a clique at each step, the bound is attained: for any prescribed t+1 symbols B in S, one table indexed by binary lists works simultaneously at every depth and for every such schedule. Its terminal word is close exactly when the challenge list meets B.",
+  "novelty": "The sample space is a graph coloring space rather than a Cartesian power. The proof bounds losses at each history using two anchor decodings and a third codeword forced by distance. For equality, a coordinate product construction deletes exactly B from the palette, and clique injectivity makes the remaining branching counts exact. Includes without-replacement and sliding-window sampling.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #143 and #164",
+      "relationship": "Tensor Reed-Solomon agreement on independent challenges; the empty graph recovers the independent product in the distance regime here."
+    },
+    {
+      "reference": "pq-theory #180",
+      "relationship": "Two-round regular exclusions. Here multiple earlier challenges can constrain each new fold at arbitrary depth."
+    }
+  ],
+  "research_direction": "Summit T5: correlated agreement for sequential multilinear folding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof from the distance argument and greedy coloring. Overlap search limited to the supplied track digest."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chordal-fold-agreement.json",
+    "reproduce": "Run the pinned formal verifier on Main.threshold."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Formulated the graph threshold, constructed minimizers and proved both directions in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Honest affine folds, not adaptive IOPP soundness. Equality requires the stated ordering and enough symbols for B."
+}

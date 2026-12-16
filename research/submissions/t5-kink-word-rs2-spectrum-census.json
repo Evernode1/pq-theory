@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: kink word |t-c| vs RS(n,2): spectrum {0,1,2,c+1,n-c} with gap, agreement-2 census c*(n-1-c) cross secants, maximizers, distance",
+  "claim": "KinkWordRs2.result proves, in core Lean 4.36.0 with imports [] and no dependencies, the complete agreement theory of the kink (absolute-value) received word w(t)=|t-c| against the dimension-2 Reed-Solomon code over Rat on {0,...,n-1}, for every n and kink c<n: spectrum contained in {0,1,2,c+1,n-c} with a gap between 2 and min(c+1,n-c); levels 0, 1, c+1 and n-c always attained, level 2 attained iff (1<=c and c+1<n) or c+1=2 or n-c=2; the two ray lines agree in exactly c+1 and n-c positions; agreement-2 census list nodup of exact length c*(n-c-1)+[c+1=2]+[n-c=2] (cross secants x<c<y plus ray lines in the boundary cases) with membership iff agreement exactly 2; cross-secant slopes lie strictly in (-1,1); every line agrees in at most max(max(c+1,n-c),2), and for n>=2 at most max(c+1,n-c) with distance min(c+1,n-c)-1; when max(c+1,n-c)>2 the maximizer list is nodup, length 1 if the rays are unequal and 2 if equal, membership iff agreement equals max(c+1,n-c); centred case n=2m+1, c=m, m>=3: spectrum in {0,1,2,m+1}, agreement-2 census exactly m*m, two maximizers, distance m. A complete two-ray classification: spectrum, census, slope range, maximizers and distance, parameter-general in (n,c).",
+  "novelty": "Duplicate sweep 2026-12-14: pq-theory 279 open and 542 closed PR titles to research and 311 credited slugs; zero hits for absolute, kink, piecewise, V-shaped, or this slug. Closest work is distinguished in prior_art: finite-field character centres and other explicit words do not state the two-ray spectrum, cross-secant census, or maximizer law. The obstacle is keeping ray lines, cross secants with strict slope range, and boundary cases in one exact census.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PR #785/#53 Legendre centre vs RS(q,2)",
+      "relationship": "Finite-field character word with a different spectrum; not the rational kink word, its ray census, or cross-secant count."
+    },
+    {
+      "reference": "pq-theory merged PR #601 exact general list size at agreement a<=k",
+      "relationship": "General list bound; no explicit family, spectrum, or census. Not claimed here."
+    },
+    {
+      "reference": "Our earlier credited pq-theory submissions #545 and #549",
+      "relationship": "Different code/word/question: RS(n,3) seeds and extended RS(n,2) deep holes."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: exact agreement spectra with gaps, censuses, maximizers and distances for explicit received words",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-14: pq-theory 279 open + 542 closed PR titles and 311 credited slugs via the GitHub API; keyword queries absolute, kink, piecewise, V-shaped and the slug returned zero hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-kink-word-rs2-spectrum-census.json",
+    "reproduce": "Run pnp check research/submissions/t5-kink-word-rs2-spectrum-census.json --lean under Policy v7, or hosted pnp preflight PR_NUMBER --wait. Locally the artifact source compiles standalone with Lean 4.36.0, imports [], lean -DwarningAsError=true, exit 0, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc4a08bd5e19306a12c669cee52be1956a3ee7220",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): chose the target after the duplicate sweep of the pq-theory T5 territory, formulated the exact spectrum/census statements, proved and locally verified them in core Lean 4.36.0, and prepared this record."
+  },
+  "limitations": "Honest scope: dimension fixed at 2, field Rat (characteristic 0), interval domain, word exactly |t-c|. No finite-field or general proximity-gap claim."
+}

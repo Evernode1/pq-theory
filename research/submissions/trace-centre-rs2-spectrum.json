@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: trace centre Tr(x) vs RS(q,2) exact agreement spectrum, four levels and the p-to-q/p cliff",
+  "claim": "TraceCentreSpectrum.trace_centre_exact_spectrum. Let F be a finite field of characteristic p with q = |F| = p^m, m >= 2, and Tr(x) = x + x^p + ... + x^(p^(m-1)). For the dimension-two Reed-Solomon code of affine lines a + bX on all of F against the trace centre, with agree a b = #{x : Tr(x) = a + b x} and lines i = #{(a,b) : agree a b = i}: every line has agreement in {0, 1, p, p^(m-1)}; a constant line has agreement p^(m-1) = q/p iff a is in the prime field (a^p = a), exactly p such constants; a nonconstant line has agreement p iff Tr(1/b) = 1 and the intercept is attained, and exactly p^(2m-2) nonconstant lines have agreement p; lines 1 = (q - 1 - q/p) q and lines 0 = (q - p) + (q/p)(q - q/p). In particular no line has agreement strictly between p and q/p or above q/p. For m >= 3 the top level q/p is above the Johnson threshold sqrt(q) with list size exactly p, while agreement p is at or below Johnson with exact list size p^(2m-2) among nonconstant lines.",
+  "novelty": "Polynomial and monomial centres (cubic, quartic, inverse) and the Frobenius word x^p are covered on this track, but the trace centre is not a monomial centre and no trace-word agreement spectrum was found in credited or open work: title and issue searches for trace centre, trace word and Artin-Schreier centre returned no spectrum result, and the research tree has no trace-centre slug. Unlike x^p, whose spectrum has three levels {0,1,p}, the trace centre has a fourth level q/p attained only by the p prime-field constants, giving an exact agreement cliff between p and q/p and an exact above-Johnson list size p at agreement q/p for m >= 3. The proof classifies slopes by Tr(1/b) = 1 through the kernel of x -> Tr(x) - b x, whose size is p exactly for those slopes and 1 otherwise.",
+  "prior_art": [
+    {
+      "reference": "Credited PR 514: sharp RS line lists below Johnson, equality at t = p for x^p on F_(p^m)",
+      "relationship": "Gives the three-level {0,1,p} structure and exact list size for the Frobenius word. The trace centre has an extra q/p level, a different slope classification Tr(1/b) = 1, and exact lines 0/1 counts; none of that is in PR 514."
+    },
+    {
+      "reference": "Credited PR 665 inverse centre, PR 628 cubic centre, PR 556 quartic centre spectra vs RS(q,2)",
+      "relationship": "Monomial and inverse centres with different agreement equations; the trace centre is additive with prime-field image, not covered by those spectra."
+    },
+    {
+      "reference": "Credited PR 357: exact factorial moments of RS agreement to any centre",
+      "relationship": "General moment identities alone do not determine the four spectrum levels or the slope classification proved here."
+    },
+    {
+      "reference": "Open PR 694: Delsarte trace duality for subfield subcodes",
+      "relationship": "About duals of subfield subcodes, not the agreement spectrum of the trace word against RS(q,2)."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding below and above Johnson, exact finite-family agreement spectrum",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited and open PR titles (698 PRs), GitHub issue search and the research tree on pq-theory for trace centre, trace word, Artin-Schreier centre, Frobenius centre and agreement spectrum. Nearest neighbours are credited PR 514 (x^p), PR 665/628/556 (inverse/cubic/quartic centres), PR 357 (factorial moments) and open PR 694 (Delsarte trace duality). The trace centre spectrum, its Tr(1/b) = 1 slope classification and the p-to-q/p cliff are new. Spectrum formulas brute-force checked over GF(4), GF(8), GF(9), GF(16), GF(25) and GF(27) before formalizing; Lean proof typechecked locally against pinned Mathlib with axioms propext/Classical.choice/Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/trace-centre-rs2-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/trace-centre-rs2-spectrum.json under Policy v7. Select TraceCentreSpectrum.trace_centre_exact_spectrum; its conjuncts are the four agreement levels, the constant-line prime-field characterization and count p, the nonconstant p-agreement characterization Tr(1/b) = 1 with count p^(2m-2), and the exact lines 1 and lines 0 counts."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The trace-centre exact agreement spectrum over RS(q,2), including the Tr(1/b) = 1 slope classification and the p-to-q/p agreement cliff, is new; neighbouring Frobenius, monomial and inverse centre results are cited in prior art and no dependency is reused."
+  },
+  "limitations": "Dimension-two code on the full finite field with m >= 2 only. When m = 2 the top levels merge (q/p = p); the counts stated by line type (p constants, p^(2m-2) nonconstant p-agreement lines) remain exact. The above-Johnson interpretation of the q/p level requires m >= 3."
+}

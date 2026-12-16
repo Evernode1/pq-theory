@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sponge reseeding under capacity leakage heals at most m/r: leakage-priced cap with pigeonhole floor",
+  "claim": "Over the pinned EthLib sponge state SpongeState Dg E C with its absorb operation, an adversary who knows the compromised state x, the public permutation P, and a leakage label L of the final capacity (every leakage fibre at most m capacity values) faces an exact healing cap: for n+1 fresh uniform blocks, at most min(r^(n+1), m*r^n) block tuples produce any prescribed next rate block v together with any prescribed leakage label, where r is the rate alphabet size, so the optimal guessing ratio for the next rate block conditioned on the leakage is at most m/r no matter how many fresh blocks are absorbed. Some rate/leakage pair always carries at least a 1/(r*|Lambda|) share of tuples.",
+  "novelty": "Credited reseeding work proves the exact c/r cap when the adversary knows the compromised state and nothing else, and its limitations explicitly leave partial leakage unpriced; open capacity-leakage work prices a two-query distinguishing statistic for a random-permutation sponge, not post-compromise guessing. The new step is the joint rate/leakage fibre injection (prefix, final state) over the pinned EthLib SpongeState/absorb vocabulary, giving the m/r cap for arbitrary leakage functions together with the pigeonhole floor. Conditioning on a leakage label of the output capacity is not a specialization of the credited cap, since the permutation does not preserve leakage fibres.",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory sponge reseeding after state compromise heals at most c/r, exact cap for any fresh blocks (pr-1125)",
+      "relationship": "Proves the no-leakage cap c/r in a self-contained model and lists partial leakage as unpriced; this submission prices arbitrary capacity leakage at m/r over pinned EthLib sponge definitions."
+    },
+    {
+      "reference": "Open pq-theory capacity-leakage sponge distinguishing frontier: two-query TV formula (pr-1296)",
+      "relationship": "Prices distinguishing advantage of two absorb queries under capacity leakage for a random permutation; this submission prices guessing the next rate block after compromise and reseeding, a different experiment."
+    }
+  ],
+  "research_direction": "T2.5 sponge reseeding after state compromise: leakage-priced healing frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/tree/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Sponge/Basic.lean",
+        "title": "EthLib sponge state and absorb definitions",
+        "authors": [
+          "ethereum EthLib contributors"
+        ],
+        "relationship": "Pinned upstream definitions proved about: SpongeState, absorb, blockTo and absorb_injective; upstream has no reseeding or leakage healing bound.",
+        "priority_evidence": "Pinned commit 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c; duplicate search over credited and open pq-theory records found reseeding only in pr-1125 (no leakage) and capacity leakage only in open pr-1296 (distinguishing, not guessing)."
+      }
+    ],
+    "discovery_basis": "Duplicate search over credited (401) and open (685) pq-theory snapshot records for reseeding, healing, compromise, leakage and fault terms, plus recent open PR search; closest records are credited pr-1125 and open pr-1296, both distinguished above."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-reseeding-capacity-leakage.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-reseeding-capacity-leakage.json --lean against Lean 4.36.0 with the pinned Policy v7 libraries."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the leakage-priced reseeding cap: joint rate/leakage fibre injection and pigeonhole lower bound."
+  },
+  "limitations": "Worst case over the public permutation and compromised state; no bound for a concrete permutation such as Keccak-f is claimed, and sharpness of the m/r cap under leakage is not claimed. Fresh blocks are uniform and independent, the adversary knows the compromised state exactly and one leakage label of the final capacity; per-round leakage transcripts, quantum queries, and faulted absorbs are not priced. Guessing ratios are stated as exact fibre counts over block tuples, not as a probability space construction."
+}

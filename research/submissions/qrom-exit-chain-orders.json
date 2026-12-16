@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp unseeded hash-chain recording for families of ordered supports in fresh compressed phase batches",
+  "claim": "For a normalized coherent batch with retained branch labels, q distinct addresses per branch in a finite abelian group Y and nonzero phase characters, let S be any family of injections from m=k+1 positions to q slots. Let T avoid all queried addresses. The squared mass recording some order in S as a hash chain with m edges exiting to T is at most |S||T|/|Y|^m. Equality holds whenever the injections share an image, including all m! orderings of any fixed m slots. Positions are indexed backwards from the exit.",
+  "novelty": "No starting slot is fixed. Two successful orders assign the same distance to the exit at every shared slot. Thus distinct permutations on a common support are mutually exclusive even when neither endpoint is specified, giving exact union mass rather than a witness count.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase and CommutatorBound",
+      "relationship": "The fresh column and cell amplitude identities give the one-cell law; the proof sums unused slots and establishes order rigidity."
+    },
+    {
+      "reference": "pq-theory #270, seeded hash-chain recording",
+      "relationship": "The indexed result concerns a seeded chain. Here permitted orderings can change the start, and equality follows from shared support."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from distance-to-exit induction and finite product sums. Comparison limited to the local track digest and pinned API, not an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-exit-chain-orders.json",
+    "reproduce": "Check ExitChain.sharp under the pinned Lean 4.36 policy v7 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fresh nonadaptive phase-cell product only. No arbitrary adaptive circuits, repeated addresses or internal exits. The bound can overcount across different supports."
+}

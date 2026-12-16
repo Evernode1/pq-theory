@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge capacity-matching preimage frontier, balanced distinct-capacity split optimal, half success at C <= a(a+1) (formal)",
+  "claim": "Two-block sponge preimage by capacity matching, in core Lean (imports []), as one theorem Sp.result with four conjuncts. (1) Construction, unconditional: for any permutation-like map pi on rate x capacity states, a forward inner state pi(m,0)=(r,c) and an inverse candidate pi(x,c)=(t,v) with the same capacity c yield a second block m2<R with pi((r+m2)%R,c)=(t,v), so the two-block message (m,m2) squeezes rate t. (2) Exact failure count in the distinct-capacity model: cnt C A b, the number of b-subsets of a C-element capacity space avoiding the fixed a-set encoded by mask A (a=pop C A), equals ch (C-a) b, where ch is the binomial coefficient; the total number of b-subsets is ch C b, so the failure ratio for a forward distinct capacities against b inverse distinct capacities is ch (C-a) b / ch C b. (3) Balanced split optimal: for every split a+b=q with q<=C, the failure ratio is minimized at a=q/2 (floor), i.e. ch (C-q/2) (q-q/2) * ch C (q-a) <= ch (C-a) (q-a) * ch C (q-q/2) in cross-multiplied form; the exchange step toward balance strictly improves the ratio unless the split is already balanced. (4) Half-success threshold: at a=b, if 1<=a<=C<=a(a+1) then 2*ch (C-a) a <= ch C a, so at most half of the inverse capacity subsets avoid the forward set and capacity matching succeeds with probability at least 1/2 in the distinct-capacity model, at distinct-capacity budget 2a with a about sqrt(C).",
+  "novelty": "The mechanism is cooperation between forward and inverse probes through a capacity match, not a direct hit by either side. This is the opposite split conclusion from the closest prior card, the one-block sponge preimage probe frontier (open PR #1073), where a probe succeeds only by directly hitting the target digest or a zero-capacity preimage, mixed splits are never better, and the optimal direction flips at R=C; here neither stage alone can succeed, the success event is an intersection of two capacity sets, and the balanced split is optimal for every q<=C with no direction flip. It also differs from the credited sponge capacity birthday distinguisher, which detects an inner collision among forward probes only and bounds distinguishing advantage, whereas this is a preimage construction: a matched capacity is converted into an explicit second block. The exact exchange identity (C-a)*ch(C-a-1,b-1)*ch(C,b)=(C-b+1)*ch(C-a,b)*ch(C,b-1), the balanced-optimality induction, and the sharp-form threshold C<=a(a+1) for half success are new.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1073, one-block sponge preimage probe exact frontier (forward/inverse direct probes, optimal direction by rate vs capacity, mixed splits never better)",
+      "relationship": "Closest split-frontier card. Its success event is a direct hit by a single probe, so concentrating all probes in the better direction is optimal. Here success requires a forward capacity to equal an inverse candidate capacity, a genuinely two-sided event, and the optimal split is balanced; the exchange identity and threshold are different."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited slug t2-sponge-capacity-birthday-distinguisher (Summit T2.5 sponge capacity birthday distinguisher)",
+      "relationship": "Forward-only inner-collision distinguisher with advantage bound against a random oracle. It does not construct a preimage, uses no inverse probes, and has no split optimization or capacity-set intersection count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #797, multi-block quantum sponge preimage bound with square-root verification cost",
+      "relationship": "Quantum preimage bound in a quantum query model. This result is classical, exact finite counting in the distinct-capacity model, with an explicit second-block construction and balanced-split optimality."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged PR #439, sharp first capacity repeat for adaptive sponge absorption with matching compressed records",
+      "relationship": "Capacity-repeat timing under adaptive absorption in the compressed-oracle record model. It does not match forward inner capacities against inverse candidate capacities, construct a two-block preimage, or optimize a forward/inverse split."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge capacity bound tightness via explicit capacity-matching preimage constructions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Own three-way dedup search on 2026-12-14: (i) credited ledger: research branch tree of MuncleUscles/pq-theory lists 352 submission slugs, none for capacity matching, meet-in-the-middle sponge preimage, or balanced split; (ii) bricks index: pnp bricks --track pq-theory returned the bundled index (71 pq-theory bricks, generated 2026-12-11; live fetch unavailable), no capacity-matching brick; (iii) GitHub PRs: title scan of 504 open and 368 merged pq-theory PRs plus search-API full-text queries for capacity matching, meet-in-the-middle sponge, sponge preimage, distinct capacity, balanced split sponge and claw; closest hits are PR #1073 (direct preimage probes), the credited birthday distinguisher, PR #797 (quantum sponge preimage) and PR #439 (capacity repeat), each distinguished in prior_art. Search limits: bricks index is bundled/stale and PR bodies were searched only through the search API, so an untitled equivalent claim cannot be ruled out."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-capacity-matching-preimage-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t2-sponge-capacity-matching-preimage-frontier.json --lean against the pinned pq-theory Policy v7 Lean 4.36.0 stack; the bundle is core Lean with imports [] and also checks with bare lean --trust=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x56b98004B7236BF1190D47c1418018283fc2DA09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the capacity-matching mechanism after three-way dedup against the credited ledger, bricks index and open/merged PRs; designed the distinct-capacity counting model, proved the construction, exact subset count, exchange identity, balanced-split optimality and half-success threshold in core Lean, and assembled the bundle. AI assistance was used for search, drafting and checking; the contributor reviewed the statement and limits."
+  },
+  "limitations": "The counting, optimality and threshold conjuncts are exact in the distinct-capacity model: a forward distinct inner capacities against a uniformly random b-subset of inverse candidate capacities. They do not by themselves give the exact success probability over a uniform permutation as a function of raw probe count: collecting distinct capacities takes additional probes, and permutation conditioning correlations between the forward and inverse stages are not counted here. The construction conjunct is unconditional for any pi. No claim is made about Keccak-f[1600] trail weights or about quantum query complexity."
+}

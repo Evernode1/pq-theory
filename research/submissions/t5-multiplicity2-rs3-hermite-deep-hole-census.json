@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Multiplicity-2 Hermite RS(n,3) deep holes iff three obstructions, trapezoidal rigidity, and census n(n-1)(n+4)/6",
+  "claim": "MultRs2HermiteDeepHoleCensus.result proves in core Lean 4.36.0 (imports [], dependencies []) the complete covering-radius, deep-hole classification, global rigidity, and nearest-codeword census theory for multiplicity-2 Hermite Reed-Solomon codes MultRS_2(D, 3) of degree <= 2 quadratics p(t) = a + b*t + c*t^2 evaluated with 2-jets (evalQ p t, derivQ p t) over Rat on every Nodup domain D of size n: (1) Universal covering multiplicity bound: for n >= 2 every received 2-jet word (w, d) admits a quadratic agreeing with multiplicity sum >= 3 (covering multiplicity radius <= 2n - 3); (2) Exact deep-hole iff classification: Deep D w d (¬ Agree4 D w d) iff DeepCond D w d (absence of (2+2) trapezoidal pairs 2*(w y - w x) = (d x + d y)*(y - x), confluent (2+1+1) Hermite-secant triples, and co-parabolic (1+1+1+1) quadruples); (3) Exact global-from-local trapezoidal rigidity: an exact quadratic jet interpolant exists on all of D iff every pair satisfies TrapCond (2*(w y - w x) = (d x + d y)*(y - x)); (4) Exact nearest-codeword census under Deep D w d: there exists a Nodup list L of quadratics coinciding pointwise with Agree3 D w d (p ∈ L ↔ Agree3 D w d p) whose exact length satisfies 6 * L.length = n * (n - 1) * (n + 4) (= n*(n-1) + C(n,3)); (5) Universal cubic 2-jet deep-hole family on every bounded domain [0, B] with shift s > B^2, instantiated canonically on D = {0, ..., n - 1} for every n >= 2.",
+  "novelty": "Prior-art sweep across all 583 pq-theory PRs (open and merged, keywords multiplicity/hermite/jet/trapezoid/deep/extended/covering): no credited or open PR classifies deep holes, global trapezoidal rigidity, or exact nearest-codeword list censuses for multiplicity-2 (Hermite 2-jet) Reed-Solomon codes. Merged #549 establishes extended non-Hermite RS(n,2) deep holes with census n*(n+1)/2; open #577 covers extended non-Hermite RS(n+1,k) divided-difference deep holes with census C(n+1,k); open #384 and #116 study multiplicity-code curve rigidity and Hasse-jet agreement budgets without deep-hole iff classifications or Hermite/Lagrange nearest-codeword enumerations. The new content resolves all five parts jointly in zero-bloat core Lean 4.36.0 over arbitrary Nodup Rat domains.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/549",
+      "relationship": "Merged T5 extended dimension-2 RS(n,2) deep-hole classification (lines + infinity coordinate, nearest census n*(n+1)/2). Does not consider multiplicity-2 Hermite 2-jets, quadratic interpolation, or mixed (2+1)+(1+1+1) nearest-codeword strata."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/577",
+      "relationship": "Open T5 extended RS(n+1,k) divided-difference deep-hole iff and census C(n+1,k). Covers ordinary simple-evaluation points at degree < k, not Hermite multiplicity-2 (2-jet) agreement strata or trapezoidal rigidity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/384",
+      "relationship": "Multiplicity-code directional jet list curve rigidity in Summit T5. Treats directional curve containment of large lists rather than exact multiplicity-2 deep-hole obstructions or exact nearest-codeword list enumeration n*(n-1) + C(n,3)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/116",
+      "relationship": "Hasse-jet multiplicity budget and ordinary-derivative collapse for RS codes. Does not give an iff characterization of multiplicity-2 deep holes, trapezoidal rigidity, or constructive canonical deep-hole censuses."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon and multiplicity-code proximity, covering radius, deep-hole iff classification, and exact nearest-codeword census.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/549",
+        "title": "Extended RS(n,2) deep-hole characterization and nearest census",
+        "authors": [
+          "Richkys1"
+        ],
+        "relationship": "Extends the exact 5-part covering-radius / deep-hole iff / Nodup nearest-list census methodology from degree-1 affine RS(n,2) with infinity coordinate to multiplicity-2 Hermite RS_2(D,3) quadratics over Rat.",
+        "priority_evidence": "Merged pq-theory PR #549 in research branch."
+      }
+    ],
+    "discovery_basis": "Systematic audit of all pq-theory PRs through #583 confirmed no prior submission covers multiplicity-2 Hermite RS(n,3) deep holes, trapezoidal rigidity, or exact n(n-1)(n+4)/6 nearest-codeword census."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-multiplicity2-rs3-hermite-deep-hole-census.json",
+    "reproduce": "Run pnp check research/submissions/t5-multiplicity2-rs3-hermite-deep-hole-census.json and Open-Mathematics-Check. Compiles in core Lean 4.36.0 (lean --trust=0 -DwarningAsError=true)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-carbon",
+      "harness": "antigravity",
+      "effort": "medium"
+    },
+    "contributions": "AI-assisted formalization in core Lean 4.36.0 proving multiplicity-2 Hermite RS(n,3) covering, deep-hole iff, trapezoidal rigidity, nearest-codeword Nodup census, and canonical deep-hole family."
+  },
+  "limitations": "Proves the exact 5-part covering, deep-hole iff, trapezoidal rigidity, nearest-codeword census, and canonical cubic 2-jet deep-hole theorem over Rat for all Nodup domains D; positive-characteristic Hasse derivatives (where 2 = 0 in char 2) and degree >= 3 higher-order jet codes remain natural directions for future work."
+}

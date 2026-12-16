@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Sharp 2n - 7 two-hit erasure budget on square-linked Reed-Solomon grids",
+  "claim": "For every n >= 8 and positive k, the uniform two-hit polynomial recovery guarantee on a square-linked n x n Reed-Solomon grid holds across all finite fields and injective coordinate axes with decoder degree < k iff the number of rejected off-diagonal crossings is at most 2*n - 7. On the positive side, <= 2*n - 7 rejections force a single word-independent polynomial P of degree < 4*k that recovers the certified value at every two-hit site. At 2*n - 6 rejections, an explicit witness over GF(17^n) on one fixed grid, pencil pair, and rejection mask exhibits two received words forcing distinct certified values at site 1.",
+  "novelty": "Establishes the exact sharp boundary 2*n - 7 uniformly for all n >= 8 and all k >= 1 across arbitrary fields, paired with an explicit same-mask two-word conflict at 2*n - 6 over GaloisField 17 n.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/47",
+      "relationship": "Studies square-linked grids keeping all off-diagonal crossings. Does not allow rejected crossings or establish the sharp 2*n - 7 budget and 2*n - 6 same-mask conflict."
+    }
+  ],
+  "research_direction": "T5 finite correlated agreement and erasure-resilient Reed-Solomon grid gluing.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Proved via off-diagonal degree counting and pullback for <= 2*n - 7, paired with a parametric GaloisField 17 n two-word conflict witness at 2*n - 6."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-hit-sharp-budget.json",
+    "reproduce": "Verify UniformWordConflict.exact_uniform_budget under pinned pq-theory Policy v7 (Lean 4.36.0, Mathlib fc4f59e5, 6 checkers and semantic audit, zero local definitions)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the sharp 2*n - 7 threshold, constructed the GF(17^n) same-mask conflict witness, and proved and replayed the Lean 4.36 theorem."
+  },
+  "limitations": "Characterizes the uniform two-hit erasure budget across grids; does not assert a per-grid conflict criterion or full IOPP round soundness."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: Adaptive Fiat-Shamir challenge refresh with recorded-mass accounting",
+  "claim": "For transcript-selected challenge batches in a finite compressed QROM, let E sum reference-run mass on databases touching each batch and F be the total mass lost from the blank-archive trajectory. With m = min(1,sqrt(E F)), the squared acceptance gap is at most 2m-m^2, regardless of the acceptance contribution of the nonblank archive. It is at most 2 sqrt(E)/(1+E) in absolute value for E <= 1.",
+  "novelty": "Pythagoras for the unnormalized blank-archive trajectory and Cauchy-Schwarz combine both hit profiles before comparing the binary outcome laws. Keeping the quadratic fidelity term yields the curved bound, rather than summing single-refresh advantages. Within each batch the proof charges joint intersection mass, not separate addresses or independently sampled refreshes.",
+  "prior_art": [
+    {
+      "reference": "Grilo, Hövelmanns, Hülsing and Majenz, Tight Adaptive Reprogramming in the QROM, ASIACRYPT 2021",
+      "relationship": "Adaptive reprogramming motivates charging previously touched inputs. Here the formal bound uses joint database-hit mass for arbitrary batches and retains the refresh run's first-loss probability."
+    },
+    {
+      "reference": "pq-theory #124, #128, #144",
+      "relationship": "Independent coordinate refresh overlap, transcript freezing and distinct-address schedule guessing are different tasks; this proof uses none of those results."
+    }
+  ],
+  "research_direction": "Summit T1.4: transcript-dependent challenge programming for Fiat-Shamir in the QROM.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct orthogonal-projection comparison on the pinned VCVio database basis followed by a binary acceptance estimate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-adaptive-batch-challenge-refresh.json",
+    "reproduce": "Replay AdaptiveChallengeRefresh.adaptive_batch_refresh with Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the two-profile adaptive batch refresh bound."
+  },
+  "limitations": "Finite dimensional and formulated in the compressed recording basis. The theorem bounds all acceptance contributions from the nonblank archive sector using its total mass. It does not prove a full Fiat-Shamir signature reduction."
+}

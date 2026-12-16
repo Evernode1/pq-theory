@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon power batching one step past k + (d+2)t <= n: at most max(d(t+1), floor(n/t)) close seeds, attained for every degree d",
+  "claim": "Theorem RSCurveStep.curve_one_step_past (Lean 4.36.0, Mathlib only, no dependency). Power batching: words u_0..u_d on a domain D of n points of any field are batched with the powers of a seed z into u_0 + z u_1 + .. + z^d u_d. A seed is close if its word agrees with a polynomial of degree below k off at most t points; a joint fit is one set of at most t points off which every u_j does. Credited PR #35: without a joint fit at most d(t+1) seeds are close if k + (d+2)t <= n. This theorem counts the close seeds in the next case, k + (d+2)t = n + 1, and shows that #35's condition cannot be weakened by one, for every d and t.\n\n1. Count. If k + (d+2)t <= n + 1, t >= 1 and there is no joint fit, at most max(d(t+1), floor(n/t)) seeds are close. If more than d(t+1) are close, then n + 1 = k + (d+2)t and the error sets of any two of them are disjoint with exactly t points each.\n2. Attainment. Let P have degree t >= 1 and let D be the union of the P-fibres of m >= d + 2 values Lambda, each fibre with exactly t points; d >= 1, k = (m - d - 2)t + 1. With Q the product of X - mu over Lambda and R_j the quotient of Q by X^(j+1), the curve u_j = R_j(P) has every seed in Lambda close and no joint fit. So for m > d(t+1) the maximum is exactly n/t. A multiplicative subgroup of order m t with P = X^t is such a domain (a remark, not a Lean statement).\n3. Sharpness. For all d, t >= 1 and m > d(t+1) there are a prime p, a domain of m t points of F_p, k with k + (d+2)t = n + 1 and a curve of degree d with no joint fit and m close seeds.\n\nNo other hypotheses. Power batching is the curve case of correlated agreement (BCIKS20), used by FRI-type protocols; this advances Summit T5 with an exact close-seed count just past #35's regime.",
+  "novelty": "New on this track (no credited record and no PR up to #289 has it):\n1. The count max(d(t+1), floor(n/t)) for curves of every degree at k + (d+2)t = n + 1, with the disjoint error sets behind it.\n2. The attaining curve for every d >= 1 on fibre domains: its words are the coefficients of z^j in (Q(y) - Q(z))/(y - z), composed with P.\n3. Part 3: #35's condition is sharp for every d, t >= 1, over some prime field F_p.\n\nReused or proved again: the forcing argument of part 1 is that of credited PR #184 (lines, d = 1) with d + 1 seeds in place of two: the decoders of d + 1 close seeds are interpolated in the seed by Lagrange's formula, the double count is #184's, and two short polynomial helpers are as in #184. For d = 1, parts 1 and 2 give #184's count and its attaining line up to codewords. The bound d(t+1) under k + (d+2)t <= n is #35's upper bound, proved again. Nothing is imported.\n\nReusable: `joint_of_room` (d + 1 close seeds whose error sets leave room force a joint fit).",
+  "limitations": "Exactness is proved only on domains that are unions of m > d(t+1) full t-point fibres of a polynomial of degree t. On other domains, when t does not divide n, or when floor(n/t) <= d(t+1), only the upper bound is proved; whether d(t+1) is attained at k + (d+2)t = n + 1 is not addressed. Nothing is proved for k + (d+2)t >= n + 2. Part 3 gives some prime p (the proof takes p = 1 mod t), not a given field. Ordinary correlated agreement for one curve only: no mutual (same-support) form, no weights, no list-decoding regime, no protocol soundness. The theorem is stated over three definitions of the bundle (Joint, Close, quotWord), shown in the formal statement. The literature was not consulted from the working environment; novelty is claimed against this track's records only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/35",
+      "relationship": "Credited PR #35 (another account): for curves of degree d over any field with k + (d+2)t <= n, a seed set is the exact close-seed set of a curve without joint fit if and only if it has at most d(t+1) elements. This record treats k + (d+2)t = n + 1, where more than d(t+1) close seeds occur, and proves #35's upper bound again as a by-product."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited PR #184 (another account): lines (d = 1) at k + 3t <= n + 1 have at most max(t+1, floor(n/t)) close seeds, attained on fibre domains. Part 1 here is its argument with d + 1 seeds; the attaining curve for d >= 2 and the existence of fibre domains for all d and t (part 3) are not in #184, which gives one instance over F_11."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited PR #26 (another account): for curves in the whole unique-decoding regime k + 2e <= n, more than l(n+e) close seeds give joint agreement. At k + (d+2)t = n + 1 the bound here, max(d(t+1), floor(n/t)), is smaller and attained."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/210 and https://github.com/MuncleUscles/pq-theory/pull/228",
+      "relationship": "Credited PRs #210 and #228 (other accounts): close-seed counts for lines two steps past k + 3t <= n at t = 2 and at t = 3. Lines only; this record is about curves of every degree, one step past."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/73",
+      "relationship": "Credited PR #73 (another account): close-seed spectra of the lines x^((i+2)c) + z x^((i+1)c) on power fibres, by nodal coefficients. Lines of one family; no count for curves of degree d."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/172",
+      "relationship": "PR #172 (another account; open when this record was written): a power-batching threshold for every linear code under an anchor margin that, for equal budgets t, reads k + (d+2)t <= n. The case n + 1 = k + (d+2)t of this record lies outside that margin."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 (ePrint 2020/654), Theorem 1.5 (correlated agreement over parameterized curves)",
+      "relationship": "The curve case of correlated agreement, with a bound of order d n in the unique-decoding regime. Cited from memory and not re-read. This record gives the exact maximum at one parameter relation."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): exact close-seed counts for power batching past the unique-decoding curve lemma",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Theorem 1.5 is correlated agreement over curves. This result gives the exact number of close seeds at k + (d+2)t = n + 1 with an attaining family; the forcing argument follows credited PR #184 of this track, not the paper.",
+        "priority_evidence": "Published at FOCS 2020 and in the Journal of the ACM, 2023 (IACR ePrint 2020/654)."
+      }
+    ],
+    "discovery_basis": "Read the title, claim and limitations of all 114 credited records and the titles and texts of PRs 1 to 289 of this track for a close-seed count for curves past k + (d+2)t <= n: none (#35 stops at that condition, #184, #210 and #228 are about lines, #26 has l(n+e)). The upper bound was obtained by carrying #184's argument to d + 1 seeds on paper; the attaining curve was found as the truncation of (Q(y) - Q(z))/(y - z) and checked by a plain Python computation on five small cases over F_7, F_11, F_13, F_17 and F_31 before the Lean proof. Limit of the search: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-power-batching-curve-one-step-past-exact-seed-count.json",
+    "reproduce": "pnp check research/submissions/rs-power-batching-curve-one-step-past-exact-seed-count.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Fable 5.2 and Claude Opus subagents: the statement, the proof, the Lean formalization and the numerical checks."
+  }
+}

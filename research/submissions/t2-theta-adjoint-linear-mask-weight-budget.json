@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2 exact Keccak theta-adjoint linear-mask weight budget: two stages >= 8, three >= 12, sharp off-fixed gap 22, equality classified",
+  "claim": "KeccakThetaAdjoint.result prices linear masks through the Keccak theta adjoint on Summit T2, in a core-only 64-slice model (five 5-bit rows per slice). (1) Walsh exactness: for every chi output mask b<32 and input mask a<32, walsh a b squared is at most 256 (1024 for b=0), at most 64 when mw b=4, and the bound 256/64/1024 for mw b=2/4/0 is attained, so mw b (0 zero mask, 2 interval mask, 4 otherwise) is exactly the squared-correlation restriction weight -log2 max_a corr(a,b)^2 of the chi row. (2) Adjoint bit law: bit x of rotr5 p 1 is bit (x+1)%5 of p and bit x of rotl5 p 1 is bit (x+4)%5, so with C z the xor of the rows of slice z, the flip aval a z = rotr5 (C z) 1 xor rotl5 (C (z+1)) 1 has bit x equal to C[x+1,z] xor C[x-1,z+1], the transpose of theta's correction; thT flips every row of slice z by aval a z and LW sums mw over all 320 rows. (3) Two-stage budget: every nonzero valid mask satisfies LW a + LW (thT a) >= 8, with equality iff aval a z = 0 for all z (theta-adjoint-fixed) and LW a = 4; off the fixed space the sum is at least 22. (4) Three-stage budget: LW a + LW (thT a) + LW (thT (thT a)) >= 12, equality iff fixed with LW a = 4, and at least 24 off the fixed space. (5) Attainment: a fixed mask with LW = 4 exists (two equal interval rows in one slice), and an off-fixed mask with two-stage sum exactly 22 exists (one interval row: LW 2 then 20), so the 8/12 bounds and the off-fixed two-stage gap 22 are all sharp. Mechanism: a slice with nonzero flip contributes at least 10 to the two-stage sum (each of five rows pays mw r + mw (r xor A) >= 2); a unique flipped slice forces three neighbouring slices to pay 4 each via the column-parity recurrence; two flipped slices either force a neighbour to pay 4 or, when adjacent with vanishing next parity, the second pays at least 12, since pair weight exactly 10 would force every row to be 0 or the flip pattern and the column parity to be a rotation-fixed pattern of weight 2 (only 0 and 31 are rotation-fixed, of weights 0 and 4); the recurrence is C(z+1) = rotr5 (C z) 2 where the flip vanishes; fixed masks have LW even, nonzero, and never 2 (a single weight-2 row would force a nonzero flip in the previous slice); theta-adjoint injectivity (flip recurrence A(z+1) = rotr5 (A z) 1 xor rotr5 (A z) 2, whose 64th iterate fixes only 0) gives every stage weight at least 2.",
+  "novelty": "Fresh duplication scan 2026-12-15 over pq-theory PR title/body records #1-#1748 (1,320 records to #1320 on 2026-12-14, plus #1321-#1748 re-scanned live): zero hits for theta-adjoint, linear-mask or adjoint weight budget; the only theta-adjoint title remains #437. Nearest neighbours are different objects: #437 prices Hamming weight of slice-supported masks through theta's transpose (one slice, no chi row weight, no stage budget); #423 is the single-row Walsh spectrum with no propagation; credited/open linear-trail bounds (#571 eight rounds >= 64, #932/#1454 multi-round bounds, #86 two-round correlation law) price full rounds including rho/pi regrouping and chi mask compatibility, not the theta-adjoint stage budget; #413/#848 are the differential (restriction-weight) theta and lambda budgets, the dual object with row weights 2/3/4, whereas linear mask weights are 0/2/4 and the adjoint coupling runs to the next slice. No prior result gives the full-state two/three-stage linear budget LW + LW(thT) >= 8 / >= 12 with equality classification (fixed, LW=4), the sharp off-fixed gap 22 (three stages >= 24 off the fixed space), and attainment, which is the per-stage accounting linear-trail bounds charge between chi layers.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/437",
+      "relationship": "Closest neighbour: Hamming weight of slice-supported masks through theta's transpose. This result prices full-state linear restriction weight (chi Walsh row weights summed over 320 rows) over two and three adjoint stages, with equality classification and off-fixed gaps."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/423",
+      "relationship": "Single-row Walsh spectrum: interval masks correlation 1/2, others at most 1/4. This result re-derives that table as the row weight mw and propagates it through the theta adjoint; the new content is the stage budget, not the row table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/86",
+      "relationship": "Full-round two-round linear trail bound over EthLib round. This result isolates and exactly prices the theta-adjoint stage inside such trails, including three stages and the fixed-space equality case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/932",
+      "relationship": "Multi-round linear trail lower bounds over the pinned KeccakBits model. This result is the complementary exact per-stage theta-adjoint budget with equality classification; it does not reprove multi-round bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/571",
+      "relationship": "Credited eight-round linear trail bound. This result supplies exact theta-stage mask accounting (fixed masks are the only cheap ones, LW=4) of the kind kernel-return arguments charge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "relationship": "Differential dual: restriction weight through forward theta, row weights 2/3/4, gap 10. This result is the linear-mask adjoint version with row weights 0/2/4, three stages, and sharp gap 22."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/848",
+      "relationship": "Differential budget through the full linear layer lambda including rho/pi. This result prices linear masks through theta's transpose only and states that limitation; no rho/pi regrouping is claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1454",
+      "relationship": "Newest multi-round linear trail bounds over full rounds. This result is the exact theta-adjoint stage budget inside such trails, with fixed-space equality classification and sharp off-fixed gap; it does not reprove multi-round bounds."
+    }
+  ],
+  "research_direction": "T2 Keccak differential/linear trail weight: theta-adjoint linear-mask restriction-weight budget, exact two/three stages",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T2 Keccak-f[1600] differential trail weight ladder and companion distinguishers",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition: T2 is machine-checked Keccak-f[1600] differential trail weight bounds; this result prices the dual linear-mask theta-adjoint stage used in linear-trail accounting on the same ladder.",
+        "priority_evidence": "Track README defines the Summit T2 Keccak trail-weight ladder; no prior theta-adjoint linear-mask stage budget is listed there or in the scanned PR titles/bodies."
+      }
+    ],
+    "discovery_basis": "Duplication scan of pq-theory PR titles and bodies found no theta-adjoint linear-mask weight budget; closest neighbours price slice-supported masks, the single chi row, or differential restriction weight. This submission formalises the exact two/three-stage theta-adjoint linear-mask budget in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-theta-adjoint-linear-mask-weight-budget.json",
+    "reproduce": "pnp check research/submissions/t2-theta-adjoint-linear-mask-weight-budget.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true on the artifact source (imports []), canonical size 20,479 of 32,768 bytes, axioms propext, Classical.choice, Quot.sound only"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of pq-theory PR titles and bodies #1-#1748 (re-scanned live 2026-12-15) found no theta-adjoint linear-mask weight budget; slice flip accounting, column-parity recurrence and flip-recurrence injectivity formalised in core Lean."
+  },
+  "limitations": "Scope is the theta stage of linear-mask propagation: rho/pi regrouping of rows between chi layers and chi input/output mask compatibility are not priced, so this is a stage budget for linear-trail accounting, not a full multi-round linear trail bound (cf. #571/#932) and not a differential trail bound. The off-fixed two-stage gap 22 is sharp (example attains it); the three-stage off-fixed bound 24 is not claimed sharp. The model is core-only Lean (imports []) with slices as lists of 5-bit row patterns, not the pinned EthLib state; the Walsh table and the 64-step flip-recurrence fixed-point check are kernel decide over 5-bit patterns."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact list size C(q,d+1)/q for degree-(d+1) centres of RS[q,d], subset-sum equidistribution phase",
+  "claim": "Summit T5 list-decoding exact list size. For a finite field F with q=|F|, the Reed-Solomon code RS[q,d] (codewords are coefficient vectors Fin d -> F evaluated on all of F), and a received word given by a polynomial p of degree exactly d+1, the main theorem RSDegreeSuccCentre.rs_degree_succ_centre_list_size proves, under ((d+1 : Nat) : F) != 0 (characteristic does not divide d+1) and d+1 < q: (1) no codeword agrees with p in more than d+1 positions; (2) q times the number of codewords agreeing with p in at least d+1 positions equals C(q, d+1) exactly, so the list size at agreement d+1 is exactly C(q,d+1)/q, independent of the centre beyond its degree, with an exact cliff to the empty list at agreement d+2.",
+  "novelty": "The monomial centre x^d has list size C(q,d) at agreement d (open #354, secant classification). One degree higher the extremal codewords are in bijection, via Vieta, with (d+1)-subsets S of F whose element sum equals the fixed value -p_d/p_{d+1}; counting that subset-sum fibre is the non-routine step. Translation S -> S+t shifts the sum by (d+1)*t, so all fibres are equinumerous exactly when the characteristic does not divide d+1, giving the closed form C(q,d+1)/q for every degree-(d+1) centre. Collision searches (subset sum agreement, centre degree, monomial list size, list size cliff, secant polynomial list, sum fibre subsets) over open/closed/merged pq-theory PRs on 2026-12-13 found no neighbour beyond open #354 (degree-d monomial centre, different fibre: all d-subsets, no sum constraint).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/354",
+      "relationship": "Open: exact monomial RS list size C(q,d) at agreement d for centre x^d, extremal codewords classified by d-subsets. This submission is one degree higher: arbitrary degree-(d+1) centre, extremal codewords classified by (d+1)-subsets with a fixed Vieta sum, and the fibre counted exactly by translation equidistribution under the characteristic condition."
+    }
+  ],
+  "research_direction": "Summit T5: exact Reed-Solomon list sizes at the agreement cliff, subset-sum fibre equidistribution.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions on research and open PRs on 2026-12-13 with collision searches by operation name and title concept (subset sum agreement, centre degree, monomial list size, list size cliff, secant polynomial list, sum fibre subsets, covering radius, multiplicity dimension): only open #354 is a neighbour and it has no sum constraint. Independent construction; no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-degree-succ-centre-list-size.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RSDegreeSuccCentre.rs_degree_succ_centre_list_size (Mathlib imports as listed); local Lean 4.36.0 compile is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Full-field domain RS[q,d] only; the characteristic condition ((d+1:Nat):F) != 0 is essential to the translation equidistribution and the case where the characteristic divides d+1 (fibre sizes then depend on the Vieta sum) is not evaluated. Centre must be a degree-(d+1) polynomial word. This is an exact list-size law at the agreement cliff, not a proximity-gap or correlated-agreement theorem."
+}

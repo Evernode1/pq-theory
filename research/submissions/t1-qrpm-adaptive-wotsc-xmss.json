@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: Adaptive strong unforgeability of multi-step WOTS+C and Merkle signatures in the bidirectional QRPM",
+  "claim": "qrpm_adaptive_multistep_xmss proves correctness and SUF-CMA security for a stateful XMSS-style construction. Let Y and Z be finite additive abelian groups (N = |Y|, C = |Z|) and M a finite message space containing at least two messages. Sample one uniform permutation P on Y × Z and independent uniform Y-valued chain starts. Every chain step, leaf compression and internal node uses the first component of P on an injective encoding of its tagged input. There are 2^h leaves, each with n chains of length m ≥ 1. Messages use any incomparable encoding M -> Fin n -> Fin (m+1). Tags include the leaf and chain and step, or the level and node address. The n tips are folded with binary hashes starting from zero. Only the root is published. A signature contains n words and h siblings. Verification finishes each chain, compresses the tips, and recomputes the root. At h = 0 this is the one-time scheme with a compressed key.\n\nEach leaf is visited once in a fixed public order. At each visit a VCVio program can choose a message or skip, see the reply and continue with its quantum memory and classical history. Before and after replies and at the final attempt, coherent calls can select P or its exact inverse at arbitrary full states. A verifying output wins unless that leaf issued exactly that message and signature. The budget q sums the programs' per-stage query bounds.\n\nWrite D = 2^h n m N + (n+h) 2^h N². If 2m(D+m) ≤ C, success is at most [4(nm+n+h) + 32q² + 2^h n (8+96q²)] / N. In particular the coefficient of q² does not depend on m. For N = 2^256, h = 20, n = 128, m = 15 and q ≤ 2^47 the theorem gives success strictly below 2^-128. It proves the width condition at C = 2^1344 and exhibits an incomparable code for 2^256 messages using 64 hexadecimal digits and their complements.",
+  "novelty": "A forgery can target any digit below the one adaptively disclosed. A bound only for recovering digit zero does not suffice. For one coordinate, simultaneously move all honest chain edges to distinct unused inputs. An injection into a base permutation and a table of words and hidden tails bounds the change of counting measure. Before the signing decision erase the whole chain; after it, retain exactly the suffix beginning at the signed digit. Factoring each continuation's acceptance map through a Stinespring contraction controls the first hybrid without measuring the residual register. In the second hybrid the cost is weighted by the actual branch trace. Resampling hidden words and tails separately sums the changed-address loads against one query budget, without guessing the cut or paying per link.\n\nA separate joint switch covers all verification divergences. If an off-record input is absent from the base verification list, changing it cannot make it appear. Conversely, in the absence of a divergent input hitting its recorded digest, backward extraction from the root forces every sibling and every disclosed word. This handles changed signatures even on the signed message. The proof uses the actual paths and one permutation throughout the real experiment, without assuming a collision-free tree or an extractor for unmeasured superposition queries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/364",
+      "relationship": "Binary one-signature QRPM security. We adapt the paired forward/inverse loads; the present experiment has adaptive intermediate digits, a root-only key and many sequential signing opportunities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/390",
+      "relationship": "Two-sided trace programming and recorded Merkle extraction. Here the honest computation fixes tagged reference inputs, and the result bounds the full interleaved signing game rather than a batch of openings after a recorded prefix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "The deterministic-table hybrid and event toolkit are adapted through the binary permutation proof. The selected QROM theorem is not invoked."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/156",
+      "relationship": "Distinguishes blind loss from query loss for tagged random-function inversion. We use a shared permutation, arbitrary adaptive digit pairs, and ordinary endpoint verification with no witness required from the attacker."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/58",
+      "relationship": "Adaptive multi-user Merkle WOTS+C for random functions. The QRPM result here is for one user and pays for the number of chains across all leaves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/359",
+      "relationship": "QROM hypertree security with a disclosed canopy. The hexadecimal digit and complement example is adapted from there. This proof instead treats one binary tree and does not disclose its canopy."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/778",
+      "relationship": "The WOTS+C motivation for incomparable digit vectors. The experiment operates directly on encoded messages rather than analyzing a grinding algorithm."
+    }
+  ],
+  "research_direction": "Summit T1 and T1.5: multi-step one-time and stateful Merkle signature security with quantum access to both permutation directions.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/364",
+        "title": "Adaptive strong unforgeability of binary WOTS+C with a single-round sponge in the bidirectional QRPM",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Adapts the bidirectional runtime, paired loads, reindexing and switch estimate. Does not rely on the binary security theorem as an assumption.",
+        "priority_evidence": "pq-theory contribution pr-364-ac58e38004b3-3553d037bb86."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+        "title": "One WOTS+C signature is unforgeable in the QROM",
+        "authors": [
+          "acastellana (GitHub)"
+        ],
+        "relationship": "Reuses the CC0 deterministic-table and event proof techniques in CellHybrid, extending the mass control to subnormalized continuation inputs.",
+        "priority_evidence": "pq-theory contribution pr-32-d333c95e01f0-a4d565012d0f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/390",
+        "title": "Two-sided trace programming and online Merkle extraction in the QRPM",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "The reference-trace and fresh-partner strategy informs the tagged Merkle binding proof. The proof does not need a commutator or an external extraction theorem.",
+        "priority_evidence": "pq-theory PR 390, head bcc25c421d24c4c61dca7d700f5467fb567ef07f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/359",
+        "title": "Adaptive multi-user XMSS^MT strong unforgeability in the QROM with every upper certificate disclosed",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Adapts the direct hexadecimal antichain example. The proof in the permutation model is independent of the QROM security theorem.",
+        "priority_evidence": "pq-theory contribution pr-359-f3f05bb5cc4a-38ebccf5afeb."
+      }
+    ],
+    "discovery_basis": "Extends the author's tagged-chain joint list charge to the whole verifier. The new simultaneous change of variables on a hidden prefix, two-stage quantum hybrid and split at one scheduled leaf handle adaptive signing at an arbitrary digit rather than inversion at a fixed chain start."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrpm-adaptive-wotsc-xmss.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrpm-adaptive-wotsc-xmss.json --lean in the track-pinned Policy v7 environment. The bundle is self-contained over the pinned libraries."
+  },
+  "dependencies": [],
+  "limitations": "Single user and a fixed, nonrepeating public leaf schedule, with optional classical signing requests, not superposition signing or adversarial reordering of indices. The register type is fixed and the query allowance is the sum of per-stage bounds. Starts are independent, not derived from a compact seed. No randomized message hash, grinding, serialization, hypertree, forest or deployed leanXMSS equivalence is proved. The finite width requirement is sufficient, not claimed optimal. The additive blind term grows with chain length and the query coefficient grows with the number of leaf-chain coordinates. The 1600-bit width is an ideal permutation example, not an analysis of Keccak-f or a standardized Ethereum parameter set.",
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the simultaneous trace switch, adaptive prefix-hiding bound and end-to-end Merkle signature reduction with AI assistance. Adapted the deterministic-table toolkit of acastellana and earlier paired-load and encoding arguments by playfaculty."
+  }
+}

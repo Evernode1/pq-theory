@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.1/T1.2: Exact compressed-oracle transition for arbitrary binary recording events",
+  "claim": "For every binary database predicate and both transition directions, the squared norm of the cut through VCVio's truncated compressed oracle is exactly the largest of zero and the larger quadratic roots over admissible erased-cell contexts and nontrivial characters. Each root uses only the alphabet size, number of answers that change the predicate, and their complex character sum. The two directions have exactly the same norm.",
+  "novelty": "An off-cut phase block factors through two dimensions. Its two Gram matrices depend on just the count and first Fourier coefficient of the changing answers. A spectral transfer proves the larger root is attained, and block compression proves necessity as well as sufficiency globally. This handles mixed phases and multiple changing answers, not just a singleton, a worst-case count, or an entrywise norm estimate.",
+  "prior_art": [
+    {
+      "reference": "IACR ePrint 2025/2166, Lemma 4.5; arXiv:2010.11658",
+      "relationship": "The compressed phase-cell entries and transition capacity motivate the calculation; they do not give this exact cut spectrum formula."
+    },
+    {
+      "reference": "Pinned VCVio Compressed.BinaryPartition; exact-singleton-recording-commutator",
+      "relationship": "The former bounds the norm by six times the instability; the latter studies singleton recording. This proof computes the exact transition for arbitrary cuts without importing either submission code or a bound derived from a singleton."
+    }
+  ],
+  "research_direction": "Summit T1.1/T1.2: sharp one-call recording operators for quantum collision and target-preimage analyses.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent rank-two factorization and closed-form spectral calculation over the pinned phase-cell identities and query-block interface."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-exact-binary-recording-transition.json",
+    "reproduce": "Replay the selected theorem with the Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact rank-two transition formula and formalized the global supremum characterization in Lean."
+  },
+  "limitations": "A one-call operator identity for the finite additive QROM; not a multi-query success bound or a security claim about a concrete hash."
+}

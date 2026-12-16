@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: sextic centre x^6 vs RS(q,2): agreement five iff Y^4+2Y^3+3Y^2+4Y+5 splits distinct from 1, list q-1 or 0",
+  "claim": "SexticAgreementFive.sextic_agreement_five. Let F be a finite field of characteristic not 2 or 3, q=|F|, and agree(a,b) the number of points x in F with x^6 = a*x+b, i.e. agreement of the sextic centre x^6 with the affine line aX+b in the dimension-two Reed-Solomon code RS(q,2) on the full field. Let Q(Y)=Y^4+2Y^3+3Y^2+4Y+5. Then: (i) for every r != 0, the tangent line (6r^5,-5r^6) agrees in exactly #{y : y=1 or Q(y)=0} points; (ii) agree(a,b)=5 iff Q has four distinct roots in F, none equal to 1, and (a,b)=(6r^5,-5r^6) for some r != 0; (iii) if Q splits as in (ii), exactly q-1 lines have agreement exactly 5; (iv) otherwise no line has agreement exactly 5; (v) in characteristic 5 no line has agreement exactly 5, since Q(Y)=Y(Y-1)^3 there. So the agreement-five list below Johnson (for q>25) is either empty or exactly the q-1 tangent lines, decided by one fixed quartic. No closed-form full agreement spectrum is claimed.",
+  "novelty": "Monomial-centre agreement levels against RS(q,2) were classified for the cubic centre (exact spectrum), quartic centre (exact spectrum by -2 squareness) and quintic centre (agreement-four iff Y^3+2Y^2+3Y+4 splits, list q-1 or 0), but the sextic centre's agreement-five level for general q was unclassified: credited x^6 results are fixed-field spectra (q=37, q=47) and an RS(31,3) list, none determines which lines agree with x^6 in exactly five points over a general finite field or when any exist. The new step is double-root forcing at degree six: five distinct roots of X^6-aX-b force the sixth root to repeat one of them, the derivative forces the tangent form (6r^5,-5r^6) in characteristic not 2 or 3, scaling reduces the other four roots to the single fixed quartic Y^4+2Y^3+3Y^2+4Y+5, tangent parametrisation injectivity uses a 6*(r-s)^9 certificate, and characteristic 5 is excluded by the exact factorisation Q(Y)=Y(Y-1)^3. Brute-force spectra show no closed-form full spectrum in q alone exists (agreement-4 lines first appear at q=41, agreement-5 at q=83 with list 82=q-1); this submission claims only the exact agreement-five dichotomy, not a full spectrum.",
+  "prior_art": [
+    {
+      "reference": "quintic-centre-agreement-four (credited, MuncleUscles/pq-theory): quintic centre x^5 vs RS(q,2) agreement-four classification by cubic Y^3+2Y^2+3Y+4 splitting",
+      "relationship": "Direct predecessor and proof template (double-root forcing, tangent scaling, certificate injectivity); it classifies degree 5 / agreement 4, not degree 6 / agreement 5. No dependency declared; this proof is self-contained."
+    },
+    {
+      "reference": "quartic-centre-exact-spectrum and cubic-centre-rs2-spectrum (credited, MuncleUscles/pq-theory)",
+      "relationship": "Neighbouring monomial centres with exact spectra / dichotomy style; neither treats the sextic centre. No dependency declared."
+    },
+    {
+      "reference": "t5-2-rs37 / rs47 monomial x^6 exact spectra and rs31-sextic-sharp-centered-list (credited, fixed fields q=37, q=47, RS(31,3))",
+      "relationship": "Fixed-field x^6 computations; they do not classify agreement-five lines for general q or give the quartic-splitting dichotomy."
+    },
+    {
+      "reference": "Open PR #63: exact agreement six and joint agreement five for a sextic Reed-Solomon pencil x^6+z*x^5 over prime fields (MuncleUscles/pq-theory)",
+      "relationship": "Adjacent but different: a two-parameter pencil centre over prime fields and maximum/joint agreement, not the single sextic centre x^6 over general finite fields of characteristic not 2 or 3, and not the agreement-five list classification q-1 or 0."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding below Johnson, exact monomial-centre agreement classification",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background on Reed-Solomon codes and list decoding; the classification is proved here.",
+        "priority_evidence": "Classical background; no priority claim over the background theory."
+      }
+    ],
+    "discovery_basis": "Searched credited submissions (317 merged, local research branch) and open PR titles (340 open) on 2026-12-14 for sextic centre / x^6 vs RS(q,2) general-q agreement-five claims; none found (fixed-q neighbours and open pencil PR #63 disclosed). Statement verified by brute force over prime fields 17..293 (agreement-five list 82=q-1 at q=83, 276 at q=277, 0 otherwise in range) and GF(25,49,121,169,289,361) (list 360=q-1 at GF(361), 0 otherwise) before formalizing; tangent agreement and spectrum moments cross-checked in the same runs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sextic-centre-agreement-five.json",
+    "reproduce": "Run pnp check research/submissions/sextic-centre-agreement-five.json --lean under Policy v7. Select SexticAgreementFive.sextic_agreement_five; conjuncts are the tangent-line agreement count, the agreement-five iff classification, the q-1 / 0 list-size dichotomy, and characteristic-5 impossibility."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbB965e05c9DbA37b61d609d8E0AfcFe3dB3cf6Fc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Muse Spark in Muse wrote the Lean formalization: double-root forcing from five distinct roots, tangent-form extraction via the derivative, scaling to the fixed quartic Y^4+2Y^3+3Y^2+4Y+5, tangent parametrisation injectivity via a 6*(r-s)^9 certificate in characteristic not 2 or 3, characteristic-5 exclusion via Q(Y)=Y(Y-1)^3, and the exact q-1-or-0 list count."
+  },
+  "limitations": "Dimension-two code on the full finite field, characteristic not 2 or 3, agreement exactly five only. No closed-form full agreement spectrum is claimed: brute-force spectra show agreement-4 and agreement-6 counts are irregular in q, and other levels are not classified here. No claim for higher-dimension codes, pencil centres, or characteristic 2 or 3."
+}

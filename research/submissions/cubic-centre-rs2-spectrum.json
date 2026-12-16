@@ -1,0 +1,66 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact cubic-centre agreement spectrum against RS(q,2), using root and ordered-pair double counting plus the direct classification of agreement-two lines.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "CubicCentreSpectrum.cubic_centre_exact_spectrum. Let F be a finite field of cardinality q, agree a b = #{x in F : x^3 = a*x+b} for the dimension-two Reed-Solomon code of affine lines on all of F against the cubic centre x^3, and lines i = #{(a,b) : agree a b = i}. Then every line has agree a b <= 3. If (3:F) != 0, the exact spectrum is lines 3 = (q-1)(q-2)/6, lines 2 = q-1, lines 1 = (q^2-q+2)/2, and lines 0 = (q^2-1)/3. If (3:F) = 0, agreement exactly two is impossible and the exact spectrum is lines 3 = q(q-1)/6, lines 2 = 0, lines 1 = q(q+1)/2, and lines 0 = q(q-1)/3. The Lean statement uses the equivalent division-free multiplied forms. For q > 9, agreement three is below the Johnson threshold 3^2 = 9 < q, so this gives the exact below-Johnson list size at agreement three in every characteristic.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/cubic-centre-rs2-spectrum.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/cubic-centre-rs2-spectrum.json --lean under Policy v7. Select CubicCentreSpectrum.cubic_centre_exact_spectrum; its conjuncts are the agreement bound, the characteristic-not-three exact spectrum, and the characteristic-three exact spectrum with the agreement-two gap."
+  },
+  "kind": "lemma",
+  "limitations": "Dimension-two code on the full finite field only. The theorem is exact in every characteristic; the below-Johnson interpretation at agreement three requires q > 9.",
+  "novelty": "The credited degree-(d+1) centre result already gives the agreement-3 list size for a cubic centre when characteristic is not 3 and q>3, and explicitly leaves the characteristic-divides case open; it does not determine the other spectrum levels. This submission closes the cubic case in every characteristic and every field size: it proves the characteristic-three agreement-2 gap, the characteristic-three agreement-3 count, and the exact lines 0, 1, 2 and 3 spectrum in both characteristics. The credited quartic-centre result excludes characteristic three and gives only partial quartic information; the open parabola census is the quadratic centre over prime fields; the credited dimension-two weight spectrum counts codeword weights, not agreements with a cubic centre.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: exact list size C(q,d+1)/q for degree-(d+1) centres of RS[q,d], subset-sum equidistribution phase (credited on this track, PR 419)",
+      "relationship": "For d=2 and characteristic not 3 with q>3 it already gives the cubic agreement-3 list size; its characteristic-divides case is left open and it does not give lines 0, 1 or 2. The present result closes characteristic three and the full spectrum."
+    },
+    {
+      "reference": "T5: exact factorial moments of RS agreement to any centre (credited on this track, PR 357)",
+      "relationship": "Gives general first and second factorial moment identities; alone they do not determine the four spectrum levels. The present proof adds the direct agreement-two classification, including its characteristic-three vanishing."
+    },
+    {
+      "reference": "Summit T5.2/T5.4: quartic centre x^4 vs RS(q,2) agreement-3 gap iff -2 nonsquare, exact double-root count, (q-1)/3 list at agreement 4 below Johnson (credited on this track, PR 556)",
+      "relationship": "Neighbouring centre and dimension, but different exponent, excludes characteristic three, and does not determine the full agreement spectrum."
+    },
+    {
+      "reference": "T5: exact agreement census of dimension-two Reed-Solomon lines against the parabola word over F_p (open on this track, PR 416)",
+      "relationship": "Quadratic centre over prime fields; the present result is the cubic centre over every finite field, including characteristic three."
+    },
+    {
+      "reference": "Summit T5: exact weight spectrum of dimension-two Reed-Solomon codes, n(q-1) minimum-weight codewords (credited on this track, PR 492)",
+      "relationship": "Counts weights inside the code rather than agreements between codewords and the external cubic centre."
+    },
+    {
+      "reference": "Summit T5.2: sharp RS line lists below Johnson: L_t t(t-1) <= n(n-1) at every agreement t (credited on this track, PR 514)",
+      "relationship": "General list-size upper bound; it does not give the exact cubic-centre list size or the other spectrum levels."
+    },
+    {
+      "reference": "Summit T5: exact agreement spectrum of the cubic centre x^3 against RS(q,2), with agreement-3 list (q-1)(q-2)/6 (open on this track, PR 623)",
+      "relationship": "Open competing submission restricted to characteristic different from 2 and 3. The present result covers every characteristic, including characteristic two and the characteristic-three agreement-two gap and spectrum."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched credited brick titles, open PR titles and GitHub issue search on pq-theory for cubic centre, x^3 spectrum, cubic agreement and monomial centre. Nearest neighbours: credited degree-(d+1) centre list size PR 419 (characteristic not dividing d+1; characteristic-divides case open), credited factorial moments PR 357, credited quartic centre PR 556, open parabola census PR 416, credited dimension-two weight spectrum PR 492 and line-list bound PR 514. No all-characteristic cubic-centre exact spectrum was found. Search is not exhaustive. A final open-PR check found PR 623, an open cubic-centre spectrum submission restricted to characteristic different from 2 and 3 with static preflight only; this submission is strictly stronger, covering all characteristics.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for Reed-Solomon codes.",
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "relationship": "Background on Reed-Solomon codes and list decoding; the cubic-centre spectrum is proved here from first principles by double counting.",
+        "title": "Reed-Solomon error correction"
+      }
+    ]
+  },
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding below Johnson, exact finite-family agreement spectrum",
+  "schema_version": 3,
+  "title": "Summit T5.2/T5.4: cubic centre x^3 vs RS(q,2) exact agreement spectrum in every characteristic, characteristic-three gap at agreement 2"
+}

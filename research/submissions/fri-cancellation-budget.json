@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Sharp binary FRI cancellation threshold from single-error and double-error pairs, with heterogeneous quotas",
+  "claim": "Fix a comparator and consider its errors at x,-x. Write s for the number of pairs with one nonzero error and d for pairs with two. Among distinct challenges, k can each erase at least t live pairs (t positive) only if t*k <= d + min(k,s). The bound is attained for all feasible natural parameters in a characteristic-zero construction with challenges 1 through k. This is the exact condition for k folds to have at most s+d-t discrepancies each against the corresponding fold of the fixed comparator. The Lean theorem proves root uniqueness and endpoint forcing for the integer interpolation numerator, the general upper bound for distinct singleton labels and arbitrary double labels, the minimum double-label cost for nonuniform quotas, and the uniform iff with explicit error values and actual numerator evaluations. The direct upper bound counts actual cancellations for arbitrary integer error values, distinct positive sites and distinct signed integer challenges.",
+  "novelty": "One root per live pair gives only t*k <= s+d. The clean endpoints of single-error pairs are distinct, so at most k singletons can participate, irrespective of s. For s=100,d=6,t=3 the naive bound permits 35 challenges, but the exact maximum is 3. The general allocation law sums max(0,q(b)-multiplicity_S(b)) over the target challenges. For sharpness, use one-sided errors on 1..s, then move every double-error coordinate beyond s+k and realize each allocated root r using the pair (x-r,-x-r). No double pair loses an error to a forbidden endpoint. This treats partial agreement loss against a fixed comparator rather than exact code membership or two-seed recovery.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/444",
+      "relationship": "Controls challenges for exact membership on power fibres. Here each challenge need only erase a specified number of discrepancies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/551",
+      "relationship": "Studies an antipodal fold against a list of candidate polynomials. This result measures discrepancy reduction relative to one fixed comparator and exposes the endpoint constraint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/701",
+      "relationship": "Two seeds determine a pair. The new counting question couples the cancellations across many pairs and arbitrary distinct challenges."
+    }
+  ],
+  "research_direction": "Summit T5: exact one-round proximity degradation under binary FRI folding with a fixed reference polynomial",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed pq-theory open titles and evidence for FRI cancellation, distance, error and seed results, read the credited records for #444 and #551, and compared #458 and the two-seed question. Derived the two-resource bound and construction here and checked 216 small cases independently. This search does not claim literature priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fri-cancellation-budget.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/fri-cancellation-budget.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x083f342c872b945e7f1c6ecbf9c4bb0fa66ff5b8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed the argument, wrote the Lean formalization and record, and tested the construction by exhaustive small-case enumeration."
+  },
+  "limitations": "The Lean arithmetic is over integers after clearing 2x, interpreted over the rationals. The right-hand-side construction chooses its domain and is not a theorem for a prescribed finite-field subgroup. The separate quota theorem uses natural labels for the roots. The quota theorem is for root allocation, with the explicit arithmetic realization given for the uniform case. No claim about changing the nearest polynomial with the challenge, full protocol soundness, or multi-round adaptation."
+}

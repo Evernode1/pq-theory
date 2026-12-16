@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3: reciprocal shift line on the AP domain {0..p-3} of F_p below Johnson: exact seed formula, exactly p-1 bad seeds, none at k+2, p-2 at k=p-4",
+  "research_direction": "T5.3 / T5.4 exact bad-seed counts below Johnson on structured domains",
+  "claim": "Aprs.ap_reciprocal_shift_exact: for every prime p and k >= 2 with 3k+3 <= p (p >= 13 when k = 2), on the arithmetic-progression domain D = {0, 1, ..., p-3} of F_p (n = p-2) with u(x) = (x+1)^(-1) and its shift v(x) = (x+2)^(-1): (1) agreement k+1 is strictly below the Johnson bound, (k+1)^2 < (p-2)(k-1); (2) exact seed formula: u + t v is within agreement k+1 of RS(D,k) iff t = -prod_{a in A} (a+2)/(a+1) for some (k+1)-subset A of D; (3) the pair (u, v) has no correlated agreement at k+1; (4) exactly p-1 seeds are bad (every nonzero t); (5) no seed reaches agreement k+2; (6) at k = p-4 exactly p-2 seeds are bad.",
+  "novelty": "#722 uses consecutive monomials on the full field and #728 a reciprocal character line on a multiplicative subgroup. Here the domain is an arithmetic progression in a prime field, the words are a reciprocal and its unit shift, and the seed set has an exact product formula over (k+1)-subsets of the progression, giving exactly p-1 bad seeds strictly below Johnson for every prime, a sharp cliff to 0 at agreement k+2, and the redundancy-two count p-2.",
+  "limitations": "Prime fields only; the progression {0..p-3} and the unit-shift reciprocal pair; the count p-1 needs 3k+3 <= p (p >= 13 for k = 2).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/722",
+      "relationship": "Consecutive monomials on the full field with all q seeds bad; here an AP domain in F_p with reciprocal words and an exact seed product formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/728",
+      "relationship": "Reciprocal character line on a multiplicative subgroup; here an additive progression and a shift pair."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked which seeds make a reciprocal shift line close on an arithmetic progression below Johnson; proved the product-formula iff and the exact counts in Lean, and screened pq-theory T5 PRs including #722 and #728."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the result in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-arithmetic-progression-reciprocal-shift-exact-seeds.json",
+    "reproduce": "pnp check research/submissions/pq-rs-arithmetic-progression-reciprocal-shift-exact-seeds.json --lean"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: exact maximum Reed-Solomon list size at agreement k-1 is 1+(q-1)C(n,k-1), codeword centres unique extremals, C(n-1,k-2) stability gap",
+  "claim": "For a Reed-Solomon code of dimension k (2<=k<=n) over a finite field F with q=|F| and n injective evaluation points, and any received word u, let L(u) be the number of degree<k polynomials agreeing with u in at least k-1 positions (agreement k-1, i.e. radius n-k+1, exactly the minimum distance). Then (1) L(u) <= 1+(q-1)*C(n,k-1) for every centre u; (2) equality holds if and only if u is itself a codeword (the evaluation of a degree<k polynomial); (3) stability: if u is not a codeword then L(u)+C(n-1,k-2) <= 1+(q-1)*C(n,k-1), a quantitative gap below the maximum. The proof assigns each listed polynomial to its first k-1 agreement positions; each fibre over a (k-1)-set injects, by evaluation at an earlier missing point, into F minus one forbidden value, except the initial-segment fibre which injects into F; for a non-codeword centre the fibres through a deviation point lose a second value, because interpolants on S+i for missing i cannot all coincide.",
+  "novelty": "Agreement k-1 is radius n-k+1 = the minimum distance d, where the generalized Singleton bound gives no finite list bound at all; this determines the exact worst-case list size at that radius, classifies the extremal centres (codewords only), and quantifies the stability gap, one agreement step below the agreement-k capacity C(n,k). This is a list-size extremal mechanism, distinct from folded-code distance/unique-decoding frontiers and from correlated agreement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/429",
+      "relationship": "Open interleaved GRS list capacity at agreement k equals C(n,k); agreement one step higher, no agreement-(k-1) maximum, extremal-centre classification, or stability gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/466",
+      "relationship": "Open generalized Singleton bound tight at every integer radius; at radius n-k+1 it gives no finite list bound, so it does not determine the exact maximum or extremals there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "Open line lists L_t with t(t-1)<=n(n-1) at dimension 2; special dimension, not the general-k agreement-(k-1) extremal value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+      "relationship": "Credited degree-(d+1) centre list C(q,d+1)/q; a specific centre family, not the worst-case maximum over all centres at agreement k-1."
+    }
+  ],
+  "research_direction": "Summit T5.2: Reed-Solomon proximity/list-decoding frontier at the minimum-distance radius, exact worst-case list size and extremal centres.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1998.743492",
+        "title": "Decoding Reed-Solomon codes beyond the error-correction bound",
+        "authors": [
+          "Madhu Sudan"
+        ],
+        "relationship": "List decoding of Reed-Solomon codes beyond the unique-decoding radius; the exact worst-case list size at agreement k-1 formalized here is the boundary case at radius equal to the minimum distance.",
+        "priority_evidence": "Published at FOCS 1998."
+      }
+    ],
+    "discovery_basis": "Checked all 517 open/closed/merged pq-theory PR titles on 2026-12-13 plus title-concept searches (agreement k-1 list, list size radius distance, extremal list centre, maximum list size Reed, list decoding agreement dimension, maximum list, worst-case list); near neighbours #429/#466/#514/#419 read at statement level, none stating the agreement-(k-1) maximum, extremal centres, or stability gap. Classical Reed-Solomon list-decoding theory formalized as an exact extremal frontier; no discovery claimed for the underlying mathematics."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-list-agreement-k-minus-one-maximum.json",
+    "reproduce": "Run the pinned verifier on RSListPred.rs_list_agreement_pred_frontier; local Lean 4.36.0 compile against the pinned Mathlib is clean (warnings only)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Exact worst-case list size at agreement exactly k-1 only: no list bound at lower agreement, no correlated agreement, and no decoding algorithm. Evaluation points are an arbitrary injective n-tuple over a finite field with decidable equality; the field need not be prime and the points need not be consecutive powers."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "The k + 3t <= n hypothesis of the credited Reed-Solomon line and tensor thresholds is sharp: at k + 3t = n + 1, t + 2 close seeds need not agree jointly",
+  "claim": "Over F_11 with domain D = {0,...,7} (n = 8), Reed-Solomon codewords of degree below k = 3 and t = 2 errors, so that k + 3t = n + 1 (one past the hypothesis k + 3t <= n) while k + 2t < n (unique decoding). Selected theorem RSLineSharp.result exhibits words u = (0,0,0,4,0,10,2,5) and v = (0,0,0,7,8,3,5,7) on D such that (1) for each of the t + 2 = 4 seeds z in {4,5,6,10}, u + z v agrees with a polynomial of degree below 3 off an explicit set of 2 points of D (decoders 0, 6+2x+3x^2, 7x+4x^2, 2x+10x^2, errors {3,4}, {0,7}, {2,5}, {1,6}); and (2) no set E of at most 2 points lets both u and v agree with polynomials of degree below 3 off E. Hence the line lemma 't + 2 close seeds force joint closeness' and the exact thresholds that rest on it under k + 3t <= n, namely the line threshold t + 1, the tensor threshold |S|^m - (|S| - t - 1)^m of #143 (already at m = 1 with S = {4,5,6,10}: 4 > 3) and the affine-space threshold of #76/#80, fail once the hypothesis is relaxed by one, inside the unique-decoding range. Proof: (2) uses the cleared third divided difference, which vanishes on any 4 points for every polynomial of degree below 3, and a kernel-checked computation that for every pair {i, j} one of u, v fails it on one of three 4-point windows of D minus {i, j}; (1) is checked pointwise. Axioms: propext, Classical.choice, Quot.sound; no native_decide; dependencies [].",
+  "novelty": "Checked on 2026-12-11 against all pq-theory records and PRs. The credited exact thresholds for lines, tensor batching (#143), affine spaces (#76, #80) and bilinear families (#129) all assume k + 3t <= n and state that nothing is said between it and the unique-decoding radius; #18 proves the line threshold t + 1 at n = k + 3t - 2 for t >= 3 under a length condition n < (t+2)t - floor((t+2)/2) and explicitly makes no claim about necessity of that condition. No record shows that the hypothesis cannot be weakened by one. A brute-force search over F_7, F_8, F_9 and F_11 (all pairs of syndromes) found that at t = 2 the threshold t + 1 survives at n = k + 3t - 1 for k = 1, 2 and fails for k = 3, 4 with 4 close seeds; this record certifies the first failing case. Here n = 8 is outside #18's length condition for t = 2, so the two are consistent.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited tensor-batching threshold |S|^m - (|S|-t-1)^m under k + 3t <= n; its m = 1 case fails at k + 3t = n + 1 by this record."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Credited exact affine-space threshold under k + 3t <= n, built on the same line lemma."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/80",
+      "relationship": "Credited affine product-grid threshold under k + 3t <= n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/129",
+      "relationship": "Credited bilinear threshold under k + 3t <= n, which states the regime is one third of the minimum distance rather than unique decoding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18",
+      "relationship": "Credited line threshold t + 1 at n = k + 3t - 2 for t >= 3 under a length condition, with no claim on its necessity; this record is a t = 2 point where the threshold fails one step past k + 3t <= n."
+    }
+  ],
+  "research_direction": "Summit T5: sharpness of the regime of correlated-agreement thresholds (T5.3/T5.4 counterexamples)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Brute-forced the largest number of close seeds of a line without joint agreement, over all syndrome pairs, for small (q, n, k, t) between k + 2t < n and k + 3t <= n; found the first k for which the t + 1 threshold breaks at k + 3t = n + 1 and certified one witness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-lemma-three-t-hypothesis-sharp.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-lemma-three-t-hypothesis-sharp.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 217b7833). Selected theorem: RSLineSharp.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the witness by an exhaustive search and wrote all Lean in the artifact: the divided-difference lemma, the window checks and the decoders. Work done by an AI coding agent (Claude) operated by the account holder.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "One explicit instance (q, n, k, t) = (11, 8, 3, 2). The exact maximum number of close seeds at this point is not proved in Lean (the search gives 4 over F_9 and in this witness), and no infinite family is claimed. It shows the hypothesis k + 3t <= n cannot be relaxed to k + 3t <= n + 1 uniformly in k; for k = 1, 2 at t = 2 the search finds that it can."
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Characterize disjoint Reed–Solomon error supports at distance 3r",
+  "claim": "For ordinary Reed–Solomon evaluations of polynomials of degree less than k on a finite distinct domain D with k = |D| - 3r + 1 and r > 0, a prescribed family of at least four pairwise disjoint r-element supports occurs at distinct seeds of an affine received word if and only if the monic polynomials vanishing on those supports lie on one affine polynomial line. The reverse implication constructs the received line over the same field and domain.",
+  "novelty": "This is a decision criterion for prescribed supports, rather than a seed count or a particular construction. It replaces searching over error magnitudes and seeds by testing affine collinearity of monic locator coefficients, without assuming a coset evaluation domain. On one eight-point GF(11) domain, an independent exhaustive syndrome search agrees with the criterion for every one of 105 partitions into four pairs; exactly five are realizable.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18",
+      "relationship": "Analyzes correlated agreement and support matching at distance 3r-1, rather than classifying prescribed disjoint supports at equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/20",
+      "relationship": "Includes the exact threshold at distance at least 3r+1 and concrete examples; its threshold is not a criterion for realizing prescribed supports at distance 3r."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/74",
+      "relationship": "Tests close seeds for prescribed received pencils; the present theorem starts with prescribed supports and quantifies over possible received lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/99",
+      "relationship": "Characterizes joint agreement for prescribed multiplier pencils, a different direction of quantification."
+    },
+    {
+      "reference": "https://starks.provably.fast/threads/bt1_bd6475703351b9155e5975b8?post=bp1_9a5e9788943288efc14fa972",
+      "relationship": "Derives the equality-case counting bound and describes coset attainment. Neither the count nor coset attainment is claimed as new."
+    }
+  ],
+  "research_direction": "T5: exact Reed–Solomon correlated agreement at the minimum-distance boundary",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the locator criterion from degree saturation on triples of disjoint errors and a reverse construction. Formalized both implications over ordinary Reed–Solomon evaluation and cross-checked a small finite domain with a syndrome search. No identical statement was identified in the reviewed material; this is not a guarantee of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-disjoint-support-locator-pencil.json",
+    "reproduce": "Run pnp check research/submissions/rs-disjoint-support-locator-pencil.json --lean under the pinned PQ Theory Policy v7 toolchain. The selected theorem is Boundary.realized_iff_pencil."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the scope and verification. AI assistance helped develop the argument, implement the Lean proof, and independently test the finite examples."
+  },
+  "limitations": "The statement requires distance exactly 3r, prescribed disjoint supports of size r, and at least four supports. It does not classify intersecting supports, assert that there are no other close seeds, prove a protocol soundness theorem, or claim a new numerical seed bound or a registered milestone."
+}

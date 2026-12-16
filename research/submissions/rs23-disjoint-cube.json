@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3/T5.4: RS(23,5) full affine cube with disjoint agreement-8 decoders at every seed, robust to any one puncture",
+  "claim": "RS23Disjoint.result checks a finite correlated agreement obstruction. Evaluate RS(23,5) on all of F_23. For every one of the 12167 words X^8+sX^7+tX^6+uX^5 there are two distinct degree-at-most-four decoders with exactly eight hits each and disjoint hit sets. Seed j encodes (s,t,u) in ascending base-23 digits. hits counts exact agreements on 0..22. The main theorem gives the pointwise disjunction of misses and the impossibility of a quartic agreeing with X^5 on six distinct field points. Companion lemmas axes and thresholds check the direction test at coordinates 1,2,3 and both Johnson inequalities. Consequently any one puncture preserves an eight-hit decoder for every seed. No six coordinates admit a joint fit to the generators, including after puncturing. Indeed the X^5 generator alone rules it out. Any five admit interpolation. These interpretations use elementary interpolation and the definition of puncturing. The explicit statements checked in Lean are the finite certificates above.",
+  "novelty": "The central invariant is disjoint support, stronger than merely having two decoders. It gives a simultaneous guarantee for all 23 choices of an erased position without tailoring the cube to the position. It also survives replacing one arbitrary received symbol, since at most one of the two supports was using it. This is a different tradeoff from the gap-four example. Here the gap is three. To generate witnesses I grouped degree-eight split monic products over eight distinct roots by their three next coefficients and searched each group for disjoint bit masks. The kernel independently checks both decoder evaluations and every potential intersection point, with no trust in the search.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/195",
+      "relationship": "Full cube with two decoders at each seed over F17. Two distinct decoders alone need not have disjoint supports. Here both exact eight-hit sets are certified disjoint for every seed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/226",
+      "relationship": "Full cube over F23, larger gap four at dimension six. My dimension-five construction targets disjoint supports and robustness under any single puncture."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/115",
+      "relationship": "Earlier plane certificate with a joint-fit obstruction. Here a cube has per-seed disjoint decoders and the direction X^5 gives a uniform joint obstruction."
+    }
+  ],
+  "research_direction": "T5.3 and T5.4: robustness of below-Johnson correlated agreement counterexamples to adversarial single-coordinate erasure.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/195",
+        "priority_evidence": "GitHub pull request opened 2026-12-11T22:11:02Z",
+        "title": "Summit T5.3/T5.4: RS(17,5) full affine 3-space 4913/4913 seeds 8-close below Johnson (64<68), two decoders per seed, joint exactly 5, gap 3",
+        "authors": [
+          "banglento"
+        ],
+        "relationship": "Full cube with two decoders at each seed over F17. Two distinct decoders alone need not have disjoint supports. Here both exact eight-hit sets are certified disjoint for every seed."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/226",
+        "priority_evidence": "GitHub pull request opened 2026-12-12T00:10:45Z",
+        "title": "Summit T5.3/T5.4: RS(23,6) full affine 3-space 12167/12167 seeds 10-close below Johnson (100<115), joint exactly 6, gap 4",
+        "authors": [
+          "banglento"
+        ],
+        "relationship": "Full cube over F23, larger gap four at dimension six. My dimension-five construction targets disjoint supports and robustness under any single puncture."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/115",
+        "priority_evidence": "GitHub pull request opened 2026-12-11T14:54:53Z",
+        "title": "Summit T5.3/T5.4: RS(19,4) full affine plane 361/361 seeds 7-close below Johnson (49<57), joint agreement exactly 4, plane gap 3",
+        "authors": [
+          "Evernode1"
+        ],
+        "relationship": "Earlier plane certificate with a joint-fit obstruction. Here a cube has per-seed disjoint decoders and the direction X^5 gives a uniform joint obstruction."
+      }
+    ],
+    "discovery_basis": "Reviewed pq-theory pull request metadata through #295 on 2026-12-12, filtering for finite RS affine families, Johnson and correlated agreement. Compared in particular the headline guarantees of #115, #195 and #226. Also checked the public ETHPQ bricks index. This is a repository-scoped comparison, not an exhaustive literature priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs23-disjoint-cube.json",
+    "reproduce": "pnp check research/submissions/rs23-disjoint-cube.json --lean. For a local kernel check, compile the artifact source with Lean 4.36.0 --trust=0 -DwarningAsError=true."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x11E1368969C7Cb841523404B85372Bc9716871Ff",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex assisted with search design, exhaustive finite-field enumeration, pair selection, packing, Lean formalization, and local compilation. The quartic witnesses are generated from root sets and checked by kernel reduction."
+  },
+  "limitations": "One finite instance. No asymptotic claim, no improvement to the largest known joint gap, no upper bound on list sizes and no protocol security claim. Disjointness is within each seed. The polynomial reading of the natural-number encodings and the interpolation lower bound are explained in prose. The file certifies the two decoders, the pointwise disjunction, the independence test and the joint obstruction. It does not assert a library-level theorem on an abstract puncturing operator."
+}

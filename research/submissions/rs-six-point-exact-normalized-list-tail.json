@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact radius-three Reed–Solomon list tails on two six-point domains over GF(11)",
+  "claim": "For dimension-two Reed–Solomon codes over GF(11) at radius three, count received words with symbols at 0 and 1 fixed to zero. Exactly 40 such centers have at least four candidate codewords on {0,1,2,3,4,5}; none do on {0,1,2,3,4,6}. Lean proves the exact cardinalities of both sets.",
+  "novelty": "The earlier quadrilateral criterion decides existence. This result counts every qualifying received word in the normalized slice. Lean turns four codewords into a legal edge labeling, reconstructs the normalized center from the labeling and one slope, and checks completeness and soundness of the 40-word certificate. The domains have the same length, dimension, field, and radius, but different list tails.",
+  "research_direction": "PQ Theory T5.2: count the beyond-unique-decoding list tail at the generalized Singleton boundary for two six-point dimension-two domains.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+      "relationship": "Supplies the geometric existence criterion. This contribution counts the actual normalized received words, rather than whether any exist."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/816",
+      "relationship": "Treats a five-codeword condition, not the two exact normalized tail counts proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1047",
+      "relationship": "Compares maximum list sizes as the prime varies on seven points, rather than counting qualifying six-point words within one field."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/642",
+        "title": "Four-codeword existence via a complete quadrilateral and involution",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Supplies the geometric existence criterion. This contribution counts the actual normalized received words, rather than whether any exist.",
+        "priority_evidence": "Public PR predating this draft."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/816",
+        "title": "Five-codeword existence at the generalized Singleton radius",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Treats a five-codeword condition, not the two exact normalized tail counts proved here.",
+        "priority_evidence": "Public PR predating this draft."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1047",
+        "title": "Sharp radius-four lists for seven consecutive evaluation points",
+        "authors": [
+          "mieayam9"
+        ],
+        "relationship": "Compares maximum list sizes as the prime varies on seven points, rather than counting qualifying six-point words within one field.",
+        "priority_evidence": "Public PR predating this draft."
+      }
+    ],
+    "discovery_basis": "We refine the known quadrilateral criterion to a count. A direct finite codeword scan is independent of the reconstruction proof; Lean proves any qualifying center has a legal reconstruction, checks that all such reconstructions land in the certificate, and validates every certified witness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-six-point-exact-normalized-list-tail.json",
+    "reproduce": "Run pnp check research/submissions/rs-six-point-exact-normalized-list-tail.json --lean. Selected theorem: RSDomainTail.normalized_exact."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcBE38ec1268b44bBC2f84aDe008Cf0dB7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research. Codex assisted with derivation, Lean formalization and independent verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Formal claim is only for these two fixed six-point domains, normalized received words, and radius three. It is not a universal finite-field count, a full histogram, or a registered milestone claim."
+}

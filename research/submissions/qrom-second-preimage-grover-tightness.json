@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.3 QROM second-preimage Grover tightness: q-query finder succeeds with probability >= q^2/(144 |Y|), matching the a3 bound 8 (q+1)^2/|Y| up to a constant",
+  "claim": "SecondPreimageTight.qrom_second_preimage_tight machine-checks the matching lower bound for the single-target specialization of credited rung T1.3 (a3-qrom-second-preimage-bound, qrom_second_preimage_bound <= 8 |T| (q+1)^2/|Y|): for every finite domain X, finite additive group codomain Y, every q >= 2, every target point t0 : X, and |X| >= 4 q^2, |Y| >= 4 q^2, there exist registers A, B and a program x : QuantumComp2 LocalSig.instruments (qromSpec X Y) A B X with x.IsQueryBound (fun _ => q) such that for every input substate rho with trace 1, qromEvalDistMap2 LocalSig.Interp.instruments x rho (fun H a => a != t0 /\\ H a = H t0) {True} >= (144 : ENNReal)^-1 * q^2 / |Y|. The finder is explicit: one classical query learns y0 = H t0 (Quantum.classicalQuery), then k = floor((q-2)/2) Grover iterations mark points a != t0 with response y0, for 2k+2 <= q oracle calls total. This matches the a3 single-target upper bound 8 (q+1)^2/|Y| up to a constant factor in the regime |X|, |Y| >= 4 q^2, so the quadratic query dependence of T1.3 is optimal and no q-query QROM program beats Grover for target second-preimage search. It is the second-preimage companion of the credited tightness results for collision (qrom-collision-bht-tightness) and preimage (qrom-preimage-grover-tightness).",
+  "novelty": "Credited tightness companions exist for the collision bound (qrom-collision-bht-tightness) and the preimage bound (qrom-preimage-grover-tightness, whose Grover core -- two-amplitude dynamics, growth without overshoot, truncated-moment averaging -- is restated and adapted here with credit, no dependency pinned); the second-preimage rung a3 had only the upper bound. The new content is the reduction of second-preimage search to a marked Grover search whose marked set is exactly the second preimages: the classical query makes the target value H t0 a classical parameter of the marking predicate (markSec t0 y0 p = (p.2 = y0 /\\ p.1 != t0)), so the marked count is m(H) = #{x != t0 : H x = H t0} with no spectator register and no dilution by the target point itself; the deterministic branch of Quantum.classicalQuery (run_classicalQuery_branch_of_basis) identifies the composed program branch-for-branch with the Grover phase at y0 = H t0. The moments are new: E[m] = (|X|-1)/|Y| and E[m^2] <= mu + mu^2 for mu = (|X|-1)/|Y|, by resampling at x != t0 (the event H x = H t0 costs exactly 1/|Y| since H t0 is independent of H x), feeding the same truncation inequality with s = (|X|-1)/|X|. Searched 2026-12-13: open PRs matching second-preimage / second preimage / Grover second in pq-theory: none; credited research submissions contain a3-qrom-second-preimage-bound (upper bound only), qrom-preimage-grover-tightness and qrom-collision-bht-tightness, no second-preimage tightness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a3-qrom-second-preimage-bound.json",
+      "relationship": "Credited T1.3 multi-target second-preimage upper bound qrom_second_preimage_bound <= 8 |T| (q+1)^2/|Y|; its single-target specialization T = {t0} is the bound this result matches up to a constant. Upper bound only; no finder or tightness there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-preimage-grover-tightness.json",
+      "relationship": "Credited preimage Grover tightness (success >= |S| q^2/(32 |Y|)). Its Grover core (bridge from program branches to amplitudes, two-amplitude recurrence, growth bound, truncation and averaging arithmetic) is restated and adapted with credit; the marking predicate, classical-query composition, per-oracle reduction and second-preimage moments are new. No dependency pinned."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-collision-bht-tightness.json",
+      "relationship": "Credited collision tightness companion on the same ladder; different event (any collision vs second preimage of a fixed target) and different algorithm (BHT vs Grover with classical target query)."
+    }
+  ],
+  "research_direction": "Summit T1: concrete QROM budgets for leanXMSS -- optimality of the T1.3 second-preimage rung, complementing the a3 upper bound.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-preimage-grover-tightness.json",
+        "title": "QROM preimage Grover tightness",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited Grover core restated and adapted: program/amplitude bridge, two-amplitude dynamics and growth-without-overshoot bound, truncation inequality and averaging arithmetic.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a3-qrom-second-preimage-bound.json",
+        "title": "T1.3 QROM multi-target second-preimage bound <= 8 |T| (q+1)^2 / |Y|",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The upper bound whose single-target specialization this lower bound matches up to a constant.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "The tightness companions for collision and preimage exist on the T1 ladder while second-preimage (a3) had only the upper bound. Key observation: one classical query for H t0 turns second-preimage search into a Grover search whose marked set is exactly the second preimages (excluding t0 itself), so the preimage Grover core applies with marked count m(H) = #{x != t0 : H x = H t0}; its first two moments follow by resampling independence of H x from H t0 for x != t0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-second-preimage-grover-tightness.json",
+    "reproduce": "pnp check research/submissions/qrom-second-preimage-grover-tightness.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Imports: VCVio.Quantum.Oracle.Classical, VCVio.Quantum.Oracle.Model. Selected theorem SecondPreimageTight.qrom_second_preimage_tight; secPre/markSec/secCount (finder: classical query + Grover marking a != t0 with response y0), perh_branch_eq (deterministic classical-query branch identifies the finder with the Grover phase at H t0), grovAB_lower/main_grovAB_half (growth without overshoot), avg_sec_sum/avg_sec_sq (first and second moments of the second-preimage count), avg_sec (truncated averaging), secPre_isQueryBound (2k+2 calls). Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) against VCVio@de1c84d6 + Mathlib with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the missing tightness rung of T1.3, designed the measure-first finder (classical query for H t0, then Grover marking a != t0 with response y0 so the marked set is exactly the second preimages), proved the branch-level identification with the Grover phase, the second-preimage count moments by resampling, and the averaging/final constant q^2/(144 |Y|) under |X|, |Y| >= 4 q^2; adapted the credited preimage Grover core with credit; wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Single-target only: the multi-target |T| factor of a3 is not matched here (learning H(T) classically costs |T| queries, so a multi-target finder needs a different budget accounting); the event is a != t0 /\\ H a = H t0, the T = {t0} specialization of a3. Range hypotheses |X| >= 4 q^2 and |Y| >= 4 q^2 and q >= 2, as in the credited preimage tightness; outside this regime the bound q^2/(144 |Y|) is not claimed (it would exceed the trivial probability cap when q^2 >> |Y|). The constant 1/144 is not optimized. The Grover core is restated from the credited preimage tightness rather than imported as a pinned dependency, so the artifact is self-contained but duplicates that machinery."
+}

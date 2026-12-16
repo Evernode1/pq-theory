@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lists on polynomial fiber domains: C(M,m) codewords at agreement t*m, beyond the Johnson radius and below capacity, over every field",
+  "claim": "Let F be any field, phi in F[X] monic of degree t >= 1, and D a finite subset of F that is a union of M = |B| full t-point fibers {x in D : phi(x) = b}, b in B, so n = |D| = t*M. Fix 1 <= m <= M, k = t(m-1)+1, and the received word phi^m on D. Lean theorem RsFiberLists.rs_fiber_union_lists proves: (1) for each m-subset S of B, g_S = phi^m - prod_{b in S}(phi - b) has degree < k, and S -> g_S is injective, so these C(M,m) polynomials are distinct, and each agrees with phi^m on exactly t*m points of D (the fibers over S); (2) every polynomial of degree < k agrees with phi^m on at most t*m points of D, so every member of the list {deg g < k, agreement >= t*m} agrees in exactly t*m points; (3) for m = 1, and for m = M-1 when M >= 2, that list is exactly {g_S} and has exactly M members; (4) if t <= m <= M-1 then (t*m)^2 < n*k: the agreement t*m is below sqrt(n*k), so the radius n - t*m is beyond the Johnson radius n - sqrt(n*k), and it is below capacity because t*m >= k (the agreement exceeds k by t-1); (5) at m = M/2 with t <= m and M >= 2, 2^M <= (M+1)*C(M,M/2) <= (M+1)*|list| with (t*m)^2 < n*k, a list of size at least 2^M/(M+1), independent of |F|, beyond the Johnson radius and below capacity. Proof: phi - b is the nodal polynomial of its fiber, so phi^m - g_S vanishes exactly on the fibers over S; the degree bound comes from expanding prod_{b in S}(phi - b) to second order in phi; the at-most-t*m bound and the m = M-1 case use that a polynomial of degree < k cannot vanish on more than k-1 points together with division by the full nodal polynomial N_D = prod_{b in B}(phi - b). Non-vacuity: RsFiberLists.witness_zmod13 instantiates the theorem over ZMod 13 (via the alias F13) with phi = X^3, D = F13^*, B = {1,5,8,12}, m = 2: six polynomials of degree < 4 each agreeing with X^6 on exactly 6 of 12 points, with 36 < 48 = n*k; the fiber hypotheses are checked by decide. Axioms propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "One theorem covers every field and every polynomial fiber domain at once: multiplicative cosets (phi = X^t on a union of cosets of the t-th roots of unity), additive subspaces (phi a subspace polynomial), and FRI fold domains (phi the folding map), for every dimension k = t(m-1)+1. The list size C(M,m) does not depend on the field size, and the central case gives an explicit list of size at least 2^M/(M+1) at a radius beyond the Johnson radius and below capacity. The list size is exact, equal to M, at both ends m = 1 and m = M-1. Credited pq-theory records give single instances: x^p on F_(p^m) for lines (#514) and x^(q+1) over quadratic extensions for k = 2 (#22). Justesen-Hoholdt and Guruswami-Rudra give multiplicative-subgroup constructions, and Ben-Sasson-Kopparty-Radhakrishnan the additive one; this theorem is their common generalization in one formal statement, not a new phenomenon.",
+  "prior_art": [
+    {
+      "reference": "J. Justesen and T. Hoholdt, Bounds on list decoding of MDS codes, IEEE Trans. Inf. Theory 47(4):1604-1609, 2001, https://doi.org/10.1109/18.923744",
+      "relationship": "Large Reed-Solomon lists from received words built on multiplicative subgroups, as we recall the construction (the case phi = X^t on a union of cosets of a multiplicative subgroup). This theorem contains that pattern as its multiplicative case. Cited from memory, not re-read for this submission."
+    },
+    {
+      "reference": "V. Guruswami and A. Rudra, Limits to list decoding Reed-Solomon codes, IEEE Trans. Inf. Theory 52(8):3642-3649, 2006, https://doi.org/10.1109/TIT.2006.878164",
+      "relationship": "Super-polynomial Reed-Solomon lists for structured evaluation sets. The central-binomial corollary (part 5) is a field-size-independent lower bound of the same kind, here stated over every field and every polynomial fiber domain. Cited from memory, not re-read for this submission; the exact parameters there may differ."
+    },
+    {
+      "reference": "E. Ben-Sasson, S. Kopparty, J. Radhakrishnan, Subspace polynomials and limits to list decoding of Reed-Solomon codes, IEEE Trans. Inf. Theory 56(1):113-120, 2010, https://doi.org/10.1109/TIT.2009.2034780",
+      "relationship": "The additive case: phi a subspace polynomial, whose fibers are the cosets of the subspace. This theorem is the common generalization with the multiplicative case. Cited from memory, not re-read for this submission."
+    },
+    {
+      "reference": "pq-theory PR #514, rs-line-lists (merged)",
+      "relationship": "Credited x^p line-list record: sharp line lists at equality t = p for x^p on F_(p^m). A single instance of large lists from an additive polynomial, for dimension 2; this theorem is a different statement, all dimensions k = t(m-1)+1 on fiber domains."
+    },
+    {
+      "reference": "pq-theory PR #22, t5-4-rs-proximity-gap-sharpness-counterexamples (merged)",
+      "relationship": "Credited infinite-family sharpness record: over a quadratic extension, x^(q+1) + z x^q meets q - 1 lines in q + 1 points each, beyond the Johnson bound and below capacity. A single-instance family at k = 2; this theorem gives lists for every fiber domain and every k = t(m-1)+1."
+    },
+    {
+      "reference": "pq-theory PR #604, rs-two-t-minus-one-lists-steiner (open, same contributor)",
+      "relationship": "Distinct result: k = n - 2t + 2, centre N_D /m X^t, list in bijection with trinomial t-sets (Steiner packing). Shares no statement with this one; no code dependency."
+    },
+    {
+      "reference": "pq-theory PR #609, rs-lists-rigidity-odd-prime (open, same contributor)",
+      "relationship": "Distinct result: characteristic-p rigidity of the radius-p pair-packing bound at distance 2p-1. Shares no statement with this one; no code dependency."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon list-decoding limits: field-size-independent lists beyond the Johnson radius, below capacity, on polynomial fiber domains",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/18.923744",
+        "title": "Bounds on list decoding of MDS codes",
+        "authors": [
+          "J. Justesen",
+          "T. Hoholdt"
+        ],
+        "relationship": "Multiplicative-subgroup constructions of large Reed-Solomon lists; the case phi = X^t of this theorem.",
+        "priority_evidence": "Published in IEEE Transactions on Information Theory 47(4):1604-1609, May 2001 (Crossref metadata checked 2026-12-13)."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.2006.878164",
+        "title": "Limits to List Decoding Reed-Solomon Codes",
+        "authors": [
+          "V. Guruswami",
+          "A. Rudra"
+        ],
+        "relationship": "Super-polynomial Reed-Solomon list lower bounds for structured evaluation sets; part 5 is a bound of this kind in the fiber-domain setting.",
+        "priority_evidence": "Published in IEEE Transactions on Information Theory 52(8):3642-3649, August 2006 (Crossref metadata checked 2026-12-13)."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.2009.2034780",
+        "title": "Subspace Polynomials and Limits to List Decoding of Reed-Solomon Codes",
+        "authors": [
+          "E. Ben-Sasson",
+          "S. Kopparty",
+          "J. Radhakrishnan"
+        ],
+        "relationship": "The additive case, phi a subspace polynomial with fibers the subspace cosets; this theorem generalizes it to every monic phi with full fibers.",
+        "priority_evidence": "Published in IEEE Transactions on Information Theory 56(1):113-120, January 2010 (Crossref metadata checked 2026-12-13)."
+      }
+    ],
+    "discovery_basis": "The construction pattern (received word phi^m, codewords phi^m minus products of fiber nodal polynomials) is known in the multiplicative and additive cases from the three cited papers; the papers were not re-read for this submission and their exact parameters may differ. Checked on 2026-12-13 the merged pq-theory records whose title or claim mentions x^p, x^(q+1), lines, pencils or Johnson-regime lists: #514 (x^p line lists) and #22 (x^(q+1) family) are single instances; none states the fiber-domain theorem for every field and every k = t(m-1)+1. No further literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-fiber-union-lists.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-fiber-union-lists.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Lean 4.36.0 / Mathlib fc4f59e proof, Mathlib only: fibers as nodal polynomials, the second-order expansion bounding deg(phi^m - prod_S(phi - b)) by t(m-1), the at-most-t*m agreement bound, exact list size at m = 1 and m = M-1 by division by N_D, the Johnson-gap inequality, the central-binomial corollary, and a ZMod 13 decide witness. Written and machine-checked with an AI coding agent."
+  },
+  "limitations": "For middle m the list {g_S} is only a lower bound, and the true list can be much larger: on F13^* with phi = X^2 (t = 2, M = 6), exhaustive enumeration gives lists of 39 (m = 2) and 72 (m = 3), against C(6,2) = 15 and C(6,3) = 20. Exactness is proved only at m = 1 and m = M-1. Only the received word phi^m is treated. The non-vacuity witness is stated over F13, a type alias of ZMod 13 carrying its field instance, because instantiating the general [Field F] theorem directly at (ZMod 13)[X] timed out in instance unification; mathematically it is ZMod 13. The hypothesis m <= M is part of the statement but unused (for m > M the family is empty). No proximity-gap or correlated-agreement statement. T5 rung fit is unconfirmed."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp zero-target and graph-restricted capacity collision recording in fresh compressed phase batches",
+  "claim": "Let N=2^c be the capacity alphabet size, with any finite additive rate group. In a normalized superposition of orthogonally tagged q-fold fresh phaseCell columns with nontrivial characters, test each capacity i against zero and the capacities at any prescribed set P(i) of earlier cells. The joint bad-event mass is at most 1 minus the product over i of max(N-1-|P(i)|,0)/N. Equality holds whenever every pair of predecessors of each cell is itself compared. This includes all earlier cells, fixed sliding windows, and empty neighborhoods.",
+  "novelty": "The bound tracks the entire ordered comparison graph rather than just the number of edges. The clique condition ensures that every safe prefix excludes exactly one distinct nonzero color per predecessor. The zero target and pair tests are charged together, without adding separate probability bounds.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase, phaseCell_some_none",
+      "relationship": "Gives the single fresh column amplitude. The proof derives the graph event bound by swapping one coordinate with an auxiliary output."
+    },
+    {
+      "reference": "pq-theory digest entries #258 and #274",
+      "relationship": "Target thresholds and cross-domain collisions motivate the combined test; the proof instead uses ordered graph coloring and the classical clique elimination principle."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned phase API and finite counting. Comparison was limited to the supplied digest; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-zero-capacity-clique-elimination.json",
+    "reproduce": "Replay Window.record with the pinned Lean 4.36 policy v7 verifier and audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The statement uses explicit fresh-cell tensor amplitudes, not arbitrary adaptive queries, repeated cells, or a full permutation sponge indifferentiability game."
+}

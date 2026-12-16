@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Exact rank of common agreement for rational Reed–Solomon words",
+  "claim": "Fix a finite pole set P of size m and an agreement set S of size s, disjoint from P, with s at least the positive Reed–Solomon dimension k. Consider numerators A of degree less than m and received words A divided by the monic vanishing polynomial of P. The numerators whose received words have a degree-below-k decoder on S form a subspace of dimension max(0, k+m−s). Every qualifying numerator has a unique decoder on S. Over a finite field of size q, exactly q^max(0,k+m−s) numerators qualify. Consequently the number of linearly independent rational directions that can all decode on S is exactly the remaining degree budget. The bound is attained on each prescribed eligible S.",
+  "novelty": "This is an exact dimension theorem for common agreement. It varies the numerator across the whole rational code and measures the independent directions that can share one support. A linear remainder map gives coordinates for the entire qualifying subspace, and proves the rank and finite-field count for every size s at least k, including the zero-dimensional regime.",
+  "limitations": "The denominator is the vanishing polynomial of a finite set of distinct poles, and the common agreement set avoids all poles. The rank theorem begins at s=k, where the decoder on a prescribed set is unique. It does not count how many supports work for one fixed numerator or give a general bound for rational families with different denominators.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+      "relationship": "PoleSieve classifies the exact agreement supports for a fixed rational received word and counts the total list mass at maximum agreement. The present theorem fixes one common support and identifies the entire subspace of numerators with a decoder there, in all support sizes at or above k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/60",
+      "relationship": "The rational-curve result counts successful projections and realizes repetition spectra. Here the pole polynomial is shared and the question is the rank of the full space of numerator directions admitting a decoder on the prescribed support."
+    }
+  ],
+  "research_direction": "Summit T5. Exact common-agreement rank and sharp correlated-decoding thresholds for rational Reed–Solomon words.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+        "title": "Summit T5.2: Exact Reed-Solomon lists and extremal list mass for rational received words (formal)",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "The rational received-word model and agreement support perspective come from PoleSieve. This contribution fixes the support and proves a linear rank law for every numerator that can decode there.",
+        "priority_evidence": "Merged as pq-theory PR #42 on the research branch."
+      }
+    ],
+    "discovery_basis": "With a support of size s fixed, the discrepancy is its vanishing polynomial times a free factor of degree below k+m−s. Monic division by the pole polynomial converts the free factor linearly to a numerator and decoder. Two equal numerators force the decoder polynomials to agree on at least k points, so they determine the same factor. Exhaustive finite-field checks covered every eligible support in four small examples."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-rational-common-agreement-rank.json",
+    "reproduce": "pnp check research/submissions/rs-rational-common-agreement-rank.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3ee7bb1c0ed0b12ce76c659e20970cefa4c12baf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex developed the rank formulation and the linear remainder proof, checked finite-field examples, and wrote the Lean artifact for the GitHub contributor of record."
+  }
+}

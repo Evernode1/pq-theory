@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon correlated agreement: the small terms t+1 and d(t+1) are attained at every length; lines three steps past exact",
+  "claim": "Selected theorem RSSmallTerm.result (Lean 4.36.0, Mathlib, dependency: credited #460, with its ancestors #293 and #295; axioms propext, Classical.choice, Quot.sound). Setting (#293 and #295): Reed-Solomon codewords of degree < k on a domain of n points; a seed z is close when the batched word sum_j z^j u_j (a line u + z v for d = 1) agrees with a polynomial of degree < k off at most t points; a joint fit is one set of at most t points off which every u_j does. (1) Small term for curves: for all d, t >= 1 and every n, k with k + 2t <= n there are a prime p, a domain of exactly n points of F_p and degree-d words with no joint t-fit and d(t + 1) close seeds. (2) Small term for lines: the same with t + 1 close seeds for every k >= 1 with k + 2t <= n. (3) Lines three steps past (k + 3t = n + 3), t >= 5, every n >= 3t - 2: the maximum number of close seeds of a line with no joint fit is exactly max(t + 1, floor((n - 1)/(t - 1))); the statement gives a witness attaining the value and shows that no set of close seeds of that witness is larger, and the upper bound holds for every line. Proof of (1): pick t + 1 points a_0..a_t and d(t + 1) distinct seeds g(i, m) in blocks of d; let u_j be supported on the a_i with sum_j z^j u_j(a_i) = prod_m (z - g(i, m)). Every seed g(i, m) is close with decoder 0 and error set the other t points. If a joint fit (U_j) off B existed, pick a_i outside B and a seed z of another block l: W = sum_j z^j U_j has degree < k and equals the word at z, which is 0 off B and the t error points, hence on at least n - 2t >= k points, so W = 0; but at a_i, W(a_i) = prod_m (z - g(i, m)) != 0. Over a prime p > n + d(t + 1) the points and seeds are casts of naturals. (2) is (1) at d = 1 through #460's line/curve dictionary. (3): where floor((n - 1)/(t - 1)) >= t + 1 the every-length witnesses of #460 are exact; otherwise (2) attains t + 1 (k + 2t <= n since t >= 3), and #460's upper bound caps every line at max(t + 1, floor((n - 1)/(t - 1))). Consequences noted but not restated in this bundle: with the credited upper bounds and big-term witnesses, (1) and (2) make the bounds of #353 (curves s steps past, 2s <= d + 1), #295 (two steps past) and #585 (four steps past) exact at every length in the same way.",
+  "novelty": "Checked on 2026-12-13 against all pq-theory records and the open PRs up to #648. The credited bounds max(d(t + 1), floor((n + s - 1)/t)) for curves (#353), max(t + 1, floor((n + 1)/t)) two steps past (#295) and max(t + 1, floor((n - 1)/(t - 1))) three steps past (#460) are proved exact only where the big term exceeds the small one; #353, #431 and #460 each state (as does #585 four steps past) that where the small term dominates nothing is claimed, and #353 says explicitly that whether d(t + 1) is attained is not addressed. No record attains the small term. This record shows that d(t + 1) (curves) and t + 1 (lines) are attained at every length under unique decoding, by words supported on t + 1 points, and closes the three-step ladder: the maximum is exactly max(t + 1, floor((n - 1)/(t - 1))) at every length for t >= 5.",
+  "limitations": "The small-term witness needs k + 2t <= n (unique decoding), which holds in all regimes treated; it is over some prime field p > n + d(t + 1), not over a prescribed field. Its seeds are close to the zero codeword with error sets inside t + 1 points, a degenerate configuration; it says nothing about lines whose close words have larger distance spread. Only the three-step ladder is stated as exact here; the exact forms for curves (#353), lines two steps past (#295) and four steps past (#585) follow in the same way but are not restated in this bundle (an earlier version of this PR that restated them was stopped by the hosted checker before review). Five or more steps past and three steps past at t = 3, 4 are not included. Ordinary correlated agreement only: no mutual form, tensors, interleaved words or protocol soundness.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/460",
+      "relationship": "Credited lines three steps past (same contributor); used as the dependency for its dictionary, upper bound and big-term witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/353",
+      "relationship": "Credited curves s steps past for 2s <= d + 1. Its limitations leave the attainment of d(t + 1) open, which part (1) settles. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/431",
+      "relationship": "Credited every-length exactness where the big term exceeds the small one (same contributor). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/295",
+      "relationship": "Credited lines two steps past; its IsClose and HasJointFit definitions are used through #460."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/585",
+      "relationship": "Credited lines four steps past (same contributor). Not a dependency; its bound and witnesses combine with part (2) in the same way."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Credited curves one step past; its Close and Joint definitions are used through #460."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines correlated agreement for Reed-Solomon lines, whose exact close-seed counts the credited records and this record study.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "The upper bounds' small terms come from the t + 1 (resp. d + 1 per point) count in their pair and triple arguments; putting all close words at distance t from the zero codeword on t + 1 shared points meets that count, and unique decoding forbids a joint fit."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-small-term-attained-exact-every-length.json",
+    "reproduce": "Run pnp check research/submissions/rs-small-term-attained-exact-every-length.json --lean, or submit a claim for hosted Lean. Selected theorem: RSSmallTerm.result (dependencies pr-460 and pr-184)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-460-3457a9b5492d-411b5c4a477d",
+      "use": "Its line/curve dictionary (lw, isClose_iff, hasJointFit_iff) turns the curve witness at d = 1 into lines in small_lines; its upper bound and exact every-length witnesses three steps past are applied in lines_three_exact. Its selected theorem result is referenced in the proof of result.",
+      "importance": "Supplies the dictionary and the three-step bound and big-term witnesses; the small-term construction is proved here."
+    },
+    {
+      "id": "pr-184-12c087671f93-1e3ab0135408",
+      "use": "Its selected theorem result (the exact seed count for lines one step below k + 3t <= n) is referenced in the proof of result; the small terms t + 1 and d(t + 1) attained here are the counterpart, past that threshold, of its regime.",
+      "importance": "Cross-reference to the neighbouring regime; the attainment results here are proved from #460."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the small-term construction and proved the block-polynomial core lemma, the prime-field witnesses for curves and lines, the congruence lemmas and the exact three-step corollary. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

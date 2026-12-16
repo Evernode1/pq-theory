@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: Sharp one-query O2H for correlated hidden binary edits",
+  "claim": "For finite hidden binary edits with common address marginal p, the absolute one-query acceptance gap is at most 4c(1-c), c=min(p,1/2). This holds for arbitrary finite retained workspace, subnormalized pure inputs, and projective binary tests. If all masks have weight p times the address count, a unit input and its rank-one test attain the bound, so perfect discrimination starts at p=1/2. A single isometry intertwines every mask's pinned additive oracle unitary with its diagonal Fourier action.",
+  "novelty": "The bound uses only first marginals and permits arbitrarily correlated edited addresses. The attainment theorem needs neither independent edits nor a uniform law on fixed-weight subsets. The proof reduces a general test to a rank-one comparison, partitions the overlap into edited and unedited Fourier amplitudes, and bounds the average by the parabola at its mean. The witness tunes the mass of the nontrivial Fourier sector and attains the entire piecewise curve.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2018/904",
+      "relationship": "Semiclassical-oracle one-way-to-hiding bounds treat general query budgets by reduction. This result instead gives the exact one-query curve for fixed-weight binary shifts with equal marginals."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Uses a multi-query interaction-to-forgery inequality for hidden points. It does not give the optimal averaged-channel acceptance gap or a matching test for correlated fixed-weight masks. No proof code reused."
+    }
+  ],
+  "research_direction": "T1.4: Exact one-query benchmark for hidden-point reprogramming hybrids",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof using projection, overlap factorization, and a tuned uniform address state."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-sharp-one-query-binary-reprogramming.json",
+    "reproduce": "Replay the pinned Policy v7 bundle; see verification.log for export binding."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof, and local kernel replay, with AI assistance."
+  },
+  "limitations": "Single-query binary Fourier oracle and hidden masks; no adaptive or full signature-game claim."
+}

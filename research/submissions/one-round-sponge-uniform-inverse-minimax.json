@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: Exact one-round quantum sponge simulation with a uniform bidirectional primitive",
+  "claim": "For an injective absorb map and any rate projection, the exact unbounded quantum distinguishing advantage against the best offline simulator is the positive-part distance of the projected permutation table from a uniform function. One simulator preserves the uniform permutation marginal, uses that same permutation in both directions, and saturates the maximum possible consistency mass at every ideal table. A hash-only basis-read test attains the bound against every simulator. The finite permutation table probabilities have a falling-factorial formula with a separate capacity for each rate symbol.",
+  "novelty": "Proves an exact upper and lower bound in the joint hash and bidirectional primitive game, not just a marginal transcript distance. The simulator splits a perfect-match subdistribution from a disjoint residual transport; this preserves both uniform input marginals while attaining the optimum. Rate fibers need not have equal size.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #130",
+      "relationship": "Analyzes adaptive fresh classical first-block transcript tests on the hash interface alone. This result constructs and optimizes a simulator for all three coherent interfaces with an exact primitive marginal."
+    },
+    {
+      "reference": "ePrint 2025/1719",
+      "relationship": "Studies query-bounded quantum sponge indifferentiability. This result concerns an exact finite minimax optimum in an offline one-round experiment, not an efficient online simulator."
+    }
+  ],
+  "research_direction": "Summit T2.3: tight finite quantum sponge indifferentiability with forward and inverse primitive access.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof by maximal diagonal transport, an explicit basis-read test, and a rate-fiber decomposition of restricted permutations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/one-round-sponge-uniform-inverse-minimax.json",
+    "reproduce": "Replay with the six Policy v7 kernels and the unmodified semantic audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact simulator, attaining test, fiber count and Lean proof."
+  },
+  "limitations": "One absorption and one rate output. Offline simulation may inspect the full ideal table. No online query bound, efficiency claim, multi-block sponge theorem or claim about concrete Keccak."
+}

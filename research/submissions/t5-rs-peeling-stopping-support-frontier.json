@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Reed-Solomon peeling frontier - stopping pair iff equal parity supports, n<=2^r-1 sharp, dense Vandermonde threshold one",
+  "claim": "Encode the parity-check support of position j for an [n,n-r] Reed-Solomon/MDS code by a nonzero r-bit mask s j (bit i set iff check i touches position j; peeling/iterative erasure decoding can start on a pair iff some check touches exactly one of them). The theorem proves, for every r,n and mask family s with 0<s j<2^r: (1) a pair a!=b is peelable iff s a != s b, i.e. an equal-support pair is exactly a size-2 stopping set; (2) every pair is peelable iff s is injective; (3) injectivity forces n<=2^r-1, so any r-check parity system with n>2^r-1 positions has a stopping pair no matter how the checks are chosen; (4) the bound 2^r-1 is sharp at support level (masks 1..n); (5) in the dense Vandermonde/GRS-dual regime on nonzero evaluation points, where every column support is full (s j=2^r-1), every singleton erasure has a private check but every erasure list containing another position is stopping: peeling threshold exactly 1, against the maximum-likelihood erasure threshold r of the MDS code.",
+  "novelty": "First peeling/stopping-set result on this track: a complete exact classification of when iterative erasure decoding of an RS/MDS code can start, as a support-profile frontier. The iff in (1)-(2), the sharp counting frontier n=2^r-1 in (3)-(4), and the dense-Vandermonde collapse to threshold 1 in (5) together separate peeling from ML erasure decoding (threshold r) and show the separation is unavoidable for long codes with few checks. No credited or open pq-theory result treats stopping sets, Tanner graphs, or iterative/peeling decoding; prior RS erasure results are ML thresholds (2e+s<d, s<=n-k) with no support classification.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1099",
+      "relationship": "Open joint error-and-erasure ML unique-decoding frontier 2e+s<d for MDS/RS codes; maximum-likelihood threshold only, no peeling/stopping-set or parity-support classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/908",
+      "relationship": "Open RS indel/erasure collapse with known erasures iff s<=n-k; again the ML erasure budget, not iterative peeling behaviour or stopping pairs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/776",
+      "relationship": "RS dual is the Lagrange-multiplier GRS code with dual distance k+1; identifies the dense dual whose full column supports give the threshold-one peeling collapse proved here, but states no stopping-set result."
+    },
+    {
+      "reference": "https://archive.org/download/arxiv-cs0503058/cs0503058.pdf",
+      "relationship": "Schwartz-Vardy, On the Stopping Distance and the Stopping Redundancy of Codes (IEEE Trans. Inf. Theory 52(3), 2006): classical stopping-distance theory; the exact support-profile iff, sharp 2^r-1 pair frontier, and dense-Vandermonde threshold-one classification formalized here are not stated there."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity/erasure decoding, exact peeling (iterative) versus ML frontier via parity-check support profiles and stopping sets.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://archive.org/download/arxiv-cs0503058/cs0503058.pdf",
+        "title": "On the Stopping Distance and the Stopping Redundancy of Codes",
+        "authors": [
+          "Moshe Schwartz",
+          "Alexander Vardy"
+        ],
+        "relationship": "Classical source for stopping sets and iterative erasure decoding performance; this submission formalizes the exact pair-support classification, sharp counting frontier, and dense-support collapse for RS/MDS parity checks.",
+        "priority_evidence": "Published in IEEE Transactions on Information Theory, vol. 52, no. 3, March 2006."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-14: 353 credited slugs/bricks in the track ledger, 533 open and 369 merged PR titles on file, plus same-day latest open PRs through #1130; keyword searches for peel, stopping (only the T1 stopping-time SUF result), Tanner, iterative decoding, message passing, belief propagation, parity-check support and support profile all returned no T5 neighbour. Nearest results #1099/#908 (ML erasure thresholds) and #776 (GRS dual) read at title/statement level and distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-peeling-stopping-support-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 core only (imports []), lean --trust=0 exits 0; #print axioms Contribution.result gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xBD2e00286459F841Fb2e3989B7cca970f184B939",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof, dedup search and local compile check, with AI assistance."
+  },
+  "limitations": "Support-level theorem: masks record only which checks touch each position, not field values, so sharpness of 2^r-1 is as a support pattern and MDS-realizability of every extremal support family is not claimed. The dense case is the Vandermonde/GRS-dual support pattern on nonzero evaluation points. Only the peeling start/pair frontier and dense stopping lists are classified; no list-decoding, correlated-agreement, or stopping-redundancy optimization over added dependent checks is claimed."
+}

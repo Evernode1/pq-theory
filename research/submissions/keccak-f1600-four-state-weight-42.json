@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: every four-state Keccak-f[1600] differential trail has weight at least 42 (up from 41): four affected slices outside the theta kernel",
+  "claim": "Selected theorem Four42.keccak_f1600_four_state_weight42, in PR #684's statement form (pinned EthLib round and lambda, the explicit row restriction weight wt, any round indices, nonzero input a, real round-transition witnesses a -> b -> c -> d): 42 <= wt a + wt b + wt c + wt d. New lemma four_aff: if d is outside the theta column-parity kernel and theta leaves at most two odd columns, at least four slices of d have an affected column. When every slice keeps at most one odd column after theta this is PR #140's four_affected. Otherwise both odd columns lie in one slice z0. Then no slice of d is all-odd (full_q, odd3: after an all-odd slice theta leaves an odd number of odd columns), so an even slice of d propagates forward and backward around the 64 slices and makes slice z0 and the slice before it even, a contradiction (all_odd); every slice of d is odd, and every slice other than the at most two with an odd column after theta is affected (62). charge36: PR #140's charge26 with four slices: four affected slices and at most two bits after lambda charge the previous round 4 * 10 - 2 * 2 = 36. Hence n4: a last state d outside the kernel with wt d <= 4 forces wt c >= 32 (oneSlice32 if lambda d lies in one slice, 36 otherwise). Proof of 42: a light triple (<= 36) gives 32 + 42 (PR #493 left_junction). Otherwise a + b + c >= 37, so wt d >= 5 gives 42. wt d <= 3: 8 + 32 + 2 (low_last, two8). wt d = 4 in the kernel: k6 rules out two slices, so oneSlice32 gives wt b >= 32 and kernel_left4/right4 give 4 + 4, total 2 + 32 + 4 + 4. wt d = 4 outside the kernel: n4 gives 8 + 32 + 4 = 44. The only case PR #684 left at 41 (heavy triple 37, d of weight 4 outside the kernel, where PR #140's three_affected gives only 26) is closed by four_aff.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory PRs through #840. The best credited four-state bound is 41 (PR #684; before it 40, PR #542). No open PR claims four states above 41. The weight vector [4, 9, 24, 4] meets every credited window bound for windows of length at most 3 and PR #493's light-triple rule (its triple weighs 37), yet totals 41, so the bound 42 needs a new local fact about the last state: here, that four slices are affected when it lies outside the kernel with weight 4. PR #140 proved three affected slices in general and four only when each slice keeps at most one odd column after theta; the remaining case (two odd columns in one slice) is new and is handled by a propagation argument around the 64 slices, without decide tables over states. Published computer-search bounds (Mella, Daemen and Van Assche 2017) are far stronger, so this is a formalization step for the repository's machine-checked frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Dependency (same account): credited six-state bound 74. Its selected theorem appears in the final proof term. light with NK.closed, left_junction, tripleLB and stepLane are called, never copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Transitive dependency through PR #493: the shiftZ lemmas, ofLanes_injective and laneWeight are called."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Transitive dependency through PR #493: four_affected, oneSlice32, few_of_weight, fewq, q_par, par_zero, rot_const, odd_of, thetaD_par, count_le_two, kernel_left4, kernel_right4, peer_slice, two8, nz and round_rows are called. charge36 is its charge26 with four slices instead of three (same proof, CC0-1.0 OR MIT OR Apache-2.0)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "Credited four-round bound 38 by another account (CC0-1.0 OR MIT OR Apache-2.0). Its few5 and out_bit (about 50 lines, using only PR #140) are copied with attribution for k6. PR #292 is outside PR #493's closure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/684",
+      "relationship": "Credited four states 41 (same account). Its proof is restated (light42, low_last, pair8, wt_two) and extended by the weight-4 outside-kernel case; 42 replaces 41."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+      "relationship": "Mella, Daemen and Van Assche (ToSC 2017): published computer-search bounds, six rounds at least 92; the bounds here are weaker and machine-checked."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/766",
+      "relationship": "Credited residue laws (same account). k6, k32, left4 and right4 are restated from it with their proofs; not declared, to keep the closure at PR #493. Its laws already exceed 74m + 42 for 6m + 4 states, so only n = 4 improves here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/542",
+      "relationship": "Credited four states 40 by another account, in another closure (PR #292 / #376). Not used."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "The kernel and row-cost vocabulary used in the case split comes from this paper; every case is proved in Lean.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549), years before this repository."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Reports far stronger computer-search bounds. This record proves weaker bounds in Lean with a different, junction-based argument.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "No discovery is claimed. The new lemmas contain only decide checks over a single slice of five parities (32 and 800 cases); the classification work they rely on is PR #140's and PR #493's."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-four-state-weight-42.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-four-state-weight-42.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem Four42.keccak_f1600_four_state_weight42. The single declared dependency is pr-493-7821c862bc7b-8b0e4b393e76, whose closure covers PRs #92 and #140. Locally, Lean 4.36.0 compiles the new block against the cached PR #493 closure in 11 s, with axioms propext, Classical.choice and Quot.sound. The monolithic Policy v7 assembly of PRs #92, #140 and #493 plus this bundle compiles in 659 s with a peak of 8.6 GB on 2 CPUs, the same order as PRs #684 and #766 (659 s and 645 s), which passed hosted. A proof-reference export finds PR #493's selected theorem in the final proof term."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "KNBench.keccak_f1600_six_round_weight74 appears in the final proof term. light with NK.closed, left_junction and tripleLB give the light-triple branch; PR #140's theta-density and slice lemmas (four_affected, oneSlice32, charge26's ingredients) come through its closure.",
+      "importance": "Essential: the light-triple junction closes the light branch, and the closure supplies PR #140's lemmas that four_aff and charge36 extend."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder coordinated Claude, Antigravity and Cursor. Antigravity identified the weight-4 outside-kernel case as the only obstruction to 42 and sketched the propagation argument. Claude wrote the Lean (full_q, odd3, all_odd, four_aff, charge36, n4, four42), the assembly, the timing and this record. Cursor reviewed wording. few5 and out_bit are from PR #292; the four-round foundations and charge26 from PR #140; the light-triple engine from PR #493."
+  },
+  "limitations": "Improves only n = 4 (41 -> 42); longer lengths are already higher through PR #766's laws and PR #676. This is a statement about individual trails with independent per-round witnesses, not about differentials. Hosted cost is dominated by re-checking PR #493's closure."
+}

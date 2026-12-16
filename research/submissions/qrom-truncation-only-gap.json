@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp truncation-only birthday mass in a coherent fresh compressed phase batch",
+  "claim": "Let M=2^b, s be the order of a finite abelian suffix group and N=Ms. For q fresh compressed phase cells with normalized coherent control and branch-dependent characters, the mass of fully filled records with all full outputs distinct but some equal b-bit prefixes is at most ((N)_q - (M)_q s^q)/N^q, with falling factorials. Equality holds iff the bound vanishes or every supported branch uses nontrivial characters in every slot.",
+  "novelty": "The event isolates the exact excess from truncation: it excludes even an unrelated full-output collision elsewhere in the batch. Counting prefix injections with free suffixes inside the full injections avoids pairwise overcounting and gives an equality test on the control support.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses the pinned empty-column phase amplitudes and trivial character identity. The nested injection counts and support criterion are proved here."
+    },
+    {
+      "reference": "pq-theory #263 and #271",
+      "relationship": "Those concern full-output multicollisions. Here every successful record is full-output collision-free."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Subtract the prefix-injective sector before weighting each orthogonal control branch by its recorded mass. The underlying birthday counts are classical."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-truncation-only-gap.json",
+    "reproduce": "Run the pinned policy v7 full Lean verifier on Main.truncationGap."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, counting argument and Lean formalization.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fresh cells and retained orthogonal control only. This is a full-record event, not a bound for arbitrary adaptive re-queries or a sponge distinguishing advantage."
+}

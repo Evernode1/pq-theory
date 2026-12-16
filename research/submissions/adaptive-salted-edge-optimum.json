@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact adaptive compressed-oracle optimum for graph-constrained preimage pairs with post-query salts",
+  "claim": "For any finite nonempty address and workspace types, finite abelian output group Y with a nonzero character, loopless address graph E and budget q, two sets of probabilities have a common greatest element. The first ranges over normalized inputs and at most q compressed phase queries from the empty database with arbitrary norm-preserving workspace and query matrices between calls. Success means the measured database contains both endpoints of some edge with their independent uniform post-query target values. The second ranges over subsets S of at most q addresses and is the probability that a uniform function to Y vanishes at both endpoints of an edge inside S. Thus the exact optimum includes all edge overlaps, with attainment for each budget.",
+  "novelty": "The upper bound allows coherent revisits and interference. A nonzero final amplitude has a predecessor differing at only one cell. Translating the challenge table removes the recorded values, and a sequence of register swaps with nontrivial phase queries realizes each candidate support with certainty.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses the pinned phase matrix, its entry formula and the empty-cell transition. The adaptive optimization and attainment argument are proved here."
+    },
+    {
+      "reference": "pq-theory #268",
+      "relationship": "Independent late targets also occur for fresh batches. Here the eligibility graph is arbitrary and the upper bound is over sequential circuits."
+    }
+  ],
+  "research_direction": "Summit T1 adaptive quantum recording",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned phase action and support growth. Comparison limited to the supplied track digest and library; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-salted-edge-optimum.json",
+    "reproduce": "Check Summit.adaptivePair in the pinned Lean 4.36 policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design and Lean formalization."
+  },
+  "limitations": "Measured database extraction only. Targets are independent per address and sampled after the circuit, not known in advance. The finite graph maximum need not have an efficient algorithm."
+}

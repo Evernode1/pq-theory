@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: sharp n-seed correlated-agreement threshold at radius two for two-row interleaved GRS with three parity checks",
+  "research_direction": "T5.1 Johnson-regime correlated agreement with explicit constants",
+  "claim": "Locator.threshold: in the two-row interleaved GRS code of length n and dimension n-3 in parity-check form (columns (1, x, x^2) at distinct sites x of D), represented by syndromes, let U + tV be an affine family. If more than n seeds t give a word correctable on two common sites for both rows, and the first two syndrome columns have nonzero 2x2 determinant (rank minor) at every counted seed, then U and V share one correction pair, i.e. agree with the code on n-2 common sites (agreement n-2 exceeds the Johnson bound sqrt(n(k-1)) for n >= 5). Locator.sharp: on every nonzero domain stable under multiplication by g with g != 1 and 1+g != 0 (e.g. D = K* and g outside {0, 1, -1}), an explicit family has exactly n close seeds with nonzero rank minor and no common correction pair, so the threshold n is sharp. Locator.correction gives the exact locator criterion for radius-two correction and Locator.realize builds representatives on any three sites.",
+  "novelty": "#415 gives the unrestricted binomial support count for pairs; #318 an affine-family threshold; #377 a different redundancy regime; #205 an interleaved list dichotomy. Under the nonzero rank-minor hypothesis the determinant locator is quadratic in t, which lowers the threshold to exactly n with a matching construction; none of the prior PRs states this sharp n-seed threshold.",
+  "limitations": "Two-row interleaving, three parity checks (dimension n-3), radius two, and the nonzero rank-minor hypothesis at counted seeds. Statements are in the syndrome model; the column rescaling to ordinary evaluation RS is standard and explained outside Lean.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/415",
+      "relationship": "Unrestricted binomial support count; here a sharp n threshold under a rank-minor hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/318",
+      "relationship": "Affine-family threshold in another regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Different redundancy regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/205",
+      "relationship": "Interleaved list dichotomy; not a correlated-agreement threshold."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked how many close seeds force correlated agreement at radius two for interleaved GRS with three checks; proved the locator criterion, the n-seed threshold and the sharp construction in Lean, and screened pq-theory T5 PR titles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the threshold and its sharpness in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-interleaved-grs-radius-two-locator-threshold.json",
+    "reproduce": "pnp check research/submissions/pq-interleaved-grs-radius-two-locator-threshold.json --lean"
+  }
+}

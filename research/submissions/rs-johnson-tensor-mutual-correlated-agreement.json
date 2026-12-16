@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.1: mutual correlated agreement for tensor (multilinear) batching of Reed-Solomon words in the Johnson regime, with one line's seed bound per variable",
+  "claim": "Theorem TensorJohnson.rs_johnson_tensor_mutual_correlated_agreement (Lean 4.36.0; on credited PR #96 and PR #17): mutual correlated agreement for tensor (multilinear) batching of Reed-Solomon words in the Johnson regime (Summit T5, rung T5.1): at most prod|S_i| - prod(|S_i| - B) bad seeds, with B the seed bound of ONE line. F is a finite field, D a set of n points, the code is the polynomials of degree < k (1 <= k <= n). Words u_b on D (b in {0,1}^m, any m) are batched as u_z = sum_b (prod_{i: b_i = 1} z_i) u_b, the coefficients of (1, z_1) ⊗ .. ⊗ (1, z_m), with z_i in any set S_i of F. Let s <= n and r >= 1 with r s^2 > (r+1) k n, and B = errorBound(n, k, s, r, 1) of PR #17.\n\n1. Mutual form. Call a seed z bad if u_z equals a polynomial of degree < k on some set A of at least s points of D, while not every u_b does so on A. At most prod|S_i| - prod(|S_i| - B) seeds of S_1 x .. x S_m are bad (natural subtraction).\n2. Counting form. If more seeds than that have u_z equal to a polynomial of degree < k on at least s points, then on ONE set of at least s points every u_b equals such a polynomial.\n3. Both hold for interleaved words u_{j,b} (j in any finite type J, every row close on the common set A), with the same bound whatever |J|.\n4. Coverage: for every s <= n with sqrt(k/n) < s/n some r >= 1 gives 1 to 3.\n\nThe bound is PR #143's count with t + 1 replaced by B; by a union bound (not part of the Lean statement) this is at most a fraction B (1/|S_1| + .. + 1/|S_m|) of the seeds, linear in m. These are the coefficients of multilinear folding (WHIR, Basefold) and of tensor batching (Diamond-Posen, Ligerito), whose analyses in the list-decoding regime rest on statements of this kind; WHIR's asks for the mutual form.",
+  "novelty": "New on this track (no credited record and no PR up to #163 has them):\n1. Tensor correlated agreement up to the Johnson radius, in the mutual form and with per-variable seed sets. PR #143 (and PR #129 for m = 2) assume k + 3t <= n; #143 says it gives nothing in the Johnson regime.\n2. A mutual line theorem for interleaved words with the bound of ONE line (`interleaved_line`). The induction on m doubles the family at each variable, so a union bound over the rows would cost a factor 2^(m-1). Instead a family of |J| rows is read as one word over the extension field of degree |J| (rows a_j become sum_j e_j a_j for a basis e_j): agreement sets, n, k and s are unchanged, so PR #96 over that field bounds the bad seeds of the whole family. Hence B does not depend on m or |J|.\n\nReused, not new: the line theorem (PR #96, declared dependency, with PR #17's algebra and bound). The induction on m with a count by slices follows PR #143's scheme, proved again here for the mutual form and unequal S_i; nothing of #143 is imported. Reading interleaved codes over an extension field is standard and the mathematics is known on paper; this is its first Lean proof here.\n\nReusable: `interleaved_line` and `tensor_bad` hold for arbitrary families and are exported.",
+  "limitations": "B is PR #17's bound for lines, looser than BCIKS20's, and is not improved. The count is an upper bound only: no attaining family is given, unlike PR #143. If B >= |S_i| for some i the statement is empty, so every seed set must be larger than B. The polynomials that agree with the u_b depend on the seed and on the set A (the seed-wise mutual form of PR #96). The factors are (1, z_i); the (1 - z_i, z_i) form of multilinear evaluation differs by an invertible change of the words, which is not formalized. No protocol soundness (WHIR, Basefold, Ligerito) is derived. The statement is over Mathlib polynomials, not ArkLib's definitions, which the track does not pin.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited PR #143 (another account): exact tensor-batching threshold |S|^m - (|S|-t-1)^m for k + 3t <= n, with an attaining family; its limitations say it gives nothing in the Johnson regime. Not imported. Same batching, same shape of count and the same induction scheme (peel the first variable, double the family, count by slices); here the regime is the Johnson regime, the form is mutual, the seed sets may differ per variable, and the bound is not shown sharp."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/129",
+      "relationship": "Credited PR #129 (another account): the two-variable (bilinear) threshold for k + 3t <= n with two seed sets. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/96",
+      "relationship": "Our credited PR #96: mutual and weighted correlated agreement for curves in the Johnson regime. Declared dependency: part 1 of its theorem, for lines, is applied over an extension field. It has one seed variable and one word per coefficient; the interleaved line theorem and the tensor theorem are new against it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Credited PR #17 (another account): correlated agreement for curves in the Johnson regime with the explicit bound `errorBound`. Dependency of PR #96; its bound for lines and its coverage lemma are used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited PR #26 (another account): correlated agreement for r-dimensional affine spaces in the Johnson regime with threshold (errorBound(n,k,t,m,r) + 1) |F|^(r-1), and the strong mutual form in the unique-decoding regime only. Affine combinations have independent coefficients; tensor coefficients are products of the seeds, so this result is not an instance of it, and ours is in the mutual form. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Credited PR #28 (another account), with PR #61 and our PR #83 after it: folding soundness in the Johnson regime with one seed per round, from PR #17's curve theorem. No tensor batching and no mutual form in that regime. Not used."
+    },
+    {
+      "reference": "Diamond, Posen, 'Proximity Testing with Logarithmic Randomness', IACR ePrint 2023/630",
+      "relationship": "The tensor test for general codes with error 2m(e+1)/q for e below a third of the minimum distance, as PR #143's record reports it. This result is for Reed-Solomon codes in the Johnson regime. Cited from PR #143's record and from memory, not re-read."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes' (ePrint 2020/654); Arnon, Chiesa, Fenzi, Yogev, 'WHIR' (ePrint 2024/1586); Haböck, 'Basefold in the List Decoding Regime' (ePrint, 2024)",
+      "relationship": "The paper mathematics of the list-decoding regime: line and curve correlated agreement (BCIKS20), the definition of mutual correlated agreement and its use for folding (WHIR), and, as we recall, the soundness of multilinear folding up to the Johnson bound (Haböck). All cited from memory, not re-read; we do not claim the tensor statement as new mathematics."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.1: Johnson-regime correlated agreement for the tensor (multilinear) batching that WHIR, Basefold and Ligerito use",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Proves correlated agreement for lines in the Johnson regime, formalized in PR #17 and, in the mutual form, in PR #96. This bundle extends that formalization to tensor batching and to interleaved words.",
+        "priority_evidence": "Published at FOCS 2020 and in the Journal of the ACM, 2023 (IACR ePrint 2020/654)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/630",
+        "title": "Proximity Testing with Logarithmic Randomness",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Jim Posen"
+        ],
+        "relationship": "Introduces the tensor test (batching with the coefficients of a tensor product) and proves it below a third of the minimum distance.",
+        "priority_evidence": "IACR ePrint 2023/630; IACR Communications in Cryptology 1(1), 2024 (as cited in PR #143's record)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2024/1586",
+        "title": "WHIR: Reed-Solomon Proximity Testing with Super-Fast Verification",
+        "authors": [
+          "Gal Arnon",
+          "Alessandro Chiesa",
+          "Giacomo Fenzi",
+          "Eylon Yogev"
+        ],
+        "relationship": "Defines mutual correlated agreement, the notion of part 1, and uses it for multilinear folding.",
+        "priority_evidence": "Published at EUROCRYPT 2025 (IACR ePrint 2024/1586)."
+      }
+    ],
+    "discovery_basis": "Searched the title, claim, novelty and limitations of every credited record in the repository (93 records) and the titles and texts of PRs 1 to 163 of this track for tensor, multilinear or interleaved batching together with the Johnson regime: PR #143, PR #129, PR #158 and PR #160 concern the unique-decoding regime (k + 3t <= n and its boundary), and no record or PR has a tensor or interleaved statement in the Johnson regime. The proof was worked out on paper first; the step over an extension field was found when the union bound over the interleaved rows gave a factor exponential in m. The literature could not be consulted from the working environment: the papers are cited from memory or from PR #143's record, and novelty is claimed against this track's formal results only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-johnson-tensor-mutual-correlated-agreement.json",
+    "reproduce": "pnp check research/submissions/rs-johnson-tensor-mutual-correlated-agreement.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-96-86672f65f9e7-74d28f8af3a5",
+      "use": "The first part of its selected theorem (the mutual form for lines, l = 1) is applied in `line_of_basis` to a pair of words over an extension field; its `curveEval_eq` opens the line. The statement uses `JohnsonCA.errorBound` of PR #17, which PR #96 depends on, and part 4 uses PR #17's `johnson_sqrt_coverage`.",
+      "importance": "Supplies the whole Johnson-regime argument for one line and its bound. Everything about interleaved words and tensor batching is proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude (Fable 5.2; the slice-counting lemma by Claude Opus): the statement, the step over an extension field, the induction and the Lean formalization. The induction scheme follows PR #143 by its author; no code of other contributors is copied."
+  }
+}

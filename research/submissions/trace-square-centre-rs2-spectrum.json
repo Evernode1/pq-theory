@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: trace-square centre Tr(x)^2 vs RS(r^2,2) exact spectrum, list (r-1)/2 at 2r above Johnson, cliffs 3..r-1 and r+1..2r-1",
+  "claim": "TraceSquareCentreSpectrum.trace_square_centre_exact_spectrum. Let F be a finite field of characteristic p>=3 with |F|=r^2, r=p^m, m>=1, Tr(x)=x+x^r the relative trace to the r-fixed subfield, and w(x)=Tr(x)^2. For RS(r^2,2), the affine lines a+bX on all of F, agree a b=#{x:w(x)=a+bx}, lines i=#{(a,b):agree a b=i}: every line has agreement in {0,1,2,r,2r}; agreement 2r holds iff b=0 and a=t^2 for a nonzero r-fixed t, so exactly (r-1)/2 lines attain 2r, twice the Johnson threshold r; agreement r holds iff a=b=0, exactly one line; no agreement lies in 3..r-1 or r+1..2r-1. Exact census: 2*lines 2=r^2(r-1)^2, lines 1=2r^2(r-1), 2*lines 0+2r^3+r+1=r^4+3r^2. Proof: each r-fixed trace value has exactly r preimages (translation by t/2), so constant fibres are r at 0, 2r at nonzero fixed squares (preimages of +-t), 0 else; for b!=0, if Tr b=0 the trace of an agreement point is forced by b*Tr x=a^r-a hence at most one point, and if Tr b!=0 the trace is a root of the explicit quadratic (b+b^r)T^2-b*b^r*T-[(b+b^r)a+b(a^r-a)] and the point is recovered from its trace, hence at most two points; the remaining counts follow from the first two factorial moments.",
+  "novelty": "Checked 2026-12-15 against all 1336 pq-theory PR titles (733 open, 379 merged, 224 closed), GitHub PR body search for trace-square, squared trace, Tr(x)^2 and discriminant centre (all empty), the credited research-branch tree (no trace-square slug; nearest trace-centre-rs2-spectrum), and same-family bodies. The search caught and excluded the merged unit-circle centre x^(r-1) (PR 886). Closest neighbours: credited trace centre Tr(x) (PR 706, levels {0,1,p,q/p} over F_q), norm centre x^(r+1) (PR 732, levels {0,1,2,r+1}), x-Norm centre x^(r+2) (open PR 967, levels {0,1,2,3,r+2}), Legendre and few-valued centres. Squaring the trace is not a monomial or few-valued-centre corollary: the top level 2r is twice Johnson with list (r-1)/2 attained only by nonzero fixed squares, there is a second cliff r+1..2r-1 above the unique level-r line, and the nonconstant bound splits on Tr b=0 (at most one point) versus Tr b!=0 (explicit quadratic for the trace). Spectrum formulas were brute-force verified over GF(25), GF(49), GF(121), GF(169) before formalizing.",
+  "prior_art": [
+    {
+      "reference": "Credited PR 706: trace centre Tr(x) vs RS(q,2) exact agreement spectrum, levels {0,1,p,q/p}",
+      "relationship": "Unsquared trace over F_q with prime-field image and slope classification Tr(1/b)=1. Here the centre is Tr(x)^2 on F_(r^2): top level 2r at fixed squares, unique level-r line, two cliffs; neither statement implies the other."
+    },
+    {
+      "reference": "Credited PR 732: norm centre x^(r+1) vs RS(r^2,2) exact spectrum, list r-1 at r+1, cliff 3..r; open PR 967 x-Norm centre x^(r+2)",
+      "relationship": "Multiplicative norm centres with tops r+1 and r+2. The trace-square centre is additive-then-squared with top 2r, second level r attained once, and a Tr b dichotomy absent from both."
+    },
+    {
+      "reference": "Merged PR 886: unit-circle centre x^(r-1) vs RS(r^2,2) exact spectrum, list r+1 at r-1 below Johnson",
+      "relationship": "Adjacent subfield-valued centre below Johnson, excluded as a duplicate candidate during the search. Trace-square attains 2r above Johnson with a different fibre and quadratic-trace mechanism."
+    },
+    {
+      "reference": "Credited PR 357: exact factorial moments of RS agreement to any centre; merged PR 876 few-valued centre frontier",
+      "relationship": "General moment and few-valued bounds alone do not determine the five levels, the fixed-square top classification, the unique level-r line, or the exact census proved here."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding above Johnson, exact agreement spectrum of the trace-square centre",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 1336 pq-theory PR titles, GitHub PR body search (trace-square, squared trace, Tr(x)^2, discriminant centre), credited research-branch slugs, and same-family PR bodies 706/732/886/967. Brute-force spectra over GF(25), GF(49), GF(121), GF(169) identified levels {0,1,2,r,2r} and the census before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/trace-square-centre-rs2-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/trace-square-centre-rs2-spectrum.json under Policy v7. Select TraceSquareCentreSpectrum.trace_square_centre_exact_spectrum; conjuncts are levels {0,1,2,r,2r}, top and level-r characterizations, 2*lines(2r)=r-1, lines(r)=1, exact census at 2,1,0, and emptiness of all other levels. Local Lean 4.36 typecheck clean, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The trace-square centre exact agreement spectrum over RS(r^2,2), including the trace-fibre count, Tr b dichotomy with explicit quadratic, and fixed-square top census, is the contribution."
+  },
+  "limitations": "Dimension-two code on the full quadratic field F_(r^2) only, r=p^m with p>=3 and m>=1; characteristic 2 is excluded because the trace fibre translation uses t/2 and t=-t collapses the fixed-square fibres. It does not treat RS(r^2,k) for k>2 or trace powers from higher-degree extensions."
+}

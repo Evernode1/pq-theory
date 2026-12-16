@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact punctured quartic-centre spectrum for RS(q-1,2) on F*, four regimes by -2 and -3 squareness",
+  "research_direction": "Summit T5: Reed-Solomon proximity and correlated agreement, exact agreement counts for dimension-two codes on punctured domains",
+  "claim": "Over any finite field of characteristic not 2 or 3 with q elements, for the quartic centre x^4 against dimension-two Reed-Solomon lines a+b*x on the punctured domain F\\{0}, with P_s the number of lines agreeing in exactly s punctured points: P_s=0 for s>=5, and (i) -2,-3 nonsquares: 24P4=q^2-1, P3=0, 4P2=(q-1)(q-5), 3P1=q^2+6q-7, 8P0=3q^2-4q+9; (ii) -2 nonsquare, -3 square: 24P4=q^2-8q+7, 3P3=q-1, 4P2=(q-1)^2, 3P1=q^2+q-2, 24P0=9q^2+4q+11; (iii) -2 square, -3 nonsquare: 24P4=(q-1)(q-11), P3=q-1, 4P2=(q-1)(q-5), 3P1=q^2+3q-4, 8P0=3q^2+5; (iv) -2,-3 squares: 24P4=(q-1)(q-19), 3P3=4(q-1), 4P2=(q-1)^2, 3P1=(q-1)^2, 24P0=9q^2+16q-1. The Lean statement quantifies P, q, a, b with P_s the punctured count, q=|F|, a/b the -2/-3 square indicators, and states the same table as five equations linear in a and b, keeping the canonical statement under the checker size limit.",
+  "novelty": "Complete exact spectrum of the quartic centre on the canonical punctured (multiplicative) domain F*, refining the credited full-domain quartic spectrum by the through-origin line distribution. The new input is that distribution: lines through (0,0) have agreement 1+#{t!=0:t^3=b}, so their counts split on -3 squareness (primitive cube roots of unity), independently of the -2 dichotomy governing the full spectrum; combining both gives the four-regime punctured table. In particular the agreement-4 list on F* is exact in every regime, and agreement 3 on F* occurs exactly when -2 or -3 is a square, with exact counts.",
+  "limitations": "Dimension two, quartic centre, puncture at zero only, characteristic not 2 or 3. It is an exact-count step toward T5 proximity results on punctured domains, not the proximity gap itself; puncture elsewhere is not treated.",
+  "prior_art": [
+    {
+      "reference": "quartic-centre-exact-spectrum (credited, research branch)",
+      "relationship": "Full-domain quartic-centre spectrum against RS(q,2) with the -2 dichotomy; reproved inline here as the base table, but it gives no punctured-domain counts and no -3 regime."
+    },
+    {
+      "reference": "t5-rs-punctured-cubic-centre-spectrum-dichotomy (credited, research branch)",
+      "relationship": "Punctured cubic-centre spectrum with puncture-location dichotomy; degree-3 centre, different through-point distribution and no -3 cube-root regime."
+    },
+    {
+      "reference": "quartic-centre-agreement-three-gap (credited, research branch)",
+      "relationship": "Agreement-3 gap and double-root count on the full domain; no punctured spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/719",
+      "relationship": "Open punctured quartic centre against RS(D,3), dimension three; the present result is dimension two on F*."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Compared merged and open T5 exact-count submissions on the research branch; no punctured quartic-centre RS(q-1,2) spectrum was present (open PR 719 is dimension three). Formulas verified by brute force for prime fields q=5,7,11,13,17,19,23,29,31,37,41,43 covering all four -2/-3 regimes before formalization.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "pq-theory T5 Reed-Solomon exact-count submissions",
+        "authors": [
+          "MuncleUscles contributors"
+        ],
+        "relationship": "Genre and territory: exact Reed-Solomon counts under Summit T5.",
+        "priority_evidence": "Merged quartic-centre-exact-spectrum and punctured cubic spectrum checked on research branch 2026-12-14; neither gives the punctured quartic RS(q-1,2) table."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-punctured-quartic-centre-spectrum-zero.json",
+    "reproduce": "Run the pinned pnp check research/submissions/t5-rs-punctured-quartic-centre-spectrum-zero.json; Lean 4.36.0, theorem rsQuartic_punctured_zero_spectrum, axioms propext, Classical.choice, Quot.sound only, no sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x258C5D5a7C0Cc4d8bF1cBdD43749360edE154049",
+    "contributions": "Marcell (Mrcl1998), assisted by Muse, derived the four-regime punctured quartic spectrum, verified it by brute force, and formalized the complete proof in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}

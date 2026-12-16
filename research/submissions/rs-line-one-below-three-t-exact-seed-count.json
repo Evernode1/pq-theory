@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lines one step past k + 3t <= n: at most max(t+1, floor(n/t)) close seeds without joint agreement, attained on polynomial fiber domains",
+  "claim": "Selected theorem RSLineGap.result, three parts, for Reed-Solomon codewords of degree below k on a finite domain D of size n over any field F, t >= 1 errors, and an affine line u + z v of received words with no joint fit (no set B of at most t points of D off which u and v both agree with polynomials of degree below k). (1) Upper bound: if k + 3t <= n + 1, the number of seeds z whose word u + z v agrees with a degree-below-k polynomial off at most t points of D is at most max(t + 1, floor(n / t)), and at most t + 1 when k + 3t <= n (recovering the line lemma). The proof shows that once t + 2 seeds are close, any two of them with error sets E1, E2 and |E1 u E2| + t + k <= n yield a joint fit (the decoders lie on one line U + z V, and double counting over the t + 2 error sets leaves at most t bad points), so at k + 3t = n + 1 the error sets of all close seeds are pairwise disjoint of size exactly t. (2) Attainment: if P has degree t and the m >= 3 values in Lambda each have exactly t preimages in D and D lies in P^{-1}(Lambda) (so n = m t and k = (m - 3) t + 1, i.e. k + 3t = n + 1), then the explicit words u = P^(m-1) - s P^(m-2), v = P^(m-2) with s = sum of Lambda have all m seeds z in Lambda close (error set the fiber of z, decoder r_z(P) with r_z = X^(m-1) + (z - s) X^(m-2) - prod over Lambda minus z of (X - mu), of degree at most m - 3) and have no joint fit. So for m >= t + 1 the maximum is exactly n / t, which exceeds the line-lemma value t + 1 as soon as m >= t + 2. (3) Non-vacuity: over F_11, P = X^2, D = F_11 minus 0 and Lambda = the five squares satisfy (2) with m = 5 > t + 1 = 3, giving 5 close seeds at (n, k, t) = (10, 5, 2). Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-12 against all pq-theory records and open PRs. The credited exact line, tensor (#143), affine (#76, #80) and bilinear (#129) thresholds assume k + 3t <= n; #158 shows that k + 3t <= n + 1 already admits t + 2 close seeds without joint agreement at one explicit point, and #18 proves the value t + 1 at n = k + 3t - 2 for t >= 3 under a length condition. #113 characterizes when prescribed pairwise disjoint t-supports occur at distance 3t but explicitly makes no numerical seed bound and does not show that supports must be disjoint. No record gives the number of close seeds at k + 3t = n + 1. This record proves the general upper bound max(t + 1, floor(n / t)) on every field and domain, the structural fact behind it (t + 2 close seeds force pairwise disjoint error sets of size t), and its attainment by an explicit family for every degree-t polynomial with m split fibers. Brute force over F_11 at t = 2 for k = 1..5 matches max(3, floor(n/2)) exactly (3, 3, 4, 4, 5) on several domains.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/158",
+      "relationship": "Our credited counterexample at (n, k, t) = (8, 3, 2); this record gives the exact count in that regime for every field and domain and an infinite attaining family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited tensor threshold under k + 3t <= n; part (1) recovers its m = 1 line case t + 1 and extends the count one step past the hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Credited affine-space threshold under k + 3t <= n, built on the same line lemma."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/18",
+      "relationship": "Credited value t + 1 at n = k + 3t - 2 under a length condition; this record handles n = k + 3t - 1 with no length condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+      "relationship": "Characterizes realizable families of disjoint t-supports at distance 3t; this record proves that t + 2 close seeds force such a family and bounds its size."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exhaustive search over all syndrome pairs of the maximum number of close seeds of a line without joint agreement for small (q, n, k, t) at k + 3t = n + 1 suggested max(t + 1, floor(n / t)); the proof and the fiber construction were then worked out and formalized."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-one-below-three-t-exact-seed-count.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-one-below-three-t-exact-seed-count.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 217b7833). Selected theorem: RSLineGap.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the formula by exhaustive search, proved the disjointness lemma and the fiber construction, and wrote all Lean in the artifact. Work done by an AI coding agent (Claude) operated by the account holder.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Exactness is proved for domains that are unions of m split fibers of a degree-t polynomial with m >= t + 1 (then the maximum is n / t); on other domains, and when t does not divide n, only the upper bound max(t + 1, floor(n / t)) is proved. Only the regime k + 3t = n + 1 is treated; the count below it (n = k + 3t - 2, ...) is not addressed. Ordinary correlated agreement for scalar affine lines; no same-support MCA or protocol soundness statement."
+}

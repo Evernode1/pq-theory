@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon curves past the line condition: close seeds at most max(d(t+1), d n/(n-k-2t+1)) over every field, exactly d n/t one step past the line",
+  "claim": "Selected theorem RSCurveUpper.result (Lean 4.36.0, Mathlib, dependencies: credited #685, #697 and #293; axioms propext, Classical.choice, Quot.sound), four parts. Setting (#293): power batching of degree d, words u_0..u_d on a domain D of n points of a field batched with the powers of a seed z into sum_j z^j u_j; a seed is close when its word agrees with a polynomial of degree < k off at most t points (Close), a joint fit is one set of at most t points off which every u_j does (Joint); the curve is S steps past when k + (d + 2) t = n + S. (1) Upper bound, every field: if k >= 1, n >= k + 2t and there is no joint fit, the set Z of close seeds has |Z| <= d(t + 1) or |Z| (n - k - 2t + 1) <= d n. (2) Steps past: at S = (d - 1) t + s with d >= 1 and 1 <= s <= t this reads |Z| <= d(t + 1) or |Z| (t + 1 - s) <= d n. (3) Exact one step past the line (s = 1, S = (d - 1) t + 1): for d, t >= 1, t | n and n/t >= max(3, t + 1), some prime field has a degree-d curve with no joint fit and d n/t close seeds (#685, part 3), and over every field every such curve has at most d n/t; so d n/t is the exact maximum. (4) Instance: #685's quadratic curve at (n, k, t) = (20, 15, 2) with 20 close seeds is optimal; no quadratic curve over any field with these parameters and no joint fit has more. Proof of (1): if the Berlekamp-Welch matrix of the curve over F[z] has full column rank, a nonzero maximal minor of degree <= d(t + 1) vanishes at every close seed. Otherwise a kernel gives W = Lambda w on D with deg_X Lambda <= t, deg_X W < k + t. Normalise by minimality: puncture points where Lambda(., x) = 0, lower t2 = deg_X Lambda while some relation A W + B Lambda = 0 is not proportional to Lambda, and divide out common factors of the coefficients of Lambda (modulo a maximal ideal of F[z]) so they satisfy a Bezout relation. If t2 = 0 all close seeds share the error set of the punctured points and #293's joint_of_room gives a joint fit. Otherwise the signed maximal minors Delta_i of the coefficient system {X^a W (a <= t2), X^b Lambda (b < k + t - kappa)} form a kernel vector (Laplace), proportional to (Lambda, -W) by the normalisation (Cramer), so Delta_i = c v_i with c = sum a_j Delta_j. Scaling the rows of an N-point Berlekamp-Welch block by Lambda(z, x) turns it into a Vandermonde matrix times the coefficient system, so prod_R Lambda(., x) divides c for every N-subset R; for every z0 in the algebraic closure at most t2 points are zeros of Lambda(z0, .), so the product over all of D1 divides c there and sum_x deg Lambda(., x) <= deg c. At a close seed W(z0) = Lambda(z0) p gives t2 kernel vectors of each minor without a W-column, so (z - z0)^t2 divides c (#697's pow_dvd_det_of_kernel). With R containing the <= t2 points where Lambda(., x) has less than full z-degree r and the minor bound d t2 (#697's natDegree_det_le_col): r (L + 1) <= d t2 and |Z| t2 <= deg c <= r (N - 1) + d t2, L = |D1| - N, hence |Z| (L + 1) <= d |D1| with L + 1 >= n - k - 2t + 1.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory records and the open PRs up to #805. For power-batched curves past k + (d + 2) t <= n the credited upper bounds are max(d(t + 1), floor((n + S - 1)/t)) one step past (#293), two steps past for d t >= 3, and for 2S <= d + 1 (#353); #685 (credited) proved the attainment d floor((n - c)/(t - j)) at S = (d - 1) t + s, which exceeds the bound form by a factor close to d once 2S > d + 1, and recorded as open whether it is the maximum ('no upper bound for curves with 2S > d + 1 is proved'). No record or open PR gives any upper bound for curves with 2S > d + 1. This record gives one for every S <= d t (that is, n >= k + 2t), over every field, and it closes the question one step past the line: at S = (d - 1) t + 1 the maximum is exactly d n / t when t | n and n/t >= max(3, t + 1), so #685's family is optimal there (part 4 is a checked instance). The method, a Berlekamp-Welch kernel over F[z] normalised by minimality and counted through the degrees of maximal minors with multiplicities in the algebraic closure, is new in the records; the open PRs on curves (#733 at agreement k + 1, #777 for one quadratic monomial curve) treat other regimes.",
+  "limitations": "Exact only one step past the line (s = 1) and only when t | n and n/t >= max(3, t + 1); for t not dividing n the bound floor(d n/t) and #685's attainment d floor(n/t) differ by less than d. For s >= 2 the bound d n/(t + 1 - s) is above #685's attainment d floor((n - c)/(t - j)), j = floor((s - 1)/2), by a factor close to (t - j)/(t + 1 - s), so the maximum there stays open. At d = 1 the bound reads max(t + 1, n/(t + 1 - s)), weaker than #697's exact count where that applies. Needs k >= 1 and n >= k + 2t (S <= d t). Ordinary correlated agreement for one curve only: no mutual form, interleaved words, list decoding or protocol soundness.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/685",
+      "relationship": "Credited attainment for curves (d - 1) t + s steps past (same contributor); its parts 3 and 4 give the lower halves of parts 3 and 4 here, and it posed the upper bound as open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/697",
+      "relationship": "Credited exact line counts s steps past (same contributor); its determinant lemmas (kernel from vanishing minors, order of vanishing from kernel vectors, column degree bound) are used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Credited curves one step past; defines Close and Joint, and its joint_of_room closes the degenerate case of the upper bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/353",
+      "relationship": "Credited exact curve counts for 2S <= d + 1; the bound here covers the regime 2S > d + 1 that it leaves open. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/337",
+      "relationship": "Records a single curve example above the bound form; the exact count here shows how far above it curves can go one step past the line."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Proves correlated agreement for curves by decoding over the rational function field in the seed; this record runs the unique-decoding (Berlekamp-Welch) version over F[z] and counts close seeds exactly through the degrees of its maximal minors.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "Exhaustive search over small prime fields (all curves for (p, d, t, k, n) such as (7, 2, 1, 1, 3), (13, 3, 1, 1, 3), (11, 2, 1, 2, 4)) met d n/(n - k - 2t + 1) with equality; the proof follows the Berlekamp-Welch kernel over F[z] and compares degrees of its maximal minors, with the normalisation making the kernel one-dimensional."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-curve-upper-bound-every-field.json",
+    "reproduce": "Run pnp check research/submissions/rs-curve-upper-bound-every-field.json --lean, or submit a claim for hosted Lean. Selected theorem: RSCurveUpper.result (dependencies pr-685, pr-697 and pr-293)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-685-41d0082e667a-a60fd51522d1",
+      "use": "Its selected theorem result, part 3 at s = 1 (a degree-d curve (d - 1) t + 1 steps past with d floor(n/t) close seeds for n/t >= 3) and part 4 (the quadratic at (20, 15, 2) with 20 close seeds), give the attainment halves of parts 3 and 4 in result.",
+      "importance": "Supplies the matching lower bound that makes part 3 exact."
+    },
+    {
+      "id": "pr-697-55a867536468-34a3ddc93a3d",
+      "use": "Its lemmas exists_ker_of_all_subdet_zero, pow_dvd_det_of_kernel and natDegree_det_le_col (in the closure of its selected theorem) are used in exists_good (the kernel, and the degree bound of a nonzero minor), seed_dvd and natDegree_minor_Amat.",
+      "importance": "Supplies the determinant tools of the upper bound."
+    },
+    {
+      "id": "pr-293-03f669a2f16e-7493ce9adf4e",
+      "use": "Its definitions Close and Joint state every part, and its lemma joint_of_room (d + 1 close seeds sharing a small error set give a joint fit) closes the degenerate case t2 = 0 in curve_upper.",
+      "importance": "Supplies the curve vocabulary and the degenerate case."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the Berlekamp-Welch-over-F[z] argument (minimal normalisation, Laplace and Cramer for the coefficient system, the Vandermonde row identity, multiplicities in the algebraic closure) and proved all four parts. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact joint rate-capacity collision spectrum of sponge absorption, certainty thresholds iff q>R and q>C, rate-vs-capacity dichotomy iff R<C",
+  "claim": "Contribution.result: for rate alphabet size R >= 1, capacity alphabet size C >= 1 and q distinct single-block messages absorbed into a sponge under a uniform random permutation, the hidden states form an injective assignment S : Fin q -> Fin R x Fin C. Output (rate) collision is failure of injectivity of Prod.fst o S; inner (capacity) collision is failure of injectivity of Prod.snd o S. Exact joint spectrum, zero further hypotheses (Lean statement packages them as exists t a b d n e with t = (RC)_q, a = (R)_q C^q, b = R^q (C)_q, d = (R)_q (C)_q, e = (RC)^q and n the both-collision count): total assignments (RC)_q; no rate collision (R)_q C^q; no capacity collision R^q (C)_q; neither collision (R)_q (C)_q; both collisions counted by inclusion-exclusion neither + (R)_q C^q + R^q (C)_q = (RC)_q + (R)_q (C)_q, where (n)_q is the falling factorial. Collision-certainty thresholds are exact iff: no-rate-collision count is 0 iff q > R, no-capacity-collision count is 0 iff q > C, neither-collision count is 0 iff q > R or q > C. Rate-versus-capacity dichotomy is exact iff: (R)_q C^q < R^q (C)_q iff R < C and 2 <= q <= C, and symmetrically R^q (C)_q < (R)_q C^q iff C < R and 2 <= q <= R; so for 2 <= q the smaller alphabet collides strictly more often, with equality exactly outside those ranges. Conditional independence in cleared form: given no rate collision the capacities are exactly iid uniform, (R)_q (C)_q * C^q = ((R)_q C^q) * (C)_q, and symmetrically for rates. Collision-test advantage sign against a random function is exact iff: (R)_q (RC)^q > (RC)_q (R)_q iff 2 <= q <= R (sponge outputs collide strictly less than random-function outputs exactly in that range), and symmetrically (C)_q (RC)^q > (RC)_q (C)_q iff 2 <= q <= C.",
+  "novelty": "Checked 2026-12-15 three ways against the fresh pq-theory corpus: 406 credited research-branch slugs, the bricks index (377 bricks), and all 697 open + 906 closed PR titles and bodies, with synonym sweeps (joint rate/capacity, four-cell, collision spectrum, inner collision, rate-vs-capacity dichotomy, fixed-point/output collision). No credited slug, brick or PR gives the joint four-cell rate/capacity collision spectrum of classical sponge absorption or the exact iff dichotomy comparing the two collision types. The closest items treat one collision type at a time (capacity birthday distinguisher, capacity collision moments, aligned output-collision test threshold), a quantum recorded-path joint bound, or a three-block squeeze advantage; none counts both collision types jointly, proves the certainty thresholds as iff, or classifies which alphabet collides more. This is a new structural family on the T2.5 sponge-distinguisher ladder: the complete joint spectrum with exact boundary classification, not a parameter variant, readout combination or single-test advantage.",
+  "prior_art": [
+    {
+      "reference": "Credited slug t2-sponge-capacity-birthday-distinguisher (pq-theory)",
+      "relationship": "Capacity-collision birthday distinguisher advantage only. This result counts rate and capacity collisions jointly in all four cells and compares the two types by an exact iff dichotomy."
+    },
+    {
+      "reference": "Credited slug sponge-aligned-collision-test-threshold (pq-theory)",
+      "relationship": "Optimality threshold for the output-collision test in an aligned two-stage random-function model. Here the model is the ideal permutation itself, both collision types are counted exactly, and the advantage sign is classified iff 2 <= q <= R (resp. C)."
+    },
+    {
+      "reference": "Open PR #578, sponge collision dichotomy: inner capacity collision or immediate capacity separation (pq-theory)",
+      "relationship": "A two-message structural dichotomy. This result is the general-q joint spectrum with certainty thresholds and the rate-versus-capacity comparison, not a separation dichotomy."
+    },
+    {
+      "reference": "Open PR #366, sponge capacity collision-count moments (pq-theory)",
+      "relationship": "First and second factorial moments of the capacity collision count. Moments do not give the joint four-cell spectrum, the certainty iff thresholds, or which alphabet collides more."
+    },
+    {
+      "reference": "Closed PR #208, joint rate and capacity collision bound for arbitrary-length recorded quantum sponge paths (pq-theory)",
+      "relationship": "A quantum recorded-path upper bound. This is the exact classical spectrum: equalities for every cell and iff boundary classification, not a bound."
+    },
+    {
+      "reference": "Open PR #792, exact optimal advantage of a three-block sponge squeeze with r=2 sign dichotomy (pq-theory)",
+      "relationship": "Single-message three-block squeeze advantage. This result is q-message absorption: joint output/inner collision spectrum and the alphabet-size dichotomy."
+    }
+  ],
+  "research_direction": "T2.5 sponge distinguishers: exact joint output/inner collision spectrum of sponge absorption.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived and machine-checked locally: the four cell counts come from explicit equivalences between injective state assignments with injective rate/capacity projections and pairs of embeddings and functions; the neither cell is inclusion-exclusion; the rate-versus-capacity dichotomy is induction on q comparing falling-factorial products factor by factor. Occupancy was checked against fresh credited slugs, bricks, and open+closed PR titles and bodies before writing the proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-joint-rate-capacity-collision-spectrum-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-joint-rate-capacity-collision-spectrum-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC876657D963977b91d48E5da391020466A650a54",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, proof, and local Lean verification by the submitting agent; no credited brick dependencies (imports are Mathlib Fintype card, card-embedding and factorial only)."
+  },
+  "limitations": "Single-block absorption and one squeezed block: multi-block messages, longer squeezes and adaptive query strategies have additional merge patterns not counted here. The permutation is ideal and uniform; this is the exact ideal-model spectrum that bounds real Keccak sponge collision behaviour only through the usual indifferentiability gap. Alphabet sizes R and C are abstract; Keccak-256 instantiates R = 2^1088, C = 2^512."
+}

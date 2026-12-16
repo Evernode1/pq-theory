@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon curves s steps past k + (d+2)t <= n, every s with 2s <= d + 1, every t: at most max(d(t+1), floor((n+s-1)/t)) close seeds, attained",
+  "claim": "Theorem RSCurveSteps.curve_steps_past (Lean 4.36.0, Mathlib, one dependency: credited PR #293). For Reed-Solomon power batching s steps past the unique-decoding curve condition, k + (d+2)t <= n + s, it gives the exact number of close seeds for every s with 2s <= d + 1 and every radius t.\n\nSetting (#293's definitions): words u_0..u_d on a domain D of n points of any field are batched with the powers of a seed z into sum_j z^j u_j. A seed is close if its word agrees with a polynomial of degree below k off at most t points; a joint fit is one set of at most t points off which every u_j does.\n\n1. Count. If k + (d+2)t <= n + s, 2s <= d + 1, t >= 1 and there is no joint fit, at most max(d(t+1), floor((n+s-1)/t)) seeds are close. If a set Z of more than d(t+1) seeds is close, with error sets E_z, then |Z| t - |union of the E_z| <= s - 1: the error sets are disjoint sets of t points up to s - 1 shared or missing points.\n2. Attainment, for every s <= d t. Let P have degree t >= 1, let Lambda hold m >= d + 2 values, and let D lie in the P-fibres of Lambda and miss at most s - 1 of the m t points of full fibres. With k = (m - d - 2)t + 1, so that k + (d+2)t = m t + 1 <= n + s, the curve of #293 has every z in Lambda close and no joint fit.\n3. Exactness. For all t, s >= 1, s <= d t and m >= d + 2 there are a prime p, a domain of n = m t - (s - 1) points of F_p, k with k + (d+2)t = n + s, and a curve of degree d with no joint fit and m = (n+s-1)/t close seeds. If also 2s <= d + 1 and m > d(t+1), no set of close seeds of that curve has more than m elements.\n\nNo other hypotheses. This advances Summit T5: exact close-seed counts for power batching (the curve case of correlated agreement, used by FRI-type protocols) at every s <= (d+1)/2 past the unique-decoding condition.",
+  "novelty": "New on this track (no credited record and no PR up to #352 has it):\n1. The count max(d(t+1), floor((n+s-1)/t)) for every s with 2s <= d + 1 and every t in one theorem, with the excess bound of part 1.\n2. The step that gives it, `covering`: in a family of sets of at most t points, an excess |S| t - |union| of s is already carried by at most 2s of the sets. So an excess of s shows on d + 1 >= 2s seeds, where interpolation forces a joint fit.\n3. Attainment for every s <= d t, and exactness, on fibre domains with s - 1 points removed.\n\nReused or contained:\n- #293 (ours, credited; the declared dependency) is the count at s = 1. Its forcing lemma `joint_of_room`, its curve and its fibre domains are used, not proved again. This record is one theorem for every s that contains #293's count, not one more case.\n- #337 (another account, credited) is s = 2 for d t >= 3. For d >= 3 its count is the case s = 2 here; its cases d = 1, 2 are not covered.\n- #319 (another account, open when this was written) is the case t = 1.",
+  "limitations": "The upper bound needs 2s <= d + 1. With fewer words it can fail: #337 has 8 close seeds against max(d(t+1), floor((n+s-1)/t)) = 5 at (d, t, s) = (2, 1, 2). For (d+1)/2 < s <= d t only attainment, a lower bound, is proved here.\nThe excess bound does not say where the shared or missing points are; at s = 2 it is weaker than #337's pairwise disjointness of exact error sets.\nExactness is proved only on fibre domains with s - 1 points removed and m > d(t+1) fibres, over some prime field; elsewhere only the upper bound, and whether d(t+1) is attained is not addressed.\nOrdinary correlated agreement for one batching round: no mutual form, no interleaved words, no list decoding, no protocol soundness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Our credited PR #293 and the declared dependency: curves one step past k + (d+2)t <= n have at most max(d(t+1), floor(n/t)) close seeds, attained on fibre domains. This record proves the count for every s with 2s <= d + 1; the new part is the covering lemma, which #293 does not need at s = 1 because its error sets are disjoint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/337",
+      "relationship": "Credited PR #337 (another account): curves two steps past, count max(d(t+1), floor((n+1)/t)) for all d t >= 3 with pairwise disjoint exact error sets, and a counterexample at (d, t) = (2, 1). For d >= 3 its count is the case s = 2 of part 1 here. Its cases d = 1, 2 and its disjointness statement are not implied by this record; its limitations leave three or more steps past unclaimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/319",
+      "relationship": "PR #319 (another account; open when this record was written): radius one, n = k + r + 1, d = r + s with s < r and 2d < n, exactly n + s close seeds, with an equality characterization. In this record's notation that is t = 1 and s + 1 steps past with 2(s+1) <= d + 1. This record has every radius t but not the equality characterization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/35",
+      "relationship": "Credited PR #35 (another account): for curves of degree d with k + (d+2)t <= n, a seed set is the exact close-seed set of a curve without joint fit if and only if it has at most d(t+1) elements. This record is about k + (d+2)t <= n + s, where more than d(t+1) close seeds occur."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited PR #184 (another account): lines (d = 1) at k + 3t <= n + 1 have at most max(t+1, floor(n/t)) close seeds. The forcing argument of #293 that is reused here follows #184's with d + 1 seeds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/294 and https://github.com/MuncleUscles/pq-theory/pull/295",
+      "relationship": "Credited PRs #294 and #295 (other accounts): lines two steps past k + 3t <= n for every t >= 3. Lines have two words, so 2s <= d + 1 holds only for s = 1 and this record says nothing new about them."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 (ePrint 2020/654), Theorem 1.5 (correlated agreement over parameterized curves)",
+      "relationship": "The curve case of correlated agreement, with a bound of order d n in the unique-decoding regime. Cited from memory and not re-read. This record gives the exact maximum on a family of parameter relations."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): exact close-seed counts for power batching past the unique-decoding curve lemma",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Theorem 1.5 is correlated agreement over curves. This result gives the exact number of close seeds for k + (d+2)t <= n + s with 2s <= d + 1, with an attaining family; the argument builds on credited PR #293 of this track, not on the paper.",
+        "priority_evidence": "Published at FOCS 2020 and in the Journal of the ACM, 2023 (IACR ePrint 2020/654)."
+      }
+    ],
+    "discovery_basis": "Searched the title, claim and limitations of the 129 credited records and the titles of all PRs up to #352 of this track, and read the texts of the open PRs in the area, for a close-seed count for curves more than two steps past k + (d+2)t <= n: none (#293 is s = 1, #337 is s = 2, the open #319 is t = 1). The covering lemma was worked out on paper and tested on 20,000 random set systems; the attaining family was checked by a plain Python computation (Berlekamp-Welch for every seed, exhaustive search for a joint fit) on five cases over F_13, F_17, F_29, F_37 and F_41 before the Lean proof. Limit of the search: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-power-batching-curve-s-steps-past-exact-seed-count.json",
+    "reproduce": "pnp check research/submissions/rs-power-batching-curve-s-steps-past-exact-seed-count.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-293-03f669a2f16e-7493ce9adf4e",
+      "use": "The theorem is stated with its definitions `Close`, `Joint` and `quotWord`. Its `joint_of_room` (d + 1 close seeds whose error sets leave room force a joint fit) is applied in `excess_lt`; its `fibres` gives the fibre domains over prime fields in `punctured`; its `b_vanish`, `b_natDeg` and `poly_eq_of_agree` are used in `attain`.",
+      "importance": "Supplies the forcing step, the curve and the full fibre domains. The covering lemma, the count for every s, and attainment and exactness on domains with removed points are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Fable 5.2 and Claude Opus subagents: the statement, the proof, the Lean formalization and the numerical checks."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp k-of-m compressed phase recording with independent post-query target salts",
+  "claim": "For m finite addresses X, finite abelian Y with a nontrivial character, target set T in Y, threshold k and q-element S in X, start with an empty database and one workspace basis state. Allow up to q steps of arbitrary complex workspace mixing followed by workspace-controlled VCVio phaseCell queries. A recorded x hits when its value plus salt(x) lies in T. Summed over all salt functions, squared mass with at least k hits is at most total final mass times the number of functions landing in T at least k times on S. This is the unnormalized binomial tail benchmark. Querying S once each with a fixed nontrivial character and identity mixing attains equality with positive mass.",
+  "novelty": "The benchmark is exact despite repeated addresses and coherent control. A permutation of addresses and translations of the salt coordinates inject each database's successful challenges into those of a fixed q-set. The attaining schedule has exactly that support on every nonzero branch.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses the pinned one-cell phase matrix and its empty-column identities. The threshold comparison and schedule are proved here."
+    },
+    {
+      "reference": "pq-theory #253, S-bit block selection",
+      "relationship": "The present event uses independent hidden translations and arbitrary controlled query lists, not advice-based selection among fresh blocks."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from support growth and a challenge injection. Comparison limited to the supplied digest and pinned library; no literature priority claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-postsalt-threshold.json",
+    "reproduce": "Replay Main.salted with the policy v7 full Lean bundle verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Salts are independent of the circuit and uniform per address. This is database recording, not public-salt search or output extraction. No normalization of arbitrary mixing is assumed."
+}

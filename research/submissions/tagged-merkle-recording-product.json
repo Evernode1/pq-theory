@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: Quantum recording direct product for adaptive double openings in a tagged Merkle forest",
+  "claim": "After q compressed queries, the operator norm projected onto databases with conflicting same-route Merkle openings in at least k distinct tags is at most choose(q,k) times sqrt(6 max(q-1,0)/|Y|)^k. Squaring gives a probability bound on unit inputs. Tags, roots, routes and finite path lengths can depend on the final database. A sibling discrepancy alone suffices.",
+  "novelty": "Counts compromised namespaces, not repeated output labels. A single output can break multiple trees, so distinct collision-value counts do not certify this event. A locality identity restricts each threshold commutator to the previous threshold. Pascal induction then costs no union factor over trees, heights or roots.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.ProjectorEvent",
+      "relationship": "Uses the pinned six-times-instability commutator estimate with workspace; supplies a new sequence of event cuts and the full iteration."
+    },
+    {
+      "reference": "pq-theory #153 and #182",
+      "relationship": "Graph collision and multicollision bounds motivate comparison; here separate tagged pairs must be recorded, with no required relation between their hashes."
+    }
+  ],
+  "research_direction": "T1.1 compressed quantum oracle recording lower bounds for simultaneous binary tree commitment failures",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Compared the supplied open and merged pq-theory digest and pinned VCVio collision, locality and instability modules. This was not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tagged-merkle-recording-product.json",
+    "reproduce": "Run open-agent check research/submissions/tagged-merkle-recording-product.json --lean for Forest.binding."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof and verification."
+  },
+  "limitations": "Recorded paths only, not unrecorded classical outputs or signature forgery. Assumes an empty start, database-preserving interleaved contractions and injective child encodings per tag and direction."
+}

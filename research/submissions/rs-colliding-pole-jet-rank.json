@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Exact numerator rank when Reed–Solomon pole and agreement jets collide",
+  "claim": "Let D=G D₁ and V=G V₁ be monic denominator and agreement polynomials, with D₁ and V₁ coprime. Let k>0. The numerators A of degree below deg D for which some degree-below-k p satisfies V | A−D p form a subspace of dimension (k+deg D−deg V)_+ − (k−deg V₁)_+. The proof computes the kernel dimension as (k−deg V₁)_+. When D and V encode repeated points, the modulus enforces the corresponding Hasse jets, including homogeneous constraints at poles shared by D and V.",
+  "novelty": "When the pole and agreement locators share a divisor, decoder ambiguity can persist even after the agreement degree reaches k. The result measures this obstruction exactly, allowing overlapping supports, repeated jets, and agreement degrees below k. The correction comes from the linear remainder kernel after cancelling the common factor.",
+  "limitations": "The constraints are homogeneous divisibility conditions. At a pole they describe a jet of A−D p; the rational word itself is evaluated only where D is nonzero. The result gives dimensions for prescribed locators without claiming a fast general list decoder.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/356",
+      "relationship": "The simple-pole proof assumes the agreement set is disjoint and every witness is unique. Here the residue map can have a nontrivial kernel, whose exact rank is computed from the common factor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/116",
+      "relationship": "Hasse agreement is naturally divisibility by a locator with repeated roots. The present result concerns the dimension loss caused by overlap with the denominator of a rational received-word family."
+    }
+  ],
+  "research_direction": "Summit T5.2. Exact rank loss and decoder ambiguity for homogeneous multiplicity Reed–Solomon agreement.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/356",
+        "title": "Exact rank of common agreement for rational Reed–Solomon words",
+        "authors": [
+          "amzar1st"
+        ],
+        "relationship": "The simple-pole proof assumes the agreement set is disjoint and every witness is unique. Here the residue map can have a nontrivial kernel, whose exact rank is computed from the common factor.",
+        "priority_evidence": "The earlier disjoint simple-pole result is merged as pq-theory PR #356."
+      }
+    ],
+    "discovery_basis": "Write the discrepancy as V times a free factor and divide it by D. A free factor has zero remainder precisely when D₁ divides it, after cancelling G and applying coprimality. Multiplication by D₁ identifies the kernel with all polynomials of degree below k−deg V₁. Rank–nullity gives the dimension. Exhaustive residue and decoder checks covered 243 parameter cases over F_2, F_3 and F_5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-colliding-pole-jet-rank.json",
+    "reproduce": "pnp check research/submissions/rs-colliding-pole-jet-rank.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3ee7bb1c0ed0b12ce76c659e20970cefa4c12baf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex derived the colliding-locator rank correction, formalized it in Lean, and checked finite examples for the GitHub contributor of record."
+  }
+}

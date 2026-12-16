@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Extended RS(n,2) deep holes iff distinct shifted values and no collinear triple, nearest list exactly n(n+1)/2",
+  "claim": "ExtRs2DeepHole.result proves, in core Lean 4.36.0 with imports [] and no dependencies, the exact covering-radius theory of the extended dimension-2 Reed-Solomon code over Rat: codewords are lines a+b*t evaluated on a nodup domain D (|D|=n) plus the projective coordinate at infinity recording the slope b, length n+1; a received word is (w,s). Jointly for general n: (1) covering: every received word agrees with a codeword on at least two coordinates (infinity plus any domain point), so covering radius is at most n-1; (2) deep-hole iff: no codeword agrees on three coordinates iff (i) the shifted values w(t)-s*t are pairwise distinct on D and (ii) no three graph points of w are collinear (consecutive secant slopes always distinct) - deep holes attain the covering radius exactly; (3) existence: on every nonnegative domain, (t^2,s) is deep for every s<0; (4) nearest census: for a deep hole the agreement-2 codewords are exactly the n slope-s lines through one domain point plus the n(n-1)/2 secant lines through domain pairs, pairwise distinct (nodup), each agreeing on exactly its two coordinates and no other, complete (every agreement-2 codeword has this form), total exactly n(n+1)/2 (2*length = n*(n+1)); (5) interval corollary: on {0,...,n-1} the deep hole (t^2,-1) has nearest list exactly n(n+1)/2 for every n.",
+  "novelty": "Prior-art sweep 2026-12-13 over all 548 pq-theory PR titles (open+closed) and all 218 credited research-branch slugs, keywords deep hole/extended/nearest/covering/collinear/secant/slope/infinity/dimension-two: no credited or open result treats the extended code with its infinity coordinate, characterizes all deep holes by an iff, or counts the nearest list as n(n+1)/2. The closest open PR #520 covers the non-extended RS(n,k) code (covering radius n-k, monomial deep hole x^k, census C(n,k)); the extra infinity coordinate changes the census by exactly the n slope-s lines and the iff here classifies every received word, not one monomial centre. Credited dimension-two work is the weight spectrum (#492) and close-seed counts (#104); open #416 is an agreement census against the parabola over F_p without the infinity coordinate or a deep-hole iff. The new content is the complete exact package for the extended code, general n and general nodup domain over Rat, formalized in core Lean.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PR #520 rs-covering-radius-deep-hole-list-max",
+      "relationship": "Non-extended RS(n,k) over an arbitrary field: covering radius n-k, monomial deep hole x^k, nearest census C(n,k), sharp list maximum. No infinity coordinate, no iff classification of all deep holes. Here the extended length-(n+1) code at dimension 2: census n(n+1)/2 = C(n,2)+n, the extra n being the slope-s lines through the infinity coordinate, and deep holes are characterized exactly for arbitrary received words."
+    },
+    {
+      "reference": "pq-theory open PR #464 monomial deep-hole frontier x^(k+s)",
+      "relationship": "Single monomial word vs dimension k, top agreement iff locator coefficients vanish. One received word, no extended coordinate, no general iff, no nearest census."
+    },
+    {
+      "reference": "pq-theory open PR #416 dimension-two agreement census vs parabola over F_p",
+      "relationship": "Agreement census of RS lines against the parabola word over a prime field, without the infinity coordinate and without a deep-hole characterization for arbitrary received words or the n(n+1)/2 nearest list."
+    },
+    {
+      "reference": "pq-theory credited dimension-two weight spectrum (PR #492) and close-seed counts (PR #104)",
+      "relationship": "Weight spectrum / close-seed counts for dimension-two RS codes. Different question: neither characterizes deep holes of the extended code nor counts nearest codewords at the covering radius."
+    },
+    {
+      "reference": "pq-theory open PR #327 lists one below covering radius, binary domains",
+      "relationship": "Sharp lists one below the covering radius for quartic pencils on binary domains. Different radius level, domain, and code; no extended coordinate or deep-hole iff."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: exact covering radius, deep holes, and nearest-codeword lists",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-13: fetched all 548 pq-theory PR titles (open+closed) via GitHub API and all 218 credited slugs from the research branch tree; keyword queries deep hole, extended, nearest, covering, collinear, secant, slope, infinity, dimension-two; read the closest open PR #520 (non-extended covering radius / monomial census C(n,k)) and compared scope honestly. No extended-code deep-hole iff or n(n+1)/2 census found. Covering radius n-k and divided-difference ideas are classical; the contribution is the exact complete extended-code package (covering, two-condition iff for all received words, s<0 parabola family, nodup+exactness+completeness census n(n+1)/2, interval corollary, general n) formalized in core Lean. Numeric sanity check in Python/Fraction for n=2..8: candidate counts 3,6,10,15,21,28,36 = n(n+1)/2, all distinct, agreement exactly 2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-extended-rs2-deep-hole-nearest-census.json",
+    "reproduce": "Run pnp check research/submissions/t5-extended-rs2-deep-hole-nearest-census.json --lean under Policy v7, or hosted pnp preflight PR_NUMBER --wait. Locally the artifact source compiles with Lean 4.36.0 core only (imports []), exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc4a08bd5e19306a12c669cee52be1956a3ee7220",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): chose the T5 extended-code deep-hole target after the duplicate sweep, formulated the two-condition iff and the n(n+1)/2 census, wrote the core-Lean proof, verified it locally with Lean 4.36.0 and an independent Python/Fraction enumeration for n=2..8, ran the duplicate sweep, and prepared this record."
+  },
+  "limitations": "Honest scope: the field is Rat (characteristic 0), dimension fixed at 2, and the code is the extended evaluation code with an explicit infinity coordinate on a general nodup domain. This is an exact characteristic-0 covering-radius/deep-hole law; it does not prove a finite-field FRI proximity-gap statement, list-size bounds at other radii, or higher-dimension deep-hole classification. Covering radius n-k for RS codes is classical (cf. open PR #520 for the non-extended code); the claimed novelty is the extended-code iff for all received words plus the complete nearest census n(n+1)/2 formalized for general n."
+}

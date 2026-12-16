@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Beyond-Johnson folded RS: exact unbatched pole survival, adaptive batching bounds and a sharp 59-block cutoff",
+  "claim": "PoleGame.folded_stir_pole_capacity. On n disjoint geometric blocks of m nonzero sites over a field of size q, test degree ≤ D at s=d+b whole blocks. Let N=|S|, with S avoiding zero and all sites. In each of R rounds, append l arbitrary rows to the current word before drawing r in F, and power-batch the l+1 rows starting with the current one. After seeing r choose I,Z of degrees ≤ D,e, Z nonzero on the grid. Draw z in S and replace the mixture u by (X−z)^e (u−I)/Z pointwise. All choices can depend on the past. Start with a word having fewer than s hits against every decoder.\n\nPut h=n−s, E=floor(l(h+1)(b+h(K−1))/b). At least G=((q−E)(N−L))^R tapes (natural subtraction) still have fewer than s hits against every terminal decoder. For Q ordered block samples with replacement, summed accepting query counts are ≤ ((qN)^R−G)n^Q + G(s−1)^Q, even with the decoder chosen after the tape but before sampling.\n\nFor l=0, E=0 and the survival minimum is exact. For every prescribed L-subset T of S there is one tree, legal for every batch arity, with far root whose terminal word is close iff at least one correction point lands in T. A fixed set of s−1 blocks matches zero on every tape; on every surviving tape this attains the sample term.\n\nAssume b,L,K>0, L,K≤m≤D, 0<e≤D, dm≤D, n+1=d+(L+1)b, dm+Re=D+e, D+Le<mn, mn+N<q, L≤N, distinct powers through D+Le, (l+1)h<Kb, L(D+Le+1−L)<(Ld+1)(m+1−L) and K(D+1−K)<(Kd+1)(m+1−K). Layouts and challenge sets exist.\n\nFor q=2130706433^6 (KoalaBear sextic extension size), n=1024, m=32768, D=4096060, d=125, b=100, e=4, R=16, L=8, K=16, l=1, N=2^180 the loss divided by (qN)^R n^Q is <2^−128 at Q=59. Here 225²<125·1024. Conversely the same legal witness matches the zero decoder on 224 fixed blocks on every tape, at every batch arity. Thus 58 samples genuinely fail the strict target, not merely its upper-bound certificate: 1024^58 < 2^128*224^58.",
+  "novelty": "The correction family has pairwise coprime degree-e members. A close output from a far mixture must have a decoder not divisible by its correction polynomial: otherwise dividing and lifting through Z gives a forbidden input decoder. Clear all candidate denominators together. Even partial poles force distinct messages by coprimality; L+1 putative bad points would break one folded list bound at D+Le. This loses L points per round, not a support count or a generic affine seed budget.\n\nFor the converse, plant rational functions sharing a core locator on disjoint petals, with numerator containing X^(eR). Clearing the prescribed L poles leaves no room for even one polynomial decoder of the input. With repeated quotient locator X^e any single pole hit cancels the corresponding denominator, wherever it occurs in the tape. The unused blocks and core simultaneously give the query floor. This is a sharp adaptive multi-round extremum for this correction rule; the additional power-batching loss uses the independent mutual bound at degree D.\n\nAt the concrete parameters, treating the quartic correction as a generic five-row power batch in #463 would require K>=40 at d=125, whereas its width inequality permits only K<=16. The disjoint-support approach of #217 would require 1,800 blocks for eight 225-block supports on a 1,024-block domain.",
+  "research_direction": "T5: exact adaptive proximity gaps for folded Reed-Solomon quotient correction beyond the block Johnson radius",
+  "limitations": "A mathematical virtual-word game on whole geometric blocks, not ordinary single-symbol RS, an efficient construction, or the security of a deployed protocol. No shrinking-domain FRI, Fiat-Shamir, commitment or implementation claim. Our correction (X−z)^e is not STIR's geometric sum. The locator may have repeated roots; the extremizer uses X^e and zero answers. Exact survival is for the unbatched game (r then has no effect on the mixture, although subsequent choices may observe it), not optimality of E or equality in the full sampled upper bound. The fixed-block lower witness also works with extra zero rows. The concrete field is specified by cardinality; samples read entire width-32768 blocks. The displayed parameter region is sufficient, not necessary.",
+  "dependencies": [
+    {
+      "id": "pr-463-fb4b46d0ceaa-99e3c3f81a6c",
+      "use": "In tools, apply SeedGeometry.folded_mutual_gap at degree D to the current word and arbitrary fresh rows. A lift on any decoder support contradicts farness of row zero. Use the layout construction at the larger degree as well.",
+      "importance": "Supplies a beyond-Johnson power-batching survival factor q−E at every history, including adaptive two-row batching in the concrete bound. The rational list argument alone does not control these mixtures."
+    },
+    {
+      "id": "pr-443-64cc7f02ce06-4620d60b5d54",
+      "use": "In tools, use the complete list upper bound from FoldBudget.packing_and_sharp_lists at degree D+Le. In crowd apply it after simultaneous denominator clearing, including the extra polynomial test in the saturation argument.",
+      "importance": "This single enlarged-degree capacity certificate controls all moving supports and proves the planted initial word is far. Its exact integer list budget L is what makes the matching converse possible."
+    }
+  ],
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/463",
+      "relationship": "Credited mutual power-batching bound and single-round extremum in a residual tube. Used here, not reproved. The pole game instead has unrestricted terminal decoders and repeated adaptive quotienting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/443",
+      "relationship": "Credited folded list theorem. The common-core/petal organization of plant adapts its Lean construction; new rational values, time-dependent degree reserve and saturation argument replace the polynomial list witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/462",
+      "relationship": "Geometric correction with fixed-support inversion and a support-family union bound. Here correction points avoid the grid and a single cleared list controls all supports, including beyond Johnson."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/70 (also #61, #28)",
+      "relationship": "Adaptive punctured STIR, WHIR constraints and coset-folding games already have multi-round counting. We change the code metric and correction family and establish an exact pole-hit extremum, not the first multi-round analysis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/494 (also #428, #495)",
+      "relationship": "Johnson path extraction, DeepFold and history filtering concern scalar folding. Here a fixed grid supports a rational quotient process; no path extraction theorem is claimed. Counting conditional query loss is shared prior methodology."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/480 (also #479, #466)",
+      "relationship": "Folded linear-algebraic list decoding, random ordinary RS capacity and integer-radius list converses do not count adaptive rational correction transcripts. No improvement of their code list parameters is claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/217 (also #42, #178, #207, #445)",
+      "relationship": "Prescribing successful shifts by planting poles is prior art: #217 realizes unions of shift cores in an unrolled scalar quotient test using large disjoint pieces. Our overlapping folded supports give an exact minimax count against adaptive choices, with repeated shifts, multiplicities and simultaneous saturation of the surviving-tape query term."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/196 (also #164, #96)",
+      "relationship": "Prior prescribed hit sets for sequential binary folds and Johnson tensor/mutual batching. The present witness uses distinct rational poles rather than linear interpolation spikes; all correction multipliers are nonzero on the grid."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2024/390",
+        "title": "STIR: Reed-Solomon Proximity Testing with Fewer Queries",
+        "authors": [
+          "Gal Arnon",
+          "Alessandro Chiesa",
+          "Giacomo Fenzi",
+          "Eylon Yogev"
+        ],
+        "relationship": "Source of quotient and degree-restoration motivation, via the track's STIR results. Our correction family and virtual-word game differ.",
+        "priority_evidence": "IACR ePrint 2024/390, CRYPTO 2024."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/443",
+        "title": "Weighted overlapping folded RS agreement and exact beyond-Johnson lists at unbounded dimension and list size",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Proof dependency; adapted the petal indexing, embedding, vanishing product and support bookkeeping in the lower construction.",
+        "priority_evidence": "Credited pr-443-64cc7f02ce06-4620d60b5d54."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/463",
+        "title": "Folded RS mutual correlated agreement to one block above overlap, and an exact beyond-Johnson seed maximum",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Proof dependency for the power-batched game and geometric layout existence.",
+        "priority_evidence": "Credited pr-463-fb4b46d0ceaa-99e3c3f81a6c."
+      }
+    ],
+    "discovery_basis": "Compared the T5 brief, ledger, research artifacts, recent all-state PR listings and nearby folding, quotient and list statements. This is an integration with a distinct correction law and extremizer, not an exhaustive literature or priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folded-stir-pole-capacity.json",
+    "reproduce": "Run pnp check research/submissions/t5-folded-stir-pole-capacity.json --lean using the pinned Policy v7 verifier and Lean 4.36.0 image."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the pole-clearing argument, adaptive composition, rational saturation witness and finite parameter proof with AI assistance; integrated the two credited folded RS results."
+  }
+}

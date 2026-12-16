@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon codes are not list-L decodable when (L+1)r > L(n-k): integer generalized Singleton bound",
+  "claim": "For every field F, evaluation set D (n = |D|), and integers k >= 2, L >= 1 with n - k >= 3L + 3, if (L+1)r >= L(n-k) + 1 then there is a received word y : F -> F and L+1 distinct polynomials of natDegree < k, each disagreeing with y on at most r points of D. So every [n,k] Reed-Solomon code on D fails list-L decoding at integer radius r whenever (L+1)r > L(n-k). This is the exact integer form of the generalized Singleton bound, with no floor slack and no divisibility assumption, for all RS codes in this parameter range. The Lean proof is constructive: codewords Z*q_i where Z vanishes on k-2 points of D, the q_i form a triangle strip of L+1 distinct lines with 2L-1 shared edge points, and each line receives exclusive agreement points via an embedding.",
+  "novelty": "Shangguan-Tamo (arXiv:1911.01502, eq. (3)) state r <= L(n-k)/((L+1)n) for linear codes, but derive it under the standing assumption that rn/L is an integer. Roth (arXiv:2111.03210) proves for all linear codes only tau + floor(tau/L) <= n-k and gives the exact form tau <= L(n-k)/(L+1) under extra conditions (Theorem 3 non-MDS, Theorem 4 MDS with a binomial condition). This artifact machine-checks the exact integer form unconditionally for Reed-Solomon codes when n-k >= 3L+3, by an explicit construction. We are not aware of a prior Lean formalization. Merged PR #91 leaves the radii L(n-k) < (L+1)r < L(n-k+1) open; this artifact settles them for n-k >= 3L+3.",
+  "prior_art": [
+    {
+      "reference": "C. Shangguan, I. Tamo, Combinatorial list-decoding of Reed-Solomon codes beyond the Johnson radius, arXiv:1911.01502",
+      "relationship": "States the generalized Singleton bound (Thm 1.2, eq. (3)); the integer form there assumes rn/L is an integer. This artifact proves the RS case without that assumption."
+    },
+    {
+      "reference": "R. M. Roth, Higher-Order MDS Codes, arXiv:2111.03210",
+      "relationship": "Proves tau + floor(tau/L) <= n-k for linear codes and the exact form (4) under conditions; this artifact gives a direct construction for RS codes in the range n-k >= 3L+3."
+    },
+    {
+      "reference": "J. Brakensiek, S. Gopi, V. Makam, Generic Reed-Solomon Codes Achieve List-decoding Capacity, arXiv:2206.05256",
+      "relationship": "Shows generic RS codes attain the bound in the average-radius sense (LD-MDS); complementary to this impossibility direction."
+    },
+    {
+      "reference": "pq-theory PR #91, rs-generic-points-generalized-singleton-bound-every-list-size",
+      "relationship": "Part 2 proves (L+1)r <= L(n-k) on generic points, part 4 the converse only when (L+1)r >= L(n-k+1) with L+1 field elements; its limitations leave L(n-k) < (L+1)r < L(n-k+1) open. This artifact closes that gap on every domain over every field when n-k >= 3L+3."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon list-decoding / proximity limits: exact integer generalized Singleton bound for RS codes",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1911.01502",
+        "title": "Combinatorial list-decoding of Reed-Solomon codes beyond the Johnson radius",
+        "relationship": "Source of the generalized Singleton bound for list decoding that this artifact formalizes in exact integer form for RS codes.",
+        "priority_evidence": "arXiv v1, 4 Nov 2019, Theorem 1.2 and eq. (3).",
+        "authors": [
+          "Chong Shangguan",
+          "Itzhak Tamo"
+        ]
+      },
+      {
+        "reference": "https://arxiv.org/abs/2111.03210",
+        "title": "Higher-Order MDS Codes",
+        "relationship": "States the integer bound tau + floor(tau/L) <= n-k and the conditional exact form (4) that this artifact establishes for RS codes.",
+        "priority_evidence": "arXiv v2, 29 Dec 2021, Theorem 2, eq. (3)-(4), Theorems 3-4.",
+        "authors": [
+          "Ron M. Roth"
+        ]
+      }
+    ],
+    "discovery_basis": "Read-only check of arXiv HTML for 1911.01502, 2111.03210 and 2206.05256 (partial verbatim coverage, about 26-46% of each paper). None states the exact integer form unconditionally for all RS codes. Goldberg et al. and GST21b were not read."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-generalized-singleton-integer-tight.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-generalized-singleton-integer-tight.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Lean 4.36.0 / Mathlib fc4f59e formalization of the triangle-strip construction (strip induction with fresh-point choice, incidence double counting, sigma-type embedding of exclusive points), written and machine-checked with an AI coding agent."
+  },
+  "limitations": "Requires n - k >= 3L + 3 and k >= 2; the small-redundancy range is not covered. Only Reed-Solomon codes (polynomials of degree < k on a finite evaluation set) are treated, not arbitrary linear or MDS codes. Proves impossibility only; no achievability or proximity-gap (T5.1-T5.4) statement. T5 rungs are not yet enrolled, so ladder fit is unconfirmed."
+}

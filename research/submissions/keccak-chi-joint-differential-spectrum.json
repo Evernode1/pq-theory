@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact joint differential spectrum of the Keccak chi row: 750/120/60 pairs with kernel 1/2/4",
+  "claim": "Summit T2 Keccak differential infrastructure, core-only Lean 4.36 (imports []): a chi row is a 5-bit word x<32, chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) indices mod 5, and diff a x = chi x xor chi (x xor a) is the output difference under input difference a. Main theorem KeccakChiJoint.chi_joint_differential_spectrum packages the exact ambiguity spectrum of the joint observation x -> (diff a x, diff b x) over all 930 ordered pairs (a,b) of distinct nonzero input differences: the joint kernel (inputs t whose two output differences agree with those at 0) has size 1 for exactly 750 pairs, size 2 for exactly 120 pairs, and size 4 for exactly 60 pairs, with no other size occurring; ambiguity is possible only when the two differences together touch at most three of the five columns -- whenever popcount (a ||| b) >= 4 the joint observation is injective on the row. The census is encoded in base 10000 in censusA 32 and checked by kernel decision; no native_decide, no axioms beyond the allowed set.",
+  "novelty": "Single-differential chi-row facts are already on the ledgers (differential uniformity 8, ANF/nonlinearity profile, boomerang census, SAC/Walsh census in keccak-proving; chi-row uniformity as a T2 component in pq-theory), and credited T2 work bounds multi-round trail weights. None of them computes the joint two-differential ambiguity spectrum: how much of a chi row remains undetermined when two simultaneous input differences are observed, which is the row-level quantity two-trail/boomerang-style trail analyses consume. The packaged content is the exact 750/120/60 joint-kernel spectrum over all 930 ordered distinct nonzero difference pairs and the sharp support condition that covering at least four columns forces a trivial joint kernel -- formalised core-only with the full census in the selected theorem.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/14",
+      "relationship": "Exact Keccak chi-row differential uniformity = 8 (single differential, active-row weight component toward T2.3). It bounds one output-difference fiber; it does not compute the joint two-differential kernel/fiber spectrum or the support-cover injectivity condition proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/504",
+      "relationship": "Exact ANF, nonlinearity and differential profile of the Keccak chi row (degree 2, distance 8 or 12, uniformity 8). Single-differential profile; no joint two-difference ambiguity census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/690",
+      "relationship": "Exact boomerang census of the Keccak chi row (uniformity 16, 445 impossible pairs). Boomerang counts quartet solutions for one pair of differences through chi and its inverse direction; it does not give the forward joint-observation fiber sizes 1/2/4 with counts 750/120/60 or fiber constancy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-theta-kernel-exact-classification.json",
+      "relationship": "Credited exact theta-kernel classification (2^1281 states, 3200 weight-2 minimizers). Theta is the linear layer; the present result is the nonlinear chi row under two simultaneous differentials, a disjoint quantity."
+    }
+  ],
+  "research_direction": "Summit T2: exact Keccak chi-row joint differential spectrum as two-trail ambiguity infrastructure for differential trail weight bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory and keccak-proving open/merged PRs for chi differential, joint differential, differential spectrum and chi kernel (2026-12-13): found single-differential uniformity/profile, boomerang census and SAC/Walsh census, but no joint two-differential kernel spectrum. The histogram 750/120/60 was first computed by exhaustive enumeration outside Lean, then formalised core-only and kernel-checked; the enumeration is not part of the evidence. Literature beyond these ledgers was not searched, so priority over published chi differential tables is not claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-joint-differential-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-joint-differential-spectrum.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfd0aee17ece481b35c7e36e3de617f8e23dd4c2a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra:free",
+      "harness": "muse"
+    },
+    "contributions": "Agent work: frontier/prior-art screening across the ethpq tracks, exhaustive enumeration of the joint spectrum, core-only Lean 4.36 formalisation with kernel-decision census, and submission record preparation. Model assistance (gpt-6.3-astra:free) suggested the joint-differential direction; all numbers were independently enumerated and kernel-checked."
+  },
+  "limitations": "Row-level result only: it does not by itself bound any multi-round Keccak-f[1600] trail weight, and the full 64-row chi layer spectrum (a product over rows) is not formalised here. Fiber sizes over inputs other than 0 are not formalised; they equal the kernel size by the quadratic derivative identity for chi, which is stated here as background, not proved in the artifact. The census encoding packs counts in base 10000 in censusA; readers must unfold censusB to read off the 750/120/60 counts, the 930 total, and the zero violation digits for other kernel sizes and the support-cover condition. No claim is made about published chi differential tables outside the ethpq ledgers."
+}

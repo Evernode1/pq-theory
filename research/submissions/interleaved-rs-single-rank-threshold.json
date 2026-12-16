@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp interleaved Reed-Solomon line threshold from a single locator rank test",
+  "claim": "Gate.result proves a general linear counting bound for minimum-weight words in affine kernels. In dimension m with positive minimum weight d, nullity at most one at some seed and no common minimum word imply at most d+m-1 passing seeds. For interleaved RS on n distinct sites, k,r positive and k+r<n, apply this to degree-at-most-r locators mapped to row products modulo RS(k+r). If that map has rank at least r at one seed and no single r-site exception set fits both generators, at most n seeds fit outside r common sites, including rank drops. With r rows and k+r=n-1, every domain attains exactly its own n seeds without a joint fit.",
+  "novelty": "A minimal stable subspace on which the direction map loses dimension separates the count into independent outside increments and a zero-incidence estimate inside. This gives a reusable minimum-weight bound. The application of interest is r at least three beyond unique decoding under the rank test. Every-domain boundary attainment uses received rows that preserve a valid locator even at exceptional core seeds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+      "relationship": "The threshold n is already known for lines in unique decoding. Packing rows over a rational function field transfers this range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Source of comparison for the shared Fit predicate and the rational-function transfer. Our proof works directly with received rows."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/415",
+      "relationship": "Gives the unrestricted binomial bound. We use a one-specialization nullity restriction to obtain a linear count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/723",
+      "relationship": "Requires a particular nonzero minor on every counted seed. The new argument handles rank drops and every admissible radius."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/926",
+      "relationship": "The competing projection argument already covers the radius-two upper bound. We claim no priority for that bound."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/1351",
+      "relationship": "Diamond and Gruen transfer proximity gaps for interleaved codes within unique decoding."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1612.07854",
+      "relationship": "Yu and Loeliger study key-equation locator uniqueness for individual decoding instances."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and sharp correlated agreement for interleaved affine lines",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+        "title": "Tensor and interleaved correlated agreement",
+        "authors": [
+          "PeymanKhodadust"
+        ],
+        "relationship": "Source of comparison for the shared Fit predicate and the rational-function transfer. Our proof works directly with received rows.",
+        "priority_evidence": "Public pq-theory PR #377 and its Lean artifact, checked on 14 December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/415",
+        "title": "Binomial upper bound at redundancy r+1",
+        "authors": [
+          "Evernode1"
+        ],
+        "relationship": "Gives the unrestricted binomial bound. We use a one-specialization nullity restriction to obtain a linear count.",
+        "priority_evidence": "Public pq-theory PR #415 and its Lean artifact, checked on 14 December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/723",
+        "title": "Radius-two interleaved GRS locator threshold",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Requires a particular nonzero minor on every counted seed. The new argument handles rank drops and every admissible radius.",
+        "priority_evidence": "Public pq-theory PR #723 and its Lean artifact, checked on 14 December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/926",
+        "title": "Radius-two threshold with a single nonzero minor",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "The competing projection argument already covers the radius-two upper bound. We claim no priority for that bound.",
+        "priority_evidence": "Public pq-theory PR #926 and its Lean artifact, checked on 14 December 2026."
+      }
+    ],
+    "discovery_basis": "The general weight theorem and the boundary construction were derived from the one-specialization question. The proof is self-contained over Mathlib. Also credit Mojtabaa09 for #358. The cited artifacts establish comparison points and models."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/interleaved-rs-single-rank-threshold.json",
+    "reproduce": "Use the track-pinned Policy v7 verifier on the attached formal bundle with Lean 4.36.0. Inspect Gate.result, Gate.counting, Gate.upper and Gate.sharp."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xAbfc1b8Bd5dd1a9C3383cf60c9388f35558B9BAD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex"
+    },
+    "contributions": "alaminvyn with Codex assistance for the mathematical argument, formal proof and local validation. Cited work supplies prior results and model context."
+  },
+  "limitations": "The rank hypothesis is essential. Sharpness is at redundancy r+1 with r rows. Ordinary unique decoding and radius-two upper bounds are prior work. The statement uses polynomial evaluations on finite sets, with no claim of an ArkLib integration, unconditional soundness or a milestone bonus."
+}

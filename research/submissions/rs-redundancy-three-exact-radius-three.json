@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact radius-three list spectrum for redundancy-three Reed-Solomon codes: matching/star Q-graph dichotomy",
+  "claim": "Summit T5.2, beyond-Johnson list size at agreement k for redundancy three. Self-contained core-only Lean 4.36 model (imports []): points 0..n-1 over Rat, syndrome moments (a,b,c) of an error word, Q(y,z)=a*y*z-b*(y+z)+c, m the number of Q-edges, and L=listCount the number of admissible decoder supports of size at most three. Pattern theorems (triple_pattern, pair_pattern, single_pattern) prove admissibility is exactly the moment equations for an error word supported exactly on that set: a triple is admissible iff all three Q-values on its pairs are nonzero (Qr a b c y z = ex*(x-y)*(x-z)), a pair iff Q vanishes and both coefficients are nonzero, a singleton iff it is the star centre. Main theorem RSRed3.rs_redundancy_three_exact_radius_three: for n>=5, the zero syndrome has L=1; a star syndrome (a<>0, b=a*t, c=a*t^2 for a point t, i.e. b^2=a*c with b/a a point) has L=C(n-1,3)+1; every other syndrome has L+m*(n-3)=C(n,3), i.e. L=C(n,3)-m*(n-3), with matching bound 2*m<=n. Every nonzero syndrome has L>=C(n-1,3)+1, every syndrome has L<=C(n,3), and both extremal values are attained ((0,0,1) gives m=0 and L=C(n,3); (1,0,0) is the star at t=0). C2/C3 are binomial coefficients with 6*C3(n)=n*(n-1)*(n-2). The obstruction is the Q-graph dichotomy: outside the star case Q-partners are unique, so the Q-graph is a matching, each of its m edges kills n-2 triples and returns one pair (net -(n-3)); in the star case Q factorises as a*(x-t)*(y-t), the cancellation fails, and the exceptional formula holds.",
+  "novelty": "Credited rs-redundancy-three-exact-radius-two counts radius-two decoders at redundancy three: a one-dimensional count (half the points whose fractional-linear partner lies in the domain), with cap floor(n/2). Radius three is not a parameter shift of that result: the list is governed by the graph structure of Q (matching versus star), by cancellation between weight-three and weight-two error patterns along each Q-edge, and by the star exception where weight-two patterns vanish and a weight-one pattern appears; none of these exist at radius two. Credited radius-three results are at redundancy four (packing/rigidity) or on specific fields/pencils; no credited or open submission gives the exact per-syndrome radius-three spectrum at redundancy three for general n. The exact formula, the matching bound 2*m<=n, the nonzero-syndrome minimum C(n-1,3)+1, and attainment of both extremes are new here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-redundancy-three-exact-radius-two.json",
+      "relationship": "Credited: exact radius-two list spectrum at redundancy three via weighted moments and a fractional-linear partner involution, cap floor(n/2). This submission is radius three (agreement k, beyond Johnson): the count is governed by the Q-graph matching/star dichotomy and weight-3/weight-2 cancellation, giving L=C(n,3)-m*(n-3) and the star exception C(n-1,3)+1, which the radius-two formula does not imply."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-radius-three-affine-rigidity.json",
+      "relationship": "Credited: radius-three packing and affine-domain rigidity at redundancy four (3L<=C(n,2) form). Different redundancy and a bound/rigidity statement, not an exact per-syndrome spectrum; this submission is the exact redundancy-three spectrum, complementary to it."
+    },
+    {
+      "reference": "https://doi.org/10.1090/conm/632/12631",
+      "relationship": "Jurrius-Pellikaan gives projective arc and conic list enumerators for MDS codes. This submission formalizes a per-syndrome affine Q-graph formula at radius three, not a global histogram, in core-only Lean."
+    }
+  ],
+  "research_direction": "Summit T5.2: exact beyond-Johnson list size for redundancy-three Reed-Solomon codes at radius three (agreement k).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (135 on research) and open PR titles on 2026-12-12: radius-three credited work is redundancy-four or specific-field/pencil, redundancy-three credited work stops at radius two, and no open PR treats the redundancy-three radius-three spectrum. Formula verified by brute force over small finite fields before formalization; proof is an independent core-only construction (matching-graph induction), using no prior submission's proof source."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-redundancy-three-exact-radius-three.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RSRed3.rs_redundancy_three_exact_radius_three (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: points are 0..n-1 over Rat and decoders are counted as admissible error supports for the moment (parity-check) syndrome, with pattern theorems proving the support/moment equivalence; this is the column-scaled parity-check form of a redundancy-three RS code on that domain, not a statement over an arbitrary field, arbitrary evaluation domain, or polynomial degree directly. n>=5. Radius three and redundancy three only; no claim about larger radii, where the Q-graph is replaced by higher secant geometry."
+}

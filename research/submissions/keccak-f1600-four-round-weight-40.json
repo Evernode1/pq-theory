@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: every four-round Keccak-f[1600] differential trail has weight at least 40 (up from 39)",
+  "claim": "Selected theorem keccak_f1600_four_round_weight40: PR #376's keccak_f1600_four_round_weight39 statement verbatim with 39 replaced by 40 (pinned EthLib Keccak round and lambda, the exact row restriction weight written out): for all round indices r s t and all states a b c d with a nonzero and real round-transition witnesses a -> b -> c -> d, 40 <= wt a + wt b + wt c + wt d. Write A, B, C, D for the four weights and assume A+B+C+D <= 39. PR #92's three-round bound (through PR #140's tri32) gives D <= 7. (1) d in theta's kernel inside one slice: PR #140's oneSlice32 gives 2+32+2+4 = 40. (2) d in the kernel over two or more slices with D <= 6: PR #376's kern6 and p3 give 40. (3) d outside the kernel with at least four theta-affected slices: projecting only the four selected columns onto the rows of lambda(d) (each column meets a row at most once, and a row with k hits costs at least min(k,4)) sharpens PR #292's chargeN to C + 2D >= 40, so the total is at least 41. (4) d outside the kernel with at most three affected slices: for D <= 3 lambda(d) lies in one slice and oneSlice32 gives C >= 32; for D = 4..6 PR #376's p4s and p5 apply. (5) D = 7, outside the kernel with at most three affected slices (Out7): a weight-7 lambda(d) has two heavy rows (impossible, PR #376's p4sW generalized) or two singletons plus one heavy row; a bounded walk over the column-parity run (shortRun) and a per-slice row count give C >= 25. (6) D = 7, d in the kernel over two slices (Kern7): if A+B+C <= 32, PR #92's sixteen_le_rows saturates every row of lambda(c) at cost 2, so lambda(c) = d (bridge, tight); d is then two 2-bit columns whose lambda image shares one row, and a kernel-checked table over the normalized configurations exhibits two odd columns of theta(c) at z-distance 5..59, which the parity-run lemma excludes; hence A+B+C >= 33.",
+  "novelty": "Checked on 2026-12-13 against all pq-theory PRs: the credited four-round bound is 39 (PR #376, merged and credited) and no open PR claims more for four rounds. PR #376's limitations state that going further needs density lemmas for a last round of weight 7. This record handles exactly that last round (Kern7 and Out7) and sharpens the four-affected-slice charge, giving 40. The value 40 is far below the known four-round trail minimum from the Keccak team's searches, so this is a formalization step, not a new cryptanalytic fact.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/376",
+      "relationship": "Dependency: credited four-round bound 39. Its theorem appears in the final proof term; its lemmas kern6, p3, p4s, p5, the P4W walk machinery behind p4sW, nrows, affSlices, rows_weight, rows_same, nbits, nbits_lambda and nbits_weight are called, never copied. Its stated open case (last round of weight 7) is what this record closes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "Dependency: credited four-round bound 38; its chargeN and rho table T are reused for the four-affected-slice case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Dependency: credited four-round bound 37; tri32, two8, oneSlice32, four_of_slices, kernel and slice lemmas and the Trail20 framework are reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Dependency: exact three-round bound 32 and sixteen_le_rows; used through PR #140's bridge to bound the last round and directly to saturate the rows of lambda(c) in the kernel case."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen and Van Assche, Differential propagation analysis of Keccak (FSE 2012): column-parity kernel, affected columns and runs of odd columns, which the parity-run arguments follow."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+      "relationship": "Mella, Daemen and Van Assche, New techniques for trail bounds and application to differential trails in Keccak (ToSC 2017): computer-assisted trail-weight bounds far above 40 for four rounds. This record formalizes a much weaker bound in Lean and claims no discovery."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "The kernel, affected-column and parity-run vocabulary used in the case analysis comes from this paper; every case is proved in Lean.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549), years before this repository."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Establishes by computer search four-round differential trail bounds far above 40; the present value is implied by it.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "No discovery is claimed. Python scans of theta, rho and pi (all lambda(d) of weight 2..7 with at most three affected slices, and the 1600 normalized two-column kernel configurations) only sized the Lean case analysis; every case used in the theorem is proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-four-round-weight-40.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-four-round-weight-40.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem keccak_f1600_four_round_weight40; dependencies pr-92-c3036d38492c-226234d37f41, pr-140-d777f971c78a-0b5b5824db6b, pr-292-f2a764b4411f-9484c355db23, pr-376-ac3245ad17c1-5f436742db13. Locally, Lean 4.36.0 compiles the monolithic assembly of all four dependencies plus this bundle in 472 s on 2 CPUs, versus 460 s and the same peak memory for PR #376's own assembly. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "KeccakTrail.keccak_three_round_trail_weight appears in the final proof term and is applied through PR #140's tri32; sixteen_le_rows is applied to b and c in the kernel weight-7 case (tight).",
+      "importance": "Essential: it bounds the last round by 7 and forces lambda(c) = d in the kernel weight-7 case."
+    },
+    {
+      "id": "pr-140-d777f971c78a-0b5b5824db6b",
+      "use": "keccak_f1600_four_round_weight37 appears in the final proof term; tri32, two8, oneSlice32, four_of_slices, forward_slices, kernel_pair, on_transport and the Trail20 framework are reused.",
+      "importance": "Essential: the bridge to PR #92, the one-slice cases and the kernel vocabulary come from it."
+    },
+    {
+      "id": "pr-292-f2a764b4411f-9484c355db23",
+      "use": "keccak_f1600_four_round_weight38 appears in the final proof term; chargeN and the rho table T carry the four-affected-slice charge.",
+      "importance": "Essential: the charging lemma behind case (3)."
+    },
+    {
+      "id": "pr-376-ac3245ad17c1-5f436742db13",
+      "use": "keccak_f1600_four_round_weight39 appears in the final proof term; kern6, p3, p4s, p5, the P4W walk machinery, nrows, affSlices, rows_weight, rows_same, nbits, nbits_lambda and nbits_weight are called for every case with D <= 6 and inside the D = 7 cases.",
+      "importance": "Essential: all cases with a last round of weight at most 6 come from it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder coordinated Codex and Claude on this formalization. Codex wrote the endpoint enumeration, the weight-7 shape classification, the parity-run and per-slice row lemmas and both weight-7 cases (Kern7, Out7). Claude wrote the case wrapper four40, the sharpened four-column charge p4g', the lambda(c) = d bridge and tight, the dependency setup, assembly and timing. The D <= 6 cases are PowerVANO's (PR #376); the charge and earlier bounds come from PRs #292, #140 and #92."
+  },
+  "limitations": "Proves 40, one above the record; the exact four-round minimum is far higher. Going further needs density lemmas for a last round of weight 8. A statement about individual trails with independent per-round witnesses, not about differentials. The proof is a kernel-checked case analysis whose hosted cost is expected to be close to the budget."
+}

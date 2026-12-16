@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp modular subset-sum recording for overlapping supports with private pivots in fresh compressed phase batches",
+  "claim": "Over any finite abelian group of size M, take q=|C|+|I| fresh phase cells and normalized amplitudes on retained orthogonal labels. For each i in I test whether its private cell and all cells of S_i in C are filled and sum to t_i. On label a let K_a count tests with all characters nonzero. The mass recording at least one test is exactly the label-weighted mean of 1-(1-1/M)^K_a, at most 1-(1-1/M)^|I|. For M>1 equality holds iff every supported label activates every tested cell. A nonzero character exists and using it throughout attains equality. Taking ZMod M and |S_i|=k-1 gives modular k-sums.",
+  "novelty": "Shared coordinates may overlap arbitrarily and induce correlated residual targets. Conditioning on their option-valued record leaves one private completion per enabled test. Factoring the miss mass gives an exact exponent rather than a union bound and identifies all extremizing supports.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase and CommutatorBound",
+      "relationship": "Uses the pinned fresh phaseCell column and cellAmp norm identity; the overlapping sum tests and equality criterion are derived here."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by factoring the complement over private coordinates. Comparison limited to the supplied digest and pinned API, not a comprehensive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-private-pivot-modular-sums.json",
+    "reproduce": "Check Main.modularRecording in the version-2 bundle with Lean 4.36.0 and policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted derivation and Lean formalization of the exact mass and equality criterion.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fixed fresh addresses, retained labels and a private pivot per test. Not unrestricted k-subset search or adaptive repeated queries."
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon curves (d-1)t+s steps past k+(d+2)t<=n: d times the line count of close seeds, every s and every length",
+  "claim": "Selected theorem RSCurveCore.result (Lean 4.36.0, Mathlib, dependencies: credited #641, #460 and #293; axioms propext, Classical.choice, Quot.sound), four parts. Setting (#293): power batching of degree d, words u_0..u_d on a domain D of n points of a field batched with the powers of a seed z into sum_j z^j u_j; a seed is close when its word agrees with a polynomial of degree < k off at most t points (Close), and a joint fit is one set of at most t points off which every u_j does (Joint). The curve is S steps past the unique-decoding curve condition when k + (d + 2) t = n + S. Lines (#295's IsClose and HasJointFit) are the case d = 1, s steps past k + 3t <= n when k + 3t = n + s. (1) Composition, every field: if the line u + w v (dimension k >= 1, radius t) has no joint fit and every w in W is a close seed, then the degree-d curve u + z^d v (u_0 = u, u_d = v, other words 0), d >= 1, has no joint fit and every z with z^d in W is a close seed. Proof: the curve's word at z is the line's word at w = z^d, so error set and decoder carry over; a joint fit (U_j) of the curve gives the joint fit (U_0, U_d) of the line. Dimension and radius are unchanged, so a line s steps past gives a curve (d - 1) t + s steps past. (2) Every length: for all d >= 1, c <= j, s = 3j + 1 - c <= t and every n with M = floor((n - c)/(t - j)) >= 3 there are a prime p, a domain of exactly n points of F_p, k with k + (d + 2) t = n + (d - 1) t + s and a degree-d curve with no joint t-fit and d M close seeds. Proof: #293's fibre domains for X^(d e), e = t - j, give M + 2 values l each with d e roots x; the d-th powers y = x^d form the full X^e-fibre of l (e points, counted by roots of X^e - l and X^d - y) and the e-th powers z = x^e the d roots of z^d = l. #641's core attainment (its selected theorem, part 1) on these X^e-fibres over M values, with a core of c points from the two spare fibres, gives a line with no joint fit whose close seeds are the M values; (1) turns it into a curve with d M close seeds z; #460's padding lemmas (pad_close, pad_no_joint, from #431) add the remaining points. (3) Every number of steps: with j = floor((s - 1)/2) and c = 3j + 1 - s, (2) holds for every s >= 1 with s != 2 and s <= t; for s = 1 a degree-d curve (d - 1) t + 1 steps past has d floor(n/t) close seeds for every n >= 3t. (4) Instance: at (d, t, n) = (2, 2, 20), three steps past (k = 15), a quadratic curve has no joint fit and 20 close seeds, more than max(d(t + 1), floor((n + S - 1)/t)) = 11.",
+  "novelty": "Checked on 2026-12-13 against all pq-theory records and the open PRs up to #684. For power-batched curves past k + (d + 2) t <= n the credited exact counts are max(d(t + 1), floor((n + S - 1)/t)) one step past (#293), two steps past for d t >= 3, and for 2S <= d + 1 (#353); beyond that #353 proves only the attainment floor((n + S - 1)/t), one close seed per fibre, for S <= d t, and #337 gives a single (d, t, S) = (2, 1, 2) example above the bound form. No record gives a curve count growing like d n / t. This record transfers every line family to curves by the substitution w = z^d (part 1), and with #641's core family gives, for every d and every s (s != 2, s <= t), d floor((n - c)/(t - j)) close seeds (d - 1) t + s steps past at every length: at S = (d - 1) t + 1 this is d floor(n/t) against the known floor(n/t) + d - 1, so the bound form max(d(t + 1), floor((n + S - 1)/t)) fails by a factor close to d once 2S > d + 1 (part 4 is a checked instance). The composition is elementary; the content is that it is exact on the core family (no joint fit survives) and that fibre domains for X^(d e) realise it at every length.",
+  "limitations": "Lower bounds (attainment) only: no upper bound for curves with 2S > d + 1 is proved, so whether d floor((n - c)/(t - j)) is the maximum (d - 1) t + s steps past is open. The curves of part (2) are special (only u_0 and u_d nonzero, u_d a line direction); curves at S steps past with S not of the form (d - 1) t + s, s != 2, s <= t (in particular S <= (d - 1) t) are not covered. The every-length construction works over some prime field (p = 1 mod d e, from #293's fibre domains), not over a prescribed field, and needs floor((n - c)/(t - j)) >= 3. Ordinary correlated agreement for one curve only: no mutual form, interleaved words, list decoding or protocol soundness.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/641",
+      "relationship": "Credited core family of lines for every s (same contributor); its selected theorem (core attainment, part 1) is the line that part (2) composes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Credited curves one step past; defines Close and Joint and supplies the fibre domains used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/353",
+      "relationship": "Credited curves s steps past for 2s <= d + 1 with attainment floor((n + s - 1)/t) for s <= d t; part (3) exceeds that attainment by a factor close to d. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/460",
+      "relationship": "Credited lines three steps past (same contributor); its line/curve dictionary and padding lemmas are used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/431",
+      "relationship": "Credited padding lemma (same contributor), used through #460."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/337",
+      "relationship": "Records a single curve example (d, t, S) = (2, 1, 2) above the bound form; part (4) and part (3) give such excess for every d >= 2 and t at S = (d - 1) t + s."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines correlated agreement for Reed-Solomon lines, whose exact close-seed counts the credited records and this record study.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "The curve word sum_j z^j u_j with only u_0 = u and u_d = v is the line word at w = z^d, so a curve inherits the close seeds of a line through any d-to-1 map onto them; choosing the line's seed values as d-th powers (fibre domains of X^(d e)) makes each line seed lift to d curve seeds while the core family's no-joint-fit argument (on v alone) is untouched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-curve-past-line-core-family.json",
+    "reproduce": "Run pnp check research/submissions/rs-curve-past-line-core-family.json --lean, or submit a claim for hosted Lean. Selected theorem: RSCurveCore.result (dependencies pr-641, pr-460, pr-293 and pr-599)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-641-8b1c10a72f33-67100302c094",
+      "use": "Its selected theorem result, part 1 (core attainment on full fibres of a polynomial plus a core, every field), supplies the line with no joint fit whose close seeds are the fibre values; it is applied in curve_every_length and referenced in the proof of result.",
+      "importance": "Supplies the line family that is composed into curves."
+    },
+    {
+      "id": "pr-460-3457a9b5492d-411b5c4a477d",
+      "use": "Its line/curve dictionary (lw, lw_sum, isClose_iff, hasJointFit_iff) is used in compose, compose_close and compose_joint, and its padding lemmas pad_close and pad_no_joint (from #431) extend the curve to every length. Its selected theorem result is referenced in the proof of result.",
+      "importance": "Supplies the dictionary between lines and degree-one curves and the padding step."
+    },
+    {
+      "id": "pr-293-03f669a2f16e-7493ce9adf4e",
+      "use": "Its definitions Close and Joint state the curve parts, and its fibres lemma supplies the prime field and the X^(d e)-fibre domains. Its selected theorem curve_one_step_past is referenced in the proof of result.",
+      "importance": "Supplies the curve vocabulary and the fibre domains."
+    },
+    {
+      "id": "pr-599-cc158a968004-82ea989bffa6",
+      "use": "Its selected theorem result (lines five steps past: the bound max(t + 1, floor((n - 2)/(t - 2))) for t >= 9 and exactness at every length) is referenced in the proof of result; it is the line case d = 1, s = 5 of the curve family here.",
+      "importance": "Cross-reference for the line case at s = 5; the curve results here are proved from #641, #460 and #293."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the composition w = z^d and its exactness on the core family, the fibre-domain realisation with d-th powers, and proved all four parts. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

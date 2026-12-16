@@ -1,0 +1,66 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact inverse-centre agreement spectrum against RS(q,2), using root and ordered-pair double counting plus the direct classification and two-to-one parametrization of agreement-three lines.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "InverseCentreSpectrum.inverse_centre_exact_spectrum. Let F be a finite field of cardinality q, agree a b = #{x in F : x^-1 = a*x+b} (with 0^-1 = 0) for the dimension-two Reed-Solomon code of affine lines on all of F against the inverse centre, and lines i = #{(a,b) : agree a b = i}. Then every line has agree a b <= 3. If (2:F) != 0, the exact spectrum is lines 3 = (q-1)/2, lines 2 = (q-1)(q-3)/2, lines 1 = (5q-3)/2, and lines 0 = (q-1)^2/2. If (2:F) = 0, agreement exactly three is impossible and the exact spectrum is lines 3 = 0, lines 2 = q(q-1)/2, lines 1 = q, and lines 0 = q(q-1)/2. The Lean statement uses the equivalent division-free multiplied forms. For q > 9, agreement three is below the Johnson threshold 3^2 = 9 < q, so this gives the exact below-Johnson list size at agreement three in every characteristic: (q-1)/2 in odd characteristic and 0 in characteristic two.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/inverse-centre-rs2-spectrum.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/inverse-centre-rs2-spectrum.json --lean under Policy v7. Select InverseCentreSpectrum.inverse_centre_exact_spectrum; its conjuncts are the agreement bound, the odd-characteristic exact spectrum, and the characteristic-two exact spectrum with the agreement-three gap."
+  },
+  "kind": "lemma",
+  "limitations": "Dimension-two code on the full finite field only, centre x^-1 with 0^-1 = 0. The theorem is exact in every characteristic; the below-Johnson interpretation at agreement three requires q > 9.",
+  "novelty": "Monomial and polynomial centres against RS(q,2) are well covered on this track (cubic spectrum PR 623/628, quartic centre PR 556, parabola census PR 416, degree-(d+1) centre list size PR 419), but the inverse centre is not a polynomial centre and no inverse/hyperbola centre spectrum was found in credited or open work. This submission determines the full agreement spectrum in every characteristic, including the characteristic-two agreement-three gap: agreement-three lines are exactly (t^2)^-1 X for t != 0 in odd characteristic, a two-to-one parametrization giving (q-1)/2 such lines, and there are none in characteristic two because squaring is injective there. The credited factorial moments (PR 357) alone do not determine the four spectrum levels; the direct agreement-three classification closes the system.",
+  "prior_art": [
+    {
+      "reference": "T5: exact factorial moments of RS agreement to any centre (credited on this track, PR 357)",
+      "relationship": "Gives general first and second factorial moment identities for any centre; alone they do not determine the four spectrum levels. The present proof adds the direct agreement-three classification for the inverse centre, including its characteristic-two vanishing."
+    },
+    {
+      "reference": "Summit T5: exact list size C(q,d+1)/q for degree-(d+1) centres of RS[q,d] (credited on this track, PR 419)",
+      "relationship": "Polynomial centres only; the inverse centre x^-1 is not a polynomial function of degree d+1 and is not covered. The present result is the full spectrum, not only the top list size."
+    },
+    {
+      "reference": "Summit T5.2/T5.4: cubic centre x^3 vs RS(q,2) exact agreement spectrum in every characteristic (open on this track, PR 628; restricted version PR 623)",
+      "relationship": "Neighbouring centre and dimension, same moment method, but a different centre with a different characteristic split (characteristic three there, characteristic two here) and different spectrum formulas."
+    },
+    {
+      "reference": "Summit T5.2/T5.4: quartic centre x^4 vs RS(q,2) agreement-3 gap iff -2 nonsquare (credited on this track, PR 556)",
+      "relationship": "Polynomial centre, excludes characteristic three, and gives only partial quartic information; it does not determine the inverse-centre spectrum."
+    },
+    {
+      "reference": "T5: exact agreement census of dimension-two Reed-Solomon lines against the parabola word over F_p (open on this track, PR 416)",
+      "relationship": "Quadratic polynomial centre over prime fields; the present result is the inverse centre over every finite field, including characteristic two."
+    },
+    {
+      "reference": "Summit T5: full-length extended RS(q,2) deep holes exist iff characteristic two, nearest list exactly q(q+1)/2 (open on this track, PR 621)",
+      "relationship": "Extended code and deep-hole existence/list at the covering radius; the present result is the full-length (non-extended) code against the specific inverse centre at every agreement level."
+    },
+    {
+      "reference": "Summit T5.2: sharp RS line lists below Johnson: L_t t(t-1) <= n(n-1) at every agreement t (credited on this track, PR 514)",
+      "relationship": "General list-size upper bound; it does not give the exact inverse-centre list size or the other spectrum levels."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched credited and open PR titles and GitHub issue search on pq-theory for inverse centre, hyperbola, inverse function, monomial centre, deep hole, agreement spectrum and centre spectrum. Nearest neighbours: credited factorial moments PR 357, credited degree-(d+1) centre list size PR 419, open cubic-centre spectrum PR 628/623, credited quartic centre PR 556, open parabola census PR 416, open extended-RS deep holes PR 621 and credited line-list bound PR 514. Inverse centre and hyperbola searches returned no competing PR. Search is not exhaustive.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for Reed-Solomon codes or the inverse function.",
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "relationship": "Background on Reed-Solomon codes and list decoding; the inverse-centre spectrum is proved here from first principles by double counting.",
+        "title": "Reed-Solomon error correction"
+      }
+    ]
+  },
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding below Johnson, exact finite-family agreement spectrum",
+  "schema_version": 3,
+  "title": "Summit T5.2/T5.4: inverse centre x^-1 vs RS(q,2) exact agreement spectrum in every characteristic, characteristic-two gap at agreement 3"
+}

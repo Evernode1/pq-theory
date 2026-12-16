@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: exact folded Reed-Solomon distance N-(k-1)/m and unique-decoding frontier, minimizers on every prescribed zero-block set",
+  "claim": "Summit T5.2 folded Reed-Solomon frontier, Lean 4.36 with Mathlib imports. Evaluation points x : Fin N -> Fin m -> F are injective, so the folded code of dimension k consists of degree < k polynomials read in N blocks of width m; block weight counts blocks where a polynomial is not identically zero and block distance counts blocks where a received word differs from a codeword. Main theorem FoldedRS.folded_rs_distance_frontier proves jointly, for 0 < m, 0 < k and k-1 < N*m, with d = N - (k-1)/m: (1) every nonzero degree < k polynomial has block weight at least d, with equality iff it vanishes on exactly (k-1)/m full blocks, so minimizers are classified by their zero-block count; (2) the bound is attained on every prescribed set T of (k-1)/m blocks, by the product of linear factors over the points of T, whose zero blocks are exactly T; (3) unique decoding below half the distance: two degree < k codewords both within block distance r of one received word are equal whenever 2r < d; (4) sharpness at the frontier: at radius ceil(d/2) there are two distinct degree < k codewords and a received word within that radius of both, obtained by splitting a minimum-weight codeword's support. Hence d is the exact minimum block distance of the folded code and ceil(d/2) is the exact radius where unique decoding first fails, the threshold that beyond-Johnson folded list decoding (T5.2) must start from. The obstacle is that vanishing on a full block costs m roots while degree only budgets k-1 roots, so the floor (k-1)/m, not a real-valued rate expression, is the exact quantity; the attainment product must also be shown nonzero outside T using injectivity of all Nm evaluation points.",
+  "novelty": "No credited or open pq-theory submission states the folded code's exact minimum block distance or its unique-decoding radius frontier: the folded neighbours prove list-size bounds beyond unique decoding at special dimensions or via pair-sum fibers, and capacity list decoding, all of which start past the radius determined here. This submission determines that starting radius exactly, with minimizer classification and attainment on every prescribed zero-block set, in one joint frontier statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/480",
+      "relationship": "Open T5.2 Guruswami-Wang capacity list decoding for folded Reed-Solomon codes; it decodes far beyond the unique-decoding radius and does not state the exact minimum block distance or the radius where uniqueness first fails."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/221",
+      "relationship": "Open exact folded list sizes beyond Johnson at dimension m+1 and length at most m+1; special-parameter list bound, not the general distance/unique-decoding frontier for arbitrary N, m, k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/192",
+      "relationship": "Open folded list cap beyond unique decoding via pair-sum fibers for arity at least two; assumes the beyond-unique-decoding regime rather than determining its exact onset radius and minimizers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/463",
+      "relationship": "Credited folded mutual correlated agreement to one block above overlap; correlated-agreement statement, not minimum distance or unique-decoding sharpness."
+    }
+  ],
+  "research_direction": "Summit T5.2: exact folded Reed-Solomon minimum block distance and unique-decoding radius frontier underneath beyond-Johnson folded list decoding.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/FOCS.2008.50",
+        "title": "Explicit codes achieving list decoding capacity: error-correction with optimal redundancy",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Atri Rudra"
+        ],
+        "relationship": "Introduces folded Reed-Solomon codes and their list-decoding analysis; the exact minimum block distance and unique-decoding frontier formalized here is the threshold that analysis starts from.",
+        "priority_evidence": "Published at FOCS 2008."
+      }
+    ],
+    "discovery_basis": "Checked all 510 open/closed/merged pq-theory PR titles on 2026-12-13 plus title-concept searches (folded distance, folded minimum weight, unique decoding frontier, block weight, zero block); only folded list-decoding neighbours #480/#463/#221/#192, read at statement level, none stating the distance frontier. Classical folded Reed-Solomon distance theory (Guruswami-Rudra) formalized as an exact joint frontier; no discovery claimed for the underlying mathematics."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folded-rs-distance-unique-decoding-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on FoldedRS.folded_rs_distance_frontier; local Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Exact distance and unique-decoding frontier only: no list-size bound beyond the frontier, no correlated agreement, and no decoding algorithm. Evaluation points are an arbitrary injective N-by-m grid over a field with decidable equality; the geometric folding structure (consecutive powers) is not needed for the distance and is not assumed."
+}

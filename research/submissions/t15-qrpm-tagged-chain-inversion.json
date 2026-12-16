@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.5: Tagged Winternitz chain inversion in the bidirectional QRPM: one query budget and an unavoidable blind term",
+  "claim": "qrpm_tagged_chain_inversion treats m ≥ 1 links of one Winternitz chain (radix w = m+1). Let N = |Y|, C = |Z|. Independently sample a uniform seed s and a uniform permutation P of Y × Z. From s, step i sends a to the first component of P(pad(i,a)), with injective pad. Give the program every positive chain value, including the tip, and q total coherent queries to either direction of this same P. It returns a candidate start and can select a list of steps. Assume mN ≤ C and 2m ≤ C.\n\nThe probability of exact seed recovery OR a merge of the candidate and honest walks at a listed step (different before, equal after) is at most (4 + 4k + 64q²)/N for lists of size at most k. For one adaptively named step this is (8 + 64q²)/N, independent of m. The theorem also bounds the summed VCVio index mass on any m+1 distinct full-state addresses, pairing each forward input a with the inverse input P(a), by q.\n\nFor ordinary tip verification, without naming a merge, success is at most (4 + 4m + 64q²)/N, hence at most (4 + 64Q²)/N for a combined budget Q ≥ q+m including verifier calls. For m = 17, N = 2^256 and q ≤ 2^60 it is below 2^-128. Conversely, for every fixed pair of starts, if H of the T permutations give equal tips then m(C−mN)(T−H) ≤ NCH (natural subtraction). For m = 17, N = 2^256 and C ≥ 1024N, this gives H/T > 16/N. Even a fixed guess with no queries therefore rules out the one-witness bound for ordinary verification.",
+  "novelty": "The merge input is not the program's output: it is computed by iterating the very permutation that will be switched. For each possible meeting address transpose it with a partner outside the padded domain. Injective step tags preserve the candidate prefix up to that address, and inequality at the meeting preserves the entire disclosed honest suffix. In the base run the candidate path therefore supplies a list of addresses whose size bounds the baseline charge. Summing over all step/word pairs spends one forward-plus-inverse mass budget. The other side of each transposition is summed over unseen suffixes; mN ≤ C absorbs even repeated targets. A separate first-link switch hides the seed despite disclosure of every later digit.\n\nThe reverse count starts with a nonmerging pair and forces a meeting at a chosen step. The switched prefix recovers the input, and meetings at distinct steps have disjoint images. This isolates why one global query charge does not remove the blind term in the unmarked endpoint game. Neither direction replaces the permutation with independent functions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/412",
+      "relationship": "Same-author multi-step WOTS+C and Merkle/XMSS signature security in the bidirectional QRPM (pr-412-05125e61ca26-3d140dc8e088). That proof analyzes an adaptive signature game; it does not establish this standalone marked/unmarked single-chain inversion theorem, the general k-list merge bound (4+4k+64q²)/N, or the formalized reverse-count converse m(C-mN)(T-H) <= NCH proving the blind term is unavoidable (H/T > 16/N for m=17 with zero queries)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/364",
+      "relationship": "Adaptive binary WOTS+C with a single permutation call per chain. We adapt its paired loads and switching toolkit. Here one chain has many links; its verifier computes the candidate's meeting address and we bound both marked and unmarked inversion. We do not claim the adaptive signing theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/156",
+      "relationship": "Separates a blind term from a length-free query term for a planted-endpoint random-function chain. Here the seed and a single shared permutation are uniform, both directions are queryable, all positive digits are disclosed, and the blind term is bounded rather than evaluated exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "QROM WOTS+C security. The deterministic-table hybrid and event lemmas are reused via the adaptation in #364; the QROM signature theorem itself is not invoked."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-031-68391-6_7",
+      "relationship": "Carolan and Poremba study one-wayness of a single-round sponge with invertible permutations. This result concerns tagged iteration, disclosed intermediate outputs and adaptive merge witnesses."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/778",
+      "relationship": "WOTS+C motivates the positive-digit to digit-zero inversion game. The result addresses one chain, not the fixed-sum encoding or a reduction from the full signature game."
+    }
+  ],
+  "research_direction": "Summit T1.5: quantum inversion and target collisions for multi-step WOTS+C chains using a shared ideal permutation.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/364",
+        "title": "Adaptive strong unforgeability of binary WOTS+C with a single-round sponge in the bidirectional QRPM",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Adapted DuplexOTS through charge, in particular generalizing swap_bound to arbitrary events. The multi-step joint charge, prefix transport, merge list and reverse counting argument are new here.",
+        "priority_evidence": "pq-theory PR 364, head ac58e38004b35d3a726ad38f7f5e7c13e46c82e5."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+        "title": "One WOTS+C signature is unforgeable in the QROM",
+        "authors": [
+          "acastellana (GitHub)"
+        ],
+        "relationship": "CellHybrid deterministic-table and event helper proofs from the CC0 source via #364. The selected random-function theorem does not imply this permutation result.",
+        "priority_evidence": "Credited pq-theory contribution pr-32-d333c95e01f0-a4d565012d0f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/412",
+        "title": "T1: Adaptive strong unforgeability of multi-step WOTS+C and Merkle signatures in the bidirectional QRPM",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Parallel same-author multi-step QRPM work sharing the paired-load toolkit from #364. No code from #412 is imported; this submission proves the standalone marked/unmarked chain-inversion bounds and the reverse-count converse showing the blind term cannot be eliminated.",
+        "priority_evidence": "Merged pq-theory PR #412, credited as pr-412-05125e61ca26-3d140dc8e088."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/156",
+        "title": "QROM inversion of a tagged Winternitz chain without a length factor in the query term",
+        "authors": [
+          "Lord-Bogdanoff (GitHub)"
+        ],
+        "relationship": "Prior formulation of the separation between blind verification and query cost for tagged chains, in a different oracle model. No code from this proof is required.",
+        "priority_evidence": "pq-theory PR 156, head 5aecd808f71ce2951cb3eb135707aef1f0893e55."
+      }
+    ],
+    "discovery_basis": "Jointly charging the candidate path across step tags, then reversing the switching argument to test whether the query bound could also remove blind verification loss."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t15-qrpm-tagged-chain-inversion.json",
+    "reproduce": "Run pnp check research/submissions/t15-qrpm-tagged-chain-inversion.json --lean with the track-pinned Policy v7 environment. The bundle is self-contained over VCVio and QuantumFoundations."
+  },
+  "dependencies": [],
+  "limitations": "One ideal-permutation chain. A WOTS+C signature digit greater than zero and the public tip are both included in the disclosed vector; the forgery target here is digit zero. No adaptive full-signature, arbitrary digit-pair, multi-chain or XMSS theorem. Marking the merge is extra output, not required by ordinary WOTS+C. Without marks, the adversary-only bound has a linear additive blind term; the length-independent combined-budget version charges the m verifier calls. The width condition is sufficient, not shown necessary. The mass statement applies to any injective list of m+1 addresses, including a separately tagged terminal cell; the walk itself makes m calls. There is no Keccak instantiation, capacity-carrying duplex state, or state-restoration claim.",
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the joint list charge, chain switching, inversion and reverse counting bounds with AI assistance. Adapted the paired permutation toolkit of playfaculty (#364) and the deterministic-table lemmas of acastellana (#32)."
+  }
+}

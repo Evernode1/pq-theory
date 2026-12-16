@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: Exact reachable-collision instability and adaptive recording for domain-separated Merkle-Damgard",
+  "claim": "For finite blocks B and finite additive answer group Y of size N, use addresses (none,b) at initialization and (some state,b) thereafter. Let P detect two different fully recorded lists with equal nonempty digest, reading lists right to left. Every such database contains a primitive collision. Under uniform answers, for q sequential q-truncated compressed queries with arbitrary finite workspace and interleaved unitaries commuting with P, from P psi_0 = 0, final projected mass is at most 6 min(q-1,N)/N times the squared sum of pre-query state norms (natural subtraction). If Option Y embeds in B, the event's partition instability is exactly min(q-1,N)/N.",
+  "novelty": "The projector tests reachable message collisions, not arbitrary collisions among stored cells. A fresh edge may unlock a previously disconnected collision without repeating a stored output. Charge each occupied edge once: its output if its source is reachable, otherwise its source. Outside these charges the update cannot flip the event. A first-block star attains the resulting instability.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.ProjectorEvent and Instability",
+      "relationship": "Uses the generic factor-six projector estimate and uniform flip supremum; proves the specific path event calculation."
+    },
+    {
+      "reference": "pq-theory #219, tagged Merkle forest",
+      "relationship": "Instead of a direct product over tree tags, this counts the effect of activating dormant paths in one shared iterative hash database."
+    }
+  ],
+  "research_direction": "Summit T1.1 adaptive compressed-oracle binding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the reachable versus dormant edge charge and a matching uniform flip witness for the list fold."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/md-adaptive-reachable-instability.json",
+    "reproduce": "Verify MD.adaptive with the pinned Lean 4.36 policy v7 bundle checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted derivation and Lean formalization."
+  },
+  "limitations": "Sharpness concerns instability, not optimal quantum success. No decompression or unrecorded outputs."
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp characteristic-dependent common-list caps at the Reed–Solomon distance boundary",
+  "claim": "Let d be positive, n=3d, and consider ordinary Reed–Solomon evaluations of degree at most d. If two arbitrary received words are at Hamming distance 2r, at most four codewords are within radius r of both, and at most three in characteristic other than two. Both caps are attained at length six, dimension three and radius three: over GF(8) and GF(11), respectively.",
+  "novelty": "Uses the extremal partition of pairwise agreement sites and a polynomial identity forced by two cross matchings to exclude a fourth common candidate in odd characteristic. Provides sharp separate Hamming-radius witnesses, rather than only per-coordinate list recovery or a single-centre count.",
+  "research_direction": "Summit T5: exact Reed–Solomon correlated agreement across two centres at the triangle-equality boundary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/109",
+      "relationship": "Global codeword option sets and mixer thresholds. The received words here are arbitrary with separate Hamming radii; the claim is an exact characteristic-dependent cap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1144",
+      "relationship": "Site-list moment and packing theory. Here the cross-matching polynomial identity yields a strict odd-characteristic bound and sharp two-centre radius witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/240",
+      "relationship": "Single-centre ternary Legendre-translate code; the present theorem concerns the intersection of two ordinary polynomial evaluation lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/94",
+      "relationship": "Joint multiplier-system lists, not the intersection of two ordinary equal-radius balls with centres at distance twice that radius."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the equality partition and matching identity; certified sharp witnesses and independently replayed Hamming lists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-midpoint-two-center-characteristic-cap.json",
+    "reproduce": "Run pnp check research/submissions/rs-midpoint-two-center-characteristic-cap.json --lean. Root: Midpoint.contribution."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcBE38ec1268b44bBC2f84aDe008Cf0dB7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the contribution. Codex assisted the matching argument, formalization and independent replay.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Requires length exactly three times the degree cap and centre distance exactly twice the common radius. Sharpness means explicit instances attaining both caps; not that every field or parameter tuple attains them. Independent orientation histograms are not claimed as kernel theorems."
+}

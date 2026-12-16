@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.5 WOTS+C one-time QROM unforgeability without the n w^2 factor: forgery <= 26 (q+w+1)^2 / |Y|",
+  "claim": "Proves `wots_c_qrom_unforgeability_tight` over pinned `VCVio@de1c84d6`, in exactly the game of the credited T1.5 theorem `wots_c_qrom_unforgeability` (PR #8): the same `chain`, `pk`, `sign`, `verify`, the same incomparable encoding hypothesis on `enc : M -> Fin n -> Fin (w + 1)`, the same `q`-query adversary receiving `pk H sk` and the signature on a fixed `m₀`, and the same average over uniform `sk : Fin n -> Y` and uniform tweakable oracle `H : (Fin n × Fin w × Y) -> Y`. It proves honest completeness and that the forgery probability is at most `26 * (q + w + 1)^2 / |Y|`, for every `n`, `w`, finite additive group `Y` and interpretation `I`. PR #8 proves `36 * n * w^2 * (q + 1)^2 / |Y|`; the new bound has no factor in the number of chains `n` and no multiplicative factor in the chain length `w` (`w` only shifts the query count, because the reduction itself walks at most `w` chain steps). For WOTS+C parameters such as `n = 67`, `w = 16` this is more than 20,000 times smaller, and for the encodings covered by the lower bound `q^2 / (128 |Y|)` of PR #424 the advantage is pinned to `Theta(q^2/|Y|)` for `q >= w`, with constants independent of `n` and `w`. Standard axioms only.",
+  "novelty": "PR #8 bounds a forgery by a w-layer hybrid (one hybrid per chain level, costing `w` and `sqrt n` in the drift) followed by a union bound over all `n w` chain positions, which is where `n w^2` comes from. This proof replaces both steps. (1) One reprogramming step instead of `w`: averaging over the secret chain values `c` (all intermediate chain values are uniform and independent once `H` is resampled off the revealed path), the oracle is pinned at every hidden chain position at once, and a single application of the square-root reprogramming lemma releases all hidden points simultaneously; the cost is the total query mass on the hidden set, which averages to at most `(q + w) / |Y|` because each hidden point carries an independent uniform value (`sum_hidden_le`). Young's inequality with parameter 1 turns the square-root bound into `Pr_all <= 2 Pr_rel + 8 (q + w) mass`. (2) One targeted preimage bound instead of `n w` union terms: in the released game a forgery on `m₁ != m₀` must, on some chain `i` with `enc m₁ i < enc m₀ i`, map a fresh point onto the first revealed signature value; the entry point of the forgery walk into the hidden region is chosen as a function of the output (`entry`, `entry_spec`), the walk is folded into the adversary as `w` extra classical queries, and the whole event becomes a single input-dependent preimage event `H a = tgt a` bounded once by credited PR #7 (`qrom_relation_preimage_bound` with the singleton relations `{tgt a}` and `m = 1`, giving `8 (q + w + 1)^2 / |Y|`), with the hidden table supplied by the patching gadget. The `startHit` case (the signature value itself lands in the released set) contributes `1/|Y|` on average. Summing, `2 * 8 + 8 + 2 <= 26` times `(q + w + 1)^2 / |Y|`.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #8 (a4-wots-c-qrom-unforgeability, T1.5, `wots_c_qrom_unforgeability`)",
+      "relationship": "Same game and statement; this result improves its bound from `36 n w^2 (q+1)^2 / |Y|` to `26 (q+w+1)^2 / |Y|`. Its chain definitions, oracle-patching gadget and square-root reprogramming lemma (lines 1 to about 975 of the source, with its unused lemmas left out) are reproduced with attribution under its CC0/MIT/Apache license, because they are `private` in that bundle and cannot be imported; its w-layer hybrid and n w union bound are not used."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #7 (t1-qrom-tweaked-target-preimage, `qrom_relation_preimage_bound`)",
+      "relationship": "Used as the only direct dependency: one application of its preimage bound for input-dependent relations (with singleton targets) is what removes the union bound over the `n w` chain positions."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3 (a2-qrom-preimage-bound, T1.2)",
+      "relationship": "Ancestor of PR #7 (`qrom_preimage_bound`); not called directly by this proof."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #424 (WOTS+C QROM forger with success q^2/(128|Y|))",
+      "relationship": "Lower bound in the same game; together with this upper bound the advantage is Theta(q^2/|Y|) with constants independent of n and w."
+    },
+    {
+      "reference": "A. Hülsing, J. Rijneveld, F. Song, 'Mitigating Multi-Target Attacks in Hash-Based Signatures', PKC 2016, ePrint 2015/1256",
+      "relationship": "Tweakable-hash WOTS+ security argument whose multi-target loss this bound avoids in the QROM."
+    },
+    {
+      "reference": "D. J. Bernstein, A. Hülsing, S. Kölbl, R. Niederhagen, J. Rijneveld, P. Schwabe, 'The SPHINCS+ Signature Framework', CCS 2019, ePrint 2019/1086",
+      "relationship": "Tweakable hash functions and the paper-level WOTS+ QROM bounds, which carry a factor in the number of chain positions."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS QROM unforgeability): T1.5 WOTS+C one-time unforgeability with no factor in the number of chains",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2015/1256",
+        "title": "Mitigating Multi-Target Attacks in Hash-Based Signatures",
+        "authors": [
+          "Andreas Hülsing",
+          "Joost Rijneveld",
+          "Fang Song"
+        ],
+        "relationship": "Tweakable WOTS+ chain security whose multi-target factor is removed here in the QROM.",
+        "priority_evidence": "PKC 2016, IACR ePrint 2015/1256."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/8",
+        "title": "T1.5 QROM one-time unforgeability of WOTS+C",
+        "authors": [
+          "pq-theory contributor (wallet 0xd5994dab72861d3258b98449a9444f35d5aefebe)"
+        ],
+        "relationship": "Statement and game reproduced exactly; private infrastructure reused with attribution.",
+        "priority_evidence": "Merged and credited on pq-theory research."
+      }
+    ],
+    "discovery_basis": "pq-theory: on 2026-12-13 the credited T1.5 record (PR #8), its lower-bound companion PR #424 and the credited QROM lemmas (#3, #5, #7) were read; no credited or open record improves the n w^2 factor of PR #8 in its own game (search of T1.5 / WOTS / QROM titles, 2026-12-13). The proof was compiled locally with Lean 4.36.0, Mathlib fc4f59e and VCVio de1c84d."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wots-c-qrom-tight-bound.json",
+    "reproduce": "Run `pnp check research/submissions/t1-wots-c-qrom-tight-bound.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack; the bundle depends on the credited contribution pr-7-cfabf4c372a3-9d9e4ca41dbb (and, through it, pr-3-d385adc6c093-add9229dfca1)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-7-cfabf4c372a3-9d9e4ca41dbb",
+      "use": "Applies `B_0603210b001473f03df023a82c42efccdab214045d5995ac8bffb6690bf6fbeb.qrom_relation_preimage_bound` once, with `m = 1` and the singleton relations `{tgtC c a}`, to the adversary extended by the forgery walk and translated by the patching gadget.",
+      "importance": "Removes the union bound over the n w chain positions: the whole released-game forgery event is a single input-dependent preimage event."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Designed and formalized the single-step release of all hidden chain positions (mixture over chain values `sum_mix`, relative pinning `pinRel`, cell decomposition and averaging `sum_hidden_le` / `sum_hit_le`), the output-dependent entry point of the forgery walk (`entry`, `entry_spec`), the walk-extended adversary and its query bound, the patched targeted-preimage reduction `targeted_patched_bound` to PR #7, and the final accounting `core` / `origP_bound` giving 26 (q+w+1)^2 / |Y|."
+  },
+  "limitations": "Same scope as PR #8: one-time, non-adaptive signing on a fixed message `m₀`, idealized QROM with a domain-separated tweakable random oracle `H : (Fin n × Fin w × Y) -> Y`; no adaptive chosen-message signing, message hashing or grinding, Merkle tree, or full leanXMSS. The constant 26 is not optimized, and `w` still enters additively through the forgery walk, so the bound is tight only for `q >= w`. About 975 lines of PR #8 infrastructure are reproduced because they are private in that bundle."
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: few-valued RS centre proximity frontier: nonconstant agreement at most m(k-1), list above it exactly the m constants (formal)",
+  "claim": "Exact proximity/list frontier for few-valued centres of Reed-Solomon codes, over every field, every finite domain D and every centre word f on D taking exactly m = |image f| values. For every dimension k >= 1 and every polynomial p of degree < k: (1) if p is not a constant polynomial then p agrees with f on at most m*(k-1) points of D, because on each of the m value fibres agreement points are roots of the nonzero polynomial p - C c of degree < k; (2) if p agrees with f on more than m*(k-1) points then p is exactly the constant C c for one value c taken by f, and its agreement count is exactly the fibre size of c; (3) when every fibre has size > m*(k-1) the list of degree-<k polynomials agreeing with f above the threshold is exactly the set of m constant polynomials C c, c in image f, of cardinality exactly m, so the threshold list is completely classified and the bound is attained by constants; (4) dually, when every fibre has size <= m*(k-1) every degree-<k polynomial, constant or not, agrees with f on at most m*(k-1) points, an exact deep-hole style cap for few-valued centres. The two-valued case m = 2 gives: nonconstant agreement at most 2k-2, and agreement >= 2k-1 forces a constant, with list size at most 2 above the threshold.",
+  "novelty": "Few-valued centre proximity is absent from this track: title sweep of 873 research PRs on 14 Dec 2026 (latest #873) returned indicator centre 0, few-valued 0, two-valued centre 0 and constants only 0. Nearest are ZK masking in RS proximity tests #873 (mask codeword iff and bad-mask count at agreement k+1, no few-valued centre classification), extension-valued centres as erasures #518 (values outside the field, list at agreement k), RS covering radius and deep hole census #520 (specific domains, no image-size threshold), interleaved GRS list capacity at agreement k #429, and the queued RS(19,3) centre spectra #833/#861 and RS line recovery #713, which concern specific centres and corrupted line answers. None states the m*(k-1) nonconstant agreement cap, the exact constant-only list above it, or the fibre-size dichotomy.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/873",
+      "relationship": "ZK masking in RS proximity tests: mask never helps a far word iff it is a codeword, bad-mask count at agreement k+1. Masking polynomials; no few-valued centre agreement cap or constant-only list classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/518",
+      "relationship": "Extension-valued centres are exact erasures for RS list size at agreement k. Values outside the base field; here the centre takes few values inside the field and the threshold is m*(k-1)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/520",
+      "relationship": "Reed-Solomon covering radius, deep hole census and sharp list maximum on specific domains. No general image-size fibre dichotomy for arbitrary few-valued centres."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/429",
+      "relationship": "Interleaved GRS list capacity at agreement k is C(n,k). Interleaved codes at agreement k; not single-code few-valued centres above m*(k-1)."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: few-valued centre list frontier.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/FOCS46700.2020.00093",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Establishes proximity gaps and correlated agreement for Reed-Solomon codes, the T5 setting in which this few-valued centre list frontier sits.",
+        "priority_evidence": "FOCS 2020; RS proximity gaps long predate this formalization."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-14 over pq-theory (873 research PR titles swept, latest #873; indicator centre, few-valued, two-valued centre and constants only all returned 0). Nearest #873 masking, #518 extension-valued centres, #520 covering radius. The exact frontier (nonconstant agreement at most m*(k-1) for an m-valued centre, list above the threshold exactly the m constants when fibres are large, universal cap when fibres are small), formalized in Lean over every field and domain, is the contribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-few-valued-centre-proximity-list-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-few-valued-centre-proximity-list-frontier.json --lean. The source also compiles standalone with Lean 4.36 and Mathlib (imports listed in the artifact), sorry and native_decide count 0, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the few-valued RS centre proximity frontier in Lean: nonconstant degree-<k agreement at most m*(k-1), exact constant-only list of size m above the threshold for large fibres, and the universal cap for small fibres. No credited dependency is reused. Prepared with AI assistance."
+  },
+  "limitations": "The classification is for centres taking few values in the field and agreement above m*(k-1); it does not determine the exact maximum agreement or list size at or below the threshold for arbitrary centres, and sharpness of the nonconstant cap is shown through the constant list attaining above it rather than a nonconstant extremal example for every (m,k)."
+}

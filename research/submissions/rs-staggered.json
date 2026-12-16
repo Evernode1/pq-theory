@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Exact Reed-Solomon proximity from overlapping interval tests, with a simultaneous extremizer for every prefix",
+  "claim": "Order n distinct evaluation sites arbitrarily. On each prescribed half-open interval e=[l,r) a received word admits its own degree-<k decoder with at most b_e errors. Connect two windows if their intersection has length at least k+b_e+b_g. Assume the nonempty window graph is connected. What worst global radius do these separate tests certify?\nFor every prefix length i let m(i) be the cheapest way to cover [0,i) by whole test windows at cost b_e each or single sites at cost 1. Overhang is allowed. There is ONE codeword meeting all local budgets and differing on at most m(i) sites in every prefix. Conversely for any prescribed codeword p, one passing word has exactly m(i) disagreements with p simultaneously for all prefixes. On each prefix where 2m(i)<=i-k+1, p is nearest. In particular m(n) is the exact worst distance to the code when 2m(n)<=n-k+1.\nLean proves this for arbitrary decidable alphabets with a fixed-point-free change of symbol, and codebooks satisfying the interval agreement bound separated. For RS, index the code by evaluations extended by zero outside n. Two different words agree on at most k-1 sites by the polynomial root bound, giving separated. Add one to change a symbol. The connectedness predicate joined requires an edge across every nontrivial cut. A plan reads windows from right to left, extending the covered prefix at each usable step. Ordinary covers can be ordered this way by taking a window covering the first uncovered position, discarding redundant windows.",
+  "novelty": "Overlap forces common decoding, but adding local radii can be very loose. For k=3 and n=32 take [0,16), [6,24), [12,28), [16,32) with radii 3,4,3,2. The overlap chain connects, yet the first and last windows alone give an upper bound of 5 instead of 12. Errors at 0,1,2,16,17 attain 5. The two cheapest windows do not need a direct consistency edge. The proof produces an integral extremizer by changing p at i precisely when the optimal prefix price increases. A unit step bounds each increment by one and appending a test bounds the sum of increments inside it. This also handles unequal strides, nested intervals, holes and prefix cuts through windows.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/rs-two-fold-punctured-grid-gluing.json",
+      "relationship": "Glues row and column pencils agreeing on off-diagonal crossings. Here interval decoders are independent and noisy, and the target is the exact prefix distance profile."
+    },
+    {
+      "reference": "https://learn.mit.edu/?resource=13065",
+      "relationship": "Shortest-path potentials for difference constraints are classical (MIT 6.046J lecture 18). The contribution combines integral prefix prices with a connected overlap condition and a matching RS nearest-distance construction."
+    }
+  ],
+  "research_direction": "Summit T5: sharp local-to-global RS proximity under heterogeneous punctured decoding tests",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed pq-theory records on punctures and grid gluing, open PRs and searches for overlapping or sliding windows and interval covers. Used the classical difference-constraint idea cited above. Derived the simultaneous profile theorem and its RS interpretation independently. No global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-staggered.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-staggered.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x083f342c872b945e7f1c6ecbf9c4bb0fa66ff5b8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex designed the proof, formalized it in Lean and checked the matching prefix profiles by exhaustive binary search on 35,529 small three-window instances."
+  },
+  "limitations": "The field specialization and polynomial root bound are explained in the record. Lean assumes the interval separation inequality and uses natural-indexed sequences, counting only the observed prefix. The result beyond half distance concerns a common comparator, with no lower bound claimed there on the nearest distance. Connectivity is sufficient. The theorem does not characterize disconnected families, solve general list decoding, or analyze noninterval punctures."
+}

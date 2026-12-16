@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: zero-query QROM s-point guessing is exactly |Y|^-s (s=0: 1, |Y|=256 s=1: 1/256, s=2: 1/65536)",
+  "claim": "Establishes the exact zero-query base case for Summit T1.4 reusable QROM library theorems over pinned VCVio@de1c84d6, with root theorem QromSPointGuess.result stated directly over the upstream declarations Quantum.qromSpec and Quantum.qromEvalDistMap₂: for every finite domain X, finite additive-group codomain Y, local signature interpretation I, registers A B, lossless zero-query program x : QuantumComp₂ L (Quantum.qromSpec X Y) A B α (x.IsQueryBound 0), normalized input substate ρ, finset S of inputs and guess strategy g : α → X → Y, the probability that the guess agrees with the uniform random function H on every point of S simultaneously, Quantum.qromEvalDistMap₂ I x ρ (fun H a => ∀ u ∈ S, g a u = H u) {True}, is exactly ((Fintype.card Y : ℝ≥0∞) ^ S.card)⁻¹ = |Y|^(-s) with s = |S|, with no constant-factor loss at any arity. Certainty holds exactly at s = 0 when |Y| ≥ 2 (probability 1 iff S.card = 0); for a byte-valued oracle |Y| = 256 the values are 1/256 at s = 1 and 1/65536 at s = 2. The proof generalizes the upstream single-point guessing identities Quantum.sum_tsum_guess / Quantum.sum_outcomeMeasure_map_guess / Quantum.qromEvalDistMap₂_guess_zero_of_lossless, which cover only one guessed point, to simultaneous s-point guessing via an exact count |Y|^(|X|-|S|) of functions agreeing with a guess on S. Consequence: every q-query QROM guessing, preimage or second-preimage bound on the T1 ladder must interpolate from this exact q = 0 value |Y|^(-s); a zero-query adversary gains exactly nothing, at every arity at once, and the s = 0 to s ≥ 1 cliff is sharp.",
+  "novelty": "Upstream VCVio.Quantum.Oracle.Model (pinned de1c84d6) proves only single-point zero-query guessing (qromEvalDistMap₂_guess_zero_of_trace_eq_one: probability 1/|Y| for one guessed pair). Credited T1.1/T1.2/T1.3 papers give q-query upper bounds with constants (collision, preimage 8|S|(q+1)^2/|Y|, second-preimage) and none states the exact simultaneous s-point guessing probability or the constant-1 value at q = 0 for s ≥ 2. This paper proves the exact s-point identity |Y|^(-s) for arbitrary finset S and arbitrary guess strategy, the s = 0 certainty cliff, and the concrete byte-oracle values 1/256 (s=1) and 1/65536 (s=2), as a reusable T1.4 library theorem directly over Quantum.qromSpec / Quantum.qromEvalDistMap₂.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio.Quantum.Oracle.Model: qromEvalDistMap₂_guess_zero_of_trace_eq_one",
+      "relationship": "Upstream single-point zero-query guessing identity (1/|Y|). Here: simultaneous guessing on all points of an arbitrary finset S, exact |Y|^(-|S|), plus the s=0 certainty cliff and byte-oracle values."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited T1.2 a2-qrom-preimage-bound (8|S|(q+1)^2/|Y|) and T1.1/T1.3 collision/second-preimage bounds",
+      "relationship": "q-query upper bounds with constants. Here: the exact q=0 value those bounds must interpolate from, at every arity s at once; no constant-factor loss."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable QROM library: exact zero-query simultaneous s-point guessing probability |Y|^-s over Quantum.qromSpec/qromEvalDistMap₂",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle Model)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned QROM semantics (Quantum.qromSpec, Quantum.qromEvalDistMap₂, additiveOracleRuntime) and the single-point guessing identities generalized here to s points.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Compressed-oracle QROM framework behind the T1 ladder bounds whose q=0 base case is made exact here.",
+        "priority_evidence": "Published at CRYPTO 2019 (IACR ePrint 2018/276)."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PRs (open+closed+merged) for qromEvalDistMap guess, zero-query guessing, simultaneous guessing, multi-point guessing, guessing probability QROM and zero query; grepped credited artifacts for guess. Neighbours: credited T1.1/T1.2/T1.3 q-query upper bounds with constants, upstream VCVio single-point guessing identity, open polynomial wise-uniformity threshold (different object). No exact simultaneous s-point zero-query guessing result and no prior merit rejection of this result found. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-qrom-zero-query-s-point-guessing-exact.json",
+    "reproduce": "Run pnp check research/submissions/t14-qrom-zero-query-s-point-guessing-exact.json --lean under Policy v7. Select QromSPointGuess.result; conjuncts are the exact |Y|^(-s) identity, the s=0 certainty iff for |Y| ≥ 2, and the |Y|=256 values 1/256 (s=1) and 1/65536 (s=2)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: exact count of functions agreeing with a guess on a finset, weighted and subinstrument simultaneous-guessing identities generalizing the upstream single-point lemmas, and the zero-query QROM root theorem with certainty cliff and byte-oracle values."
+  },
+  "limitations": "Zero-query case only: positive query budgets need the compressed-oracle machinery of the credited T1 rungs. The guess reads the classical output of the program, not the final quantum register. The certainty cliff needs |Y| ≥ 2; for |Y| = 1 every guess succeeds trivially. No claim about leanXMSS unforgeability itself is made; this is the exact q = 0 base case such bounds interpolate from."
+}

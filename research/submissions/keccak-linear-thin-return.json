@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.4: Eight-round Keccak-f[1600] linear trail weight at least 64 via thin kernel returns",
+  "claim": "DualTrail.longTrail proves squared-correlation weight at least 8n for every n >= 8. It constructs the exact row weights from nonzero chi Walsh coefficients for initially nonzero masks linked by the dual KeccakBits linear layer. At eight rounds the floor rises from 62 to 64.",
+  "novelty": "A kernel link starting with at most three active rows forces at least ten rows in the preceding layer. Even parity puts all three rows in a single slice. Distinct rho offsets then permit at most one occupied lane per slice before rho-pi. Neither the entrance nor the exit correction column can cancel a bit. The resulting two full slices exclude the remaining low-weight eight-round profiles.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #187, following #167, #171, #174 and #186",
+      "relationship": "Extends the bound 62 at eight rounds; the previous 8n bound for n >= 9 is retained, not improved."
+    }
+  ],
+  "research_direction": "Summit T2.4: Keccak-f[1600] linear trail lower bounds.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/187",
+        "title": "Keccak-f[1600] linear trail weight at least 8r for every r >= 9, and 62 for eight rounds",
+        "authors": [
+          "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2"
+        ],
+        "relationship": "Reuses the same contributor's Walsh, geometry and prefix proofs in source form. Adds thinReturn and strengthens the three-layer invariant and amortization.",
+        "priority_evidence": "Artifact and attribution wallet at commit 33289012bc6902582fb3e7f8b463934d7a44cde8."
+      }
+    ],
+    "discovery_basis": "Inspected the track digest and the eight-layer row profiles permitted by the prior abstract inequalities."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-linear-thin-return.json",
+    "reproduce": "Replay DualTrail.longTrail with Lean 4.36 and Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Single-slice pullback, two full correction columns and strengthened prefix proof."
+  },
+  "limitations": "Individual linear trails only, not linear hulls. No claim of sharpness."
+}

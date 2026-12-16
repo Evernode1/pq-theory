@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact signed-identity centre chi(x)*x spectrum {0,1,2,(q+1)/2} and census for RS(q,2), q>=7, list 2 above Johnson",
+  "claim": "For a finite field F with q=|F|>=7 and characteristic not 2, the signed-identity centre w(x)=x if x is a square and w(x)=-x otherwise (that is w(x)=chi(x)*x=x^((q+1)/2) for the quadratic character chi) against the dimension-two Reed-Solomon code of affine lines aX+b on all of F has exact agreement spectrum {0,1,2,(q+1)/2}: every line agrees in at most 2 points or in exactly (q+1)/2 points, the latter exactly for the two lines X and -X, and every level 0,1,2 occurs. The exact census is 4*lines_0=(q-1)(q+3), 2*lines_1=q^2-3, 4*lines_2=(q-1)^2, all positive, and no other agreement level occurs. The maximum agreement (q+1)/2 lies strictly above the Johnson agreement threshold since (q+1)^2>8q, so the list at maximum agreement has size exactly 2 above Johnson with the empty cliff 3..(q-1)/2 below it. Proof: on squares agreement forces (1-a)x=b and on non-squares it forces (1+a)x=-b, so every line other than X and -X agrees in at most two points; X agrees exactly on the (q+1)/2 squares and -X exactly on the non-squares plus 0; the census follows from the first two factorial moments of the agreement count over all q^2 lines, which are q^2 and q(q-1) (a line is determined by its values at two distinct points).",
+  "novelty": "Fresh dedupe 2026-12-14: the full pq-theory ledger (pnp list, 571 records, 347 credited) contains no signed-identity / chi(x)*x / x^((q+1)/2) centre claim (nearest credited: Legendre character centre #785, general order-d character centre #874, Frobenius centre #849, inverse centre RS(q,3) #925 submitted), and none of the 490 open research PR titles claims it (open monomial-centre PRs are single numeric (q,d) instances; the general-q signed-identity family with spectrum {0,1,2,(q+1)/2}, two maximizers X and -X above Johnson, and the exact census 4*lines_0=(q-1)(q+3), 2*lines_1=q^2-3, 4*lines_2=(q-1)^2 is absent). The centre is the quadratic-character twist of the identity, not a character centre (values are +-x, not +-1) and not a few-valued centre; formalized from scratch with no dependencies.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #785 (credited): quadratic-character (Legendre) centre chi against RS(q,2)",
+      "relationship": "Character centre with values in {0,1,-1} and constant-line maximizers. Here the centre is chi(x)*x with values +-x; the maximizers are the two non-constant lines X and -X at agreement (q+1)/2, every other line agrees in at most 2 points, and the census is different. Not a character-centre instance."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #874 (credited): order-d multiplicative character centre against RS(q,2); PR #876 (credited): few-valued centre frontier",
+      "relationship": "Few-valued centres bounded by fibre size. The signed-identity centre takes q values (it is a bijection up to sign), so the few-valued frontier does not apply; the exact spectrum, cliff, and census are new quantities."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #849 (credited): Frobenius centre x^p spectrum for RS(q,2); PR #925: inverse centre RS(q,3) spectrum",
+      "relationship": "Nearest recent T5 exact-spectrum centres. Different centre, spectrum {0,1,2,(q+1)/2} with list 2 above Johnson (versus below-Johnson lists there), and different census; no overlap in centre or counts."
+    },
+    {
+      "reference": "Open monomial-centre PRs (e.g. x^d vs RS(q,2) for single numeric pairs (q,d))",
+      "relationship": "Single-instance numeric spectra. This is the general-q family theorem for the exponent (q+1)/2 over every finite field of characteristic not 2 with q>=7, with closed-form census in q; no open PR states the family result."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding: exact centre spectra, cliffs, and list sizes at and above the Johnson radius for dimension-two codes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the full pq-theory ledger fresh on 2026-12-14 (pnp list, 571 records, 347 credited) for signed-identity/chi(x)*x/twist centre claims: none; nearest credited Legendre #785, character #874, few-valued #876, Frobenius #849. Searched all 490 open research PR titles: monomial centres are single numeric (q,d) instances, no general signed-identity family claim. Census verified by brute force over F_q for q=5,7,11,13,17,19,23,29,31 before formalizing from scratch via the square/non-square agreement dichotomy and two factorial moments."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signed-identity-centre-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/signed-identity-centre-spectrum.json --lean, or hosted preflight on the PR. Local Lean 4.36 compile clean (warningAsError), axioms exactly propext/Classical.choice/Quot.sound, no dependencies, imports declared in the artifact imports field only (source contains no import lines)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x115A0935BAEbf6B0F2A3B6A844A78Ce294C547D8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing signed-identity centre chi(x)*x in the T5 exact-spectrum ledger; proved every line other than X and -X agrees in at most 2 points (square/non-square dichotomy (1-a)x=b versus (1+a)x=-b), X and -X agree in exactly (q+1)/2 points (square count via two-root fibres), the two factorial moments q^2 and q(q-1) from one/two-point line counts, the full census 4*lines_0=(q-1)(q+3), 2*lines_1=q^2-3, 4*lines_2=(q-1)^2 with positivity and no other levels, and the above-Johnson bound (q+1)^2>8q with list size exactly 2; formalized self-contained in Lean 4.36 with Mathlib only and no credited dependencies."
+  },
+  "limitations": "Dimension-two codes, q>=7, characteristic not 2, and the signed-identity centre only; characteristic 2 collapses w to the identity and small fields are not classified. The mathematics is elementary finite-field counting (square fibres plus factorial moments), and the contribution is the exact spectrum, cliff, maximizer classification, and census formalized from scratch, which does not appear in the credited ledger or open PRs."
+}

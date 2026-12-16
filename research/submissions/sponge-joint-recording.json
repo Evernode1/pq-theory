@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: Joint rate and capacity collision bound for arbitrary-length recorded quantum sponge paths",
+  "claim": "After q coherent calls to VCVio's compressed random function on R x C, the squared mass recording any two distinct nonempty block lists with equal final rate OR equal final capacity is at most 6((q-1)_+/|R| + q/|C|) times the squared sum of prequery state norms. For unit states the multiplier is q^2, giving a cube-root query barrier. Arbitrary database-preserving contractions may mix query and workspace registers between calls. Both absorptions start at zero, add each block to the rate and use the same partial table.",
+  "novelty": "One event covers every pair of lengths without guessing the messages or charging for their evaluation. Distinct final addresses are not guaranteed: absorption can merge paths before their last call. Backward decoding proves uniqueness from capacity separation and exclusion of IV returns, even for unequal lengths. A fresh cell can spoil the invariant only in occupied rate rows, occupied capacity columns or the IV column. A support induction removes oracle truncation from the public trajectory.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.ProjectorEvent",
+      "relationship": "Supplies the truncated projector bound, not the sponge path invariant or its density."
+    },
+    {
+      "reference": "pq-theory #189, #193 and #153",
+      "relationship": "Preimage search, two-block simulation and graph collisions differ from joint endpoint collisions of unbounded recorded absorption paths."
+    }
+  ],
+  "research_direction": "Summit T2.3: coherent multi-block sponge recording bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the reverse path argument and recording reduction independently. Search limited to the track digest and pinned Lean APIs; no literature priority claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-joint-recording.json",
+    "reproduce": "Replay SpongeRecording.jointCollision with the pinned Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Derived and formalized the path decoding and quantum bound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Measured compressed database, not external output extraction or a random permutation."
+}

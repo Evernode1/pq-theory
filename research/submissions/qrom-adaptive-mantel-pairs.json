@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp joint recording bound for adaptive triangle-free reprogramming pairs in the compressed QROM",
+  "claim": "Start with an empty database. Perform q controlled compressed phase queries with arbitrary intervening workspace mixing. A symmetric triangle-free graph of eligible address pairs can depend on the final workspace index and entire database. The squared-amplitude weighted count of oriented pairs with both cells recorded is at most 2 floor(q^2/4) times total mass. Given a nontrivial character and disjoint sets of sizes floor(q/2) and ceil(q/2), a q-query fold has nonzero output and attains this count on every nonzero branch for the complete bipartite graph.",
+  "novelty": "The eligible relation need not be fixed before the queries or admit a common bipartition. The joint recording budget improves the unrestricted q(q-1) count and is attained by actual fresh phase queries, not just by an abstract sparse database.",
+  "prior_art": [
+    {
+      "reference": "Mantel's triangle-free graph theorem",
+      "relationship": "The extremal constant is classical. The proof partitions the occupied addresses at a maximum-degree neighborhood separately on each branch."
+    },
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses the pinned phaseCell amplitudes to establish exact occupancy of the attaining schedule."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the adaptive pair-recording formulation by restricting the eligible graph to the measured support and matching its extremal count with a coherent query fold. No novelty claimed for Mantel's theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-adaptive-mantel-pairs.json",
+    "reproduce": "Check Main.adaptiveEdge under full Lean policy 7 with the pinned VCVio modules."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Counts jointly recorded eligible pairs, not output collisions, distinguishing advantage or binding of a concrete commitment. The bound is homogeneous and does not require unitary mixing."
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact Reed–Solomon four-hit lists for three-site quadratic perturbations",
+  "claim": "For the dimension-two Reed–Solomon code on an arbitrary finite evaluation set over a field, for a word that equals x² except possibly at three prescribed sites, the list at four or more agreements is exactly the filtered set of the three pair-interpolants of the exceptional sites. Its size is at most three; an explicit GF(17) word attains three at distance 13, with each listed codeword agreeing exactly four times. If any codeword agrees at least five times then the four-agreement list is a singleton.",
+  "novelty": "An exact decoder and sharp list cap for one word with three independently prescribed exceptional values, including the five-agreement collapse, not a count of successful seeds of a two-site pencil. The GF(17) example reaches the cap just beyond the dimension-two Johnson agreement threshold. The proof first bounds intersections of an affine codeword with the unmodified parabola by two; it uses distinct pair interpolation to recover every remaining candidate.",
+  "research_direction": "PQ Theory T5.2: sharp list-size and exact decoder in a structured family beyond the Johnson radius.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/631",
+      "relationship": "Studies a two-coordinate, one-parameter pencil and counts successful seeds at four agreements. We use three prescribed positions and classify the decoder list for each individual word, not the number of seeds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1047",
+      "relationship": "Gives sharp counts on a fixed seven-point domain for arbitrary words. This result instead gives a sharp cap and complete decoder for a patched family on any finite domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/416",
+      "relationship": "Examines agreement spectra for the unmodified parabola, not the three-position patch family or its exact pair decoder."
+    }
+  ],
+  "limitations": "Only the affine code and words equal to the parabola outside at most three known positions; not a general list bound for arbitrary words, higher dimensions, or a solution of Summit T5. The finite GF(17) example shows sharpness for this class; no statement_hash milestone is claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-quadratic-three-exception-lists.json",
+    "reproduce": "Run pnp check research/submissions/rs-quadratic-three-exception-lists.json --lean with Policy v7. Selected theorem ThreeExceptions.full_certificate; the proof uses the explicit Lean-checkable GF(17) witness sharp17."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research agenda and approved the contribution. Codex assisted with the proof, Lean formalization, and independent exhaustive reproduction.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the T5.2 roadmap, public evidence index and GitHub PRs for quadratic perturbations, two- and three-coordinate edits, parabola spectra and fixed anchors. The closest exact pencil uses two edited sites, and the closest small-domain bound uses arbitrary words on seven points. This is a public-repository overlap screen, not a priority claim; interpolation itself is standard."
+  }
+}

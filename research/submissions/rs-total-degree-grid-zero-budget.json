@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 total-degree grid zero budget: min(nm,d max(n,m)) zeros on A x B, exact in both orientations, phase at d=min(n,m)",
+  "claim": "Summit T5 Reed-Solomon / bivariate evaluation, total-degree grid zero-budget form, with the polynomial structure inside the theorem. Self-contained core-only Lean 4.36 model (imports []): LR is a coefficient list over Rat (low degree first), BR is a list of rows, e p x is evaluation, v F x y evaluates the bivariate polynomial whose x^i coefficient is the row polynomial F[i] at y, rr F i is row i (empty past the end), t d F is the total-degree bound in row-length form (row i has length <= d+1-i, so the x^i y^j coefficient vanishes whenever i+j>d), rf F a B counts zeros of v F a . on B, z F A B is the total zero count on the grid A x B, and bd d n m = min(n*m, d*max(n,m)). Theorem G2.main proves jointly for every d: (1) budget: if t d F, A and B are duplicate-free, and F is not the zero function, then z F A B <= bd d |A| |B|; (2) attainment: for every duplicate-free A and B there is an F with t d F, F not the zero function, and z F A B = bd d |A| |B|. The budget is therefore exact in both orientations: it grows as d*max(n,m) until the phase point d=min(n,m) and then saturates at the full grid n*m. The proof formalises synthetic division in x (a column of F either vanishes, costing one degree and one full row of zeros, or every column is a nonzero univariate polynomial of degree <= d+1 with at most d+1 roots in B), a synthetic-division root budget, and locator-product attainment in x when |A|<=|B| and in y when |B|<=|A|.",
+  "novelty": "Credited grid results treat correlated agreement on affine product grids, punctured-grid gluing for folding, and tensor batching thresholds; the open tensor-grid frontier item bounds zeros of a bivariate polynomial of rectangle degree (d1,d2) by d1|B|+(|A|-d1)d2. None gives the total-degree constraint, where x and y degrees share one budget d: the zero budget is min(n*m, d*max(n,m)), with a phase transition at d=min(n,m) and attainment by a one-variable locator in the longer grid direction. This is a different degree geometry from the rectangle budget (a total-degree-d polynomial is not a rectangle-(d,d) polynomial with the same extremal count), and the exact min form with both-orientation attainment is the content. Keyword checks over credited submission slugs (196) and open PR titles (239) on 2026-12-13 give no total-degree grid zero budget and no Schwartz-Zippel/Alon-Furedi grid item; grid items are affine correlated agreement, punctured-grid gluing, bilinear batching and the rectangle-degree frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-affine-product-grid-exact-correlated-agreement-threshold.json",
+      "relationship": "Credited: exact correlated-agreement threshold on affine product grids. Agreement of codewords on a grid, not a zero budget for a single total-degree polynomial."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-two-fold-punctured-grid-gluing.json",
+      "relationship": "Credited: punctured-grid gluing for two folds. Folding structure on a punctured grid; no total-degree zero count or phase at d=min(n,m)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-tensor-batching-exact-threshold.json",
+      "relationship": "Credited: tensor batching exact threshold. Rectangle/tensor degree geometry; the total-degree budget min(nm,d max(n,m)) and its saturation phase are different."
+    }
+  ],
+  "research_direction": "Summit T5: exact total-degree bivariate grid zero budget min(nm,d max(n,m)), phase at d=min(n,m), attained in both orientations.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submission slugs (196 on the research branch) and open PR titles (239) on 2026-12-13: grid items are affine product-grid correlated agreement, punctured-grid gluing, tensor batching, bilinear batching on unequal grids and an open rectangle-degree (d1,d2) tensor frontier with budget d1|B|+(|A|-d1)d2. No total-degree grid zero budget. Independent core-only construction; the synthetic-division root budget is reused as a mechanism inside the artifact, and the new content is the shared x/y degree budget, the column-vanishing dichotomy, the min(nm,d max(n,m)) phase form and locator attainment in both orientations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-total-degree-grid-zero-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on G2.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: coefficient lists over Rat with row lengths as the total-degree bound (trailing zeros allowed); the field is Rat, not a finite field, and A, B are arbitrary duplicate-free lists, not cosets or multiplicative subgroups. Nonzero means not the zero function (some evaluation is nonzero), not a nonzero coefficient list. The budget is a deterministic worst-case zero count: no probability (Schwartz-Zippel sampling), list decoding, correlated agreement or equality-case classification of extremal polynomials is claimed; attainment is by one-variable locators only. The classical total-degree grid bound is Schwartz-Zippel/Alon-Furedi type; the formalised content is the exact min(nm,d max(n,m)) form with the saturation phase and both-orientation attainment inside this coefficient-list model."
+}

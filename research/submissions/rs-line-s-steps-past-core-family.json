@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lines s steps past k + 3t <= n for every s: a core family with floor((n-c)/(t-j)) close seeds, new lower bounds from six steps on",
+  "claim": "Selected theorem RSLineStepsPast.result (Lean 4.36.0, Mathlib, dependencies: credited #184, #295 and #460; axioms propext, Classical.choice, Quot.sound), five parts. Setting: Reed-Solomon codewords of degree < k on a domain D of n points of a field, radius t, a line u + z v of words on D with no joint t-fit; a seed z is close when u + z v agrees with a polynomial of degree < k off at most t points. The line is s steps past the line-lemma hypothesis k + 3t <= n when k + 3t = n + s. (1) Core attainment, every field: let P have degree e >= 1, Lambda a set of M >= 3 values, D' a set of points mapping into Lambda with exactly e points over each value, and C any further set of points with e + |C| <= t < 2e. On D' u C the words of #184 (u = P^(M-1) - s P^(M-2), v = P^(M-2), s the sum of Lambda) have every value of Lambda as a close seed for k = (M - 3) e + 1 (error set: the fibre and C) and no joint t-fit (v = P^(M-2) has degree (M - 2) e >= k, and a fit would make it agree with a polynomial of degree < k on at least M e - t > (M - 2) e points of D'). With e = t - j and |C| = c this line is s = 3j + 1 - c steps past. (2) Every length: for all j, c, t, n with c <= j, 3j + 1 - c <= t and floor((n - c)/(t - j)) >= 3 there are a prime p, a domain of exactly n points of F_p and a line with no joint t-fit and floor((n - c)/(t - j)) close seeds, k = n + (3j + 1 - c) - 3t (the family of (1) on #293's fibre domains, padded with #431's lemma as reproved in #460). (3) Every number of steps: for every s >= 1 with s != 2 and s <= t, take j = floor((s - 1)/2) and c = 3j + 1 - s (so 0 <= c <= j); then at every length n with floor((n - c)/(t - j)) >= 3 some line s steps past has no joint fit and floor((n - c)/(t - j)) close seeds. For s = 1, 3, 4, 5 this is floor(n/t), floor((n - 1)/(t - 1)), floor(n/(t - 1)), floor((n - 2)/(t - 2)): the extremal counts of #184, #460, #585 and (open) #599, which are exact maxima there for large t where they exceed t + 1. (4) Six steps past, t >= 6: floor((n - 1)/(t - 2)) close seeds at every length with floor((n - 1)/(t - 2)) >= 3, k + 3t = n + 6. (5) Non-vacuity: at t = 6, n = 33, k = 21 some line has no joint fit and 8 > t + 1 close seeds. Proof: (1) applies #184's attain to the fibres of P and adds C to every error set; no joint fit is argued from v alone on D' minus the fit's exceptional set. (2) takes M + 1 fibres of x^(t - j) from #460's spare, drops one fibre, and draws the core C and the padding set R (fewer than t - j points) from the 2(t - j) spare points; #460's pad_close and pad_no_joint carry closeness and the absence of a joint fit to D' u C u R (this needs k + 2t <= |D' u C|, i.e. s <= t). (3) is (2) at the stated j, c; (4) is s = 6; (5) is (4) at t = 6, n = 33.",
+  "novelty": "Checked on 2026-12-13 against all pq-theory records and the open PRs up to #637. Exact line counts are known one step past (#184), two steps past (#210, #295, #431), three steps past (#460), four steps past (#585) and, in open #599 (same contributor), five steps past; each record proves its own extremal family for its own s. For curves, rs-power-batching-curve-s-steps-past-exact-seed-count covers every s only when 2s <= d + 1, i.e. s <= 1 for lines. No record or open PR gives a line family s steps past for s >= 6. This record gives one family for every s: fibres of size t - j of a polynomial of degree t - j plus a core of c = 3j + 1 - s points, with the best choice j = floor((s - 1)/2). It recovers the extremal families of one, three, four and five steps past as the cases s = 1, 3, 4, 5 and gives the first lower bounds for s >= 6, e.g. floor((n - 1)/(t - 2)) six steps past (8 seeds at t = 6, n = 33, more than t + 1 = 7). The general core lemma (any fibre size e and any core C with e + |C| <= t < 2e) and its no-joint-fit argument are new.",
+  "limitations": "Lower bounds (attainment) only for s >= 6: no upper bound six or more steps past is proved, and the Sylvester-minor method of #585/#599 does not extend (its degree bound 2(k + t - 1) + (s - 2) t for the minors is at least 2n from s = 6 on), so whether the family is extremal for s >= 6 is open. s = 2 is not covered (the formula would need a core of -1 points, i.e. one point missing, which #295 and #431 treat). The every-length construction needs s <= t (k + 2t <= n, for the padding lemma) and floor((n - c)/(t - j)) >= 3, and works over some prime field from #293's fibre domains, not over a prescribed field. Ordinary correlated agreement for lines only: no mutual form, curves, interleaved words, list decoding or protocol soundness.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/599",
+      "relationship": "Open PR by the same contributor: lines five steps past, exact count floor((n - 2)/(t - 2)) for t >= 9 with a two-point core family. This record is independent of it (no dependency); its family is the case s = 5 (j = 2, c = 2) of (3), and its limitations list the general pattern of core families and six or more steps past as open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/585",
+      "relationship": "Credited lines four steps past (same contributor), exact count floor(n/(t - 1)) for t >= 7; its sunflower family is the case s = 4 (j = 1, c = 0). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/460",
+      "relationship": "Credited lines three steps past (same contributor), used as a dependency for the every-length machinery; its family is the case s = 3 (j = 1, c = 1). Its selected theorem result is referenced in the proof of result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited lines one step past, used as a dependency: its attainment words on fibres give the family; its count floor(n/t) is the case s = 1. Its selected theorem result is referenced in the proof of result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/295",
+      "relationship": "Credited lines two steps past for t >= 3; used as a dependency for the definitions. Its selected theorem result is referenced in the proof of result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/431",
+      "relationship": "Credited padding lemma (same contributor), used through #460's reproof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Credited curves one step past; its prime-field fibre domains enter through #460's spare."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines correlated agreement for Reed-Solomon lines, whose exact close-seed counts the credited records and this record study.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "Writing the known extremal families one to five steps past as fibres of size f plus c core points and solving k = (M - 3) f + 1, n = M f + c gives s = 3(t - f) + 1 - c with c <= t - f forced by the error budget; maximising M over this family gives j = t - f = floor((s - 1)/2). The degree count of the Sylvester minors (2(k + t - 1) + (s - 2) t against 2n) shows why the upper-bound method stops at s = 5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-s-steps-past-core-family.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-s-steps-past-core-family.json --lean, or submit a claim for hosted Lean. Selected theorem: RSLineStepsPast.result (dependencies pr-184, pr-295 and pr-460)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-184-12c087671f93-1e3ab0135408",
+      "use": "Its theorem RSLineGap.attain (words on the fibres of a polynomial with every fibre value close and no joint fit) is applied in core_attain to the fibres of P, whose error sets are then enlarged by the core C. Its selected theorem result is referenced in the proof of result.",
+      "importance": "Supplies the words of the family; the core extension, its no-joint-fit argument for every fibre size e with t < 2e, the every-length and every-s corollaries are proved in this bundle."
+    },
+    {
+      "id": "pr-295-83af5db18b00-40729107addb",
+      "use": "Its definitions IsClose, HasJointFit and errSet state the theorem. Its selected theorem result is referenced in the proof of result.",
+      "importance": "Fixes the notions of close seed and joint fit shared with the credited line records, so the lower bounds here compare directly with their upper bounds."
+    },
+    {
+      "id": "pr-460-3457a9b5492d-411b5c4a477d",
+      "use": "Its spare fibre domains (prime fields from #293), padding lemmas pad_close and pad_no_joint (#431, reproved there) and the line/curve dictionary lw, isClose_iff, hasJointFit_iff, lw_pad extend the core family to every length in attain_every_length. Its selected theorem result is referenced in the proof of result.",
+      "importance": "Supplies the every-length machinery; the choice of fibre size, core and padding for each s is done here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the general core family and the choice j = floor((s - 1)/2), and proved the core lemma for every fibre size and core, its no-joint-fit argument, the every-length and every-s corollaries, the six-step case and the t = 6 instance. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lines s steps past k + 3t <= n for every s: exact close-seed count max(t+1, floor((n-c)/(t-j))) whenever t >= 2s-1, at every length",
+  "claim": "Selected theorem RSLineStepsPastExact.result (Lean 4.36.0, Mathlib, dependencies: credited #641 and #295; axioms propext, Classical.choice, Quot.sound), four parts. Setting: a domain D of n points of a field, Reed-Solomon codewords of degree < k, radius t, a line u + z v of words on D with no joint t-fit; a seed z is close when u + z v agrees with a polynomial of degree < k off at most t points. The line is s steps past k + 3t <= n when n = k + 3t - s. Write j = floor((s - 1)/2) and c = 3j + 1 - s. (1) Upper bound, every field, every s >= 1 with s + 1 <= t and 2s <= t + 1, k >= 1: at most max(t + 1, floor((n + s - 1 - 3j)/(t - j))) seeds are close, i.e. max(t + 1, floor((n - c)/(t - j))) (for s = 1, 2 this reads floor(n/t), floor((n + 1)/t)). (2) Exactness at every length, s >= 3 and 2s <= t + 1: whenever floor((n - c)/(t - j)) >= t + 1, some line s steps past over a prime field has no joint fit and exactly floor((n - c)/(t - j)) close seeds (credited #641's core family), and by (1) no line s steps past over any field has more. (3) Six steps past, t = 11, n = 109, k = 82: the maximum is exactly 12 (> t + 1). (4) Seven steps past, t = 13, n = 143, k = 111: the maximum is exactly 14 (> t + 1). Proof of (1): with more than t + 1 close seeds the (2t - s) x (t + 1) syndrome Hankel pencil is singular, and #295's rect_hankel_min_ker gives a kernel of z-degree r with linearly independent coefficients and r <= (s + 1)/2, hence Lambda(z) = sum_{i <= r} z^i P_i (x-degree <= t, nonzero for every z) vanishing on the error set of every seed. Lagrange interpolation in x and a root count in z give W_0, ..., W_{r+1} of degree < k + t with W(z) = Lambda(z)(u + z v) on D and W(z) = Lambda(z) p_z at every seed. The (r + 3) x 5 Sylvester matrix of (g_0 + z g_1) W = (h_0 + z h_1 + z^2 h_2) Lambda has at every point of D the two kernel vectors of H = G (u + z v), so each 5 x 5 minor is divisible by prod_{x in D} (X - x)^2; its degree is at most 2(k + t - 1) + 3t whatever r and s are, which is < 2n exactly when 2s <= t + 1. So all minors vanish and there is a kernel vector; after dividing by gcd(g_0, g_1), every error point outside the common zero set K of the P_i is a zero of g_0 + z g_1, so error sets are pairwise disjoint off K. Three seeds cover at least 3t - s + 1 points (else all decoders lie on one line and there is a joint fit; this again uses 2s <= t + 1), and |K u E_z| <= t, so |K| <= j. With deficits d_z = t - |K| - |E_z minus K| whose triple sums are at most sigma = s - 1 - 2|K|, at most two deficits exceed floor(sigma/3), so sum d_z <= sigma + (N - 3) floor(sigma/3); with sum |E_z minus K| + |K| <= n this gives (t - j) N + 3j + 1 <= n + s for every core size |K| <= j.",
+  "novelty": "Checked on 2026-12-13 against all pq-theory records and the open PRs up to #691. Exact close-seed counts for lines past k + 3t <= n were known one step past (#184), two steps past for t >= 3 (#295, #431), three steps past for t >= 5 (#460), four steps past for t >= 7 (#585) and five steps past for t >= 9 (#599), each by its own argument and its own fixed-size matrices; for s >= 6 only the lower bound floor((n - c)/(t - j)) of #641 was known, and #641 recorded as open whether its core family is extremal, stating that the Sylvester-minor method of #585/#599 does not extend from s = 6 on. This record proves one upper bound for every s, with the uniform threshold t >= 2s - 1 that reproduces exactly the thresholds of #295 (t >= 3), #460 (t >= 5), #585 (t >= 7) and #599 (t >= 9), and with #641 makes the count exact at every s >= 6 for the first time (for example 12 close seeds at s = 6, t = 11, n = 109, and 14 at s = 7, t = 13, n = 143). Two points are new. First, the Sylvester system needs only G of z-degree 1 and H of z-degree 2 for any kernel degree r, so its 5 x 5 minors have degree 2(k + t - 1) + 3t independently of r and s; the obstruction recorded in #641 came from letting the H-block grow with s. The matrix, its pointwise kernel and the product polynomials W_i are built for symbolic r (an (r + 3) x 5 matrix), not for a fixed r. Second, the counting step is proved for every core size |K| <= floor((s - 1)/2) by a refined averaging lemma (all but two deficits are at most a third of the triple budget), which gives exactly the core family's count floor((n - c)/(t - j)), the same expression #641 attains.",
+  "limitations": "The upper bound needs t >= 2s - 1 (2s <= t + 1), where 2n exceeds the minor degree and the triple bound holds; for s + 1 <= t <= 2s - 2 the count s steps past is not determined, although #641's family exists for s <= t. Exactness is proved at lengths with floor((n - c)/(t - j)) >= t + 1; where t + 1 dominates only the upper bound is claimed. Witnesses come from #641 over prime fields, not over a prescribed field. Lines only, ordinary correlated agreement: curves past k + (d + 2)t <= n (where #685 gives d times this count as a lower bound), interleaved words, tensors, mutual correlated agreement, list decoding and protocol soundness are not addressed.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/641",
+      "relationship": "Credited core family for every s (same contributor); supplies the matching lower bound, and its stated open question (extremality for s >= 6) is answered here for t >= 2s - 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/295",
+      "relationship": "Credited two steps past for all t >= 3; defines IsClose, HasJointFit and the Hankel pencil and proves rect_hankel_min_ker, used here for every s."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/599",
+      "relationship": "Credited five steps past for t >= 9 (same contributor); its 6 x 5 Sylvester argument is generalised here to symbolic kernel degree and every s, recovering its threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/585",
+      "relationship": "Credited four steps past for t >= 7 (same contributor); recovered as the case s = 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/460",
+      "relationship": "Credited three steps past for t >= 5 (same contributor); recovered as the case s = 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited one step past; recovered as the case s = 1 for t >= 2."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines correlated agreement for Reed-Solomon lines, whose exact close-seed counts the credited records and this record study.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "Redoing the degree count of the Sylvester-minor argument of #599 with a symbolic kernel degree r showed that the minor degree does not depend on r or s, so the only constraint is 2(k + t - 1) + 3t < 2n, i.e. 2s <= t + 1. The counting step then generalises once the triple bound limits the core to floor((s - 1)/2) points, and a refined averaging bound gives exactly #641's count; an integer check over s <= 29, t <= 2s + 39 and k <= 199 confirmed the counting inequality before formalisation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-s-steps-past-exact-every-s.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-s-steps-past-exact-every-s.json --lean, or submit a claim for hosted Lean. Selected theorem: RSLineStepsPastExact.result (dependencies pr-641, pr-295 and pr-599)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-641-8b1c10a72f33-67100302c094",
+      "use": "Its selected theorem result, part 3 (for every s != 2 with s <= t, at every length with floor((n - c)/(t - j)) >= 3, a line over a prime field with no joint fit and that many close seeds), is applied in exact_every_length and referenced in the proof of result.",
+      "importance": "Supplies the matching lower bound that makes the count exact."
+    },
+    {
+      "id": "pr-295-83af5db18b00-40729107addb",
+      "use": "Its definitions IsClose, HasJointFit, errSet, hankelMat and rectPencilMat state and drive the upper bound, and its rect_hankel_min_ker (minimal kernel degree r of a rectangular Hankel pencil, r = 0 or 2r + m + 1 <= 2n, with linearly independent coefficients) supplies Lambda(z) in upper_bound_steps_past. Its selected theorem result is referenced in the proof of result.",
+      "importance": "Supplies the Hankel pencil kernel and the vocabulary."
+    },
+    {
+      "id": "pr-599-cc158a968004-82ea989bffa6",
+      "use": "Its selected theorem result (lines five steps past: the bound max(t + 1, floor((n - 2)/(t - 2))) for t >= 9 and exactness at every length) is referenced in the proof of result; it is the s = 5 instance of the bound proved here (j = 2, c = 2).",
+      "importance": "Cross-reference for the s = 5 case; the general bound and exactness here are proved independently of it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found that the Sylvester-minor degree is independent of the kernel degree and of s, generalised the matrix, kernel and product-polynomial steps to symbolic kernel degree, proved the counting step for every core size with a refined averaging lemma, and proved all four parts. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

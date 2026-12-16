@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: quintic centre x^5 vs RS(q,2): agreement four iff Y^3+2Y^2+3Y+4 splits distinct from 1, list q-1 or 0, tangent lines classified",
+  "claim": "QuinticAgreementFour.quintic_agreement_four. Let F be any finite field (all characteristics), q=|F|, and agree(a,b) the number of points x in F with x^5 = a*x+b, i.e. agreement of the quintic centre x^5 with the affine line aX+b in the dimension-two Reed-Solomon code RS(q,2) on the full field. Let C(Y)=Y^3+2Y^2+3Y+4. Then: (i) for every r != 0, the tangent line agrees in exactly #{y : y=1 or C(y)=0} points; (ii) agree(a,b)=4 iff C has three distinct roots in F, none equal to 1, and (a,b)=(5r^4,-4r^5) for some r != 0; (iii) if C splits as in (ii), exactly q-1 lines have agreement exactly 4; (iv) otherwise no line has agreement exactly 4. So the agreement-four list below Johnson (for q>16) is either empty or exactly the q-1 tangent lines, decided by one fixed cubic.",
+  "novelty": "Monomial-centre agreement levels against RS(q,2) were known for the quartic centre (credited pr-669 exact spectrum, pr-556 agreement-3 dichotomy) and cubic/inverse centres, but the quintic centre's agreement-four level was unclassified: no credited or open result determines which lines agree with x^5 in exactly four points, or when any exist. The new step is the double-root forcing: four distinct roots of X^5-aX-b force the fifth root to repeat, the derivative then forces the tangent form (5r^4,-4r^5), and scaling reduces the other three roots to the single fixed cubic Y^3+2Y^2+3Y+4; injectivity of the tangent parametrisation in all characteristics uses a (r-s)^7 certificate identity, giving the exact list size q-1 or 0 with no characteristic exceptions (char 2 and char 5 correctly give 0).",
+  "prior_art": [
+    {
+      "reference": "pr-669 quartic centre x^4 vs RS(q,2) exact agreement spectrum (credited, MuncleUscles/pq-theory#669); pr-556 quartic agreement-3 gap (credited)",
+      "relationship": "Neighbouring monomial centre (degree 4, char not 2/3, q>16) with exact spectrum; neither classifies the quintic centre's agreement-four lines. No dependency declared; this proof is self-contained."
+    },
+    {
+      "reference": "Quintic Reed-Solomon pencil over prime fields, exact agreement five and joint agreement four (credited pr-50); RS(11,3) quintic pencil (credited pr-29)",
+      "relationship": "Pencil results (pairs of codewords, prime fields / finite instance) about agreement five; this result is the single-centre agreement-four classification over every finite field."
+    },
+    {
+      "reference": "Open PR #630 quintic-quartic RS(n,4) exceptional seeds; open PR #375 RS(17,3) monomial x^5 finite list; open PR #756 quintic centre x^5 vs RS(q,5) agreement-5 list",
+      "relationship": "Disclosed neighbours: higher-dimension codes, a finite instance, and agreement five against RS(q,5) respectively; none treats agreement four against RS(q,2)."
+    },
+    {
+      "reference": "pr-357 exact factorial moments of RS agreement to any centre (credited)",
+      "relationship": "General moment identities; they do not determine the quintic agreement-four list or its cubic-splitting dichotomy. No dependency declared."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding below Johnson, exact monomial-centre agreement classification",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background on Reed-Solomon codes and list decoding; the classification is proved here.",
+        "priority_evidence": "Classical background; no priority claim over the background theory."
+      }
+    ],
+    "discovery_basis": "Searched credited bricks and all open research PRs on 2026-12-14 (268 open at final re-scan) for quintic centre / x^5 vs RS(q,2) agreement-four claims; none found (neighbours #630, #375, #756 disclosed). Statement verified by brute force over prime fields p=2..101 (list 42=q-1 at p=43, roots {14,32,38}; 0 otherwise) and GF(p^m) for q in {4,8,9,16,25,27,32,49,64,81,121,125,128} (q-1 at q=27 and q=49, 0 in non-split cases) before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quintic-centre-agreement-four.json",
+    "reproduce": "Run pnp check research/submissions/quintic-centre-agreement-four.json --lean under Policy v7. Select QuinticAgreementFour.quintic_agreement_four; conjuncts are the tangent-line agreement count, the agreement-four iff classification, and the q-1 / 0 list-size dichotomy."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: double-root forcing from four distinct roots, tangent-form extraction via the derivative, scaling to the fixed cubic Y^3+2Y^2+3Y+4, tangent parametrisation injectivity via a (r-s)^7 certificate in all characteristics, and the exact q-1-or-0 list count."
+  },
+  "limitations": "Dimension-two code on the full finite field only; agreement exactly four only (agreement five lines, e.g. when the cubic also has root 1 in char 5-type configurations, are counted only through the tangent formula in conjunct (i), not classified as a list). No claim for higher-dimension codes or other centres."
+}

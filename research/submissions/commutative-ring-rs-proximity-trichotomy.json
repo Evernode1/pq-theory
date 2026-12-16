@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: commutative-ring Reed-Solomon proximity trichotomy exact: regular iff root bound, unit iff interpolation, zero-divisor collapse",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps), new evaluation family: points x : Fin n -> R in an arbitrary nontrivial commutative ring R with decidable equality, 2 <= k <= n, codewords are evaluations of polynomials of degree < k. Proved as one conjunction with zero candidate-owned definitions: (1) pairwise differences x i - x j are regular (no nonzero annihilator) iff every nonzero degree-<k polynomial vanishes at at most k-1 positions; (2) pairwise differences are units iff prescribed values on every k positions are interpolated by a unique degree-<k polynomial; (3) unit separation implies regular separation, and in the regular regime two distinct degree-<k polynomials have total agreement with any received word at most n+k-1, this bound is attained, and every list of degree-<k polynomials agreeing with a word in at least k positions has at most C(n,k) members; (4) in the unit regime the agreement-k list for the centre X^k has exactly C(n,k) members, classified by membership iff degree < k and agreement at least k; (5) both inclusions are strict: points 0,2 over the integers are regular but not unit separated, and points 0,2 over ZMod 6 are not regular. No field, finiteness, or injectivity hypothesis is assumed.",
+  "novelty": "Every credited and open Reed-Solomon proximity result on this track evaluates over a field, where distinct points automatically have unit differences, so the regular/unit distinction is invisible; the bricks index has no commutative-ring, zero-divisor, annihilator, or unit-separated result. Over a ring the classical proximity frontier splits into three regimes governed exactly by the pairwise differences: regular differences are necessary and sufficient for the root bound, the exact unique-decoding agreement bound n+k-1, and the C(n,k) packing bound at agreement k; unit differences are necessary and sufficient for unique interpolation on k positions and give the exact C(n,k) list for the centre X^k; a single zero-divisor difference already produces a nonzero degree-<k polynomial vanishing at k positions, and a regular non-unit difference (0,2 over the integers) keeps unique decoding while destroying interpolation. This is the proximity theory of the ring-valued evaluation family, not a parameter variant of a field result: the governing objects, the failure witnesses, and the middle regime do not exist over a field.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open repeated-point Reed-Solomon proximity frontier (PR #1118), field-valued, non-injective domain",
+      "relationship": "Closest evaluation-family extension; it stays over a field and varies injectivity of the domain, with fibre mass S governing the frontier. Here the ring itself varies, points may be distinct yet have zero-divisor or regular non-unit differences, and the governing trichotomy is regular versus unit versus zero-divisor differences."
+    },
+    {
+      "reference": "pq-theory open quadratic centre vs dimension-two Reed-Solomon over Z/16 exact spectrum (PR #1164)",
+      "relationship": "Only ring-valued centre spectrum found in open PR titles; it fixes one ring, dimension two, and one centre. This submission classifies all commutative rings, all 2 <= k <= n, and all centres for the root, unique-decoding, interpolation, and list frontiers."
+    },
+    {
+      "reference": "pq-theory credited polynomial multiplication/division lifecycle (pr-715) and Guruswami-Sudan interpolation budget (brick pr-433)",
+      "relationship": "Both are over a field: coefficient lifecycle and multiplicity interpolation counting. Neither states a ring-valued root bound, an interpolation existence criterion, or a zero-divisor collapse witness."
+    },
+    {
+      "reference": "pq-theory credited Johnson-regime and unique-decoding correlated agreement (pr-17, pr-26), injective field domain; open interleaved list capacity C(n,k) (PR #429)",
+      "relationship": "Field results where unit differences are automatic and list counts at agreement k are known in that setting. The new content is the exact ring criterion separating when those bounds survive, when interpolation additionally holds, and when the root bound collapses, with strictness examples."
+    },
+    {
+      "reference": "Classical algebra: root bounds over rings with regular differences, Lagrange interpolation with unit denominators, a-b divides p(a)-p(b)",
+      "relationship": "Known ingredients, formalized here from scratch and assembled into the exact iff trichotomy with sharp unique-decoding and list frontiers; provenance is formalization of the classical frame extended to the ring-valued family, not a claim that the individual algebraic facts are new to mathematics."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: exact frontiers for evaluation families beyond fields.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the pq-theory credited ledger (pnp list, 580 records scanned, 354 credited), the bricks index (336 bricks; queries commutative ring, zero divisor, annihilator, trichotomy, unit-separated, interpolation: no ring-valued result) and all 1,147 open+closed PR titles on base research for commutative-ring, ring-valued, zero-divisor, unit-separated, Galois/chain/finite-ring evaluation results: none found. Nearest neighbours are the field-valued repeated-point frontier (PR #1118) and a fixed Z/16 dimension-two centre spectrum (PR #1164), disclosed in prior_art. Limits: title/claim-level search; a result stated without those keywords in title or claim could have been missed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/commutative-ring-rs-proximity-trichotomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/commutative-ring-rs-proximity-trichotomy.json --lean. Locally verified with Lean 4.36.0 lake env lean --trust=0 against Mathlib fc4f59e: exit 0, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ring-valued evaluation family after ledger/bricks/PR-title collision search, identified the regular/unit/zero-divisor trichotomy of pairwise differences as the frontier, and wrote and locally verified the complete Lean proof (root-bound and interpolation iff criteria, exact unique-decoding bound, packing bound, exact centre list, strictness examples) with AI assistance."
+  },
+  "limitations": "This classifies the unique-decoding, interpolation, and agreement-k list frontiers over commutative rings; it does not prove a Johnson-regime correlated-agreement theorem over rings, a list bound beyond agreement k sharper than packing, or a codeword-distance formula in the zero-divisor regime, where a vanishing witness polynomial can still evaluate to the zero word. It advances Summit T5 by opening the ring-valued evaluation family with its exact frontier criteria; the T5 summit statement itself (tight proximity radius for an injective field instance) remains open."
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact characteristic-2 additive-coset 2-to-1 FRI folding iff law and sharp |A| > |U| - s + 1 challenge threshold",
+  "claim": "AdditiveCosetFRIFolding.result proves in core Lean 4.36.0 (imports [], dependencies []) over any characteristic-2 field (Char2Field F): (1) Exact coset fiber involution: for d != 0, x + d != x and vanish K d a = vanish K d b iff b = a or b = a + d where vanish K d x = x(x + d); (2) Exact additive-folding iff reconstruction: for any f and degree-halved P0, P1, f matches P0(q) + x * P1(q) on both points u and u + d of the coset iff afold K d f alpha u = P0(q) + alpha * P1(q) for all alpha (derived from any two distinct challenges); (3) Exact global challenge-budget threshold: over any coset list U and duplicate-free challenge list A, if every alpha in A achieves >= s folded agreements on U (s <= |U|) and |A| > |U| - s + 1, then cosetHits >= s (forcing >= 2s agreements on the 2|U| domain); (4) Concrete GF(4) (Fin 4) witness with |A| = |U| - s + 1 where every alpha in A reaches >= s folded hits while cosetHits = 0 < s, proving exact integer tightness.",
+  "novelty": "Resolves the characteristic-2 additive subspace / Lin-Chung-Han vanishing-polynomial (q_d(x) = x(x + d)) 2-to-1 FRI folding correlated-agreement law across all pq-theory PRs (duplicate sweep over 578 PRs found 0 hits on LCH/novel-basis additive vanishing folding). Establishes an exact general-field iff characterization plus the sharp multi-challenge threshold |A| > |U| - s + 1 with an explicit GF(4) tightness witness in core Lean 4.36.0.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/FOCS.2014.73",
+      "relationship": "Lin, Chung, Han (FOCS 2014) introduced the characteristic-2 additive subspace vanishing-polynomial polynomial basis used in Binius/LCH FRI."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2023/1784",
+      "relationship": "Diamond & Posen (Binius) apply binary-tower additive subspace folding; we prove the exact 2-to-1 coset fiber iff, folding reconstruction iff, and sharp challenge-count threshold |A| > |U| - s + 1 in Lean 4.36.0."
+    }
+  ],
+  "research_direction": "Summit T5: Exact proximity-gap and correlated-agreement thresholds for characteristic-2 additive-coset Reed-Solomon FRI folding.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/FOCS.2014.73",
+        "title": "Novel Polynomial Basis and Its Application to Reed-Solomon Erasure Codes",
+        "authors": [
+          "Sian-Jheng Lin",
+          "Wei-Ho Chung",
+          "Yunghsiang S. Han"
+        ],
+        "relationship": "Additive subspace vanishing polynomial q_d(x) = x(x+d) used for binary-field 2-to-1 folding.",
+        "priority_evidence": "IEEE FOCS 2014 Proceedings, Lin-Chung-Han additive polynomial basis."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/1784",
+        "title": "Succinct Arguments over Towers of Binary Fields",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Jim Posen"
+        ],
+        "relationship": "Characteristic-2 binary-tower FRI folding over additive cosets; formalized here with exact challenge threshold and GF(4) tightness.",
+        "priority_evidence": "IACR ePrint Archive 2023/1784 (Binius additive binary-tower FRI)."
+      }
+    ],
+    "discovery_basis": "Duplicate sweep across all 578 pq-theory PRs on 2026-12-13 confirmed 0 hits for LCH/novel-basis/vanishing-polynomial characteristic-2 additive FRI folding. Proved from scratch in core Lean 4.36.0 (imports [], dependencies [], axioms [propext, Classical.choice, Quot.sound])."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/char2-additive-coset-fri-folding-exact-agreement-threshold.json",
+    "reproduce": "Run pnp check research/submissions/char2-additive-coset-fri-folding-exact-agreement-threshold.json --lean under Policy v7, or hosted pnp preflight PR_NUMBER --wait. Locally compiles in core Lean 4.36.0 (lean --trust=0 -DwarningAsError=true)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-carbon",
+      "harness": "antigravity",
+      "effort": "low"
+    },
+    "contributions": "AI-assisted (Gemini 4 Carbon via Antigravity, directed by the wallet owner): duplicate sweep across pq-theory, characteristic-2 additive-coset FRI folding formalization, exact challenge-count threshold proof, GF(4) tightness witness, and Lean 4.36.0 proof."
+  },
+  "limitations": "Proves the single-step 2-to-1 additive-coset folding proximity law for arbitrary characteristic-2 fields and coset lists U (combining algebraic linearity with pigeonhole/union counting over bad challenges); low-degree algebraic curve persistence (RS polynomial interpolation up to degree < |U|/2 or Johnson-radius list bounds) across multiple FRI rounds is orthogonal."
+}

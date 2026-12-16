@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2/T5.4 RS(37,3) exact list 13 at agreement 8 below Johnson, agreement 9 empty",
+  "claim": "For the explicit received word over F_37 in the artifact, exactly 13 normalized quadratics (degree at most 2, coefficients in 0..36) agree with the word in at least 8 of 37 coordinates, each in exactly 8, and no normalized quadratic agrees in 9 or more coordinates. Agreement 8 is below the Johnson threshold since 8^2=64 < 74=37*2. This is a finite beyond-Johnson list-size certificate for RS(37,3) on Summit rungs T5.2 and T5.4: the agreement-8 list has exactly 13 members while the agreement-9 list is empty.",
+  "novelty": "No RS(37,3) or F_37 list certificate was found among the track's 459 PR titles (230 open, 189 merged at search time) or credited submissions. Earlier finite RS certificates on this track cover other parameters (for example RS(19,3) and RS(23,3)); this adds the prime-field length-37 dimension-3 case with an exact list of 13 at the below-Johnson agreement 8 and a proved empty agreement-9 list, with the 13 decoders named explicitly.",
+  "prior_art": [
+    {
+      "reference": "Merged finite RS certificates on pq-theory research branch, e.g. RS(19,3) list-13 and RS(23,3) list-19",
+      "relationship": "Same certificate pattern (core Lean, kernel decide over normalized coefficient triples) at different parameters; this result is a new parameter point with its own word and decoder list, not a restatement."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: finite beyond-Johnson list-size certificates (T5.2/T5.4)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 459 pq-theory PR titles against research (230 open, 189 merged, 40 closed) for RS(37 and F_37 with no hits, and checked credited submissions on the research branch. Word found by simulated annealing search and verified by independent exact enumeration in Python before formalization. Search limits: PR bodies were spot-checked via GitHub search, not exhaustively read."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-2-rs37-list13-below-johnson-cliff.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-2-rs37-list13-below-johnson-cliff.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0f39143Bb82222487Fb36413B01D227cBBE10C39",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-assisted work for Francis244: simulated-annealing search for the received word, exact Python enumeration verifying list size 13 and maximum agreement 8, Lean formalization as 37 split kernel decide checks, and submission packaging."
+  },
+  "limitations": "Finite certificate for one explicit word and one parameter set only; it does not prove a general beyond-Johnson list-size bound, correlated agreement, or proximity-gap statement for RS codes. The proof is a kernel decide split by constant coefficient into 37 checks over 37^3 coefficient triples."
+}

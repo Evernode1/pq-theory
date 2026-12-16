@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: A residue-sensitive union bound for RS line lists with several high-agreement decoders",
+  "claim": "Consider L affine decoders with at least t matches on n distinct sites, including b designated decoders with at least t+h matches. Write n-1=k(t-1)+s, 0<=s<t-1, t>=2. For any m>=0 with m(t-1)+s<h, prove\ntL + bh + (m+1)(b(t+h)-binom(b,2)) <= nk.\nIndeed, at a site with degree D and heavy degree W the other sites give D(t-1)+Wh <= n-1. Every site covered by a designated decoder therefore loses at least m+1 units from its degree cap k. Two different designated lines share at most one match, so the union has at least b(t+h)-binom(b,2) sites. The proof derives both counts from binary incidences and pair uniqueness. The designated subset can be chosen freely.\nAt n=37,t=6, three 8-match lines imply 6L+6+21 <= 259, hence L<=38. Lean also checks a word on F37 where the lines 0, x and 2x-2 each have eight matches and cover exactly 21 sites. Thus the union penalty is realizable even below sqrt(37) agreement.",
+  "novelty": "The extra term charges the union of several high-agreement supports after rounding each local degree, not just their excess pair count. It works for arbitrary length by comparing h with the remainder s. At (37,6,8,3), the ordinary degree cap gives 43 and even subtracting the six extra incidences gives 42. Mixed ordered pairs give 30L+3(56-30)<=1332, hence 41. Deleting one eight-site anchor leaves 29 sites. Charging the other two large competitors for at least seven remaining matches gives 20(L-1)+2(42-20)<=812, hence 39. The simultaneous union argument excludes 39. The example attains the support union lower bound, not necessarily the list upper bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "Pair packing provides the global budget. We instead round through each site and count how many degree caps must decrease."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/671",
+      "relationship": "Removes one distinguished support and counts pairs outside it. Our simultaneous bound retains all sites and charges the union for an arbitrary selected subset."
+    },
+    {
+      "reference": "Classical Johnson nested-floor bound for constant-weight codes (point counting)",
+      "relationship": "The classical point-degree recursion gives the uniform upper bound floor(nk/t). The new comparison uses excess at a second threshold to force a support-dependent loss."
+    }
+  ],
+  "research_direction": "Beyond-Johnson bounds for dimension-two Reed-Solomon lists conditioned on a second agreement threshold",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the credited track list, merged records, recent PR titles and targeted searches for heavy lines, packing, rich lines and incidence. Combined the classical degree argument with two-term inclusion-exclusion and tested affine maps modulo 37. No exhaustive priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-heavy-support-union.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-heavy-support-union.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex agents drafted the incidence proof and compared related work. Codex generalized the degree loss to arbitrary remainders, constructed the F37 example and verified the bundled theorem in Lean. No prior proof bundle imported."
+  },
+  "limitations": "This is a conditional list bound in a binary incidence model for distinct affine decoders. The two pair conditions follow from unique interpolation through two distinct sites and at most one common site for distinct lines. That field reduction is explanatory, not formalized here. The concrete modular computation checks three specified supports, not a maximal list. The correction can be weak when many heavy lines overlap. No general capacity or proximity-gap theorem is claimed."
+}

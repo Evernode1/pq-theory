@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: exact optimal advantage of a two-call duplex distinguisher with one targeted inverse query is (r-1)(2N(r-1)+1)/(rN(N-1))",
+  "research_direction": "T2.5 tightness of the sponge/duplex bound: an explicit optimal distinguisher",
+  "claim": "Duplex.optimal: let r >= 3 and c >= 2 be the rate and capacity alphabet sizes, N = rc. After a first duplex call on input (u,v) squeezes rate a, the adversary queries the inverse permutation at (a,k) with k != v, sees the full answer B, chooses the second absorbed rate mix(B) and a final test D(B, b) on the second squeezed rate b. In the compressed two-call transition counts (real world: one uniform permutation; ideal world: independent uniform rates and an independent inverse), every strategy (mix, D) has signed advantage at most gain = (r-1)(N-2)(2N(r-1)+1) in integer units of rN(N-1)(N-2), and the strategy mix = u, guess real iff B = (u,v) or b = a, attains it. As a probability the optimum is (r-1)(2N(r-1)+1)/(rN(N-1)), for every a and every allowed k.",
+  "novelty": "Screened pq-theory PR titles through #590, including #584. #130 and #566 treat forward first-block observations, #567 quantum simulation, #259 recording, #578 collisions. None optimizes a duplex distinguisher that interleaves an inverse primitive query on the state built from a squeezed rate; here the inverse reply correlates with the next duplex transition and the exact optimum over all second absorptions and tests is determined, with a matching strategy.",
+  "limitations": "The Lean model takes the compressed two-call transition counts (real and ideal cell masses over (B, b)) as definitions; it does not enumerate permutations. The lazy-sampling equivalence of these counts to a uniform random permutation, and division into probabilities, are argued in prose, not in Lean. Only two duplex calls and one inverse query of this form are optimized; other inverse-query formats are not covered.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/130",
+      "relationship": "Forward first-block sponge distinguishers; this adds an interleaved inverse query and optimizes the second absorption."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/566",
+      "relationship": "Forward first-block observations; different query pattern."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/567",
+      "relationship": "Quantum simulation of sponges; this is a classical exact optimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/259",
+      "relationship": "Recording technique; not an optimal distinguisher."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/578",
+      "relationship": "Collision-based bounds; different event."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked how much an inverse query on a state built from the first squeezed rate adds to a two-call duplex distinguisher; derived the compressed transition counts by lazy sampling, proved the pointwise surplus bounds in Lean, and screened pq-theory PR titles through #590."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the optimum in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-duplex-inverse-probe-optimal-advantage.json",
+    "reproduce": "pnp check research/submissions/pq-duplex-inverse-probe-optimal-advantage.json --lean"
+  }
+}

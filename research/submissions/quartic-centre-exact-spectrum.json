@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: quartic centre x^4 vs RS(q,2) exact agreement spectrum, agreement-4 list (q^2-1)/24 or (q-1)(q-11)/24 by -2 squareness",
+  "claim": "QuarticSpectrum.quartic_centre_exact_spectrum. Let F be a finite field, q=|F|>16, characteristic not 2 or 3, and n_i the number of affine lines aX+b (the dimension-two Reed-Solomon code RS(q,2) on all of F) agreeing with the quartic centre x^4 in exactly i points. Then 4*n_2=(q-1)^2 always. If -2 is a nonsquare in F: n_3=0, 24*n_4=q^2-1, 3*n_1=q^2+3q-1, 8*n_0=(3q-1)(q-1). If -2 is a square: n_3=q-1, 24*n_4=(q-1)(q-11), 3*n_1=q^2+2, 8*n_0=3(q^2-1). So the full spectrum is exact in closed form, and the agreement-4 list below Johnson (16<q) has size ~q^2/24, quadratically larger than the linear (q-1)/3 lower bound previously credited.",
+  "novelty": "Credited pr-556 gave the agreement-3 gap/count dichotomy and a linear (q-1)/3 lower bound at agreement 4 from cube lines. This result determines every spectrum level exactly: the new step is the third factorial moment, i.e. counting ordered distinct triples on a line through the ternary form x^2+y^2+z^2+xy+yz+zx, whose zero count is exactly q^2 by a quadratic character sum (sum_t chi(t^2+a)=-1 via a hyperbola count), with a repetition correction split on -2 squareness. Combined with pr-556's n_3 (used in the proof body) and the first two moments, the linear system closes. Open cubic-centre spectrum PRs #623/#628 are the degree-3 centre; #635 is characteristic 2; neither gives the quartic spectrum.",
+  "prior_art": [
+    {
+      "reference": "pr-556 quartic centre x^4 vs RS(q,2) agreement-3 gap iff -2 nonsquare, exact double-root count, (q-1)/3 list at agreement 4 (credited, MuncleUscles/pq-theory#556)",
+      "relationship": "Direct predecessor: supplies agree<=4 and the exact n_3 dichotomy; those inputs are reproved inline in this artifact (self-contained, no declared dependency) because the isolated verifier rejects pr-556 private lemmas as changed trusted declarations."
+    },
+    {
+      "reference": "pr-357 exact factorial moments of RS agreement to any centre (credited, MuncleUscles/pq-theory#357)",
+      "relationship": "General moment identities for arbitrary centres. The quartic-specific third moment evaluation (ternary-form zero count q^2 via character sum) and the resulting closed spectrum are not in pr-357; no dependency declared since the moments are reproved inline for this centre."
+    },
+    {
+      "reference": "Open PRs #623/#628 cubic centre x^3 vs RS(q,2) exact agreement spectrum; #635 x^4+tx^2 pencil in characteristic 2",
+      "relationship": "Neighbouring racers disclosed: cubic centre and characteristic-2 pencil are disjoint from the quartic centre in characteristic not 2 or 3 treated here."
+    },
+    {
+      "reference": "Quartic Reed-Solomon pencil over prime fields p=5 mod 12, exact agreement four versus two (credited pr-30); radius-three agreement from quartic/reciprocal pencils (credited pr-74)",
+      "relationship": "Pencil/maximum-agreement results for quartic seeds; neither computes the full agreement spectrum of x^4 against all lines or the exact agreement-4 list size."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding below Johnson, exact finite-family agreement spectrum",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background on Reed-Solomon codes and list decoding; the spectrum computation is proved here from pr-556 plus moment/character-sum arguments.",
+        "priority_evidence": "Classical background; no priority claim over the background theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/556",
+        "title": "Quartic centre agreement-3 gap",
+        "authors": [
+          "gqzy999"
+        ],
+        "relationship": "Declared dependency supplying agree<=4 and exact n_3; used in the proof body.",
+        "priority_evidence": "Credited on this track 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Searched credited bricks and all 198 open research PRs on 2026-12-13 for quartic/cubic centre spectrum claims; no exact quartic spectrum found. Formulas verified by brute force over prime fields 5..103 in both -2 classes before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quartic-centre-exact-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/quartic-centre-exact-spectrum.json --lean under Policy v7. Select QuarticSpectrum.quartic_centre_exact_spectrum; conjuncts are 4*n_2=(q-1)^2 and the two -2-squareness spectrum tables."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: factorial-moment counting over lines, quadratic character sum evaluation of the ternary-form zero count, repetition correction split on -2 squareness, and assembly with pr-556's agreement-3 dichotomy into the exact spectrum. Agreement bound and agreement-3 dichotomy inputs reproved inline following credited pr-556 (CC0-1.0 OR MIT OR Apache-2.0)."
+  },
+  "limitations": "Finite fields of characteristic not 2 or 3 with |F|>16 only (the bound matches pr-556 and puts agreement 4 below Johnson); dimension-two code on the full field only. Spectrum stated in multiplied integer form (e.g. 24*n_4=q^2-1) to avoid division. No claim for characteristic 2 or 3, higher-dimension codes, or other centres."
+}

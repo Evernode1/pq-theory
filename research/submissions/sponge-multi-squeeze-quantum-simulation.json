@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Quantum sponge squeeze simulation of any length for many messages with one shared permutation",
+  "claim": "Let r=|Y| and c=|C|. Fix messages A with distinct first rate blocks first : A -> Y, an IV capacity iv and a squeeze length l, with n=|A|l<c. One uniform permutation p of Y x C squeezes block j of message a as the rate of p^(j+1)(first a, iv), so every call after the first consumes the whole previous output state, capacity included. An explicit embedding S maps (uniform function A x Fin l -> Y) x Fin k into permutations, k=(c-1)_n (rc-n)!, and every image reproduces all programmed blocks: H(S z)=z.1. Take any VCVio runtime family R built from the function and the permutation (forward, inverse and squeeze access may be mixed), any quantum program, input substate and measurable event E. Then N*ideal(E) <= M*real(E) with N=r^n k and M=(rc)!. If the ideal run is normalized, N <= M*(real(E)+ideal(E^c)) in both orientations. The distinguishing errors therefore sum to at least alpha=r^n (c-1)_n/(rc)_n for every query budget.",
+  "novelty": "The squeeze phase is a different object from the credited absorb simulations (#567: one absorption, #739: two absorptions). Here each later permutation input is the full previous output. The simulator must hide the capacity that the next call consumes, while every rate, intermediate ones included, is a public programmed output. There is no absorbed block to cancel within a prefix, and the chain length l is arbitrary. The seed is a colouring of the message-by-block grid with distinct non-IV capacities, plus a tail permutation. Induction along the iterate gives p^(j+1)(first a, iv) = (h(a,j), d(a,j)). The permutation recovers the table, the colouring and the tail, so the coupling is injective with explicit mass. This covers extendable-output squeezing with a shared, bidirectionally accessible permutation, which neither credited simulation treats.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #739 (two-absorb-quantum-simulation)",
+      "relationship": "Same fill-and-recover coupling style for two absorptions; this result treats the squeeze phase, where the next input is the entire previous output state and all l rate blocks are programmed."
+    },
+    {
+      "reference": "pq-theory #567 (one-round-sponge-uniform-inverse-minimax)",
+      "relationship": "One absorption, one output block with a uniform-marginal coupling; here many chained squeeze calls per message, with a statistical rather than exact guarantee."
+    },
+    {
+      "reference": "pq-theory #500 (sponge-adaptive-prefix-transcript-law)",
+      "relationship": "Exact classical count of permutations producing each rate transcript for adaptive calls that reuse a parent's hidden capacity, which includes squeeze chains. This result instead builds an explicit injective simulator that programs every block and lifts the count to a two-sided bound for arbitrary VCVio quantum runtimes with joint permutation access."
+    },
+    {
+      "reference": "pq-theory #634 (pq-hidden-start-two-block-squeeze-optimal)",
+      "relationship": "Exact classical optimal advantage for a two-block squeeze from a hidden start; this result is a simulation lower bound on quantum distinguishing error for any length and many messages from a public start."
+    },
+    {
+      "reference": "pq-theory #503 (sponge-squeeze-support-threshold)",
+      "relationship": "Counts producing permutations for a single long squeeze transcript; here the count is for joint short squeezes of many messages and is lifted to quantum runtimes."
+    }
+  ],
+  "research_direction": "T2: quantum sponge simulation of the squeeze phase with a shared permutation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent finite embedding proof adapting the partial-permutation completion to iterated squeeze states. Prior-art search limited to the track's credited records, open PRs and pinned library interfaces."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-multi-squeeze-quantum-simulation.json",
+    "reproduce": "Replay MultiSqueeze.simulate with the pinned Policy v7 full-Lean verifier (Lean 4.36.0, VCVio.Quantum.Oracle.Model)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted design of the squeeze simulator and counting argument, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Offline full-table simulator: not efficient and not a uniform-marginal coupling. The loss depends on the number of squeezed blocks |A|l, not on queries, and is not shown optimal. Absorption is a single block with distinct first rate blocks and a common IV. No multi-block absorb before squeezing, no padding, no Keccak-f[1600] instantiation. Requires |A|l < c."
+}

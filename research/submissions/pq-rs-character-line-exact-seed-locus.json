@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: the reciprocal character line x^m + t x^(-m) reaches agreement 2m iff t is an m-th power: exactly n/m bad seeds, decoder census, no joint fit",
+  "research_direction": "T5.1 Johnson-regime correlated agreement with explicit constants",
+  "claim": "CharacterLine.character_line_exact: let H be a finite multiplicative group of order n in a field K (recorded as Domain H m: closed under products and inverses, 0 not in H, exactly m elements with x^m = 1), S = {x^m : x in H} with d = |S| = n/m >= 3, and 2 <= k <= m with d(k-1) < 2m (so (2m)^2 > n(k-1), the Johnson regime). For the line f_t(x) = x^m + t (x^m)^(-1) on H and RS codewords of degree < k: (1) some codeword agrees with f_t on at least 2m points iff t is in S, so exactly d seeds are bad; no seed reaches more than 2m agreement; and the codewords attaining 2m are exactly the constants c with a 2-element fiber {y in S : y + t/y = c}; (2) for t in S the number L(t) of such decoders satisfies 2 L(t) + |{y in S : y^2 = t}| = d; (3) the two generators x^m and x^(-m) have joint agreement at most m with any pair of codewords, so there is no common 2m-site fit (no correlated agreement).",
+  "novelty": "#534 treats cyclic pole-residue lists, #163 Johnson equality on power subgroups, #665 an inverse centre, #689 a primitive-domain list formula, #722 consecutive monomials on the full field. None gives, for a line on a multiplicative domain, the exact seed locus (an iff: bad exactly when t is an m-th power), exactly n/m bad seeds with no correlated agreement, and the exact decoder census 2L(t) + #{square roots of t in S} = n/m. Infinite family: n = 4m with m a power of two >= 4 and 2 <= k <= m/2 gives four bad seeds at agreement 2m.",
+  "limitations": "One explicit line (the reciprocal character line) on a multiplicative domain with an m-element kernel; requires d >= 3, k <= m and d(k-1) < 2m. Agreement threshold 2m only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/534",
+      "relationship": "Cyclic pole-residue list sizes; here a line with exact bad-seed locus and decoder census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/163",
+      "relationship": "Johnson equality on power subgroups; single word, not a line."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/665",
+      "relationship": "Inverse centre list; here the line x^m + t x^(-m) and its seed set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/722",
+      "relationship": "Consecutive monomials on the full field; here a multiplicative domain with character labels."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked which seeds of a reciprocal character line on a multiplicative subgroup admit high-agreement decoders; proved the fiber argument, the seed iff, the census and the joint bound in Lean, and screened pq-theory T5 PR titles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the result in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-character-line-exact-seed-locus.json",
+    "reproduce": "pnp check research/submissions/pq-rs-character-line-exact-seed-locus.json --lean"
+  }
+}

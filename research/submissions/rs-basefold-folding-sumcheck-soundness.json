@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: BaseFold 2-to-1 RS folding correlated agreement, multilinear encoding equivalence, and coupled Sumcheck soundness",
+  "claim": "Proves BaseFold.rs_basefold_folding_and_sumcheck_soundness (Lean 4.36.0, Mathlib only, zero custom axioms, zero dependencies) over any field F (including binary fields of characteristic 2): (1) Multi-round BaseFold encoding and folding equivalence: for any d-level tower of 2-to-1 quadratic fibers a_i + b_i = s_i, a_i * b_i = c with folding map q_i(X) = X(s_i - X), the recursive BaseFold polynomial encodeML(s, mu) has degree < 2^d, d-round 2-to-1 folding foldVal(a, b, y_a, y_b, r) = ((b - r)*y_a + (r - a)*y_b)/(b - a) evaluates at any terminal point c in D_d to the exact multilinear extension mle(mu, r), and binary challenges recover mu(gamma). (2) Exact one-step BaseFold folding correlated-agreement threshold t + 1 in the unique-decoding regime k + 3t <= |C|: if strictly more than t + 1 challenges r in S make the folded word t-close to RS(C, k), there exist P_0, P_1 of degree < k whose folded polynomial (1 - X)*P_0(X(s - X)) + X*P_1(X(s - X)) of degree < 2k agrees with w on D outside at most 2t points, and every t-close decoder for any challenge r equals (1 - r)*P_0 + r*P_1; conversely, for k >= 1, t >= 1, and |S| >= 3t + 3, an explicit word w attains exact close-challenge count t + 1 with > 2t errors from every degree-<2k polynomial. (3) Coupled d-round Sumcheck soundness: if v != sum_{beta in {0,1}^d} mu(beta), any prover sending quadratic round polynomials is accepted on at most 2 * d * |S|^(d - 1) challenge tuples in S^d.",
+  "novelty": "Establishes the first formalization of the BaseFold polynomial commitment protocol (Zeilberger, Chen, Fisch, CRYPTO 2024) in pq-theory on Summit T5. Unlike multiplicative coset FRI folding in credited PR #28 (which requires char(F) not dividing the folding arity and 2-adic roots of unity), our 2-to-1 fiber folding works uniformly in every field characteristic including char(F) = 2 without division by 2, proving both the exact algebraic equivalence with multilinear extension evaluation and the sharp t + 1 correlated-agreement threshold with a matching 2t + 2 boundary counterexample and d-round Sumcheck soundness bound.",
+  "prior_art": [
+    {
+      "reference": "Zeilberger, Chen, Fisch (CRYPTO 2024, https://eprint.iacr.org/2023/1705)",
+      "relationship": "Introduces BaseFold, coupling 2-to-1 foldable Reed-Solomon codes with Sumcheck for field-agnostic multilinear polynomial commitments; this artifact formalizes its folding-MLE equivalence, exact unique-decoding folding threshold, and round-by-round Sumcheck soundness in Lean 4.36.0."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf (BCIKS20, https://eprint.iacr.org/2020/654)",
+      "relationship": "Establishes proximity gaps and correlated agreement for Reed-Solomon codes under affine-line folding; our second conjunct proves the exact 2-to-1 quadratic fiber counterpart with a sharp boundary counterexample."
+    },
+    {
+      "reference": "Credited pq-theory PR #28 (pr-28-5271d17e391a-eaf0844de353)",
+      "relationship": "Formalizes multiplicative coset FRI folding under characteristic non-divisibility; our BaseFold folding along quadratic fibers x(s_i - x) applies across all characteristics including binary fields."
+    },
+    {
+      "reference": "Credited pq-theory PR #129 (pr-129-bf2540a2d610-eac86845d8a7)",
+      "relationship": "Establishes exact correlated-agreement thresholds for bilinear RS word families; this work extends exact threshold and counterexample analysis to 2-to-1 quadratic BaseFold fibers coupled with multilinear Sumcheck."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, field-agnostic BaseFold foldable code commitments, and coupled Sumcheck soundness",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2023/1705",
+        "title": "BaseFold: Efficient Field-Agnostic Polynomial Commitment Schemes from Foldable Codes",
+        "authors": [
+          "Hadas Zeilberger",
+          "Binyi Chen",
+          "Ben Fisch"
+        ],
+        "relationship": "Introduces BaseFold, coupling 2-to-1 foldable Reed-Solomon codes with Sumcheck for field-agnostic multilinear polynomial commitments; this artifact formalizes its folding-MLE equivalence, exact unique-decoding folding threshold, and round-by-round Sumcheck soundness.",
+        "priority_evidence": "IACR ePrint 2023/1705; published at CRYPTO 2024."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Establishes proximity gaps and correlated agreement for Reed-Solomon codes under affine-line folding; our second conjunct proves the exact 2-to-1 quadratic fiber counterpart with a sharp boundary counterexample.",
+        "priority_evidence": "IACR ePrint 2020/654; published at FOCS 2020 and JACM."
+      }
+    ],
+    "discovery_basis": "Searched all 95 merged PRs and 43 open PRs in MuncleUscles/pq-theory as well as all files in research/submissions for basefold, sumcheck, and multilinear: FRI (PR #28), polynomial-map folding, OOD-FRI (PR #49), WHIR, and STIR are present, while BaseFold had no formalization on Summit T5. Formalized and verified the three-part theorem in Lean 4.36.0 over Mathlib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-basefold-folding-sumcheck-soundness.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-basefold-folding-sumcheck-soundness.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4A6F57DC09e43678Edd35F4ED198D18d6aA2FF7d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the field-agnostic BaseFold theorem architecture, formalized the recursive multilinear-to-RS encoding and d-round folding equivalence, proved the sharp t + 1 folding correlated-agreement threshold and 2t + 2 attainment counterexample, and proved the d-round Sumcheck soundness bound in Lean 4.36.0."
+  },
+  "limitations": "Correlated-agreement forcing for 2-to-1 BaseFold folding is established in the full unique-decoding regime k + 3t <= |C| over arbitrary fields; extending BaseFold correlated agreement into the list-decoding Johnson regime 1 - sqrt(rho) and proving full adaptive multi-round IOPP query soundness for BaseFold remain open directions for future work."
+}

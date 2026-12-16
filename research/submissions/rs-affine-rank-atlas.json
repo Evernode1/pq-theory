@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact Reed–Solomon lists and the strict-Johnson affine rank obstruction",
+  "claim": "Let K⊂F have sizes q and N=q^(r+1+m), with r≥1, m≥r+1 and q^(r+1)d<q^m. For full-domain RS of degree ≤d, a constructed r-dimensional affine family has the following exact profile. At seed a∈F^r put V=span_K(1,a). The complete list at agreement ≥q^m consists of the |V| constant polynomials with values in V; each has N/|V| hits. The seeds reaching T=q^(m+1) are exactly the rank-deficient tuples (1,a), numbering N^r−∏_{i=1}^r(N−q^i). N(d+1)<T², but the r+1 generators have joint agreement exactly q^m.",
+  "novelty": "Gives the full seed-to-list classification and a closed seed count in arbitrary affine dimension and characteristic, not just a witness or one parameter set. The rank-deficient locus determines exactly where separate decoding beats joint decoding strictly inside Johnson.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #22 and #115",
+      "relationship": "The former constructs Frobenius lines and the latter checks a single below-Johnson plane. Neither classifies all decoder lists and exceptional seeds in the affine subfield-rank family."
+    },
+    {
+      "reference": "BinaryCusp.rs_binary_frobenius_cusp",
+      "relationship": "A binary monomial plane with a cubic close locus. Here the locus is subfield linear dependence in arbitrary dimension and characteristic."
+    }
+  ],
+  "research_direction": "Summit T5.1/T5.3: Exact multidimensional correlated-agreement obstruction strictly inside Johnson.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Use a balanced coordinate projection over K. Compose a nonconstant decoder with the nodal polynomial of its required image to rule it out, then count fibers and independent tuples."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-rank-atlas.json",
+    "reproduce": "Replay the pinned Policy v7 artifact."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the rank-based construction, exact lists, seed count, and sharp joint agreement."
+  },
+  "limitations": "This is a structured family over finite extensions under the stated degree restriction, not a universal upper bound or a protocol soundness claim."
+}

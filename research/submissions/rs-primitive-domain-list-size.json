@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact Reed-Solomon list size on the primitive domain F_q^*: q*L = C(q-1,d+1) + (q-1 or -1)*(-1)^(k+k/p)*C(q/p-1,k/p) for degree-(d+1) centres",
+  "claim": "Let F be a finite field with q elements and characteristic p, D = F^* (all nonzero elements, n = q-1), and RS[D,d] the codewords given by coefficient vectors a : Fin d -> F evaluated on D (degree < d). Let f in F[X] have natDegree exactly d+1, leading coefficient c = f_(d+1) and next coefficient f_d, and put k = d+1, L = #{a : agreement of a with f on D is >= d+1}, N(k,s) = #{k-subsets of F^* with sum s} (Lean primCard k s). Lean theorem RsPrimitiveLists.rs_primitive_domain_list_size proves, with no further hypothesis: (1) no codeword agrees with f on more than d+1 points of D; (2) L = N(d+1, -f_d/c), the list being in bijection with the (d+1)-subsets of F^* summing to -f_d/c (via a -> agreement set); (3) if f_d = 0 then q*L = C(q-1,d+1) + (q-1)*Delta; (4) if f_d != 0 then q*L = C(q-1,d+1) - Delta; where Delta = (-1)^(k + k/p) * C(q/p - 1, k/p) (integer division). So the list size takes exactly two values, distinguished by whether f_d = 0, in every phase (p dividing d+1 or not); this is not equidistribution, unlike the full-field case p not dividing d+1. The proof establishes gap_closed: N(m,0) - N(m,1) = (-1)^(m + m/p) * C(q/p-1, m/p) for every m, by splitting full-field m-subsets by whether they contain 0 (fibreCard (m+1) s = N(m+1,s) + N(m,s)), translation equidistribution of full-field sums when p does not divide m, and, at multiples of p with m+1 < q, the main theorem of the credited dependency #435 (rs_char_divides_centre_list_size) applied to the two full-field centres X^(m+1) and X^(m+1) - X^m, whose lists are the full-field (m+1)-subsets of sum 0 and of sum 1; subtracting its two list laws gives the full-field sum gap (for m+1 >= q, #435's helper fibreCard_sub_eq is used). Examples (proved instance for the first): over ZMod 11, RS[F_11^*, 3] has exactly 20 codewords at agreement 4 with any degree-4 centre with f_3 = 0 (e.g. X^4) and 19 otherwise, with none at agreement 5; this is beyond the Johnson radius since 4^2 < 10*2. Over F_13 with X^4: 39 versus 38. In general agreement d+1 is beyond Johnson whenever (d+1)^2 < (q-1)(d-1).",
+  "novelty": "Closest work: merged #419 (t5-degree-succ-centre-list-size) and #435 (t5-char-divides-centre-list-size) give the exact list size at agreement d+1 for degree-(d+1) centres on the full domain D = F only; both limitations state that punctured domains are not covered. This submission settles the primitive domain D = F^*, the full multiplicative group (the largest multiplicative evaluation domain used by FRI-type protocols), exactly in both phases. The answer differs qualitatively from the full field: on F^* the list size depends on the next coefficient f_d even when p does not divide d+1. Merged #24 (rs-sharp-pencil-list-mass) gives only the total C(n,k+1) summed over seeds, and merged #596 (rs-smooth-domain-lists-proximity-gap-failure) gives a lower bound on smooth domains; here every centre is counted exactly. It also gives the exact list size for the t = 2, D = F_q^* case of our #627 fiber-union construction (centre X^(2m), k = 2m-1), where #627 proves only a lower bound. The subset-sum count itself is classical (Li-Wan 2008); the contribution is the machine-checked Reed-Solomon list law on F^*, proved by a new elementary route: a recursion for the gap N(m,0) - N(m,1) that consumes #435's full-field list law only at multiples of p, by reading the full-field sum gap off the lists of the centres X^(m+1) and X^(m+1) - X^m.",
+  "prior_art": [
+    {
+      "reference": "J. Li and D. Wan, On the subset sum problem over finite fields, Finite Fields and Their Applications 14(4):911-929, 2008, https://doi.org/10.1016/j.ffa.2008.05.003",
+      "relationship": "Gives explicit formulas for the number of k-subsets of F_q or F_q^* with prescribed sum, which agree with N(k,s) here. This submission does not use their sieve; it derives the F^* count from the full-field counts by a recursion and machine-checks the resulting Reed-Solomon list law."
+    },
+    {
+      "reference": "Q. Cheng and D. Wan, On the list and bounded distance decodability of Reed-Solomon codes, SIAM J. Comput. 37(1):195-209, 2007, https://doi.org/10.1137/S0097539705447335",
+      "relationship": "Relates Reed-Solomon decoding of degree-(d+1) received words to subset sums over the evaluation set, the bijection used in part (2)."
+    },
+    {
+      "reference": "pq-theory PR #419, t5-degree-succ-centre-list-size (merged)",
+      "relationship": "Exact list size C(q,d+1)/q on the full domain F when p does not divide d+1, by translation equidistribution. Not used as a dependency; the translation step is re-proved here for full-field sums."
+    },
+    {
+      "reference": "pq-theory PR #435, t5-char-divides-centre-list-size (merged)",
+      "relationship": "Exact two-value list size on the full domain F when p divides d+1. Its main theorem rs_char_divides_centre_list_size, applied to the centres X^(m+1) and X^(m+1) - X^m, gives the full-field sum gap used in the recursion; its RS helper lemmas are also used. This submission extends the law to the punctured domain F^*, where both phases give two values."
+    },
+    {
+      "reference": "pq-theory PR #24, rs-sharp-pencil-list-mass (merged)",
+      "relationship": "Total list mass C(n,k+1) summed over all seeds; this submission counts each centre exactly on D = F^*."
+    },
+    {
+      "reference": "pq-theory PR #596, rs-smooth-domain-lists-proximity-gap-failure (merged)",
+      "relationship": "Lower bounds for subset lists on smooth multiplicative domains; this submission gives exact counts on the full multiplicative group."
+    },
+    {
+      "reference": "pq-theory PR #627, rs-fiber-union-lists (open, same author)",
+      "relationship": "Lower bound C(M,m) for lists on fiber-union domains; for t = 2 and D = F_q^* this submission gives the exact list size (e.g. 39 and 72 on F_13^*)."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon list-decoding limits: exact list sizes on the primitive multiplicative domain F_q^*",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/j.ffa.2008.05.003",
+        "title": "On the subset sum problem over finite fields",
+        "authors": [
+          "J. Li",
+          "D. Wan"
+        ],
+        "relationship": "Classical count of prescribed-sum subsets of F_q^*, matching the count here.",
+        "priority_evidence": "Published in Finite Fields and Their Applications 14(4):911-929, November 2008 (Crossref metadata checked 2026-12-13)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/435",
+        "title": "Summit T5: characteristic-divides RS list-size dichotomy",
+        "authors": [
+          "busrolana1212"
+        ],
+        "relationship": "Main list-size theorem used as a credited dependency at multiples of p.",
+        "priority_evidence": "Merged into pq-theory research on 2026-12-12T22:13:57Z; record research/submissions/t5-char-divides-centre-list-size.json; credited native contribution pr-435-0846be7f612c-166b2b9d8ec3."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+        "title": "Summit T5: exact list size C(q,d+1)/q for degree-(d+1) centres of RS[q,d]",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Full-field equidistribution phase; its limitation names punctured domains as uncovered.",
+        "priority_evidence": "Merged into pq-theory research on 2026-12-12T20:57:04Z; record research/submissions/t5-degree-succ-centre-list-size.json."
+      }
+    ],
+    "discovery_basis": "pq-theory: on 2026-12-13 the merged T5 records on upstream research (846fc3a) were surveyed (titles of 159 RS/list/agreement records, claims and limitations of about 40) for primitive, punctured, F_q^*, subset-sum and centre list-size results; #419 and #435 limit themselves to the full field. Literature: Li-Wan 2008 and Cheng-Wan 2007 cited from memory; the formula was checked by brute force for q = 7, 8, 9, 11, 13, 16 and all k before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-primitive-domain-list-size.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-primitive-domain-list-size.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-435-0846be7f612c-166b2b9d8ec3",
+      "use": "The proof of RsPrimitiveLists.rs_primitive_domain_list_size applies RSCharDividesCentre.rs_char_divides_centre_list_size to the centres X^(m+1) (next coefficient 0) and X^(m+1) - X^m (next coefficient -1) for every m with p | m+1 and m+1 < q; subtracting the two list laws and identifying each list with prescribed-sum subsets (full_list_eq_fibreCard) gives the full-field sum gap that RsPrimitiveLists.gap_closed needs at multiples of p. fibreCard_sub_eq covers m+1 >= q, char_dvd_card gives q/p >= 1, and agree_card_le, agree_sum, exists_agreeSet_eq, eq_of_agree_on and evalWord identify the F^* list with prescribed-sum subsets.",
+      "importance": "Without it the multiple-of-p steps of the gap recursion would need their own additive-character computation of the full-field sum gap; the p-not-dividing steps and the F^*-specific counting (scaling, zero-split, total) are proved here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Lean 4.36.0 / Mathlib fc4f59e proof building on credited #435: scaling invariance and total count for prescribed-sum subsets of F^*, the zero-split identity relating full-field and F^* subset sums, translation equidistribution of full-field sums when p does not divide m, the closed form of the gap N(m,0)-N(m,1) by induction, the bijection between the F^* list and prescribed-sum subsets, the two-value list-size law, and a ZMod 11 instance."
+  },
+  "limitations": "Domain F^* only: other multiplicative subgroups and arbitrary punctured domains are not covered. The centre must have degree exactly d+1 and the law is at the agreement cliff d+1, not a proximity-gap or correlated-agreement theorem. The subset-sum count is classical (Li-Wan 2008); the novelty is the machine-checked Reed-Solomon list law on F^* and its proof route. The p-dividing steps rely on the credited #435 list law. Beyond-Johnson only when (d+1)^2 < (q-1)(d-1)."
+}

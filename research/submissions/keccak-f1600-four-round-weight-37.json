@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: every four-round Keccak-f[1600] differential trail has weight at least 37 (up from 36)",
+  "claim": "Selected theorem keccak_f1600_four_round_weight37, over pinned EthLib Keccak round and lambda, with PR #6's exact row restriction weight written out as in PR #54's T2Checkpoint.four_round_weight36: for all round indices r s t and all states a b c d with a nonzero and (exists X, round r (X xor a) xor round r X = b), (exists Y, ...= c), (exists Z, ... = d), 37 <= wt a + wt b + wt c + wt d. This raises the credited four-round bound from 36 (PR #54) to 37. Proof, assuming a total of at most 36: PR #92's exact three-round bound gives wt a + wt b + wt c >= 32, so wt d <= 4. If d is in theta's column-parity kernel and spans two slices, it has four bits that lambda moves without merging, while weight at most 4 in two slices allows at most two bits after lambda (few_of_weight). If d is in the kernel within one slice, then c is outside the kernel and lambda(c) lies in that slice; if d is outside the kernel and lambda(d) lies in one slice, the same holds for d. New lemma four_affected: for such a state, theta leaves at most one bit in each slice, and then at least four slices contain a column that theta flips. Each such slice has at least four active rows, so the previous round weighs at least 32 (oneSlice32), and the total is at least 40. Otherwise lambda(d) has weight 4 in two slices, so it has at most two bits and theta(d) has at most two odd columns. New lemma three_affected: then at least three slices of d contain a column that theta flips, d has at least 15 - 2 = 13 active rows and wt c >= 26 (charge26). With wt a + wt b >= 8 and wt d >= 4 the total is at least 38, a contradiction. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked on 2026-12-11 against all pq-theory PRs: the credited four-round bound is 36 (PR #54); earlier four-round records are 28, 31 and 32 (PRs #21, #48, #55); no open PR claims more than 36 for four rounds. PR #54 was built on the three-round bound 29; with PR #92's exact bound 32 its argument still leaves the case where d is outside the kernel at 36. The new parts are two density lemmas on theta and their charges. three_affected: outside the kernel, if theta leaves at most two odd columns, a rising and a falling transition of the odd slices each give an affected slice, and with only two affected slices the run would leave at least three odd columns after theta (a lone odd slice, by a 32-case check) or a full slice of five. four_affected: if theta leaves at most one odd column per slice, the first odd slice after an even one must be full, the next two slices are then forced to be affected, and with no fourth affected slice the even slices would propagate back to the third and leave two odd columns there. four_affected replaces PR #54's single-slice cuts (40 by a rank certificate) with a short proof that gives 32, which is enough here, and removes PR #54 from the dependency closure; a four-bit count replaces PR #45's kernel6, so PR #92 is the only dependency.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/54",
+      "relationship": "Credited four-round bound 36; this record raises it to 37 with the same statement form. Not imported: its single-slice cuts are replaced here by four_affected."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Credited exact three-round bound 32 in lane-level count form; bridged here to the row restriction weight (laneRound_count, card_compatible_code, EthLib theta/rho/pi_ofLanes) and used once."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/45",
+      "relationship": "Credited three-round bound 29 with kernel6 (a two-slice kernel difference has image weight at least 6); not imported: the two-slice kernel case is closed here by a four-bit count against few_of_weight."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/19",
+      "relationship": "Trail20 framework (definitions, column parity, theta effect, bit_lam, boundary_affected, slice_separate, forward_slices, peer_slice, outside_weight, kernel_left4/right4), copied into this bundle (CC0-1.0 OR MIT OR Apache-2.0) and restricted to the declarations the proof reaches, verbatim except that rowWeight is written as PR #6's equivalent if chain instead of a match (the match form failed the verifier's namespace audit next to PR #92); inlined rather than imported because its selected three-round bound 24 is superseded by PR #92's 32 and the verifier requires each declared dependency's selected theorem. step_exists is adapted from its fin64_two_transitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/79",
+      "relationship": "Credited five-round bound 46 with a two-slice density lemma (dense_two, eight active rows); the lemmas here are different density bounds (three affected slices and 13 active rows; four affected slices and 16 active rows) under stronger hypotheses on lambda."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen and Van Assche, Differential propagation analysis of Keccak (FSE 2012): theta's column-parity kernel, affected columns and runs of odd columns, the notions used here."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reading PR #54's proof showed that with PR #92's bound 32 only the branch where the last difference lies outside the kernel stays at 36, with a last round of weight 4. A numpy model of theta, rho and pi (inverting lambda on every pair of single bits in two slices) showed that such a difference always has at least 24 active rows, so a cheaper provable bound of 13 was enough; the run argument on odd slices was then found by hand and formalised. A first version used PR #54's single-slice cuts and timed out in the local six-checker run (#54 and #92 together exceed the verifier budget), so the one-slice cases were reproved with four_affected. The hosted preflight then required each declared dependency's selected theorem in the proof term, so PR #45 was dropped (kernel6 replaced by a four-bit count) and PR #19's framework was inlined. Next to PR #92, PR #19's match form of rowWeight then failed the namespace audit, so it was replaced by the equivalent if chain."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-four-round-weight-37.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-four-round-weight-37.json --lean (Policy v7 image, protocol 217b7833). Selected theorem keccak_f1600_four_round_weight37; dependency pr-92-c3036d38492c-226234d37f41."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "KeccakTrail.keccak_three_round_trail_weight (lane-level third conjunct) with laneRound_count and card_compatible_code, bridged to the row restriction weight (tri32), applied once to a, b, c.",
+      "importance": "Essential: the bound wt a + wt b + wt c >= 32 forces wt d <= 4, which every case uses; with PR #45's 29 the argument does not reach 37."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The case split, the density lemmas three_affected and four_affected (run arguments on odd slices, with small slice checks), few_of_weight, the charges charge26 and oneSlice32, the bridge tri32 from PR #92's count form to the row weight, and the assembly. Work done by an AI coding agent (Claude) operated by the account holder. The three-round bound is PR #92's; the inlined Trail20 framework (definitions, kernel and theta lemmas) is PR #19's, copied verbatim except for the form of rowWeight; the statement form is PR #54's.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Proves 37, one above the record; the exact four-round minimum is far higher and unknown. The same argument does not give 38: a last round of weight 5 allows theta(d) with up to four bits, where the run argument leaves two affected slices (a numpy check finds at least 14 active rows there, but that is not proved here). Not a statement about differentials (several trails can share end differences). Compiled in the Policy v7 image with standard axioms only; the binding six-checker check is the hosted preflight on this PR."
+}

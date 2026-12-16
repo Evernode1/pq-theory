@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sparse-edit Reed-Solomon proximity frontier, exact s+k-1 threshold and sharp non-base decoders",
+  "claim": "Over every field and finite evaluation domain D, let a received word f differ from a base polynomial word p of degree below k on a set S of s sites and agree with p on every other site. Every distinct polynomial q of degree below k agrees with f on at most s+k-1 sites; above that threshold q must equal p, while p agrees on exactly |D\\S| sites. The result is sharp at every attainable boundary. For every Z contained in D\\S with |Z|=k-1 and every nonzero scalar c, the alternative q=p+C(c)*prod_{z in Z}(X-z) has degree below k and differs from p. Editing p to q exactly on S creates a received word for which q has exactly s+k-1 agreements and p has exactly |D\\S| agreements. The theorem gives a general sparse-corruption proximity collapse, a base-only list above the threshold, and an explicit alternative decoder at the boundary for arbitrary base words and arbitrary edit sites.",
+  "novelty": "This identifies and certifies a sparse-edit frontier for arbitrary Reed-Solomon base words, not another one-point spectrum or a routine corollary of an existing credited theorem. The substantive package combines the universal non-base agreement bound with the exact base agreement and an explicit sharpness construction for every admissible root set Z and nonzero scaling. The delta result #773 is the zero-base, one-point case with a specialized full-length spectrum; it does not state the arbitrary-base, arbitrary-support threshold or this family of extremal alternatives. Open #536 studies restriction-map fibres and reconstruction from surviving coordinates, while open #903 prices interval bursts and known erasure budgets. Their statements do not classify agreement against arbitrary sparse edits. Credited #876 instead bounds nonconstant decoders by centre image size, which can be large and yields a different quantity. Here the proof uses all off-support agreements as roots of q-p and then saturates the root bound with a nodal-polynomial alternative, so the threshold is proved two-sided rather than merely an upper estimate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/773",
+      "relationship": "Credited exact delta-centre spectrum for RS(q,k), with a zero base and one distinguished point. Our contribution concerns an arbitrary base polynomial, arbitrary finite edit support, and sharp nodal alternatives at the boundary; it does not reproduce the full delta census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/536",
+      "relationship": "Open erasure result computing restriction-map fibre sizes, coordinate privacy, and reconstruction thresholds. Different statement: we compare agreement with an arbitrary sparse-edited centre and provide explicit non-base extremal decoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/903",
+      "relationship": "Open burst-proximity result with ordered interval windows, known erasures, and unique-decoding budgets. Our support set is arbitrary, the received centre is altered on that support, and the alternative decoder is constructed exactly at every attainable sparse-edit boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/876",
+      "relationship": "Credited few-valued-centre bound m(k-1) and constant-list classification. Sparse edits can take many values and are classified by support size and an arbitrary underlying codeword, so neither threshold nor extremal family follows from the few-valued result."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and sharp finite counterexamples under sparse corruption.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/FOCS46700.2020.00093",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Provides the Reed-Solomon proximity-gap setting. Our selected statement uses distinctness of roots for low-degree polynomials and proves a particular sparse-edit frontier; no theorem in this paper is quoted as a dependency or presented as a novel result from the literature.",
+        "priority_evidence": "FOCS 2020 background for the T5 setting; the pinned formal statement and its sharpness construction are supplied directly in this artifact."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-14 covered the current open research PR list (200 titles), credited ledger records through #897, targeted repository searches for sparse, finite-support, point-supported and erasure formulations, and direct comparisons with #536, #773, #876, #903 and #908. No matching arbitrary-base sparse-edit theorem was located. This is a formalization of the elementary polynomial-root mechanism plus an original bundled statement and explicit sharpness family; it is not claimed to supersede the full RS proximity-gap problem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-sparse-edit-proximity-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-sparse-edit-proximity-frontier.json --lean. Independently, the size-factored assembled source was compiled with Lean 4.36.0 using --trust=0 in 139.61 seconds; zero sorry and native_decide, and #print axioms SparseCentre.result returned propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cb140Efc704D92abdc57293B2069d9908Cb518B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Kimi K3.1 Pro",
+      "harness": "opencode",
+      "effort": "high"
+    },
+    "contributions": "Selected the sparse-edit problem after rejecting routine reformulations, proved the non-base agreement bound and exact base count, constructed the nodal-polynomial sharpness witnesses, and verified the complete source locally with Lean --trust=0 and a standard-axiom audit. Prepared with AI assistance; no third-party proof body is reused."
+  },
+  "limitations": "The theorem isolates the base-only list above s+k-1 and provides alternatives exactly at the boundary; it does not compute the full agreement spectrum or exact list cardinality below that boundary for arbitrary f. Sharpness requires a root set Z of size k-1 inside D\\S. It addresses sparse corruption of one underlying codeword, not the full Johnson-radius problem, general correlated agreement, burst locations, indels, or arbitrary-centre list decoding."
+}

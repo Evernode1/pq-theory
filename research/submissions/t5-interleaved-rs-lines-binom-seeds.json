@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved Reed-Solomon lines at redundancy t+1 have at most C(n,t) close seeds for all n,t, every t-set rigid, harmonic attainment",
+  "claim": "InterleavedLineBinom.result determines the exact close-seed capacity of interleaved Reed-Solomon lines at redundancy t+1 (dimension k = n-t-1, radius t, agreement k+1; equivalently 2t-1 steps past the correlated-agreement threshold k+3t<=n), for every length n, every radius t, every number r of interleaved rows, and every field, with the field given by explicit operations and axioms so finite fields are included. (1) Bound: for every linear code, every interleaved line u0+z*u1 with no joint t-fit, any duplicate-free list Z of t-close seeds has |Z| <= C(n,t). The forcing ingredient is a transferable two-seed lemma, also proved standalone: two distinct close seeds sharing one error t-set interpolate both generators from the two decoders, forcing a joint fit off that set; hence distinct seeds carry distinct error t-sets and inject into the C(n,t) subsets. (2) Equality rigidity: if |Z| = C(n,t) then every t-subset of coordinates carries exactly one seed, and for 1<=t, t+1<=n no seed is (t-1)-close. (3) Attainment: the generalized Reed-Solomon code of redundancy t+1 (parity checks sum_i Lambda_i X_i^j w_i = 0 for j<=t) is linear, and whenever the domain points X_i are distinct and nonzero, the multipliers Lambda_i are nonzero, and the reciprocal subset sums S_T = sum_{i in T} 1/X_i over t-subsets T are nonzero and pairwise distinct, there is an interleaved GRS line with no joint fit whose close seeds are exactly the C(n,t) harmonic values z_T = 1/S_T. The generator syndromes are (1,0,...,0) and (0,1,0,...,0), so the curve syndrome is (1,z,0,...,0) and the error-support moment equations force z = 1/S_T; attainment is thus an explicit harmonic family at redundancy exactly t+1, with no large-field size condition.",
+  "novelty": "Checked 2026-12-12 against all 406 pq-theory PRs (#1-#406, fresh GitHub scan, state all, titles and bodies keyword-searched): no PR treats interleaved lines at redundancy t+1, a C(n,t) close-seed count, or harmonic attainment. Nearest neighbours differ in regime or quantity: #184/#294/#210 count single-row lines one and two steps past k+3t<=n (counts about n/t and n); #325 counts affine spaces one step past; #337/#353 count power-batched curves s steps past under 2s<=d+1; #358/#388 give the exact unique-decoding constants l*n and n*|F|^(r-1) inside k+2t<=n; #318 bounds distinct seeds of affine interleaved families by C(n,k+1)*q^(d-1) with attainment only for q > C(n,k+1)^2, a vector-seed quantity at agreement k+1 with a large-field condition. Here the seed is scalar, the rows share one error set, the exact maximum is C(n,t) at redundancy exactly t+1 for all n,t,r over every field, equality forces every t-set to occur exactly once with no (t-1)-close seed, and the extremal seeds are the explicit harmonic values 1/(sum_{i in T} 1/X_i). The two-seed interpolation lemma is stated standalone for reuse across interleaved families.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/318",
+      "relationship": "Closest binomial-capacity neighbour: affine interleaved families have at most C(n,k+1)*q^(d-1) distinct seeds, attained on large-field domains with q greater than the square of the binomial factor. That is a vector-seed affine quantity; the present result is the scalar-seed interleaved line at redundancy t+1 with exact maximum C(n,t), equality rigidity over all t-sets, and harmonic attainment with no field-size condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Single-row Reed-Solomon lines one step past k+3t<=n have exact maximum max(t+1, floor(n/t)). The present regime is redundancy t+1 (2t-1 steps past) with interleaving, where the exact maximum is the binomial C(n,t) rather than a quotient n/t."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/294",
+      "relationship": "Single-row lines two steps past k+3t<=n, with disjoint/triangle error-set structure and counts about n/t (n at t=2). At redundancy t+1 error t-sets instead form a complete packing: distinct seeds carry distinct t-sets, extremality uses every t-set exactly once, and interleaving does not raise the count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/325",
+      "relationship": "Affine spaces one step past k+3t<=n have exact maximum max(t+1, floor(n/t))*|S|^r. The interleaved line at redundancy t+1 is a different family and regime: scalar seed, common error set across rows, exact count C(n,t) independent of r and of the field size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/337",
+      "relationship": "Power-batched curves two steps past k+(d+2)t<=n have exact count max(d(t+1), floor((n+1)/t)) for d*t>=3. Curves raise the seed to powers z^j in one row; interleaved lines keep the seed linear across rows, and at redundancy t+1 the exact capacity is binomial in n and t."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+      "relationship": "Sharp unique-decoding correlated agreement: more than l*n close seeds force a joint fit for curves inside the unique-decoding radius. The present theorem is far past that radius, at agreement k+1 with redundancy t+1, where C(n,t) seeds can avoid a joint fit and that number is exact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "Exact unique-decoding constants l*n for curves and n*|F|^(r-1) for affine spaces. Those constants are linear in n inside k+2t<=n; at redundancy t+1 the exact interleaved-line capacity is C(n,t), with harmonic extremal seeds."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+      "relationship": "Defines the Reed-Solomon proximity-gap and correlated-agreement setting counted here: close seeds of an interleaved line versus joint agreement of its two generators, at radius t with redundancy t+1."
+    }
+  ],
+  "research_direction": "Summit T5 interleaved RS lines redundancy t+1: exact C(n,t) close-seed capacity, t-set rigidity, harmonic attainment",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Proximity-gap / correlated-agreement framework: close seeds of an interleaved line versus joint agreement of its generators is the T5 quantity counted here, at radius t and redundancy t+1.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/318",
+        "title": "Affine interleaved Reed-Solomon families: distinct-seed bound C(n,k+1)*q^(d-1) with large-field attainment",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Nearest binomial-capacity record; its vector-seed bound and q > C(n,k+1)^2 attainment condition motivated the scalar-seed redundancy-(t+1) regime, where the exact maximum is C(n,t) with harmonic attainment and no field-size condition.",
+        "priority_evidence": "pq-theory PR #318, open at the 2026-12-12 scan."
+      }
+    ],
+    "discovery_basis": "At redundancy t+1 a close seed has agreement k+1, so its error set has size exactly t; two distinct seeds sharing one error t-set interpolate both generators from their decoders and force a joint fit, giving the injection into t-subsets and the C(n,t) bound with complete-packing rigidity. For attainment, generator syndromes (1,0,...,0) and (0,1,0,...,0) make the curve syndrome (1,z,0,...,0); the moment equations on an error support T reduce, via the top two coefficients of prod_{i in T}(y-X_i), to z = 1/(sum_{i in T} 1/X_i), so distinct nonzero reciprocal subset sums give exactly C(n,t) harmonic close seeds and no joint fit. Duplication checked against all 406 pq-theory PRs before formalizing; the Lean proof is self-contained core Lean with imports []."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-rs-lines-binom-seeds.json",
+    "reproduce": "pnp check research/submissions/t5-interleaved-rs-lines-redundancy-t-plus-1-exact-binom-n-t-seeds.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 -DwarningAsError=true, #print axioms InterleavedLineBinom.result gives only propext, Classical.choice, Quot.sound, and the canonical statement size measures 24531 bytes (limit 32768)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: identification of the redundancy-(t+1) interleaved-line regime, the two-seed interpolation injection into error t-sets, complete-packing equality rigidity, the harmonic attainment family via generator syndromes (1,0,...,0)/(0,1,0,...,0), and the self-contained core-Lean formalization over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is the interleaved-line family u0+z*u1 with a common error t-set across rows, at redundancy exactly t+1 (agreement k+1); the bound and rigidity hold for every linear code over every field, stated with explicit field operations and axioms so that finite fields and generalized Reed-Solomon codes are instances. Attainment is for generalized Reed-Solomon codes whose domain points are distinct and nonzero, multipliers nonzero, and reciprocal t-subset sums nonzero and pairwise distinct; these hypotheses hold for geometric domains over Q and over sufficiently large prime fields, and they delimit exactly where the harmonic extremal family is realized. Power-batched curves, affine spaces of dimension above one, and redundancies other than t+1 are separate regimes with their own exact counts in the cited records."
+}

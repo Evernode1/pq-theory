@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: characteristic-divides RS list-size dichotomy, exact two values with epsilon sign and char-2 empty-list cliff",
+  "claim": "Summit T5 list-decoding exact list size in the characteristic-divides phase. For a finite field F with q=|F|, prime characteristic r, the Reed-Solomon code RS[q,d] (codewords are coefficient vectors Fin d -> F evaluated on all of F), a centre polynomial f of degree exactly d+1, r dividing d+1 and d+1<q, the main theorem RSCharDividesCentre.rs_char_divides_centre_list_size proves: (1) no codeword agrees with f in more than d+1 positions; (2) with L the number of codewords agreeing in at least d+1 positions and E=(-1)^(((d+1)/r)(r+1))*C(q/r,(d+1)/r), the Vieta-sum-zero case f_d=0 holds iff q*L=C(q,d+1)+(q-1)*E, and f_d!=0 holds iff q*L=C(q,d+1)-E, an exact two-value dichotomy (the values differ by q*E!=0, so this is not equidistribution); (3) the char-2 cliff at d=1: L=0 iff f_1=0, and if f_1!=0 then 2*L=q exactly. Examples: GF(8) d=3 gives L=14 versus 8; GF(9) d=2 gives 12 versus 9. Python-verified first (1,827 checks, TOTAL FAILS: 0).",
+  "novelty": "Merged #419 proved the equidistribution phase char not dividing d+1 (list size C(q,d+1)/q) and stated explicitly in its body and limitations: 'The characteristic-divides case, where fibre sizes depend on the Vieta sum, is left open in limitations.' This submission closes exactly that stated gap. The mathematics is new, not a parameter step: scaling identifies all nonzero Vieta-sum fibres, and one nontrivial additive character (the trace character) gives N0-N1=E via the coefficient of prod_x(1+psi(x)X)=(1-(-X)^r)^(q/r), with the epsilon sign (-1)^(((d+1)/r)(r+1)) and the char-2 empty-list cliff. Collision searches 2026-12-13 over open+merged pq-theory PRs ('characteristic divides', 'Vieta', 'subset-sum fibre') found only #419 and unrelated hits; the gap was still unclaimed at build time. Differentiator: exact dichotomy with sign and cliff in the complementary phase, versus #419's single equidistributed value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+      "relationship": "Merged +225: exact list size C(q,d+1)/q for degree-(d+1) centres when the characteristic does not divide d+1, via Vieta subset-sum fibres and translation equidistribution; its limitations leave the characteristic-divides case open. This submission keeps the same RS[q,d] centre setup and Vieta bijection shape (adapted under its CC0-1.0 OR MIT OR Apache-2.0 licence) and proves the complementary exact two-value dichotomy by additive-character counting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/354",
+      "relationship": "Open neighbour cited by #419: monomial centre x^d list size C(q,d) at agreement d, extremal codewords classified by d-subsets with no sum constraint. Different centre degree and no characteristic phase; not used here."
+    }
+  ],
+  "research_direction": "Summit T5: exact Reed-Solomon list sizes at the agreement cliff, characteristic-divides dichotomy.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+        "title": "Summit T5: exact list size C(q,d+1)/q for degree-(d+1) centres of RS[q,d], subset-sum equidistribution phase",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Stated-gap source: #419 proves the char-not-dividing equidistribution value and explicitly leaves the characteristic-divides case, where fibre sizes depend on the Vieta sum, open in its limitations. The RS[q,d] evaluation/agreement definitions and Vieta bijection shape are adapted from its merged artifact under CC0-1.0 OR MIT OR Apache-2.0; the character-sum fibre count, epsilon sign, dichotomy and cliff are new.",
+        "priority_evidence": "Merged pq-theory PR #419 on research, read 2026-12-13; stated gap quoted verbatim in novelty."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/AddCharacter/Trace.lean",
+        "title": "Mathlib: the additive character attached to the trace",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Pinned Mathlib trace character AddChar.traceChar and its nontriviality over a finite field supply the single nontrivial additive character whose subset-sum coefficient separates the zero and nonzero Vieta fibres.",
+        "priority_evidence": "Mathlib at pinned commit fc4f59e5 (Lean 4.36.0), read locally 2026-12-13."
+      }
+    ],
+    "discovery_basis": "HUNT62 stated-gap mining of the newest pq-theory merges found #419's explicitly open characteristic-divides case unclaimed (owner active elsewhere; collision searches 'characteristic divides'/'Vieta'/'subset-sum fibre' returned only #419 plus unrelated hits). Verified the two-value formula, epsilon sign and char-2 cliff in Python first (1,827 checks over GF(4/8/16/9/25) fibres and full RS lists, TOTAL FAILS: 0), then proved in Lean by scaling plus one trace-character coefficient identity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-char-divides-centre-list-size.json",
+    "reproduce": "Run pnp check research/submissions/t5-char-divides-centre-list-size.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): characteristic-divides RS list-size dichotomy closing the gap stated in #419."
+  },
+  "limitations": "Full-field domain RS[q,d] only, centre a degree-(d+1) polynomial word, prime characteristic r dividing d+1 and d+1<q. This is the exact list-size law at the agreement cliff in the characteristic-divides phase, complementary to #419's equidistribution phase; it is not a proximity-gap or correlated-agreement theorem, and says nothing about centres of other degrees or punctured domains."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp Fiat-Shamir challenge recording under adaptive fresh compressed queries with an attaining phase grinder",
+  "claim": "For finite commitments X and finite abelian challenges C, let A(x) have at most k <= |C| elements. Assume q distinct commitments attain k and a nonzero character is supplied. Starting empty, allow arbitrary finite nonempty workspace, complex amplitudes supported on empty addressed cells at each query and arbitrary interleavings preserving each database's squared mass after the VCVio phase oracle. The final mass of databases recording some c in A(x) at x is at most 1-(1-k/|C|)^q. Equality is attained by a recursively constructed state sequence using the supplied commitments in order and the same nonzero character throughout.",
+  "novelty": "Rather than fixing a parallel batch or union bounding the q positions, transport the no-hit mass separately for every query label through an actual compressed matrix-vector product. This permits adaptive redistribution between calls, including trivial-character branches. A unique predecessor on fresh support eliminates interference within each output coordinate.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase and CommutatorBound",
+      "relationship": "Uses phaseOracle entries and cell normalization; derives a multi-step survival law and constructs an extremizer."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-fresh-fs-phase-grinding.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formulation, Lean proof and verification of the recording bound and attaining trajectory."
+  },
+  "limitations": "Fresh support excludes coherent revisits to filled cells. This is database recording, not transcript output soundness or a general Grover bound. For (k+1)-special soundness on false statements the answerable challenge cap is an input, not a proved protocol reduction. The marginal model relaxes interleavings; no circuit synthesis is claimed.",
+  "research_direction": "Adaptive Fiat-Shamir recording in the compressed QROM",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by separating the unique empty predecessor and propagating a weighted complement event across adaptive workspace changes."
+  }
+}

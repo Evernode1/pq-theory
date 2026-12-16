@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon distance 3r: every three disjoint r-supports are realised, so the four-support hypothesis of #113's locator-pencil criterion is exact",
+  "claim": "Theorem ThreeSupports.result (Lean 4.36.0, Mathlib, one dependency: credited #113; axioms propext, Classical.choice, Quot.sound). Setting and definitions of #113 (Boundary): ordinary Reed-Solomon evaluation IsRS D k (degree below k on a finite domain D of a field) with k = |D| - 3r + 1 (minimum distance 3r); Realized D B k: the pairwise disjoint r-subsets B i are the exact error supports at distinct seeds s i of one affine received word a + z b; Pencil B: the monic locators prod_{x in B i} (X - x) lie on one affine polynomial line. #113 proves Realized <-> Pencil when there are at least four supports.\n\n1. (from #113) For r > 0 and at least four supports, a family that contains a non-collinear triple of locators is never realised.\n2. For r > 0, every three pairwise disjoint r-subsets of D are realised, over every field, with no locator condition.\n3. Over F_7 some three disjoint 2-subsets of a domain are realised although their locators are not collinear (the proof's witness: D = {0,...,5}, k = 1, supports {0,1}, {2,3}, {4,5}).\n\nSo #113's equivalence fails for three supports: four is exactly where the pencil condition starts.\n\nProof of 2. Pick a seed t outside {0, 1} in D (|D| >= 3r >= 3). Let g be the vanishing polynomial of D minus the union of the three supports. It has degree |D| - 3r = k - 1 and is nonzero exactly on the supports. Put e0 = g/(1-t) on B0, e1 = g/t on B1, e2 = -g on B2 (zero elsewhere), a = e0 and b = e1 - e0, seeds 0, 1, t. Then a - e0 = 0, a + b - e1 = 0, and a + t b - e2 equals g on D. Proof of 3. If R_i = P + t_i Q, evaluating at 0 gives 0, 6, 6, so Q(0) != 0 and t_1 = t_2. Evaluating at 1 then gives 2 = 5 in F_7.",
+  "novelty": "Checked 2026-12-14 against open and credited pq-theory PRs (searches: three supports, pencil, disjoint supports, locator, distance 3r). Credited #113's limitations name its hypothesis of at least four supports. This record settles it. Three disjoint r-supports are always realised, by an explicit received line built from one minimum-weight codeword spread over the three supports with seed-dependent scalings. Non-collinear triples exist for r >= 2, so without the hypothesis the criterion is false. Part 1 sharpens the consequence: in any larger family, one non-collinear triple already rules out realisation. Credited #188 (three-decoding seed completion) starts from three given decodings on a fixed line; it does not show that every three supports occur, which is the existence statement proved here.",
+  "limitations": "Distance exactly 3r, pairwise disjoint supports of size exactly r, r > 0, ordinary Reed-Solomon evaluation as in #113. The non-collinear witness is one instance over F_7 with r = 2. That non-collinear triples exist for every r >= 2 over larger fields is only remarked, not formalized; for r = 1 every triple is collinear. Intersecting supports, other radii and protocol soundness are not treated. Part 1 is a direct consequence of #113.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+      "relationship": "Credited locator-pencil criterion Realized <-> Pencil for at least four disjoint r-supports at distance 3r. Its definitions, lemmas (rootPoly degree and roots) and the criterion itself are used. This record proves its four-support hypothesis is exact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/188",
+      "relationship": "Credited exact near-seed census from three observed decodings on a fixed line. It assumes three decodings exist; this record shows every three disjoint r-supports are realised on some line."
+    }
+  ],
+  "research_direction": "T5: exact Reed-Solomon correlated agreement at the minimum-distance boundary",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Starting from #113's four-support hypothesis: with three seeds the three-term relation only forces the error combination to be a codeword vanishing off the supports, and the vanishing polynomial of the complement is such a codeword with free scalings per support. Small F_7 locator checks found non-collinear triples for r = 2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-three-support-boundary-always-realized.json",
+    "reproduce": "Run pnp check research/submissions/rs-three-support-boundary-always-realized.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: ThreeSupports.result (dependency pr-113)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-113-0bdcb39ea0f9-c09105ada2a6",
+      "use": "Boundary.realized_iff_pencil gives part 1: a realised family of at least four supports is a pencil, so every triple of its locators is collinear. The definitions IsRS, Realized, Pencil, rootPoly and the lemmas root_monic, root_natDegree, root_eval, root_eval_eq_zero are used in parts 2 and 3.",
+      "importance": "Supplies the setting and the four-support criterion whose hypothesis this record shows is exact. The three-support construction (three_realized) and the F_7 non-collinear witness (f7_noncollinear) are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the three-support construction and the F_7 witness, and proved large_noncollinear, three_realized, f7_noncollinear and the combined theorem. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

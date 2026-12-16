@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: every monomial centre x^e vs RS(q,k), every k <= e - exact scaling-orbit decomposition, stabiliser gcd law, free slice (formal)",
+  "claim": "MonomialOrbitK.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Let F be any finite field, q = |F|, k <= e, codewords of RS(q,k) on all of F given by coefficient vectors c : Fin k -> F (f(x) = sum c_i x^i), agree e c = #{x : x^e = f(x)}, and the twisted scaling act e u c = (c_i * u^(e-i))_i, i.e. f(x) -> u^e f(x/u). Let dg e c = gcd of e - i over the support of c (0 for c = 0). For every F, e and k <= e at once: (1) agree e c <= e. (2) Transport: for u != 0, agree e (act e u c) = agree e c. (3) Exact stabiliser: act e u c = c iff u^(dg e c) = 1. (4) Exact orbit size: orbSize e c * gcd(dg e c, q-1) = q-1. (5) Spectrum decomposition: for every t, lines e k t = sum over g | q-1 of level e k t g, where level counts codewords at agreement t with gcd(dg e c, q-1) = g. (6) For every t and g, q-1 divides g * level e k t g; so codewords with coprime support gcd come in full blocks of q-1, and each stratum is a union of orbits of size (q-1)/g. (7) Free slice (k >= 2): generic e k t = (q-1) * slice e k t, where generic counts c_0 != 0, c_1 != 0 at agreement t and slice counts c_0 = c_1 != 0 at agreement t, so the generic spectrum is (q-1) copies of a codimension-one slice. (8) Monomial codewords a*x^i (i < k, a != 0): agree = [i > 0] + gcd(e-i, q-1) if a is an (e-i)-th power, else [i > 0]. (9) dg e (a*x^i) = e - i, so these orbits have exactly (q-1)/gcd(e-i, q-1) elements. The counts in (4)-(7) are the named Nat.card definitions orbSize, lines, level, generic and slice. For k = 2 this recovers the credited RS(q,2) reduction (#1078): the slice c_0 = c_1 is the seed family, and (8) gives its constant and homogeneous gcd laws.",
+  "novelty": "Monomial-centre results on this track are fixed-dimension or fixed-instance: our credited RS(q,2) orbit reduction #1078 (k = 2 only), and single cases at k = 3 such as x^8 vs RS(17,3) (#971), x^9 vs RS(37,3) (#909), x^11 vs RS(29,3) (#379, orbit classification of 28 maximisers), plus many k = 2 instances. This submission lifts the orbit structure to every dimension k <= e and every finite field in one theorem: exact stabiliser u^(dg) = 1 with dg the support gcd of e - i, exact orbit sizes (q-1)/gcd(dg, q-1), the full divisor stratification of each agreement level, the free slice c_0 = c_1 for the generic part, and closed forms for monomial codewords. It explains the k = 3 top lists as orbit counts: x^8 over F_17 has list 16/gcd(8,16) = 2 at agreement 8 and x^9 over F_37 has 36/gcd(9,36) = 4 at agreement 9, both from constant codewords via (8)-(9). Closest open work: #1363 proves, for a homogeneous centre and one scaling of prime order l, that list size = number of fixed members mod l. Here the centre is x^e but the whole group F* acts, of composite order q-1, with exact stabilisers and orbit sizes, an exact level-by-level decomposition, and the free slice; none of these follow from a single prime-order congruence.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1078 (credited: every monomial centre x^e vs RS(q,2), free-orbit reduction to seeds c*x^e = x+1)",
+      "relationship": "The k = 2 case. This submission proves the orbit decomposition for every k <= e; its slice c_0 = c_1 is the RS(q,2) seed family, and its monomial-codeword law (8) contains the constant and homogeneous gcd laws of #1078."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1363 (open: homogeneous-centre RS list scaling orbits, list size mod l)",
+      "relationship": "Prime-order l scaling and a congruence mod l with the fixed members. Here the full unit group (composite order q-1) acts on x^e and we give exact stabilisers, orbit sizes, the divisor stratification of every level and a free slice, not only a congruence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/971 (merged: x^8 vs RS(17,3) spectrum, list 2 at agreement 8) and #909 (merged: x^9 vs RS(37,3))",
+      "relationship": "Fixed k = 3 instances. Their top lists (2 and 4) are the constant-codeword orbits (q-1)/gcd(e, q-1) given by parts (8)-(9) here; the instance spectra themselves are not recomputed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/379 (open: x^11 vs RS(29,3), orbit classification of the 28 maximisers)",
+      "relationship": "One instance of a free scaling orbit at k = 3 (28 = q-1 maximisers in one orbit); here every such orbit at every k is classified by its support gcd."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/925 (merged: inverse centre vs RS(q,3))",
+      "relationship": "A different centre (x^-1) at k = 3; cited as the existing dimension-three lift style. No overlap in object."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/464 (open: monomial deep-hole frontier x^(k+s) vs dimension k)",
+      "relationship": "Studies the top agreement level k+s of x^(k+s) via locators; it does not give the orbit or stabiliser structure of the whole spectrum."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: RS(q,k) agreement spectra of monomial centres for every dimension and field, orbit decomposition",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background on Reed-Solomon codes and list decoding; the orbit decomposition is proved here from first principles.",
+        "priority_evidence": "Classical background; no priority claimed for orbit-stabiliser, Burnside's lemma or the count of n-th roots in a cyclic group."
+      }
+    ],
+    "discovery_basis": "On 2026-12-15 searched the local research branch (406 merged submissions) and all 1566 pq-theory PR titles for general-k monomial centres, scaling orbits and stabiliser laws; found only the k = 2 reduction #1078, fixed-instance k = 3 spectra and the prime-order congruence family #1363/#1353/#1349. Before formalising, parts (1), (4), (6) and (7) were brute-force checked over q in {5,7,11,13}, k <= 3, k <= e <= 7: 416 level cases, 0 mismatches. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monomial-centre-rsk-scaling-orbits.json",
+    "reproduce": "Run pnp check research/submissions/monomial-centre-rsk-scaling-orbits.json --lean under Policy v7 and audit MonomialOrbitK.result (Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Conjuncts: agreement bound, scaling transport, exact stabiliser, orbit size, divisor decomposition, level divisibility, free slice, monomial-codeword laws."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x318845423d544183fC850B8b5186A5595DD0671F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "cursor"
+    },
+    "contributions": "AI-assisted (agent run for cruzlxyz): chose the statement, brute-force checked it over small prime fields, and wrote the Lean 4.36.0 formalization (twisted scaling as a MulAction of the unit group, stabiliser = kernel of the power map, orbit-stabiliser via Subgroup.index_mul_card, Burnside's lemma on the invariant sub-action for the level divisibility, explicit slice bijection, root bound via Polynomial.roots)."
+  },
+  "limitations": "Full evaluation domain F and dimension k <= e only (for k > e the centre is itself a codeword). The theorem gives the orbit and stabiliser structure of every agreement level and reduces the generic part to the slice c_0 = c_1, but it does not evaluate the slice counts in closed form for general e and k (that needs exponent-specific algebra or character-sum bounds). No claim for proper evaluation domains or other centres."
+}

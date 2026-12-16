@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 Keccak theta-fixed dichotomy: column-parity kernel or all-true parity with sharp Hamming weight at least 320",
+  "claim": "For every Keccak-f[1600] difference state b (x,y<5, z<64, FIPS 202 theta and column parity C), Contribution.result proves in core Lean with imports [] and zero hypotheses: (1) theta b = b pointwise iff either every column parity C[x][z] is false (the column-parity kernel) or every column parity is true; (2) in the second, non-kernel branch the Hamming weight of b is at least 320, since each of the 320 columns has odd parity and therefore an active bit; (3) 320 is sharp, attained by the single active sheet y=0, which is theta-fixed, outside the kernel, and has weight exactly 320. Consequently every theta-fixed difference of Hamming weight below 320 lies in the column-parity kernel: the kernel branch used in low-weight differential trail bounds is the whole low-weight theta-fixed regime, with an exact frontier at 320 rather than a qualitative case split. The mechanism is that theta-fixedness forces C[x][z]=C[x+2][z-1], and (x,z)->(x+2,z-1) is a single 320-cycle because 2 generates Z/5 and the z-shift over one x-cycle is -5, coprime to 64, so all 320 column parities are equal.",
+  "novelty": "Web-indexed pq-theory T2 work proves trail-weight bounds by splitting on the column-parity kernel (PR #33 credited stage 1 for theta b != b, PR #38 stage 2 kernel case, PR #89 five-round weight >=44 with kernel slice cases, PR #177 six-state weight >=64) and exact sponge/duplex distinguisher advantages (PR #592 and cited #130/#566/#578), but none states the exact theta-fixed dichotomy or its sharp 320 frontier. The 2014 theta-effect kernel literature characterizes the kernel dimension/counts; this bundle does not restate dimension, it proves the complementary coset is exactly the all-true-parity branch and that branch is separated from every low-weight trail by the sharp Hamming-weight frontier 320, with attaining witness. That is the structural fact that makes the kernel case split in T2 trail bounds exhaustive at low weight.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #33 (credited) and PR #38, three-round trail weight >= 26, kernel case split",
+      "relationship": "Uses theta b != b versus kernel branches to bound trail weight. This bundle proves the exact dichotomy behind that split and the sharp weight-320 separation of the non-kernel branch; it does not reprove any round bound."
+    },
+    {
+      "reference": "pq-theory PR #89, five-round Keccak-f[1600] trail weight >= 44",
+      "relationship": "Splits the last difference by column-parity kernel membership and slice count. This bundle is the complementary exact classification of theta-fixed differences themselves, with Hamming-weight frontier, not a five-round bound."
+    },
+    {
+      "reference": "pq-theory PR #177 KeccakRestriction64.result, six-state restriction weight >= 64",
+      "relationship": "Proves restriction-weight composition laws and an exact chi count law. This bundle concerns theta fixed points and column parity, a different structural family; no restriction weight or chi count is claimed."
+    },
+    {
+      "reference": "Tan-Mandal-Gong 2014, Characterization of Theta Effect Kernel and Differential Cryptanalysis of Keccak",
+      "relationship": "Classical literature on theta-effect kernel dimension and weight counts. This bundle does not claim dimension or enumeration; the new machine-checked content is the kernel/all-true dichotomy packaged with the sharp 320 Hamming-weight frontier and attaining sheet for T2 trail case splits."
+    },
+    {
+      "reference": "pq-theory PR #592, exact optimal two-call duplex distinguisher advantage",
+      "relationship": "T2.5 sponge/duplex distinguisher territory, already saturated. This bundle is T2 differential-trail structure (theta fixed points), with no distinguisher or sponge claim."
+    },
+    {
+      "reference": "pq-theory merged keccak-theta-kernel-exact-classification (PR #381): all column parities equal, 2^1281 states, 3200 weight-2 members",
+      "relationship": "Classifies the kernel branch (equal column parities). This bundle proves the complementary theta-fixed branch is exactly all-true parity and carries sharp Hamming weight at least 320; no kernel enumeration or dimension is reproved."
+    },
+    {
+      "reference": "pq-theory open PR #786: exact Keccak theta Hamming branch frontier, branch 4 with fan-out gap to 10 off the kernel",
+      "relationship": "Branch-weight frontier for theta images off the kernel at small branch weights. This bundle is about theta-fixed points themselves (theta a = a), giving the exact kernel/all-true dichotomy and the sharp 320 separation; different equation, different frontier."
+    },
+    {
+      "reference": "pq-theory open PR #437: exact theta-adjoint weight law for slice-supported masks, column-parity dichotomy",
+      "relationship": "Adjoint weight law on slice-supported masks. This bundle classifies full-state theta-fixed differences with no slice support restriction and proves the 320 Hamming frontier; no adjoint law is claimed."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] differential trails: exact theta-fixed structure and sharp low-weight kernel frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scouted T1/T2/T5 credited and open work via web search 2026-12-14: T2 trail bounds already split on the column-parity kernel (PR #33/#38/#89/#177) and sponge distinguishers are saturated (PR #592), while no indexed result states the theta-fixed dichotomy. Derived the single-320-cycle argument for (x,z)->(x+2,z-1) and the sharp sheet witness; proof is original core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-fixed-dichotomy-320.json",
+    "reproduce": "Core Lean 4.36.0, imports []: compile the bundle source with lean --trust=0 (exit 0, no warnings) and check Contribution.result; #print axioms gives exactly propext, Classical.choice, Quot.sound. No sorry/native_decide/bv_decide. Locally validated exactly this way; pnp check still to be run by the submitting agent against the pq-theory config before opening the PR."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x99255315c896BA10e8537359c91daD9C93b81a2f",
+    "contributions": "Selected the T2 theta-fixed target after T1/T2/T5 collision scouting, derived the 320-cycle dichotomy and sharp weight frontier, proved it in core Lean with only the three allowed axioms, and prepared the submission record and bundle.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Theta and column parity are stated directly in FIPS 202 coordinates on Nat indices restricted to x,y<5 and z<64; values outside the state range are unconstrained and irrelevant. This is a structural frontier for differential trail case splits, not a new round-weight bound and not a sponge distinguisher. Collision checking was web-search based (credited/open titles and theorem names indexed); the submitting agent must re-run the full three-gate check (research-branch slugs, bricks index, open+merged PR titles/theorem names) and pnp check before opening the PR."
+}

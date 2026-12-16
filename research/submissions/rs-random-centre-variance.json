@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 Reed–Solomon proximity of a random centre via exact variance and a deep-hole density bound",
+  "claim": "Let x index n distinct points in any finite field of size q. Put M = binom(n,k+1), N = q^n. For each received word w let X(w) count (k+1)-subsets on which w agrees with some polynomial of degree < k. Summing over words, sum(qX−M) = 0 and sum((qX−M)^2) = NM(q−1). Hence the number H of words with X=0 satisfies H(M+q−1) ≤ N(q−1). In the usual 1 ≤ k < n range these are exactly deep holes because any k values interpolate. Thus a uniform centre admits a decoder at agreement k+1 with probability at least M/(M+q−1), including parameters (k+1)^2 < n(k−1) beyond Johnson.",
+  "novelty": "PR 400 identifies X and its extrema. The random object is the entire received word. The exact variance measures the number of decodable restrictions one order beyond the interpolation dimension. Fixed-centre moments over codewords do not compute it. Even heavily overlapping distinct supports give orthogonal centred tests by resampling a private coordinate. Completing the square converts this to an evaluation-set independent upper bound on deep-hole density for all redundancies. This formalizes a second-moment argument and makes no priority claim about the underlying classical inequality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/400",
+      "relationship": "Identifies the same X at order k+1 and exhibits centres at its two extremes. Our exact variance over centres and the upper bound on how often X vanishes address the distribution between those extremes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-agreement-factorial-moments.json",
+      "relationship": "Fixes one centre and sums over codewords up to interpolation dimension. Here the support size is one higher and the sum runs over all centres."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/891",
+      "relationship": "Studies covariance for two fixed centres over a random polynomial. Our variables are solvability events for two supports over a random word."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/681",
+      "relationship": "Counts holes exactly at n=k+2. Here a density upper bound applies for arbitrary n and k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/520",
+      "relationship": "Studies an explicit deep hole and its nearest polynomials, rather than the fraction of all words at covering radius."
+    },
+    {
+      "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Lagrange.html",
+      "relationship": "Uses existence and uniqueness on k positions to prescribe the unique value completing a support."
+    }
+  ],
+  "research_direction": "Summit T5.2, beyond-Johnson Reed–Solomon proximity at agreement k+1 over arbitrary finite evaluation sets",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-agreement-factorial-moments.json",
+        "title": "Factorial agreement moments",
+        "authors": [
+          "PQ Theory contributors"
+        ],
+        "relationship": "Fixes one centre and sums over codewords up to interpolation dimension. Here the support size is one higher and the sum runs over all centres.",
+        "priority_evidence": "Available before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/891",
+        "title": "Two-centre moments",
+        "authors": [
+          "PR 891 contributors"
+        ],
+        "relationship": "Studies covariance for two fixed centres over a random polynomial. Our variables are solvability events for two supports over a random word.",
+        "priority_evidence": "Available before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/681",
+        "title": "Redundancy-two deep holes",
+        "authors": [
+          "PR 681 contributors"
+        ],
+        "relationship": "Counts holes exactly at n=k+2. Here a density upper bound applies for arbitrary n and k.",
+        "priority_evidence": "Available before this submission."
+      },
+      {
+        "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Lagrange.html",
+        "title": "Lagrange interpolation",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Uses existence and uniqueness on k positions to prescribe the unique value completing a support.",
+        "priority_evidence": "Available before this submission."
+      }
+    ],
+    "discovery_basis": "Compared fixed-centre moment results and deep-hole enumeration to the random-centre problem. Derived the centred sum by a coordinate swap and the density bound by a shifted square."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-random-centre-variance.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-random-centre-variance.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa formalized the coordinate resampling identity, orthogonality, exact variance and density inequality in Lean."
+  },
+  "limitations": "A decoder matching many positions can witness many subsets, so X counts supports rather than distinct polynomials. The result is distributional under uniform centres and gives no worst-case list-size bound, exact deep-hole census or full proximity-gap solution."
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: RS(19,3) exact list 13 at agreement 6 below Johnson (36<38), agreement-8 list empty",
+  "claim": "SummitT52RS19.result proves a finite beyond-Johnson list-size certificate for the full-domain Reed-Solomon code RS(19,3) over F_19 (evaluations of degree-at-most-2 polynomials on all 19 coordinates, coefficients normalized in 0..18), on Summit rungs T5.2 (beyond-Johnson list size) and T5.4 (finite counterexample certificate). For the explicit received word [5, 2, 3, 13, 7, 14, 10, 10, 18, 15, 12, 1, 9, 15, 12, 7, 5, 13, 4] (packed five bits per coordinate in the statement), the theorem proves all of: agreement 6 is strictly below the Johnson threshold, 6^2 = 36 < 38 = 19*2 = n*(k-1); each of the 13 listed normalized quadratics agrees with the word in at least 6 coordinates; every normalized quadratic agreeing in at least 6 coordinates is one of those 13, so the agreement-6 list size is exactly 13; no normalized quadratic agrees in 8 or more coordinates, so the agreement-8 list is empty; and the decoder list has length 13 with no duplicates. Twelve of the 13 decoders agree in exactly 6 coordinates and one, (7, 4, 1), agrees in exactly 7. The completeness and emptiness parts are kernel decide checks over all 19^3 = 6859 normalized coefficient triples, in self-contained core Lean with imports [] and zero custom definitions.",
+  "novelty": "Checked 2026-12-11 against all 107 pq-theory PR titles and bodies (open and closed): zero hits for RS(19, list-13/list 13, 13 decoders, or the packed word constant; the only F_19 hit is credited PR #82 (quotient-chart support bijection with an F19 radius-4 extremal witness), which is not a list-size certificate for RS(19,3). Nearest credited records are PR #42 (exact lists for rational received words, with a 25-decoder agreement-4 example at dimension 2 over a 26-point domain), PR #85 (generic-points list size 2 beyond Johnson, and a word with 3 codewords one unit above its radius), PR #87 (two-block noisy out-of-domain list-3 feasibility region over F_41), PR #22 (infinite-family list-size bounds and sharpness), and PR #101 (RS(23,4) correlated-agreement gap 3 below Johnson). None gives an exact dimension-3 full-domain list of 13 decoders at an agreement below the Johnson threshold with the agreement-8 list empty. New here: the explicit F_19 received word found by simulated annealing, the exact 13-member agreement-6 decoder list, the empty agreement-8 list, and the 6859-triple kernel completeness proof with zero custom definitions. This is a list-size (T5.2) certificate, not a correlated-agreement gap extension: no affine seed line and no joint-agreement quantity appears.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #42: Summit T5.2: Exact Reed-Solomon lists and extremal list mass for rational received words",
+      "relationship": "Exact list bijection for rational received words of pole degree e, with a concrete 25-decoder agreement-4 example at dimension 2 over F_29 on a 26-point domain (16 < 26). This certificate is dimension 3 on the full F_19 domain, agreement 6 with 36 < 38, for a non-rational explicit word, and adds the empty agreement-8 list."
+    },
+    {
+      "reference": "pq-theory credited PR #85: Reed-Solomon codes on generic points have list size 2 beyond the Johnson radius",
+      "relationship": "Generic evaluation points have list size at most 2 at its beyond-Johnson radius, and one unit above that radius some word has 3 codewords. This certificate shows the full-domain prime-field code RS(19,3) itself, at agreement 6 just below Johnson (36 < 38), has a word whose exact list is 13, far above the generic-points list-2/list-3 scale."
+    },
+    {
+      "reference": "pq-theory credited PR #87: Summit T5: Exact two-block noisy out-of-domain list-3 Reed-Solomon feasibility region over F_41",
+      "relationship": "Exact feasibility region for three degree-at-most-6 codewords matching in-domain and noisy out-of-domain replies. This certificate is an ordinary in-domain list-size statement at dimension 3 with exact list 13 and no out-of-domain component."
+    },
+    {
+      "reference": "pq-theory credited PR #22: Summit T5.2/T5.3/T5.4 Infinite-family Reed-Solomon sharpness, counterexamples, and list-size bounds",
+      "relationship": "Infinite-family Johnson list-size upper bound and linearized-subspace lower bounds. This certificate is a single finite full-domain instance at the smallest dimension-3 scale where agreement 6 sits below Johnson, with the exact decoder list enumerated rather than a family bound."
+    },
+    {
+      "reference": "pq-theory credited PR #101: Summit T5.3/T5.4: RS(23,4) full line 8-close below Johnson (64<69), joint agreement exactly 5, gap 3",
+      "relationship": "Correlated-agreement gap certificate for an affine seed line. This submission proves a different quantity on rung T5.2: the ordinary list size of one received word (exactly 13 at agreement 6, empty at agreement 8), with no seed line and no joint agreement."
+    }
+  ],
+  "research_direction": "Summit T5.2 beyond-Johnson RS list size and T5.4 finite certificate: RS(19,3) exact agreement-6 list of 13 decoders (36<38), agreement-8 list empty",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity-gap, correlated-agreement, and Johnson-regime setting; agreement 6 for RS(19,3) sits strictly below the Johnson threshold since 6^2 = 36 < 38 = 19*2.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      }
+    ],
+    "discovery_basis": "Found the received word by simulated annealing over words in F_19^19, scoring each word by the number of normalized quadratics agreeing in at least 6 coordinates (with excess agreement as tie-break), then verified the exact decoder list, agreement histogram, and empty agreement-8 list by exhaustive enumeration of all 6859 normalized quadratics in Python before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-2-rs19-list13-below-johnson-cliff.json",
+    "reproduce": "pnp check research/submissions/t5-2-rs19-list13-below-johnson-cliff.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true in about 80 seconds, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: simulated-annealing search for the F_19 received word, exhaustive Python verification of the decoder list and agreement histogram, duplication check against all 107 open/closed pq-theory PRs, and authoring of the self-contained Lean formalization and this record."
+  },
+  "limitations": "Scope is one finite instance: full-domain RS(19,3) over F_19 and one explicit received word, with coefficients normalized in 0..18 (every quadratic over F_19 has exactly one such representative). It does not prove a general beyond-Johnson list-size bound, a maximum list size over all received words for RS(19,3), or any WHIR/FRI soundness statement. The exactness is the enumerated 13-member list plus kernel decide completeness over the 6859 normalized triples; the agreement-8 emptiness is the same finite check, not a Johnson-regime theorem."
+}

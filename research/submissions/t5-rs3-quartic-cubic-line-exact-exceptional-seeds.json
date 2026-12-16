@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Summit T5.3/T5.4: exact exceptional seeds for the quartic-cubic RS(n,3) line below Johnson — exactly 4n-15 seeds, agreement exactly 4, no joint decoder",
+  "claim": "Rs3MonomialLine.result proves, in core Lean 4.36.0 with imports [] and no dependencies, the exact exceptional-seed enumeration for the dimension-3 Reed-Solomon evaluation code over Rat on the interval domain {0,...,n-1} with n>=9, for the affine line of received words t^4 + s*t^3 at agreement 4, which is strictly below the Johnson agreement since 16 < 2n. Jointly: (1) a quadratic decoder agrees with a line word on four distinct domain points iff the seed s = -(x+y+z+w) for those points, the decoder is then forced to be the explicit elementary-symmetric quadratic, and its agreement set in the domain is exactly those four points; (2) no line word has agreement 5 with any quadratic; (3) there is no joint (correlated) agreement-4 decoder for the quartic and cubic words, although exceptional line words do have agreement-4 decoders — an exact proximity-gap / correlated-agreement failure at this radius; (4) the exceptional seeds are exactly {-6,...,-(4n-10)}, a nodup list of length exactly 4n-15, each attaining agreement exactly 4.",
+  "novelty": "Prior-art sweep 2026-12-13 over all 542 pq-theory PR titles (open+closed) and all 215 credited research-branch slugs, with keyword queries cubic/quartic/exceptional seed/monomial/seed: no credited or open result enumerates the exceptional seeds of this line on an interval domain or gives the count 4n-15. Credited quartic-pencil work is over prime/full finite fields at dimension 2 (every seed attains), credited exceptional-seed classification is for polynomial curves under k+(d+2)t<=n, and credited pencil joint-agreement caps bound joint agreement in general but do not determine which seeds of the t^4+s*t^3 line over Rat on {0,...,n-1} are exceptional, nor their exact number. The new content is the complete seed-by-seed characterization (decoder iff s is minus a 4-subset sum, agreement set exactly that 4-subset), the resulting contiguous seed interval, and the exact count 4n-15 growing linearly in n below Johnson, formalized for all n>=9 in core Lean.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited rs-prime-quartic-pencil-exact-agreement (PR #30)",
+      "relationship": "Quartic pencil x^4+z*x^3 over prime fields against RS(p,2) affine codewords, every seed attains agreement 4, joint max 2. Different dimension, field, and domain; here dimension 3 over Rat on an interval domain, only 4n-15 seeds are exceptional and they are enumerated exactly."
+    },
+    {
+      "reference": "pq-theory credited rs-curve-exceptional-seed-sets (PR #35)",
+      "relationship": "Necessary-and-sufficient classification of realizable exceptional seed sets for degree-d RS curves under k+(d+2)t<=n with |Z|<=d(t+1). That radius regime does not cover agreement 4 at dimension 3 with n>=9, and it does not compute the seed set of this specific line."
+    },
+    {
+      "reference": "pq-theory credited rs-affine-pencil-all-degrees-exact-agreement and rs-pencil-dimension-domain-exact-joint-agreement",
+      "relationship": "General finite-field / arbitrary-domain caps on pencil agreement and exact joint agreement max(k,A_{k-2}). The absence of a joint agreement-4 decoder here is consistent with those caps and is not claimed as independently novel; the novelty is the exact exceptional-seed set and count 4n-15 on the interval domain over Rat plus the forced-decoder characterization."
+    },
+    {
+      "reference": "pq-theory open PR #464 monomial deep-hole frontier",
+      "relationship": "Single monomial word x^(k+s) vs dimension k, top agreement iff locator coefficients vanish (s=1 iff subset sum zero). That is one received word, not the affine line t^4+s*t^3, and gives no exceptional-seed enumeration or count."
+    },
+    {
+      "reference": "pq-theory credited rs-radius-three-quartic-reciprocal-pencils (PR #74)",
+      "relationship": "Radius-three (distance) pencils at redundancy six with n-seed attainment on prescribed domains. Different radius regime (unique-decoding side) from agreement 4 below Johnson at dimension 3."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gap / correlated agreement (rungs T5.3/T5.4): exact finite exceptional-seed families below Johnson",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-13: fetched all 542 pq-theory PR titles (open+closed) via GitHub API and all 215 credited slugs from the research branch tree; keyword queries cubic, quartic, exceptional seed, monomial, seed, RS(n,3), 4n-15; read the claims of the closest credited records (prime quartic pencil, curve exceptional seed sets, affine pencil all degrees, pencil dimension-domain joint agreement, radius-three quartic pencils) and open PR #464. No matching seed enumeration found. The factorization (t-x)(t-y)(t-z)(t-w) mechanism is classical; the contribution is the exact complete package (iff decoder characterization, exact agreement set, no agreement 5, no joint decoder, contiguous seed interval with exact count 4n-15 for all n>=9) formalized in core Lean. Numeric sanity check in Python for n=9..14: distinct 4-subset sums count 21,25,29,33,37,41 = 4n-15, contiguous from 6 to 4n-10."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs3-quartic-cubic-line-exact-exceptional-seeds.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs3-quartic-cubic-line-exact-exceptional-seeds.json --lean under Policy v7, or hosted pnp preflight PR_NUMBER --wait. Locally the artifact source compiles with Lean 4.36.0 core only (imports []), exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc4a08bd5e19306a12c669cee52be1956a3ee7220",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): chose the T5.3/T5.4 fallback after the T2 ladder was found crowded, formulated the exact exceptional-seed characterization and 4n-15 count, wrote the core-Lean proof (elementary-symmetric decoder, 4-subset sumset of the interval), verified it locally with Lean 4.36.0 and an independent Python enumeration for n=9..14, ran the duplicate sweep, and prepared this record."
+  },
+  "limitations": "Honest scope: the domain is the interval {0,...,n-1} over Rat (characteristic 0), dimension fixed at 3, agreement fixed at 4, n>=9. This is an exact characteristic-0 evaluation-code family below Johnson; it does not prove a finite-field FRI proximity-gap statement, a general correlated-agreement bound, or list-size bounds at other radii/dimensions. The joint-decoder absence is consistent with credited general pencil caps (cited); the claimed novelty is the exact seed set/count and forced decoder. The underlying quartic factorization is classical — value is the complete exact enumeration formalized for all n>=9."
+}

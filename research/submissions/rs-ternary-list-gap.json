@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: sharp second list size and additive rigidity at three agreements for balanced ternary RS(3k,2) words",
+  "claim": "Over a finite field, take disjoint k-sets A,B,C with labels 0,1,t respectively, t distinct from 0,1 and k >= 2. Let L count nonconstant affine polynomials matching at least three coordinates. Then L <= k^2. Unless the following alignment holds, L <= k^2-k+1. Alignment is equivalent to L=k^2: C is closed under u-v+w, and for some a in A, b in B both (1-t)a+tB and (1-t)A+tb equal C.\n\nThe second bound is attained in odd characteristic with t=2 for every nontrivial proper additive subgroup H and k=|H|-1. Take A=H minus a nonzero element, B=u+(H minus zero), C=2u+(H minus zero), u outside H. Only nonzero rows lose a partner, exactly one each. The top level is possible too: take three full cosets H,u+H,2u+H at width |H|. For k>=3 add three constants to obtain the ordinary list size. For k>=4 the agreement threshold is below sqrt(3k).\n\nProof idea: each nonconstant decoder hits at most one coordinate per label. Its first two hits x,y determine the third position z=(1-t)x+ty. Let r count rows x sending all B into C. Every full row maps B onto C. If r>0, fix a full row u and any miss (x,y). For each full row v choose w with z(u,w)=z(v,y). These r partners w are distinct and all miss in row x: a hit z(x,w)=z(v,s) would give z(x,y)=z(u,s) in C. Thus the deficit is at least (k-r)max(1,r), at least k-1 unless r=k. In the full case every row and column covers C, forcing ternary closure by completing rectangles.",
+  "novelty": "Counting pairs gives only the top bound. The multiplicity of missing partners forces a forbidden interval directly below it and yields an explicit equality test on the labelled partition. The punctured coset construction shows that the universal deficit k-1 cannot be increased. This connects a list-size question to the structure of nearly complete three-partite additive relations.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5b52d81930db6fd69e3234e57e4acf2b3bc13c24/research/submissions/cubic-centre-rs2-spectrum.json",
+      "relationship": "Cubic full-field word spectrum. Here the evaluation domain varies and only the frequencies of three prescribed symbols are fixed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5b52d81930db6fd69e3234e57e4acf2b3bc13c24/research/submissions/pq-rs2-agreement3-exact-list-size-cubic.json",
+      "relationship": "Universal packing and characteristic-two cubic attainment at agreement three. We give a sharper restricted bound and a sharp second level for balanced ternary words."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5b52d81930db6fd69e3234e57e4acf2b3bc13c24/research/submissions/rs-shift-list-energy.json",
+      "relationship": "Our previous submission used quadratic lists at each coordinate and fixed a slope. Here each coordinate has a single symbol and we classify the extremal partitions across all nonconstant slopes via missing interpolation pairs."
+    }
+  ],
+  "research_direction": "T5.2. Determine the gap below the largest three-agreement list for balanced three-symbol words on arbitrary evaluation domains.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/5b52d81930db6fd69e3234e57e4acf2b3bc13c24/research/submissions/cubic-centre-rs2-spectrum.json",
+        "authors": [
+          "fretheimkariotis340387-hash"
+        ],
+        "title": "Summit T5.2/T5.4: cubic centre x^3 vs RS(q,2) exact agreement spectrum in every characteristic, characteristic-three gap at agreement 2",
+        "relationship": "Cubic full-field word spectrum. Here the evaluation domain varies and only the frequencies of three prescribed symbols are fixed.",
+        "priority_evidence": "Merged submission at the linked research revision."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/5b52d81930db6fd69e3234e57e4acf2b3bc13c24/research/submissions/pq-rs2-agreement3-exact-list-size-cubic.json",
+        "authors": [
+          "PowerVANO"
+        ],
+        "title": "T5.2: exact beyond-Johnson list size for RS(q-2,2) at agreement 3 in characteristic 2: x^3 attains the universal maximum n(n-2)/6",
+        "relationship": "Universal packing and characteristic-two cubic attainment at agreement three. We give a sharper restricted bound and a sharp second level for balanced ternary words.",
+        "priority_evidence": "Merged submission at the linked research revision."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/5b52d81930db6fd69e3234e57e4acf2b3bc13c24/research/submissions/rs-shift-list-energy.json",
+        "authors": [
+          "pavan20006"
+        ],
+        "title": "Summit T5: sharp per-slope tail and forced two-level remainder for quadratic translate lists in RS(q,2)",
+        "relationship": "Our previous submission used quadratic lists at each coordinate and fixed a slope. Here each coordinate has a single symbol and we classify the extremal partitions across all nonconstant slopes via missing interpolation pairs.",
+        "priority_evidence": "Merged submission at the linked research revision."
+      }
+    ],
+    "discovery_basis": "Compared public pq-theory centre spectra, packing results and open titles. Derived the missing-partner counting argument and construction. No exhaustive priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-ternary-list-gap.json",
+    "reproduce": "Run pnp check research/submissions/rs-ternary-list-gap.json --lean in the pinned Policy v7 environment. The selected theorem is Three.sharp."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xff6f52997390911a1c387da2782593e6fe29e2ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex derived the ternary list gap and coset construction, wrote the Lean proof, enumerated small prime fields and prepared this record for pavan20006."
+  },
+  "limitations": "Dimension two and equal frequencies only. The formal count excludes constants. It requires only A and B disjoint since the score sums labelled hits even on overlaps. For coding applications all three sets are disjoint. Three.sharp formalizes the gap, equality criterion and second-level construction. The constant count, full coset example and threshold comparison are elementary interpretations. Attainment uses suitable subgroups and does not assert both levels for every fixed field and k. No general proximity gap is claimed."
+}

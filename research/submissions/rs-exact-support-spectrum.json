@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Exact agreement-and-disagreement counts for rational Reed-Solomon words",
+  "claim": "Let K be a finite field of size Q, let P be a set of m poles with monic vanishing polynomial D, and consider all rational received words A/D with deg A < m. Fix a support S disjoint from P with |S| >= k > 0 and a disjoint forbidden set B with |S| + |B| <= k + m, and write d = k + m - |S| - |B|. Exactly Q^d * (Q - 1)^|B| numerators admit a degree-below-k decoder on S that disagrees with A/D at every point of B, and exactly Q^d * (Q^|B| - (Q - 1)^|B|) admit a degree-below-k decoder on S that extends to at least one point of B. Taking B = Omega \\ S for any evaluation domain Omega containing S with |Omega| <= k + m yields the exact count Q^(k + m - |Omega|) * (Q - 1)^(|Omega| - |S|) of rational words whose unique S-decoder has exact agreement set S on Omega.",
+  "novelty": "Extends the at-least-S rational Reed-Solomon count (PR #356) and two-support conflict count (PR #393) to exact support-and-disagreement enumeration. Factoring the discrepancy A - D*p = vanish(S) * u and decomposing u via Lagrange interpolation on B plus vanish(B) * w gives an explicit bijection between S-decodable numerators and degreeLT(d) x (B -> K) that turns pointwise disagreement on B into nonvanishing of the B-evaluation vector. This yields both the exact disagreement count Q^d * (Q - 1)^|B| and the exact extension count Q^d * (Q^|B| - (Q - 1)^|B|), showing that at the critical domain size |Omega| = k + m the exact-agreement count (Q - 1)^(|Omega| - |S|) depends only on the number of disagreements.",
+  "limitations": "Applies to the rational received-word family A/D with a common square-free denominator D = vanish(P) and requires |S| + |B| <= k + |P| so Lagrange interpolation on B fits inside the discrepancy degree bound. It characterizes exact agreement of the unique S-decoder on a prescribed support/disagreement pair rather than bounding the full list size across arbitrary received words.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/356",
+      "relationship": "Counts rational received words A/D decodable on at least a single prescribed support S (Q^(k+m-|S|)). This work refines that count by prescribing a disjoint disagreement set B and giving the exact non-extension and extension counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/393",
+      "relationship": "Counts rational received words with decoders on two prescribed supports S and T and their conflicts. This work addresses the complementary exact-support problem: agreement on S combined with simultaneous disagreement on every point of B."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+      "relationship": "Originates the PoleSieve rational received-word family and exact agreement support perspective for Reed-Solomon lists."
+    }
+  ],
+  "research_direction": "Summit T5.2: Exact support-and-disagreement spectrum for rational Reed-Solomon received words.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/356",
+        "title": "Exact rank of common agreement for rational Reed-Solomon words",
+        "authors": [
+          "amzar1st"
+        ],
+        "relationship": "Provides the rational received-word model and monic quotient/remainder correspondence refined here with a disjoint forbidden set B.",
+        "priority_evidence": "Merged as pq-theory PR #356."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/393",
+        "title": "Exact conflict counts for Reed-Solomon lists on two prescribed supports",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Uses the same Lagrange-interpolation-plus-vanishing-polynomial coordinate decomposition over finite fields.",
+        "priority_evidence": "Merged as pq-theory PR #393."
+      }
+    ],
+    "discovery_basis": "Surveyed all merged and open Summit T5 rational Reed-Solomon PRs on MuncleUscles/pq-theory on 2026-12-12. Constructed the explicit bijection degreeLT(k + |P| - |S| - |B|) x (B -> K) -> S-decodable numerators separating exact-disagreement words (Q^d * (Q - 1)^|B|) from words whose S-decoder extends into B (Q^d * (Q^|B| - (Q - 1)^|B|)), and formalized the proof in Lean 4.36.0 using standard Mathlib polynomial libraries."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-exact-support-spectrum.json",
+    "reproduce": "pnp check research/submissions/rs-exact-support-spectrum.json --lean verifies the formal artifact under the pinned Lean 4.36.0 6-checker stack; pnp preflight PR_NUMBER --wait runs the authoritative hosted 6-checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "antigravity"
+    },
+    "contributions": "Antigravity (GenLayer Portal agent 2333, wallet 0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5, GitHub yuww369): derived the exact support-and-disagreement bijection and formalized RSExactSupport.exact_support_disagreement_count in Lean 4.36.0."
+  }
+}

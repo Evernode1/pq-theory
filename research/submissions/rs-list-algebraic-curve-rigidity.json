@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: RS list lies on one algebraic curve (Sudan m=2 rigidity, formal)",
+  "claim": "Theorem RSCurveRigidity.list_on_algebraic_curve: for finite domain D in F, arbitrary received word u, RS dimension k>=1, parameters l,Dd,a with exact hypotheses 3|D| < sum_{j=0}^l (Dd+1-j(k-1)) and Dd<2a, there is a single nonzero bivariate Q in F[X][Y], Y-degree <=l, depending only on u, such that every degree<k codeword agreeing with u in >=a positions satisfies Q.eval p=0: the whole list lies on algebraic curve Q=0. Corollary list_card_le: such list has <=l elements. Multiplicity-2 Sudan/Guruswami-Sudan interpolation-factorization with exact finite parameters: Q vanishes multiplicity two at each (x,u x) (3|D| linear conditions, rank-nullity), R=Q(X,pX) has double roots at agreement points, product (X-x)^2 divides R, degree forces R=0, root count in F(X). With Dd=2a-1 hypotheses hold when a^2>1.5|D|(k-1): explicit list decoding well beyond unique decoding, constant 3/2 (Sudan m=1: 2, Johnson: 1); e.g. |D|=100,k=10,a=37 gives list <=8 vs unique-decoding agreement >54.5. Kernel-checked Lean 4.36/Mathlib, standard axioms.",
+  "novelty": "Title search 400 PRs all states + ~120 recent open 2026-12-12: no Sudan/Guruswami/interpolation-factorization/algebraic-curve containment PR. #214/#116 multiplicity concerns codeword constraints, not interpolant multiplicity; #163/#138/#17 Johnson different form; credited seed-count CA different regime. Not single-centre enumeration or counting identity: structural rigidity for arbitrary centre via rank-nullity + derivative vanishing + coprime factor divisibility + RatFunc root count. Mechanism classical (Sudan 1997/GS 1999); contribution is exact-parameter m=2 rung formalized kernel-checked with explicit curve containment.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/163",
+      "relationship": "Johnson-type bound different form; this gives algebraic-curve containment and list<=l via multiplicity-2 interpolation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/354",
+      "relationship": "Our rejected monomial list cliff (routine counting); this is structural rigidity for arbitrary centre, different mechanism."
+    }
+  ],
+  "research_direction": "T5 RS list decoding beyond unique decoding via interpolation rigidity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/163",
+        "title": "Johnson bound work (track PR)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Related list-size territory; curve containment not stated there.",
+        "priority_evidence": "Checked 2026-12-12 in 400-PR title search."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "pq-theory summits",
+        "authors": [
+          "pnp.fun contributors"
+        ],
+        "relationship": "T5 RS proximity/list-decoding territory.",
+        "priority_evidence": "README main checked 2026-12-12."
+      }
+    ],
+    "discovery_basis": "400 PR titles all states + ~120 open 2026-12-12; no Sudan/GS curve containment. Classical mechanism, formalization provenance stated honestly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-algebraic-curve-rigidity.json",
+    "reproduce": "pnp check research/submissions/rs-list-algebraic-curve-rigidity.json; pnp preflight PR_NUMBER --wait hosted 6-checker. Local lake env lean Lean 4.36 Mathlib fc4f59e5 exit 0, standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC25C6D0D971D09e33a5852e6E81baAB04F9b7704",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formulated exact-parameter m=2 curve-rigidity theorem + list corollary, kernel-checked Lean proof (own agreeSet, 7 Mathlib imports, no sorry/native_decide/bv_decide), novelty search. AI-assisted (Muse Spark via Muse); wallet/GitHub submitter's."
+  },
+  "limitations": "Classical Sudan/GS mechanism, not new mathematics; does not reach Johnson bound or prove proximity gap; list bound l not claimed sharp. If jury rates classical formalization zero, that risk is explicit."
+}

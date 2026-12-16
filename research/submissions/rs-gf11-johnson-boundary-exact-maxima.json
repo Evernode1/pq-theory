@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact Reed–Solomon list maxima at the Johnson boundary over GF(11)",
+  "claim": "For the degree-at-most-two Reed–Solomon code on an arbitrary eight-point subset of GF(11), at Hamming radius four the worst-case list size is 10 or 9. The maximum is exactly 10 on the affine class of {0,1,2,3,4,5,6,7} and exactly 9 on the affine class of {0,1,2,3,4,5,6,8}. These two classes cover every domain and the maxima are attained by explicit words.",
+  "novelty": "Shows that the evaluation domain alone changes the sharp worst-case list size at fixed field, length, dimension and radius. The proof reduces both domains and received words by reversible transformations. A verified first-four-agreements decoder counts each quadratic once; a specialized certificate bounds all remaining words on both representative domains.",
+  "research_direction": "PQ Theory T5: exact finite-field list sizes and dependence on evaluation domains at the Johnson boundary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/20",
+      "relationship": "Quadratic correlated agreement on 11 points at six or seven agreements, rather than per-word worst-case list sizes on eight points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/845",
+      "relationship": "List transfer across split quadratic pullbacks; not a worst-case maximum over all words on eight-point domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1047",
+      "relationship": "Dimension-two seven-point radius-four lists, rather than dimension-three eight-point lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/692",
+      "relationship": "Dimension-three lists at the generalized Singleton radius; no classification of the radius-four maxima on GF(11) eight-point domains."
+    }
+  ],
+  "limitations": "The result is restricted to GF(11), dimension three, eight evaluation points and radius four. It does not settle the general T5 proximity gap, and no enrolled milestone is claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-gf11-johnson-boundary-exact-maxima.json",
+    "reproduce": "Run pnp check research/submissions/rs-gf11-johnson-boundary-exact-maxima.json --lean with the pinned Policy v7 verifier. The selected theorem is RSJohnson.sharp_johnson_boundary. The proof needs no external trusted certificate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research and requested checked upper bounds and coverage. Codex assisted the Lean formalization, certificate optimization, and independent numerical replay.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed the PQ Theory T5 roadmap and public related contributions for eight-point Reed–Solomon list bounds, quadratic codes over GF(11), and the Johnson boundary. This is a public-repository overlap screen, not a priority claim."
+  }
+}

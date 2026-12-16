@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5 tightness in q: a q-query QROM forger against one WOTS+C signature with success at least q^2/(128|Y|), in the game of wots_c_qrom_unforgeability",
+  "claim": "Selected theorem WotsCTight.wots_c_qrom_forgery_tight. It is stated in the game of the credited T1.5 theorem wots_c_qrom_unforgeability (PR #8): the four local definitions chain, pk, sign and verify are copied verbatim from that statement, the adversary has the same type (it receives the public key pk H sk and the one-time signature sign H sk m₀ and outputs a message and a signature), the event is the same (res.1 ≠ m₀ ∧ verify H (pk H sk) res.1 res.2) and the probability is the same average over a uniform secret key sk : Fin n -> Y and a uniform tweakable oracle H : (Fin n × Fin w × Y) -> Y. Statement: for all n, w, every finite additive commutative group Y, every message type M, every encoding enc : M -> Fin n -> Fin (w + 1), and all messages m₀, m₁ with m₁ ≠ m₀ and a coordinate i₀ such that (enc m₁ i₀) + 1 = enc m₀ i₀ (one step lower at i₀) and enc m₀ i ≤ enc m₁ i for every i ≠ i₀ (nowhere else lower): for every q with 2 n w ≤ q and 4 q^2 ≤ |Y| there exist registers A, B and an adversary adv : (Fin n -> Y) -> (Fin n -> Y) -> QuantumComp₂ LocalSig.instruments (qromSpec (Fin n × Fin w × Y) Y) A B (M × (Fin n -> Y)) such that every adv pk sig₀ satisfies IsQueryBound (fun _ => q) and, for every input state rho of trace 1, the average forgery probability is at least q^2 / (128 |Y|). Together with PR #8 this gives, for such encodings and in that range of q, q^2/(128|Y|) ≤ advantage ≤ 36 n w^2 (q+1)^2/|Y|, so the q^2/|Y| dependence of the accepted bound cannot be improved. The forger is explicit (definition forger): it advances every chain i ≠ i₀ from the signed height to the height required by m₁ with at most n w classical queries, and inverts one chain step at i₀ by a Grover search restricted to the tweak slice {(i₀, enc m₁ i₀, z)} for a preimage of the signature value sig₀ i₀.",
+  "novelty": "Checked on 2026-12-12 against the titles of all open and closed pq-theory PRs and the artifact list on the research branch: the track has upper bounds for WOTS+C and the signatures built on it (PR #8, #12, #32, #13, #58, #37, #72, #239, #359, #364, #412) and no forger or lower bound for any signature game. The only attacks in the track are against bare hash games: our collision finder (PR #355), our preimage finder (PR #382) and an open second-preimage finder (PR #407). New here: (1) the first matching lower bound for a signature-level theorem of the track, stated in the very game of the accepted upper bound; (2) a Grover finder generalized to an arbitrary nonempty search set T inside the oracle domain (uniform superposition on T, diffusion about it), needed because the oracle is tweakable and only one slice is relevant, with no loss of a factor n w; (3) the treatment of a target that depends on the oracle: the value to invert is itself H(i₀, a, u) with u a chain value, so the number of slice preimages is size-biased; the proof shows that it is at least 1 and has average at most 2 over H for every fixed secret key (lemma avg_target: for each slice point x other than the chain point below the target, resampling the oracle cell at x leaves the target unchanged, so x hits it with probability 1/|Y|), which is all the success analysis needs; (4) the bridge from the classical chain walk expressed with classicalQuery to the chain function of the statement, and the proof that the produced signature verifies.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/8",
+      "relationship": "Credited T1.5 upper bound wots_c_qrom_unforgeability. Not a dependency. The game of this record is its game, copied verbatim into the statement; this record is the matching lower bound in q. The chain lemmas used for verification are re-proved in our namespace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/382",
+      "relationship": "Our own credited record (preimage finder). Not a dependency: the track asks for a single namespace, so the Grover program, the bridge from the syntax to the state vector and the amplitude recurrence were copied from it and generalized from the whole domain to a search set T. The per-oracle success analysis is reused in that form; the averaging over the oracle is different (a target that depends on the oracle)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/355",
+      "relationship": "Our own credited record (collision finder), where the bridge technique was first written. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "Credited T1.5 variant (hidden key, grinding signer, adaptive message). A different game; no lower bound is claimed for it here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9605043",
+      "relationship": "Grover's search algorithm, the attack run on one chain step."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2017/965",
+      "relationship": "Huelsing, WOTS+ and its tight security analysis context: generic attacks on WOTS-type signatures go through inverting a chain step, which is the folklore attack formalized here."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS quantum unforgeability in the QROM): tightness in q of the T1.5 WOTS+C one-time unforgeability bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9605043",
+        "title": "A fast quantum mechanical algorithm for database search",
+        "authors": [
+          "Lov K. Grover"
+        ],
+        "relationship": "The search algorithm. Its use to invert one step of a hash chain and thereby forge a Winternitz-type one-time signature is folklore; the statement, the restriction to a tweak slice and the analysis of the oracle-dependent target were worked out for this record.",
+        "priority_evidence": "arXiv quant-ph/9605043 (May 1996); STOC 1996, pages 212-219."
+      },
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9605034",
+        "title": "Tight bounds on quantum searching",
+        "authors": [
+          "Michel Boyer",
+          "Gilles Brassard",
+          "Peter Hoyer",
+          "Alain Tapp"
+        ],
+        "relationship": "The exact amplitude recurrence of Grover's iteration with several marked elements, which is the recurrence analysed in the proof.",
+        "priority_evidence": "arXiv quant-ph/9605034 (May 1996); Fortschritte der Physik 46 (1998), pages 493-505."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-c-qrom-forgery-tightness.json",
+    "reproduce": "pnp check research/submissions/wots-c-qrom-forgery-tightness.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem WotsCTight.wots_c_qrom_forgery_tight; no dependencies. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace WotsCTight; the only recursive definition (grovAB) is structural on a natural number."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The Lean development: the Grover finder over a search set with its bridge and amplitude analysis, the classical chain walk and its bridge, the forger, the verification lemma forge_verify, the per-oracle success bound forger_perH, the first-moment lemma avg_target and the final averaging. Work done by AI coding agents (Claude) operated by the account holder. The attack is folklore; the game is that of PR #8; the model and vocabulary are VCVio's.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "A formalization of a folklore attack, not a new attack. Tight in q and |Y| only: the constants differ by the factor 4608 n w^2, and nothing is claimed about the dependence on n and w. The hypothesis on the encoding is restrictive: it needs two messages whose encodings differ by exactly one step down at one coordinate and are nowhere else lower. Such pairs exist in incomparable (for example constant-sum) encodings, which is the class PR #8 covers, but the hypothesis is assumed, not derived, and multi-step inversions or several lower coordinates are out of scope. Range: 2 n w ≤ q and 4 q^2 ≤ |Y|. The theorem exhibits registers A = B = the trivial register and the fixed local signature LocalSig.instruments, and is stated for input states of trace 1, whereas PR #8 is for every signature, interpretation, register and sub-state. The forger attacks the fixed-message game of PR #8, not the adaptive or grinding variants. The Grover core is copied from our PR #382 (single-namespace rule), not imported. This is not an enrolled milestone of the track."
+}

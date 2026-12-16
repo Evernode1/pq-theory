@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: spanning padding lemma, affine and tensor exact close-seed counts at every length n = mt + s",
+  "claim": "Summit T5 Reed-Solomon correlated agreement one step past k + 3t <= n, exact at every length for affine spaces and tensor batching. Selected theorem RSPadAffineTensor.result (Lean 4.36.0, Mathlib; dependencies: credited #325 and #352; axioms propext, Classical.choice, Quot.sound), three parts. (1) Spanning padding lemma, any field, any coefficient family: let D, R be disjoint finite domains, k + 2t <= |D|, words u_j (j in a finite index type), seeds s with coefficient vectors phi(s), every seed in a finite set A close (the batched word sum_j phi(s)_j u_j agrees with a degree-<k polynomial off at most t points of D), no joint fit of the u_j, and the phi(s) spanning in the dual sense (sum_j phi(s)_j a_j = 0 for all s in A forces every a_j = 0). Multiplying every word by Q_R, the vanishing polynomial of R, and reading on D union R at dimension k + |R| keeps every seed of A close with the same error set and keeps the absence of a joint fit. Proof: a padded joint fit (U_j) and a close seed give sum_j phi(s)_j U_j = Q_R p_s by unique decoding, so sum_j phi(s)_j U_j(x) = 0 on R; spanning forces each U_j to vanish on R, U_j = Q_R W_j with deg W_j < k, and the W_j jointly fit the original words. (2) Affine spaces every length: on a polynomial fibre domain (m = |Lambda| >= max(3, t+1) fibres of size t, Lambda inside S) padded by any disjoint R with |R| = s < t, the length is n = mt + s, k = (m-3)t + 1 + s, k + 3t = n + 1, max(t+1, floor(n/t)) = m, and some affine family with no joint fit has exactly m|S|^r close seeds in S^(r+1), every dimension r. With the bound of #325 at the padded parameters this count is exact at every length n = mt + s, 0 <= s < t; #325 attained it only at s = 0. (3) Tensor batching every length: same fibre domain and padding, some tensor family in dimension m+1 with no joint fit has all m^(m+1) seeds of Lambda^(m+1) close; with the bound of #352 at the padded parameters (L = m, bound m^(m+1) - (m-m)^(m+1)) this is exact at every length n = mt + s, 0 <= s < t; #352 attained it only at s = 0. Non-vacuity: F_11, P = X^2, D = F_11 minus {0}, Lambda the five nonzero squares, R = {0}, t = 2, s = 1, n = 11, k = 6 (Python-verified: affine count 55, tensor count 25, no joint fit, before and after padding). Python 4,406 checks TOTAL FAILS: 0.",
+  "novelty": "Merged #431 (+382) proved the padding lemma and exact close-seed counts at every length for power-batched curves and lines, and stated explicitly in its limitations: 'The padding lemma needs unique decoding (k + 2t <= |D|) and at least d + 1 close seeds; it is stated for power-batched curves, not for affine spaces or tensors.' This submission closes exactly that stated gap. Differentiator: affine spaces AND tensor batching at once, via a spanning-close-seeds padding lemma for arbitrary coefficient families (dual spanning of the close-seed coefficient vectors replaces #431's d+1 distinct curve seeds; affine phi(c) = (1, c) on Lambda x S^r and tensor phi(z)_b = prod_i z_i^(b_i) on Lambda^(m+1) both span, Python-verified ranks r+2 and 2^m), extending the attainment of #325 (affine, m|S|^r) and #352 (tensor, all m^(m+1) seeds) from length n = mt to every length n = mt + s with 0 <= s < t, where the bounds of #325/#352 at the padded parameters (max(t+1, floor(n/t)) = m) make the counts exact. Collision searches 2026-12-13 over open+merged pq-theory PRs ('padding affine tensor', 'affine padding every length', 'tensor padding', 'spanning close seeds', 'padding lemma affine') returned zero hits; rechecked 2026-12-14 (padding family: only #470 itself for affine/tensor, #918 lines boundary and #605 heterogeneous tensor are different results); the gap was still unclaimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/431",
+      "relationship": "Merged +382: padding lemma for power-batched curves (d+1 close seeds) and exact close-seed counts at every length for curves s steps past and lines two steps past. Its limitations state the padding lemma is not stated for affine spaces or tensors; that stated gap is closed here by the spanning variant. The nodal-polynomial padding mechanism (multiply by Q_R, unique decoding, divide back) is adapted from its merged artifact under CC0-1.0 OR MIT OR Apache-2.0."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/325",
+      "relationship": "Merged +475, dependency: affine-space bound max(t+1, floor(n/t))|S|^r one step past and attainment m|S|^r on fibre domains at length n = mt. Its attain theorem supplies the extremal line family padded here; its bound at padded parameters gives exactness at every length n = mt + s."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352",
+      "relationship": "Merged +475, dependency: tensor bound |S|^m - (|S|-L)^m one step past and attainment of all m^(m+1) seeds on fibre domains at length n = mt. Its fattain theorem supplies the extremal line family padded here; its bound at padded parameters gives exactness at every length n = mt + s."
+    }
+  ],
+  "research_direction": "Summit T5: spanning padding lemma and exact affine/tensor close-seed counts at every length one step past k + 3t <= n.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/431",
+        "title": "T5: padding lemma and exact close-seed counts at every length (curves s steps past, lines two steps past)",
+        "authors": [
+          "Mojtabaa09"
+        ],
+        "relationship": "Stated-gap source: #431 proves padding for power-batched curves and lines and explicitly leaves affine spaces and tensors unstated in its limitations. The Q_R padding mechanism (nodal polynomial, unique-decoding identification, nodal divisibility) is adapted from its merged artifact under CC0-1.0 OR MIT OR Apache-2.0; the spanning-close-seeds formulation for arbitrary coefficient families and the affine/tensor every-length attainment are new.",
+        "priority_evidence": "Merged pq-theory PR #431 on research, credited 382 points, read 2026-12-13; limitation quoted verbatim in novelty."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/325",
+        "title": "Summit T5: Reed-Solomon affine spaces one step past k + 3t <= n",
+        "authors": [
+          "alqaqitark-eng"
+        ],
+        "relationship": "Dependency: B_e34c0a3c9b281daacac43b0b1b4ee62142ad5e3235e5fd549920e598f8e56659.RSAffineStep.attain supplies the extremal fibre line family (close exactly on Lambda, no joint fit) that is padded to every length for the affine count m|S|^r; the #325 bound max(t+1, floor(n/t))|S|^r at padded parameters makes it exact.",
+        "priority_evidence": "Merged pq-theory PR #325 on research, credited 475 points, read 2026-12-13; dependency id pr-325-599a75e1b264-5b498a318351."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/352",
+        "title": "Summit T5: Reed-Solomon tensor batching one step past k + 3t <= n",
+        "authors": [
+          "alqaqitark-eng"
+        ],
+        "relationship": "Dependency: B_d9bb0be79d0640734cafa6c9662c1ac29934572cbe92654704e0c2f96feab400.RSTensorStep.fattain supplies the extremal fibre line family padded to every length for the tensor count m^(m+1); the #352 bound |S|^m - (|S|-L)^m at padded parameters (L = m) makes it exact.",
+        "priority_evidence": "Merged pq-theory PR #352 on research, credited 475 points, read 2026-12-13; dependency id pr-352-ca5fe288958e-ff60d64a720a."
+      }
+    ],
+    "discovery_basis": "HUNT66 stated-gap mining of pq-theory merges found #431's explicit limitation (padding lemma not stated for affine spaces or tensors) unclaimed, collision searches returning zero hits. Verified in Python first (4,406 checks, TOTAL FAILS: 0): explicit F_11 fibre family affine count 55 and tensor count 25 preserved under padding s=1 with no joint fit, every-length parameter pattern n = mt + s, 388 random spanning-padding implication instances, and affine/tensor grid spanning ranks. Then proved in Lean via the spanning padding lemma applied to the #325/#352 extremal families."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-padding-affine-tensor-every-length.json",
+    "reproduce": "Run pnp check research/submissions/rs-padding-affine-tensor-every-length.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-325-599a75e1b264-5b498a318351",
+      "use": "B_e34c0a3c9b281daacac43b0b1b4ee62142ad5e3235e5fd549920e598f8e56659.RSAffineStep.result is referenced in the result wrapper (its bound gives exactness at padded parameters) and RSAffineStep.attain is applied in part (2): it gives the fibre domain cardinality and the extremal line family U + zV close exactly for z in Lambda with no joint fit, which the spanning padding lemma extends to length n = mt + s in every affine dimension.",
+      "importance": "Supplies the affine extremal family and, through its bound at padded parameters, exactness of m|S|^r at every length."
+    },
+    {
+      "id": "pr-352-ca5fe288958e-ff60d64a720a",
+      "use": "B_d9bb0be79d0640734cafa6c9662c1ac29934572cbe92654704e0c2f96feab400.RSTensorStep.result is referenced in the result wrapper (its bound gives exactness at padded parameters) and RSTensorStep.fattain is applied in part (3): it gives the same extremal fibre line family, placed in the first tensor coordinate and padded to length n = mt + s so all m^(m+1) seeds stay close with no joint fit.",
+      "importance": "Supplies the tensor extremal family and, through its bound at padded parameters, exactness of m^(m+1) at every length."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): spanning padding lemma closing the affine/tensor gap stated in #431, exact affine and tensor counts at every length."
+  },
+  "limitations": "Exactness at every length is in the large term m >= t+1 (so max(t+1, floor(n/t)) = m) on polynomial fibre domains padded by a disjoint set R with |R| < t; in a prescribed small field such an R may not exist, and lengths with s >= t or the small term t+1 dominating are not claimed. The attainment families are the line-embedded extremal families of #325/#352, as there; the spanning padding lemma itself is stated for arbitrary coefficient families. One step past only: nothing is proved for k + 3t >= n + 2, no mutual form and no protocol soundness statement."
+}

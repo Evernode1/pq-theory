@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: QROM strong unforgeability of duty-lifted (leaf, message) leanXMSS, leaf-binding consequence, and sharp leaf-coordinate width boundary",
+  "claim": "Theorem `leanxmss_duty_lifted_leaf_binding_qrom_suf` (Lean 4.36.0): analyzes the domain-separated duty-lifted `(leaf, message)` repair on upstream `Statement.LeanXmss` (`leanVM@b813e679`), lifting a 32-byte message `M` and duty coordinate `e` (encoded via `e % 2^w` in an 8-byte `LE64` field with tag `\"leanLeaf\"`) through a 48-byte input `liftInput w e M` (disjoint from all eight internal `Statement.LeanXmss` lengths `{40, 64, 72, 80, 96, 1056}`) to `liftMsg w h e M`, plugged unchanged into `msign` and `mverify`. For any `Lb >= 1056`, `AddCommGroup HashOutput`, `LocalSig L`, `I : L.Interp`, register `R`, initial sub-state `rho`, and query budget `q`, it proves nine conjuncts:\n(1)-(3) Upstream Keccak bridges: `mverify`, `mkeygen`, and `msign` coincide with upstream `Statement.LeanXmss.Verification.verify`, `keygen`, and `sign` at `h = keccakHash pi` for every `pi`.\n(4) Completeness & leaf preservation: every `liftSign w` signature satisfies `sig.fields.leafIndex = e` and verifies under `mverify` on `liftMsg w (hash H) e.val M`.\n(5) Adaptive QROM SUF-CMA & honest-key leaf-binding (`32 <= w <= 64`, covering `w = 32` truncation inside `LE64` and full 64-bit `w = 64`): for every slot budget `slots` and fixed per-round query-cap schedule `(q_next, q_fin)` with `(sum_{j < slots} q_next j) + q_fin <= q`, any adaptive quantum adversary outputting a verifying `(e*, M*, sig*)` either not returned for `(e*, M*)` OR with `sig*.fields.leafIndex != e*` succeeds with probability at most `(6 (2(q+226)+1)^2 + 27 (q+226)^2) / 2^128 + 12 q^2 / 2^96 + eps_lift`, where `eps_lift = 0` for `slots = 0` and `8 (q + min slots 2^32 + 2)^3 / 2^256` for `slots > 0` — preserving `#576`'s base terms with zero `slots` loss.\n(6)-(7) Positive lifted-message binding for any `0 < D <= 2^w` with `w <= 64` (covering `D = 2^32` and `D = 2^64`): equal `liftMsg w` across `(e1, M1) != (e2, M2)` yields a located 48-byte collision, and unconditionally in the QROM (key-independent, no public-key premise) any `q`-query adversary breaks lifted-message binding on equal `M` at distinct `e1 != e2` with probability at most `8 (q + 2)^3 / 2^256`.\n(8)-(9) Sharp width boundary (`0 < D`, `2^w < D` within `w <= 64`): whenever `2^w < D` (including `w = 32` on `D = 2^64`), duties `0 != 2^w` collide identically on `liftInput w` and `liftMsg w` for every `H, M`, yielding a 0-query adversary with probability `ENNReal.ofReal rho.matrix.trace.re` (`1` for unit-trace `rho`); and for `w < 32`, whenever honest `liftSign w` succeeds at leaf `0`, the same signature verifies for duty `2^w != 0` under `liftMsg w` (an immediate 1-signature, 0-hash-query cross-leaf reuse).",
+  "novelty": "We prove an adaptive QROM strong-unforgeability reduction and a self-contained `C = 8` compressed-oracle collision theorem (`qrom_collision_8`) for the duty-lifted `(leaf, message)` repair on upstream `Statement.LeanXmss`, establishing key-independent QROM lifted-message binding and the sharp width boundary `D <= 2^w` (with `w <= 64`) vs `2^w < D` (motivated by `consensus-specs#5829`, `leanVM#787`, and `pq-evm-blueprints#1323`).\nProof architecture: splits the QROM oracle via involutive `splitByPred isLiftCell` (`len = 48`) into independent `(H_lift, H_base)`. Event E1 freezes `H_lift`, simulates it via `|+>`-ancilla patching (`simP`, `ps_simP`) and a passive classical ancilla (`AncMem slots`, `frameRight`, `rAncC`, `wAncC`) to reconstruct unlifted histories without extra hash queries, reducing directly to `#576` with zero `slots` loss on its base terms. Event E2 freezes `(sk, H_base)`, simulates `H_base` via `simP`, spends 1 classical query (`qPtC`) per fresh leaf (`<= min slots 2^32`), extracts a located collision via `List.find?` + `GoodHist`, and applies `qrom_collision_8`.\nDistinct from prior pq-theory work:\n- PR #576 (direct dependency) and PR #239 prove QROM SUF-CMA only for unmodified `Statement.LeanXmss`, without duty lifting, lifted-message binding, or leaf-coordinate width boundaries.\n- Rather than importing PR #2 (stated cap `C <= 64`), `qrom_collision_8` reduces the compressed-oracle collision constant to `C = 8` directly on `VCVio.Quantum.Comp.Potential` (`rpow_inv_two_eventWeight_le_of_potential`) plus an explicit 2-cell decompression bound (`<= 24 / |Y|`).\n- Open PR #564 (tagged Merkle multi-label binding), PR #529 (Merkle leaf/node separation), and PR #618 (address-tagged classical Merkle/XMSS^MT) do not prove adaptive QROM duty-lifted `Statement.LeanXmss` SUF-CMA or the `w <= 64` width boundary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+      "relationship": "PR #576 (`pr-576-7178b9053949-fe2603bb8aac`, direct dependency): proves adaptive QROM SUF-CMA of unmodified upstream `Statement.LeanXmss`. This work proves adaptive QROM SUF-CMA of the duty-lifted `(leaf, message)` repair, positive leaf-binding, and the sharp leaf-coordinate width boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a1-qrom-collision-bound-capped.json",
+      "relationship": "PR #2: abstract compressed-oracle QROM collision bound with stated cap `C <= 64`. Not imported here; we prove a self-contained `C = 8` QROM collision theorem (`qrom_collision_8`) via a size-stratified compressed-oracle potential (`VCVio.Quantum.Comp.Potential`) and explicit 2-cell decompression."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-spec-qrom-strong-unforgeability-fixed-msgs.json",
+      "relationship": "PR #239 (transitive via #576, authored by pyggie): fixed-message QROM SUF-CMA of unmodified `Statement.LeanXmss` and byte-level Keccak codec (`mkeygen`, `msign`, `mverify`, `by_enc_len`), extended here via the 48-byte `\"leanLeaf\"` domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-4-multi-user-xmss-qrom-strong-unforgeability.json",
+      "relationship": "PR #37 (transitive via #576): abstract non-adaptive multi-user XMSS and `|+>`-ancilla oracle patching (`simPatch`), adapted here into `simP` with explicit post-state preservation (`ps_simP`)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/564",
+      "relationship": "Open PR #564 (tagged Merkle multi-label binding) and open PR #529 (Merkle root leaf/node domain separation): disjoint abstract Merkle-tree binding results without duty-lifted `Statement.LeanXmss` signing or leaf-coordinate width boundaries."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned upstream `Statement.LeanXmss` specification (`leanVM@b813e679`) and motivating leaf-binding issues (`leanVM#787`, `consensus-specs#5829`, `pq-evm-blueprints#1323`)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+      "relationship": "Pinned VCVio quantum oracle model, compressed-oracle equivalence (`Compressed.Equivalence`), potential framework (`Comp.Potential`), and `TotalQueryBound` framework."
+    }
+  ],
+  "research_direction": "Summit T1: QROM strong unforgeability and leaf-binding of duty-lifted (leaf, message) upstream leanXMSS with sharp leaf-coordinate width boundary",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+        "title": "Adaptive chosen-leaf, chosen-message QROM strong unforgeability of upstream leanXMSS (PR #576)",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Direct dependency supplying the adaptive QROM SUF-CMA theorem for unmodified upstream `Statement.LeanXmss`, Keccak bridges, and honest completeness.",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory (#576); Event E1 reduces directly to #576 with zero `slots` loss."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/239",
+        "title": "Upstream Statement.LeanXmss fixed-message QROM strong unforgeability (PR #239)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Transitive dependency (via #576) providing the upstream `Statement.LeanXmss` byte-level codec and hash-length classification (`by_enc_len`).",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory (#239); disjointness of the 48-byte `\"leanLeaf\"` domain uses `by_enc_len`."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum",
+        "title": "VCVio quantum compressed-oracle equivalence and potential framework (`VCVio@de1c84d6`)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Pinned library modules (`Compressed.Equivalence`, `Comp.Potential`, `Comp.TotalQueryBound`) used to prove the self-contained `C = 8` QROM collision bound (`qrom_collision_8`) and oracle-splitting reductions.",
+        "priority_evidence": "Pinned VCVio commit `de1c84d6` in pq-theory Policy v7."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "Upstream leanXMSS specification (`leanVM@b813e679`) and leaf-binding specification gap (`pq-evm-blueprints#1323`)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned upstream `Statement.LeanXmss` implementation and motivating leaf-binding repair (`consensus-specs#5829` / `leanVM#787`).",
+        "priority_evidence": "Pinned leanVM commit `b813e679` in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Original QROM security reduction, self-contained `C = 8` size-stratified compressed-oracle collision bound, unconditional claim leaf-binding bound, and sharp width-truncation impossibility analysis for the duty-lifted `(leaf, message)` repair on upstream `Statement.LeanXmss`, motivated by `pq-evm-blueprints#1323` / `consensus-specs#5829` / `leanVM#787` and built modularly on #576 via independent-domain oracle splitting (`splitByPred isLiftCell`), passive classical ancilla history reconstruction (`frameRight`/`rAncC`/`wAncC`), and classical point-query collision extraction (`qPtC`)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-duty-lifted-leaf-binding-qrom-suf.json",
+    "reproduce": "Run `pnp check research/submissions/t1-leanxmss-duty-lifted-leaf-binding-qrom-suf.json --lean` locally and `pnp preflight PR_NUMBER --wait` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [
+    {
+      "id": "pr-576-7178b9053949-fe2603bb8aac",
+      "use": "Uses `leanxmss_upstream_adaptive_qrom_strong_unforgeability` and `honest_complete` from `#576` (and transitively `#239`'s `mkeygen`, `msign`, `mverify`, `by_enc_len`, and `#37`'s `patchedOracle`/`uniformYState`) to close Event E1 (`e1_bd`) with zero `slots` loss on the base terms and supply the three upstream Keccak bridge equalities.",
+      "importance": "Supplies the adaptive QROM SUF-CMA bound for unmodified upstream `Statement.LeanXmss` that Event E1 targets via oracle splitting and ancilla-based history reconstruction."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the duty-lifted `(leaf, message)` construction, self-contained `C = 8` size-stratified compressed-oracle collision bound (`qrom_collision_8`), independent-domain oracle splitting (`splitByPred`), transparent `|+>`-ancilla simulator (`simP`) with post-state preservation, classical ancilla framing (`frameRight`/`rAncC`/`wAncC`), single-point query collision extractor (`qPtC`/`gC`), unconditional QROM claim leaf-binding bound, and sharp width-truncation impossibility proofs in Lean 4.36.0 with AI assistance."
+  },
+  "limitations": "The security bounds hold in the quantum random-oracle model (QROM) over byte strings of length at most `Lb >= 1056` (longer inputs hash to zero, which neither `Statement.LeanXmss` nor the 48-byte `\"leanLeaf\"` domain queries), not for the concrete Keccak-f[1600] permutation; conjuncts (1)-(3) certify that `mverify`, `mkeygen`, and `msign` agree with upstream `Statement.LeanXmss` at `keccakHash pi`. As in #576, signing queries are classical and duplicate leaf requests return `none`. In conjunct (5), adaptive signing queries use fixed per-round query caps `(q_next, q_fin)` holding uniformly across histories `(k, pk, t)` with `(sum_{j < slots} q_next j) + q_fin <= q` (narrower than a global composed-program budget transferring queries across colliding `H_lift` branches). In Event E2 (`slots > 0`), simulating fresh lifted signing responses spends 1 classical query per distinct requested leaf (`<= min slots 2^32`), yielding `8 (q + min slots 2^32 + 2)^3 / 2^256`, which vanishes at `slots = 0` and is strictly `< 2^-153` whenever `q <= 2^32` and `slots <= 2^32` (not shown tight). Because `LE64` is an 8-byte field, `w = 32` models 32-bit modular truncation inside 8 bytes (not a 4-byte wire field), and `w > 64` wraps modulo `2^64`. Conjunct (7) proves key-independent lifted-message binding (no public-key verification premise in `bindAdv`). Conjunct (9) is conditioned on honest `liftSign w` succeeding at leaf `0`."
+}

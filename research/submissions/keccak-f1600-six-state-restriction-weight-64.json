@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: six-state Keccak-f[1600] differential restriction weight >= 64 (58 -> 64), with general 3k and 3k+2 composition laws",
+  "claim": "KeccakRestriction64.result proves, over pinned EthLib Keccak.round, that there is a unique restriction weight w : Keccak.State -> Nat (w a <= 1600, w a = 0 iff a = 0, exact count law Nat.card {X // round r (X xor a) xor round r X = b} = 2^(1600 - w a) for every compatible transition) such that: (1) every 3k consecutive states of a nontrivial differential trail weigh at least 32k in total; (2) every 3k+2 consecutive states weigh at least 32k+8 (eight states at least 72); (3) in particular the six-state restriction weight w a0+...+w a5 of every nontrivial trail with five witnessed transitions is at least 64. This is the restriction-weight form of PR #52/#103, raising the credited bound 58 (open proposal 59) to 64, ten short of the T2 summit 74. Proof: a three-state block lemma rewrites PR #92's exact three-round product bound 32 through PR #6's exact count law; nonzero differences propagate by round injectivity; the general laws follow by induction on k, the 3k+2 case adding PR #6's two-round bound 8; the headline is two blocks, the second extended by one constructed transition.",
+  "novelty": "PR #110 proved weight >= 64 only in product-of-counts form and states in its limitations that it does not prove the restriction-weight version; the credited restriction-weight record remained 58 (PR #52) with 59 open (PR #103). Nobody had composed PR #6's unique exact count law with PR #92's exact three-round product bound. This bundle makes that composition, closes the limitation PR #110 names, supersedes PR #103 in its own statement form, and adds the general 3k / 3k+2 composition laws (eight states >= 72) that neither PR #110 nor PR #52 states.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/110",
+      "relationship": "Credited formal bundle proving six-round weight >= 64 in product-of-counts form; its limitations state it does not prove the restriction-weight version, which is exactly what this record proves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/52",
+      "relationship": "Credited restriction-weight six-state bound 58 in the same statement form as this headline; superseded by 64 here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/103",
+      "relationship": "Open restriction-weight proposal 59 in the same form; superseded by 64 here if this merges first."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+      "relationship": "Credited dependency pr-6-befabeb20561-406d1514f28a: unique restriction weight w with exact count law and two-round bound 8, used essentially."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Credited dependency pr-92-c3036d38492c-226234d37f41: exact three-round product bound 32, used essentially in the block lemma."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] differential trail restriction-weight bounds: closing the form gap left by PR #110",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Searched all open and merged PR titles on pq-theory, keccak-proving and verified-ethereum (773 PRs) plus the pq-theory research tree on 12 Dec 2026: restriction-weight six-state bounds appear only as credited 58 (PR #52) and open 59 (PR #103); PR #110's limitations name the missing restriction-weight version. The composition of PR #6's count law with PR #92's product bound was identified from those records; no other source was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-six-state-restriction-weight-64.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-six-state-restriction-weight-64.json --lean, or hosted pnp preflight, against pinned pq-theory Policy v7 Lean 4.36.0 + EthLib@7e6e4b91 with dependencies pr-6 and pr-92 fetched by exact bundle hash."
+  },
+  "dependencies": [
+    {
+      "id": "pr-6-befabeb20561-406d1514f28a",
+      "importance": "Essential: the unique restriction weight w, its exact count law and the two-round bound 8 are PR #6's; the block lemma is a rewrite through its count law.",
+      "use": "weight_law destructures its theorem for w, the count law used in block32, and the two-round bound used in the 3k+2 law."
+    },
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "importance": "Essential: the exact three-round product bound 32 is PR #92's lane-level statement; each three-state block is that bound in restriction-weight form.",
+      "use": "block32 applies its part 3 (dep.2.2.1) to the three transitions and rewrites each factor via PR #6's count law."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x109a8915C3e8EB793B99206d4d86c095321012EA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark"
+    },
+    "contributions": "Identified the restriction-weight gap from PR #110's limitations, designed the block-lemma composition of PR #6 and PR #92, proved the general 3k and 3k+2 laws and the six-state headline, and wrote the record. AI assistance: Muse Spark (Anthropic) via Muse harness."
+  },
+  "limitations": "This proves the restriction-weight bound 64, not the T2 summit 74, and does not show 64 is attained for six states (each three-state block bound 32 is exact by PR #92, but joint attainment across two blocks is not claimed). It is a composition of two credited results, as PR #110's limitations invite, not a new differential search. Trail states are arbitrary differences with witnessed compatible transitions over pinned EthLib Keccak.round; no claim about concrete Keccak-256 message pairs beyond the standard trail model."
+}

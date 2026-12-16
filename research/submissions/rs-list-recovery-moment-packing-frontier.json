@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: Reed-Solomon list-recovery exact frontier: binomial moments to order k, packing bound with equality classification, (k+1)-moment extremes",
+  "claim": "Messages a : Fin k -> F are degree-<k polynomials over a finite field F evaluated on a domain D; each site x carries a candidate list S x of arbitrary (unequal) size, and hit(a) counts sites where the value of a lies in the list. One theorem proves: (1) every factorial moment of order s <= k is exact, sum_a C(hit(a),s) = (sum over s-subsets T of D of prod_{x in T} |S x|) * |F|^(k-s), so mean and variance match the binomial law with site probabilities |S x|/|F| for arbitrary lists; (2) the packing bound #{a : hit(a) >= t} * C(t,k) <= sum over k-subsets T of prod_{x in T} |S x| at every threshold t >= k, with equality iff every listed message hits exactly t sites and every other message hits fewer than k sites; (3) the (k+1)-st moment is at most the analogous (k+1)-subset packing count; (4) moment matching stops exactly at order k: when k+1 <= |D|, singleton lists attain both extremes of the (k+1)-st moment, 0 for lists {x^k} (no message hits more than k sites, so packing equality holds at t=k with C(|D|,k) listed messages) and C(|D|,k+1) for lists {0}, hence the (k+1)-st moment is not determined by list sizes.",
+  "novelty": "List recovery (per-site candidate lists, unequal sizes) is a distinct model from ordinary list decoding on this track. Screened 2026-12-14: all 353 credited pq-theory slugs, 505 open and 569 closed research PR titles. Credited factorial moments (rs-agreement-factorial-moments) cover a single received word (all lists size 1) on the full field; open list-recovery work covers a collision-budget onset radius (#847), unknown evaluation-point shifts (#923) and unknown symbol relabelling (#933); open heterogeneous packing/Johnson bounds (#943/#913) are single-word. None states the unequal-list moment identity, the list-recovery packing bound with its equality classification, or the exact order-k cutoff with both (k+1)-moment extremes attained. The new step is the exact frontier package for the list-recovery model itself: moments are binomial to order k for arbitrary lists and provably not beyond.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-agreement-factorial-moments.json",
+      "relationship": "Credited: factorial moments of agreement to a single centre word on the full field (all lists of size 1), with a moment list bound. This submission is the list-recovery model: arbitrary unequal per-site lists on an arbitrary domain, plus packing equality classification and (k+1)-moment extremes, which the single-word identity does not give."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/847",
+      "relationship": "Open: exact list-recovery onset radius from a collision budget for a fixed tuple of polynomials. Different quantity (first excess output word); no moments, packing equality classification, or moment cutoff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/943",
+      "relationship": "Open: heterogeneous selected packing bound for single-word RS lists. Here lists are per-site candidate sets and the packing count is prod |S x| over k-subsets, with equality classified in hit-count terms."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2510.07597",
+      "relationship": "Survey of the list-recovery model and possibility/impossibility results. The exact finite moment identity, packing equality classification and order-k moment cutoff proved here are not stated there."
+    }
+  ],
+  "research_direction": "Summit T5.2: beyond-Johnson list-size bounds and list recovery for Reed-Solomon codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate screen 2026-12-14 (credited slug ledger on research, bricks index, open+closed PR titles with keyword sweeps for list recovery, moments, packing, Johnson, agreement testing); proof by double counting over s-subsets, interpolation bijection on k-subsets, and root bounds for the extremal singleton lists. No literature priority claimed for the counting identity; the contribution is the exact frontier package with equality classification and moment cutoff, machine-checked."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-recovery-moment-packing-frontier.json",
+    "reproduce": "Run pnp check research/submissions/rs-list-recovery-moment-packing-frontier.json and the pinned Policy v7 verifier; selected theorem Contribution.rs_list_recovery_frontier. Locally compiled with Lean 4.36.0 against pinned Mathlib, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5a1FD6a7442114B4f15458209D393A125302D2fd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after the three-gate collision screen, proved the moment identity, packing bound with equality classification, (k+1)-moment bound and both singleton-list extremes, and wrote all Lean in the artifact. Work done by an AI coding agent (Muse Spark) operated by the account holder."
+  },
+  "limitations": "Finite field and evaluation domain with k <= |D| and k >= 1; messages are coefficient vectors of degree-<k polynomials. The (k+1)-moment upper bound is the packing count, sharp for singleton lists (both extremes attained) but not claimed sharp for larger lists. No decoding algorithm or runtime claim."
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Exact fixed-support seed fibers for affine Reed–Solomon combiners",
+  "claim": "Fix a finite field, a monic agreement locator V, a degree cutoff k, and a reduced direction B with k≤deg B<deg V. For the affine family A+(u+vX)B, suppose at least one seed pair gives a remainder modulo V of degree below k. Its exact number of successful seed pairs is the field size if some t makes (X−t)B reduce below degree k, and is one otherwise. In particular a successful seed is unique whenever deg B+1<deg V. Repeated factors of V give the same dichotomy for prescribed multiplicity agreement.",
+  "novelty": "This classifies the nonempty seed fibers as a singleton or an affine line and gives the exact algebraic criterion for the exceptional line. It isolates the single-locator obstruction in the top degree of the reduced direction while allowing arbitrary monic locators, including repeated roots. The result is a fixed-support building block, with an exact count rather than a global probability upper bound.",
+  "limitations": "The direction must already be reduced and lie outside the degree-below-k code on the prescribed locator. The theorem assumes that some seed succeeds. It does not count unions over supports or claim a new global proximity-gap error bound.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2611.15128",
+      "relationship": "The affine multiplier u+vX and its proximity-gap application come from this work. Here a single monic locator is fixed, and the exact seed fiber is characterized through a reduced one-factor relation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Scalar pencils have a per-support scalar seed constraint. This theorem treats both affine coefficients and characterizes when the support leaves an entire exceptional line."
+    }
+  ],
+  "research_direction": "Summit T5.1/T5.2. Exact per-support affine seed exceptional sets and their dependence on the locator.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2611.15128",
+        "title": "Affine Combiners for Reed-Solomon Proximity Gaps",
+        "authors": [
+          "Alessandro Chiesa",
+          "Guy Weissenberg",
+          "Eylon Yogev",
+          "Kai Zhe Zheng"
+        ],
+        "relationship": "The affine multiplier u+vX and its proximity-gap application come from this work. Here a single monic locator is fixed, and the exact seed fiber is characterized through a reduced one-factor relation.",
+        "priority_evidence": "This public source describes the related construction and scope."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+        "title": "Exact Reed-Solomon pencil list-mass identity",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Scalar pencils have a per-support scalar seed constraint. This theorem treats both affine coefficients and characterizes when the support leaves an entire exceptional line.",
+        "priority_evidence": "This public source describes the related construction and scope."
+      }
+    ],
+    "discovery_basis": "Compose reduction modulo V with quotient by X^k to extract the high-degree tail. Then two seeds can differ only by a linear relation between the tails of B and XB. The first tail is nonzero. A proportional second tail gives a line parameterized by v, and independence gives the unique seed. Enumeration validated 5,454,374 cases across F_2, F_3 and F_5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-combiner-fixed-fiber.json",
+    "reproduce": "pnp check research/submissions/rs-affine-combiner-fixed-fiber.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3ee7bb1c0ed0b12ce76c659e20970cefa4c12baf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex developed and checked the Lean argument for the GitHub contributor of record."
+  }
+}

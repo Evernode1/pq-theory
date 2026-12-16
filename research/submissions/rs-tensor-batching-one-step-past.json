@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon tensor batching one step past k + 3t <= n: threshold |S|^m - (|S| - max(t+1, floor(n/t)))^m; #143's threshold survives iff floor(n/t) <= t+1",
+  "claim": "Theorem RSTensorStep.result (Lean 4.36.0, Mathlib only, no dependency, axioms propext, Classical.choice, Quot.sound). Setting: any field F, a finite domain D of n points, Reed-Solomon codewords of degree below k, radius t, a finite seed set S, and 2^m words u_b (b in {0,1}^m) batched with the tensor coefficients prod_i z_i^(b_i), seeds z in S^m. A seed is close if its batched word agrees with a polynomial of degree below k on D off at most t points; cnt counts the close seeds in S^m; a joint fit (JC) is one set of at most t points off which every u_b agrees with such a polynomial.\n\n1. Bound. If t >= 1 and k + 3t <= n + 1, with L = max(t+1, floor(n/t)): a family with no joint fit has at most |S|^m - (|S| - L)^m close seeds, for every m.\n\n2. Survival. If t >= 2, k + 3t <= n + 1, floor(n/t) <= t + 1 and t + 1 <= |S|, the maximum number of close seeds without joint fit is exactly the threshold |S|^m - (|S| - t - 1)^m of credited #143: the bound holds and a family attains it.\n\n3. Failure and attainment beyond. On every polynomial fibre domain (M >= max(3, t+1) fibres of size t of a degree-t polynomial, k = (M-3)t + 1, so k + 3t = n + 1 and L = M) with S = Lambda, for every m >= 1 a family with no joint fit has all M^m = |S|^m - (|S| - L)^m seeds close: bound 1 is attained, and for M >= t + 2 this is more than #143's threshold.\n\n4. Non-vacuity: part 2 over F_7 with D = S = F_7, k = t = m = 2 (maximum 33); part 3 with M = 5 > t + 1 over F_11, P = X^2, D = F_11 minus 0.\n\nProof. Part A: the line count of credited #184 holds for interleaved words (one error set for a whole family, any index type): two close seeds whose error sets leave room give a joint fit by interpolating each component, so with no joint fit and more than t + 1 close seeds the error sets are pairwise disjoint t-sets and there are at most floor(n/t) of them. Part B: the peeling induction of #143 over the first tensor variable, with its t+2 line lemma replaced by this interleaved count L. Part C: #143's family (product of (z_i - sigma(x)) on t + 1 points) still has no joint fit when k + 2t + 1 <= n, which holds one step past for t >= 2. Part E: the fibre line of #184 placed in the first tensor coordinate.",
+  "novelty": "Checked on 2026-12-12 against the titles of all 348 pq-theory PRs (open, merged, closed), a body search for tensor or interleaved results beyond k + 3t <= n (none), and the records of #143, #158, #164, #184, #325. Credited #143 gives the exact tensor threshold |S|^m - (|S|-t-1)^m only for k + 3t <= n; credited #158 shows that hypothesis cannot be relaxed in general and reports, from an exhaustive search at t = 2 (lines), that the threshold survives at n = k + 3t - 1 for k = 1, 2 and fails for k = 3, 4. This record proves the dividing line for every t >= 2, every field and every tensor dimension m: one step past, #143's threshold survives exactly when floor(n/t) <= t + 1 (k = 1, 2 at t = 2 give floor(n/2) = 3), and fails in every dimension on fibre domains when floor(n/t) >= t + 2. It also gives the first tensor bound one step past in the remaining regime. New ingredients: the interleaved form of the one-step-past line count, and its use as the line step of the tensor induction; the survival and failure parts.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited exact tensor threshold |S|^m - (|S|-t-1)^m for k + 3t <= n. This record treats k + 3t = n + 1 and reuses its CC0 peeling induction (comb_succ, tensor_aux with the line lemma replaced) and attaining family (Parts B and C)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited line count max(t+1, floor(n/t)) one step past for single words. Part A adapts its CC0 pair/double-counting proof to interleaved families; Part E reuses its fibre attainment verbatim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/158",
+      "relationship": "Credited counterexample: the k + 3t <= n hypothesis of the line and tensor thresholds cannot be relaxed in general (F_11, n = 8, k = 3, t = 2). This record proves exactly when it can be relaxed by one, consistent with its t = 2 search."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/325",
+      "relationship": "Credited affine-space count one step past (same author). Affine spaces are a different batching; no tensor result there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/164",
+      "relationship": "Credited tensor correlated agreement in the Johnson regime; a different regime and statement, not the exact unique-decoding threshold one step past."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement thresholds for tensor batching beyond the k + 3t <= n regime",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Started from #158's t = 2 survival/failure observation and #143's induction, which only needs a line count. An exhaustive search outside Lean at t = 1 (F_5, m = 2) showed the general bound is attained on F_5 with n = 5 but not for n = 3, 4 (maxima 19 and 21 against 21 and 24), so exactness is claimed only where proved. The external literature was not searched beyond this track's records."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-tensor-batching-one-step-past.json",
+    "reproduce": "Run pnp check research/submissions/rs-tensor-batching-one-step-past.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: RSTensorStep.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8064EDe617Aa9a12D9d96394C3A65b886B0F6EB2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the survival criterion, generalized the one-step-past line count to interleaved families, adapted the tensor induction, the attainment and the fibre placement, and wrote the result theorem with its non-vacuity witnesses. Parts A, B, C, E adapt CC0 code from credited #184 and #143, marked as such in the source. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "For floor(n/t) >= t + 2 the bound |S|^m - (|S| - L)^m is proved for every S but shown exact only on fibre domains with S = Lambda; for larger S it is not tight in general (exhaustive t = 1, m = 2 search over F_5: maxima 19 and 21 for n = 3, 4 against 21 and 24), and the exact value there is left open. Part 2 needs t >= 2. Nothing is proved for k + 3t >= n + 2. Only tensor batching with one seed set S for all coordinates; no mutual (same-support) form, no list-decoding regime, no protocol soundness. The statement is in the Hamming metric over Mathlib polynomials, not over ArkLib's definitions."
+}

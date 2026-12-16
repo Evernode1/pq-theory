@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact unique-decoding folding constant l*|D'| for folding along any polynomial map, attained on FRI domains of every arity and radius",
+  "claim": "Theorem SharpFold.result (Lean 4.36.0, Mathlib, dependencies: credited #83, #358, #388; axioms propext, Classical.choice, Quot.sound). Setting of credited #83: a field F, a polynomial map q of degree l + 1 >= 2, a fold domain D -> D' (isFoldDomain: q maps D onto D' with exactly l + 1 preimages per point), a word f : F -> F on D, its l + 1 components polyDecomp D q f i on D' and the folded word polyFold D q l f z = sum_i z^i (component i) for a challenge z. A challenge is close if the folded word agrees with a polynomial of degree < k on at least |D'| - e points of D' (fnClose); k + 2e <= |D'|.\n\n1. Bound (every field, every polynomial map, every fold domain). If more than l*|D'| challenges in a finite set S are close, there are S' in D' with |S'| >= |D'| - e and polynomials g_0..g_l of degree < k agreeing with the components on S' (fnAgree), and f agrees with the lift sum_i X^i g_i(q) on (l+1)(|D'| - e) points of D. #83 (ud) and #28 (single-round coset folding) need more than l*(|D'| + e).\n\n2. Exactness. For all l, e >= 1 and m >= 2 there are a prime p, the multiplicative FRI domain D of the (l+1)|D'|-th roots of unity in ZMod p folded by X^(l+1) onto D' (the |D'|-th roots of unity) with |D'| = m(e+1), a word f and a set Z of exactly l*|D'| challenges, all close at k = |D'| - 2e, such that no set of |D'| - e folded points carries a joint fit of the components. So at the unique-decoding boundary the largest number of close challenges without correlated agreement is exactly l*|D'|, for every folding arity l + 1 and every radius e, and the single-round folding error l*|D'|/|F| cannot be lowered.\n\nProof. (1) ud_sharp is #83's ud with the curve theorem of #358 (threshold l*n) in place of #26's (l*(n+e)); the components form a degree-l curve whose seed word is the folded word, and #83's close_of_lift lifts the joint fit to f. (2) fold_attain: on D' take the extremal curve of #388 (attain), u_j = [j = 0] y H(y) - phi_j H(y) with H = N_D' / P, P = X^(e+1), phi = X^l, and put f(x) = sum_j x^j u_j(q(x)). By #83's decomp_unique its components are the u_j, so the folded word at z is the seed word of #388 at z: close whenever z^l lies in D', and without joint fit. fri_fields gives p = 1 mod (l+1) l |D'| (Dirichlet), the roots-of-unity domains, the fold structure (image and fibre count by #83's fibre_card_of_card) and complete X^(e+1)-fibres in D'; the l|D'| challenges are the l|D'|-th roots of unity.",
+  "novelty": "Checked on 2026-12-12 against the claims of all pq-theory PRs through #403 (search: fold, FRI, unique decoding, l*n, k + 2e). Credited #83 proves folding correlated agreement along any polynomial map with threshold l*(|D'| + e) in the unique-decoding regime, and credited #28 the same constant for multiplicative coset folding; neither says whether the constant can be lowered. Credited #358 and #388 settle the exact constant l*n for curves of words, but say nothing about folding, where the curve is formed by the components of one word on a fold domain and the extremal family must come from a single word on D. This record gives the sharp folding constant l*|D'| along every polynomial map and shows it is attained by a single word on multiplicative FRI domains of every arity, at every radius: the exact unique-decoding commit error of one FRI fold. No open PR treats folding constants.",
+  "limitations": "Exactness is shown at the boundary k = |D'| - 2e, on multiplicative FRI domains (roots of unity of order (l+1)|D'| over prime fields with p = 1 mod (l+1) l |D'|) whose folded domain is a union of complete X^(e+1)-fibres, which needs (e+1) | |D'|. For radii with (e+1) not dividing |D'| (for example e + 1 not a power of two on 2-power FRI domains), for additive (binary-field) folding domains, and for k + 2e < |D'| only the upper bound is proved. Single-round folding only: no multi-round FRI bound, no Johnson or list-decoding regime, no mutual (same-support) form. Hamming metric over Mathlib polynomials, not ArkLib definitions.",
+  "research_direction": "Summit T5: exact correlated-agreement and folding constants for Reed-Solomon codes in the unique-decoding regime",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/83",
+      "relationship": "Credited folding correlated agreement along any polynomial map (fold domains, components, lift, unique-decoding threshold l*(|D'| + e) via #26). Its definitions state this record, its ud proof is reused with the threshold changed to l*|D'|, and its decomp_unique, close_of_lift and fibre_card_of_card are used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Credited multiplicative coset folding and multi-round FRI soundness with single-round unique-decoding threshold l*(n' + e). Coset domains are fold domains of X^(l+1) (#83 coset_special), so the bound here sharpens #28's single-round constant to l*n' and shows it exact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+      "relationship": "Credited sharp curve threshold l*n at k + 2e <= n; the formal dependency for the upper bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "Credited exactness of l*n for curves and n|F|^(r-1) for affine spaces of words. Its extremal curve (attain) supplies the components of the single extremal word here; this record adds the folding structure (one word on D whose components are that curve) and the FRI domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited unique-decoding curve CA with threshold l*(n + e), used by #83 and #28 for folding. This record replaces it by #358's l*n and proves l*n' exact for folding."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Its unique-decoding correlated-agreement theorem for curves underlies FRI folding soundness (as formalized in #28 and #83). This record proves the resulting single-round folding constant exact. The paper text was not accessible from this environment.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; the statements predate this record."
+      }
+    ],
+    "discovery_basis": "#83's folded word is a degree-l curve in the challenge whose words are the components of f, and every family of component functions on D' comes from one word on D. So #358's curve bound applies to folding, and #388's extremal curve, placed as the components of a single word, attains it once D' is a complete-fibre domain inside a multiplicative FRI tower."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-exact-unique-decoding-folding-constant.json",
+    "reproduce": "Run pnp check research/submissions/rs-exact-unique-decoding-folding-constant.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: SharpFold.result (dependencies pr-83, pr-358, pr-388)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-83-45bfd9ce105c-7eb78ae151b0",
+      "use": "Its selected theorem rs_poly_map_folding_correlated_agreement is cited at the head of the proof; its definitions (fibre, isFoldDomain, polyDecomp, polyLift, polyFold) state this record, and close_of_lift, decomp_unique and fibre_card_of_card are used in ud_sharp, decomp_foldWord and fri_fields.",
+      "importance": "Provides the folding framework; the sharp bound ud_sharp follows #83's ud with a different curve theorem, and the construction relies on decomp_unique."
+    },
+    {
+      "id": "pr-358-08c96a3dae9e-ffbad0c6ea98",
+      "use": "rs_unique_decoding_sharp_curve_ca (more than l*n close seeds force a joint fit) applied to the components of f on D' in ud_sharp, and card_roots_le_natDegree_finset in fri_fields.",
+      "importance": "Supplies the threshold l*|D'| that replaces l*(|D'| + e)."
+    },
+    {
+      "id": "pr-388-1ff1f3aa5d4d-379d0feea271",
+      "use": "Its selected theorem SharpUDExact.result is cited at the head of the proof; its lemma attain (the extremal curve exWord on complete-fibre domains: close seeds where phi(z) is in D', no joint fit) and quotH are used in fold_attain for the components of the extremal word.",
+      "importance": "Supplies the extremal curve; this record realizes it as the components of one word on an FRI fold domain."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Proved ud_sharp (adapting credited #83's CC0 ud to #358's threshold), the extremal word foldWord with decomp_foldWord and fold_attain, the FRI domain existence fri_fields, and the combined theorem. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: nine Keccak-f[1600] differential trail states weigh at least 111, and 3k states at least 37k for every k >= 2",
+  "claim": "Selected theorem Nine111.keccak_f1600_nine_state_weight111, in PR #493's statement form (pinned EthLib round and lambda, the explicit row restriction weight wt written out, any round indices, nonzero input, real round-transition witnesses). Part 1: for nine states a..i with eight witnessed transitions, 111 <= wt a + ... + wt i. Part 2: for every k >= 2 and every indexed trail a 0 .. a (3k-1) with a 0 nonzero and witnessed transitions, 37k <= the sum of the 3k weights. Proof of part 1. Split the nine states into triples T1 = (a,b,c), T2 = (d,e,f), T3 = (g,h,i); each weighs at least 32 (PR #493's tripleLB, from PR #92). Call a triple light if it weighs at most 36. PR #493's light lemma (with its NK.closed) puts the middle state of a light triple in the theta kernel and, after a slice shift, in one of its classified cores; its left_junction then gives the next state at least 21 active rows after lambda, so weight at least 42 (after42), and its right_junction gives the first state at least 21 rows, so the previous state weighs at least 42 (before42, via rowLB). after42 and before42 factor out the two branches of PR #493's six74, whose shift arguments they follow closely; the new content is applying them across nine states with the shifted (e,f,g) split. Cases: if T1 is light, d weighs at least 42; the triple (e,f,g) is either heavy (32 + 42 + 37 = 111) or light, in which case h weighs at least 42 too (32 + 42 + 32 + 42). If T1 is heavy and T2 is light, g weighs at least 42 (37 + 32 + 42). If T1 and T2 are heavy and T3 is light, f weighs at least 42, so T2 does too (37 + 42 + 32). Otherwise all three triples are heavy (3 x 37). Part 2 follows by strong induction on k: k = 2 is PR #493's six-state bound 74, k = 3 is part 1, and for k >= 4 the first six states weigh at least 74 and the remaining 3(k-2) states (nonzero start by PR #140's nz) weigh at least 37(k-2).",
+  "novelty": "Checked on 2026-12-14 against 671 pq-theory PRs (209 open): no PR claims nine states at least 107 or a 37k law. The best nine-state bound obtainable by combining the credited unconditional window bounds alone is 106 (six states 74, PR #493, plus three states 32). Certificate that the window bounds alone cannot give more: the abstract nonnegative weights [10,11,11,14,14,14,10,11,11] have minimum consecutive-window sums [10,21,32,46,60,74,84,95,106] for window lengths 1 to 9, meeting every earlier numeric window bound (even the pending 50 and the rejected 82) yet totalling 106. They are not a realizable trail; the point is that the junction structure inside PR #493 is needed to reach 111. For odd k = 2m+1 the law improves 74m + 32 by 5; the even case is already known. Published computer-search bounds are higher (Mella, Daemen and Van Assche 2017: six rounds at least 92, which with three rounds at least 32 gives 124 for nine), so this is a formalization step for the repository's machine-checked frontier, not a new cryptanalytic bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Dependency (same account): credited six-state bound 74. Its selected theorem appears in the final proof term and gives the k = 2 case and the six-state blocks of part 2; light, NK.closed, left_junction, right_junction, tripleLB, next_ne, rowLB, minRows, score and stepLane are called, never copied; after42/before42 factor the two branches of its six74."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Transitive dependency through PR #493: three-round bound 32 (tripleLB rests on its sixteen_le_rows); shiftZ with lam_shiftZ, R_shiftZ, compatible_shiftZ and inThetaKernel_shiftZ, ofLanes_injective, ofLanes_zero and laneWeight are used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Transitive dependency through PR #493: Four37.nz propagates nonzeroness and Four37.laneWeight_eq links the public weight to the bit-level weight."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/177",
+      "relationship": "Credited 3k and 3k+2 composition laws (32k) over an abstract weight with an extra transition; this record's indexed statement is analogous and raises the per-block constant to 37 for k >= 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/531",
+      "relationship": "Credited seven-state bound 76, also built on PR #493 alone; different argument (terminal state weight)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/615",
+      "relationship": "Open ten-state claim 114 (and #629, #657 longer chains) by another account; different state counts; not used."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+      "relationship": "Mella, Daemen and Van Assche (ToSC 2017): published computer-search bounds, six rounds at least 92; the bounds here are weaker and machine-checked."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "The kernel and row-cost vocabulary used in the case split comes from this paper; every case is proved in Lean.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549), years before this repository."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Reports stronger computer-search bounds (six rounds at least 92); this record proves weaker bounds in Lean with a different, junction-based argument.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "No discovery is claimed. The new lemmas contain no decide tables; the classification work they rely on is PR #493's."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-nine-state-weight-111.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-nine-state-weight-111.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem Nine111.keccak_f1600_nine_state_weight111; single declared dependency pr-493-7821c862bc7b-8b0e4b393e76 (closure PRs #92, #140). Locally, Lean 4.36.0 compiles the new block against the cached PR #493 closure in 6 s with axioms propext, Classical.choice, Quot.sound; the monolithic assembly of PRs #92, #140, #493 plus this bundle compiles in 648 s on 2 CPUs (peak 8.6 GB), the same order as PR #420's 614 s assembly (hosted 1640 s); PR #531, declaring only #493, took 2296 s hosted."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "KNBench.keccak_f1600_six_round_weight74 appears in the final proof term and gives k = 2 and the six-state blocks; light with NK.closed, left_junction, right_junction, tripleLB, next_ne, rowLB, minRows and stepLane carry the nine-state case split (the shiftZ lemmas come from PR #92 through its closure).",
+      "importance": "Essential: the light-core classification and both junction lemmas are the whole engine of the nine-state bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder coordinated Codex and Claude. Codex proposed the 3k >= 37k target and the light-triple junction route; Claude wrote the Lean case split (after42, before42, nine), the indexed induction, the selected-theorem wrapper, assembly, timing and this record. The light-core classification and junction lemmas are from PR #493 (same account); the three-round and four-round foundations are PRs #92 and #140."
+  },
+  "limitations": "Weaker than published computer-search bounds (124 for nine rounds from six-round 92 plus three-round 32). Part 2 for k >= 4 adds nothing beyond concatenating parts already covered by k = 2 and k = 3. A statement about individual trails with independent per-round witnesses, not about differentials. Hosted cost is dominated by re-checking PR #493's closure (PR #531, which declares only #493, took 2296 s)."
+}

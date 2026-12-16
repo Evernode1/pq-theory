@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Beyond Johnson on random scalar Reed–Solomon codes: polynomial-mask mutual agreement and a sharp 107-query cutoff",
+  "claim": "MaskBatch.random_rs_polynomial_batching. Over any finite field of size q, draw a uniform injective n-tuple a. On one set of domains of probability >1−2^(−h), simultaneously for every m>0 and all m words y_i, draw independent uniform polynomials R_i of degree ≤d. There are q^((d+1)m) masks. Except on a fraction ≤M/q, M=m(1+Ln), EVERY polynomial f of degree <k+d agreeing with the batched word Σ_i R_i(a_j)y_i(j) at ≥t sites has a decomposition f=Σ_i R_i p_i with each p_i of degree <k agreeing with y_i on the ENTIRE hit set of f. No support, list, or decoder must be fixed before the mask.\n\nCall the input far if no such tuple of degree-<k polynomials jointly agrees at ≥t sites. For any far input and any decoder chosen after the mask but before Q uniform independent site queries, the fraction of accepting tapes is ≤ M/q + ((t−1)/n)^Q. The theorem counts these tapes as the sum of the Qth powers of the hit counts. Conversely, on every good domain there is a far input on which decoder zero has ≥t−1 hits for every mask, and ≥t hits on at least (n−t+1)(q−n+t)/q² of the masks. Thus the site term is unavoidable and so is order n/q mask loss for fixed m,L and fixed fractional distance with q large.\n\nSufficient parameters: k,d,L positive, k+d≤t≤n, K=k+(L+2)d, K+s≤n, q≥2^c+n, q>(L+1)², 2n²≤2^b, (n+1)(L+1)+b(s+1)+h<c(s+1), (L+1)(n−t)≤L(n−K−s), n≤cd.\n\nFor q≥2130706433^6, n=1048576, k=262144, d=5700, t=457001, L=7, h=140 the theorem gives this law and the strict arithmetic comparisons: for m≤1048576 even 2^−140 + M/q + (457000/1048576)^107 is <2^−128, while (457000/1048576)^106 >2^−128. Thus 107 is necessary and sufficient for the strict worst-case conditional target on good domains, and the upper bound also pays for bad domains. Here t² < (k−1)n, strictly past Johnson even before the degree overhead.",
+  "novelty": "#479 simultaneously bounds lists around every center, but only compares decoders sharing a center. Here the center and decoder vary with the challenge. Fix all masks but one, leaving u+Rv. Select a bad decoder and its support for each failing R. Two masks with the same support determine a rational pencil (H+RB)/A with deg A≤d and numerator coordinates of degree <k+2d. Keep unreduced equations even where A vanishes. Greedily remove all masks whose chosen decoder lies on that pencil; at most 2^n masks can remain without a repeated support.\n\nWhy at most L removals? For any L+1 inequivalent pencils clear the other L denominators in each and project the two coordinates by a single separating field element. This gives L+1 distinct ordinary polynomials at one common center with no hit loss, contradicting #479 at K. A pencil occupying >1/q of mask space has both a constant and an X^d secant by translation counting. The first forces polynomiality, the second forces slope degree <k. Now failure on the original support requires an exceptional site, costing ≤n/q. Resampling one row at a time gives linear dependence on m and only one degree overhead d for the whole batch.\n\nThe converse translates the last far shell to decoder zero and counts affine tilts giving exactly one extra root outside a fixed core. This is a finite, arbitrary-characteristic reduction from scalar list capacity to polynomial-mask mutual agreement, with both error mechanisms witnessed. No priority claim for polynomial challenges, proximity gaps for random RS, or Lean verification of polynomial-challenge tests.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/479 and #91",
+      "relationship": "Direct proof dependency #479 supplies an average-radius tail and simultaneous ordinary list bounds via #91. Neither the fixed-center bound nor its concrete radius alone handles varying masks. I use the general theorem at a different dimension, with explicit degree and entropy budgets."
+    },
+    {
+      "reference": "Matteo Frigo and abhi shelat, Polygero: Proximity Testing From Polynomial Challenges, https://eprint.iacr.org/2026/2481",
+      "relationship": "The public Polygero Lean development (Algebra/PolynomialChallenges/Basic.lean, CutoffChallenges.lean, RowConsistency.lean, Local/Recovery.lean) formalizes similar polynomial challenges, response-independent exceptional events, degree descent and recovery with a bounded number of discarded columns under protocol-specific conditions. Here scalar-list packing on random domains gives recovery with zero discarded hit coordinates. Dao–Kominers–Thaler (ePrint 2026/2056) formally verify beyond-Johnson mutual correlated agreement (MCA) for ordinary Reed–Solomon codes under different characteristic hypotheses."
+    },
+    {
+      "reference": "Goyal and Guruswami, Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes, STOC 2026, https://doi.org/10.1145/3798129.3800864",
+      "relationship": "Random RS proximity gaps are an established research direction. This is not a claim to improve asymptotics for scalar challenges; polynomial masks change the challenge space and the output degree budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/463, #443 and #519",
+      "relationship": "Those results exploit whole geometric blocks, folded Wronskians, STIR pole-correction and rank or packing budgets. This result needs no block layout, and the decoder can hit any individual sites of the ordinary scalar code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/96, #164, #28 and #494",
+      "relationship": "Johnson mutual or tensor agreement and folding/path analyses; the concrete threshold here is below Johnson agreement, using a distinct mask law. No DEEP quotient, coset or chain-consistency hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/417, #477 and #483",
+      "relationship": "Counts for scalar power challenges or exceptional points of a line. My coefficients vary across sites by evaluation of independent polynomials; the upper bound covers all competing decoders without requiring a best-distance anchor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/465, #462 and #480",
+      "relationship": "OOD list separation, STIR degree correction and linear-algebraic folded decoding address different tests. The hidden support is recovered here without OOD data or folded symbols."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2611.15128",
+      "relationship": "Chiesa, Weissenberg, Yogev and Zheng, Affine Combiners for Reed-Solomon Proximity Gaps, arXiv:2611.15128, §§1.2, 6. Proposition 6.2 already exhibits order n/q zero-loss exceptions via an affine root outside a fixed core. Here arbitrary-degree independent masks are handled through scalar-list packing, and the lower witness is globally far on every admissible domain. No priority claim for the extra-root mechanism."
+    }
+  ],
+  "research_direction": "T5 — beyond-Johnson mutual agreement from T5.2 list capacity",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/479",
+        "title": "Random Reed-Solomon capacity by coordinate resampling",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Uses random_rs_capacity.1 and distinct, adapting the finite bit conversion from risk. The scalar list interface comes from its transitive dependency #91.",
+        "priority_evidence": "Credited pr-479-3cd2d5c44a5e-e9f31c4c1727, merged in 3f90bbc."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2481",
+        "title": "Polygero: Proximity Testing From Polynomial Challenges",
+        "authors": [
+          "Matteo Frigo",
+          "abhi shelat"
+        ],
+        "relationship": "Antecedent for the challenge model, identified during prior-art checking. No source or proof imported; no claim to be the first Lean treatment of the test.",
+        "priority_evidence": "Cryptology ePrint Archive, report 2026/2481."
+      }
+    ],
+    "discovery_basis": "Compared the track roadmap, public PR titles through #538, and relevant research artifacts. Checked ePrint abstracts for polynomial challenges and the Goyal–Guruswami bibliographic record. The secant and packing argument was developed independently here. Not an exhaustive search for equivalent results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-random-rs-polynomial-batching.json",
+    "reproduce": "Run pnp check research/submissions/t5-random-rs-polynomial-batching.json --lean with the pinned Policy v7 verifier, credited #479 and its transitive dependency #91."
+  },
+  "dependencies": [
+    {
+      "id": "pr-479-3cd2d5c44a5e-e9f31c4c1727",
+      "use": "Apply the first conjunct of RandomRS.random_rs_capacity on the injective sample space at dimension K=k+(L+2)d, using distinct to pay for local replacements. Feed its all-center ListLe guarantee into packing after simultaneous denominator clearing.",
+      "importance": "The denominator-cleared family is a scalar list beyond Johnson. This probabilistic input rules out L+1 distinct projected pencils simultaneously for arbitrary words and masks without needing an exponential alphabet."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the rational-pencil packing, degree descent, mask resampling, sampling bound and matching far-shell witnesses with AI assistance."
+  },
+  "limitations": "This is a polynomial-mask test, not ordinary scalar-seed correlated agreement. Each of m independent masks costs d+1 field elements, and the output degree cutoff rises by d. The domain is random, not a fixed FFT grid. A query checks a whole column; the decoder polynomial is fixed before site sampling. The tape bound does not implement a commitment scheme, extractor algorithm, recursive IOP, FRI, WHIR or Fiat–Shamir transform. KoalaBear^6 is specified by cardinality, not an implementation. The 107 cutoff is for this test and parameters, not optimality over protocols. The mask constant, sufficient field size and radius are not claimed tight. The lower mask witness concerns failure of the full-support lifting or threshold guarantee, not an additive n/q lower bound on final Q-query acceptance. Only the integer query cutoff is claimed exact. At the concrete parameters each row consumes 5,701 uniform field elements. The 107 queries are ordered whole-column checks with replacement, not a bound on scalar openings or total verifier randomness."
+}

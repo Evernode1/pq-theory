@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: beyond the rate (q > r) the aligned sponge output-collision test of #513 has zero advantage and is optimal only when r <= 1 or c = 0",
+  "claim": "Theorem AlignedBeyond.result (Lean 4.36.0, Mathlib only, no dependencies). Model of credited #513: q = |I| distinct prefixes give a uniform hidden capacity table h : I -> C, the aligned second stage is a uniform function g : C -> R, the real transcript is g o h, the ideal transcript is uniform on I -> R; r = |R|, c = |C|. With realAcc S = #{(h,g) : g o h in S} and the cleared-denominator advantage adv S = r^q * realAcc S - c^q * r^c * |S| (Pr_real - Pr_ideal times c^q r^c r^q), for every q > r: (1) every transcript has a repeated output, so the collision test B = {t : t i = t j for some i != j} is all of I -> R; (2) adv B = 0; (3) if r >= 2 and c >= 1, the constant-transcript test A = {t : all outputs equal} has adv B < adv A; (4) B maximises adv over every transcript set S if and only if r <= 1 or c = 0. Together with #513 (2 <= q <= r: B optimal iff c^q <= (c)_q + r (c)_{q-1}) this decides optimality of the collision test for every q, r, c.",
+  "novelty": "New argument: past the rate the pigeonhole principle makes the collision test accept every transcript (advantage exactly 0), while for each hidden table h the second-stage functions making g o h constant number r * r^(c - |image h|), so r^q times that count is at least r * r^c for every h and strictly larger for a constant h when q > 1 and r >= 2; summing over h gives the constant test strictly positive advantage. #513 proves its iff criterion only for 2 <= q <= r and its limitations state it 'does not decide q > r'; its per-transcript fibre-sign method does not apply there because no transcript is collision-free. This record closes that named gap: beyond the rate the collision test is never optimal except in the degenerate cases r <= 1 (one transcript) or c = 0 (empty model), so #513's threshold has no continuation past q = r. It is not a larger-parameter installment: #513's conclusion (optimality under a threshold) is false here and the proof shares no lemma with #513 (no dependency; the counting is done afresh over constant transcripts). Searched open and closed pq-theory PRs for 'collision test optimal', 'aligned sponge', 'collision test q > r', 'output-collision test', 'random-function sponge distinguisher': closest are #513 (credited, q <= r), #658 (multi-user keyed sponge, U - 1 <= r), #1273 (collision spectrum certainty thresholds, a different object); none treats the aligned test past the rate.",
+  "limitations": "Same idealised two-table random-function model as #513 (distinct first-stage inputs, aligned second stage, domain-separated g); no claim that an untagged permutation sponge has this law, no quantum queries, no concrete Keccak parameters. The witness test A is shown to beat B strictly, but the optimal advantage and optimal test for q > r are not computed. Advantages are integer cleared-denominator counts; division into probabilities is arithmetic outside Lean.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+      "relationship": "Credited exact threshold for optimality of the aligned output-collision test for 2 <= q <= r; its limitations say it does not decide q > r. This record decides q > r in the same model (not optimal unless r <= 1 or c = 0), without using its theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/658",
+      "relationship": "Credited multi-user keyed sponge collision-test threshold, also restricted to U - 1 <= r so that a one-pair transcript exists; a different model (common block, permutation)."
+    }
+  ],
+  "research_direction": "T2.5 sponge distinguishers: exact optimality of the output-collision test in every query regime",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Starting from #513's open case q > r: by pigeonhole every transcript collides, so the collision test is trivial; constant hidden tables overweight constant transcripts, which gives a strictly better test whenever r >= 2 and c >= 1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/aligned-collision-test-beyond-rate.json",
+    "reproduce": "Run pnp check research/submissions/aligned-collision-test-beyond-rate.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: AlignedBeyond.result (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the pigeonhole collapse and the constant-transcript witness and proved card_fix, card_const, realAcc_constant, per_table, the degenerate cases and AlignedBeyond.result. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

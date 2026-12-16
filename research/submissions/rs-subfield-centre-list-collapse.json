@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3: subfield-centre Reed-Solomon lists collapse under extension of scalars at agreement k, exact excess at k-1",
+  "claim": "For a field F, subfield F0, domain D contained in F0 of size n, arbitrary centre y:D->F0 and dimension k>=1: (1) every polynomial f over F of degree <k agreeing with y on at least k points of D has all coefficients in F0, so the Reed-Solomon list at every agreement a>=k (including below-Johnson agreements when n>k) is identical over F and over F0; (2) for finite F the list at agreement exactly k-1 satisfies |L_F(k-1)| = |L_F0(k-1)| + (|F|-|F0|)*C(n,k-1) for every centre y, so the threshold a=k is sharp and field-size dependence below it is exactly linear in |F|.",
+  "novelty": "No credited record or open PR on pq-theory (184 open PRs and 247 research-branch records checked 2026-12-14) states a subfield/extension-of-scalars list threshold. Closest prior work #518 (rejected, 0 pts) treated extension-valued centres against base-field polynomials; credited #524 gives the maximum list at agreement k-1 for extremal centres. Here the centre and domain are subfield-valued and the codewords range over the extension: interpolation rigidity forces coefficient collapse at agreement k, and the centre-independent exact excess at k-1 quantifies sharpness. This is a T5.3 small-field threshold: list size in the below-Johnson regime does not grow with extension degree for subfield centres.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/518",
+      "relationship": "Dual-direction result (rejected 0 pts 2026-12-13): extension-valued centres against base-field polynomials, list at agreement k at most C(a,k). Ours is subfield centre/domain against extension-field polynomials, with collapse plus exact excess."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/524",
+      "relationship": "Credited maximum list size at agreement k-1, 1+(q-1)C(n,k-1), codeword centres extremal. Ours compares two fields for an arbitrary centre and gives the exact difference."
+    }
+  ],
+  "research_direction": "Summit T5.3 - below-Johnson small-field thresholds for Reed-Solomon list size",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pq-theory open PRs (184) and research-branch submission records (247) on 2026-12-14; keyword searches for subfield centre / scalar extension / Frobenius list returned no direct hit. Formulas validated by brute force over GF(9) and GF(25) for all degree-<k polynomials (validate_subfield_list.py) before drafting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-subfield-centre-list-collapse.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RsSubfieldList.rs_subfield_list_excess (which depends on rs_subfield_list_collapse; selective Mathlib imports: Lagrange, Subfield.Basic, Polynomial.Roots). Locally compiled with Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, exit 0 with warningAsError; #print axioms for both theorems gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC3c4D520aE3b8ADe6829f62acE0362d4C0961eA5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Python brute-force validation over GF(9)/GF(25), and the Lean proof (interpolation rigidity plus exact excess bijection), with AI assistance."
+  },
+  "limitations": "Subfield-valued centres on subfield domains only; no claim for arbitrary extension-valued centres, correlated agreement, or MCA error bounds. Counting statement needs F finite and k>=1; collapse needs no finiteness."
+}

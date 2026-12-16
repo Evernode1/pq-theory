@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp distinct-pair difference recording and optimizer rigidity in fresh compressed phase batches",
+  "claim": "For n=q+2 distinct fresh cells of a finite abelian output group Y with a nonzero character, take any normalized coherent family of phase labels. The recorded mass of an ordered distinct pair with difference in D is bounded by the number of winning tuples anchored at zero divided by |Y|^(n-1). A constant nonzero character attains it. For nonempty D excluding zero, equality holds exactly when every supported branch activates every cell.",
+  "novelty": "The translation quotient counts arbitrary asymmetric difference sets without a pair union bound or independent-edge assumption. A one-coordinate perturbation forces strict loss from every omitted cell even when the number of cells exceeds the alphabet size.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase and CommutatorBound; pq-theory PRs #280 and #287",
+      "relationship": "Uses pinned fresh-cell matrix entries. Unlike graph equality or zero-target events, the relation is an arbitrary output difference set; the proof counts translation orbits and characterizes all maximizing supports for nonempty zero-free sets."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-difference-orbit-rigidity.json",
+    "reproduce": "Replay DiffBatch.sharp with the pinned full Lean policy verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted derivation and Lean formalization of the masked uniform law, orbit count and equality criterion."
+  },
+  "limitations": "One parallel fresh phase batch with retained orthogonal branch labels, not general adaptive queries. The exact count is a finite sum, not an efficient evaluation algorithm.",
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Couple every phase branch to a uniform total function, translate its first entry to zero, and separate missing coordinates with a single nonzero difference."
+  }
+}

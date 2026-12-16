@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.1: mutual and weighted correlated agreement for Reed-Solomon codes in the Johnson regime, with the seed bound of PR #17",
+  "claim": "Theorem MutualCA.rs_johnson_mutual_weighted_correlated_agreement (Lean 4.36.0; builds on credited PR #17): mutual and weighted correlated agreement for Reed-Solomon codes in the Johnson regime (Summit T5, rung T5.1), with the explicit seed bound `errorBound` of PR #17. F is any finite field, D a set of n points of F, the code is the polynomials of degree < k (1 <= k <= n), u_0..u_l are words on D (l >= 1), and u_z = u_0 + z u_1 + .. + z^l u_l.\n\n1. Mutual form. Let s <= n and m >= 1 with m s^2 > (m+1) k n. Call a seed z in F bad if some polynomial f of degree < k equals u_z on a set A of at least s points of D, while no polynomials v_0..v_l of degree < k agree with u_0..u_l on A. (The Lean statement also asks f = v_0 + z v_1 + .. + z^l v_l of such v_i; that follows from the agreement, since s > k.) At most errorBound(n, k, s, m, l) = 13 l n D_Y^4 D_X (D_Z + 1) seeds are bad (as in PR #17). So at every other seed, each codeword that agrees with u_z on s points lies on a curve of codewords that agree with u_0..u_l on its whole agreement set.\n\n2. Weighted form (same s, m). Let mu : D -> R with mu(x) <= 1 for all x, and alpha real with s < alpha + 1. If more than errorBound(n, k, s, m, l) seeds z have a polynomial of degree < k whose agreement set with u_z has total weight at least alpha, then one set A of weight at least alpha carries polynomials v_0..v_l of degree < k with v_i = u_i on A. With mu = 1 and alpha = s this is the first part of PR #17's theorem.\n\n3. Coverage. For every real alpha with sqrt(k/n) < alpha/n some m >= 1 gives part 2 with the bound errorBound(n, k, ceil(alpha), m, l), for all weights mu <= 1.\n\nThere are no other hypotheses. Part 2 is the form that the soundness analysis of FRI uses (BCIKS20, sections 7 and 8: the weights carry the consistency of earlier rounds). Part 1 is mutual correlated agreement, which WHIR's analysis asks of folding in the list-decoding regime. Neither follows from the statement of PR #17, which yields one set of s points with no link to any seed's close codeword.",
+  "novelty": "New on this track (no credited record and no PR up to #94 has them):\n1. Mutual correlated agreement in the Johnson regime. PR #26 proves strong MCA (one tuple for all seeds) in the unique-decoding regime only; that form fails in the Johnson regime. Part 1 is the seed-wise form (WHIR's definition), in which the tuple depends on the seed.\n2. Weighted correlated agreement in the Johnson regime, which PR #17 names as open, for any real weights at most 1 and with PR #17's bound unchanged (BCIKS20's bound, as we recall it, grows with the weights' common denominator).\n3. The step that gives both. PR #17 shows that a point outside its set D' serves few seeds and averages to get |D'| >= s. We count seeds instead: one whose agreement set is not inside D' uses such a point, so some seed's whole agreement set lies in D'.\n\nReused or proved again, not new: every lemma of PR #17 (interpolation, factor selection, separability, resultants, Hensel lifting) is imported. Its core lemma could not be: it picks the close codewords inside one 920-line proof and concludes only |D'| >= s. Our main lemma takes the seeds and codewords as arguments and repeats about 830 of those lines unchanged, with the count replaced; about 230 lines of the bundle are ours. The mathematics is known (BCIKS20 and later paper work); this is its first Lean proof here.\n\nReusable: part 1 pins every close codeword to a curve of jointly agreeing codewords, as list-decoding folding analyses need.",
+  "limitations": "The seed bound is PR #17's, looser than BCIKS20's, and is not improved; part 3 gives the multiplicity m by existence only. The joint polynomials v_i depend on the seed and on the codeword: in this regime there can be several. Only curves u_0 + z u_1 + .. + z^l u_l are covered, not affine spaces or general generators. The threshold counts agreement points (s = ceil(alpha), from mu <= 1), as in BCIKS20; no sharper radius in terms of the weights is claimed. No protocol soundness (FRI, STIR, WHIR) is derived. The bundle is 63 KB, most of it the repeated core proof of PR #17, so the jury sees a summary of it.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Credited PR #17 (another account): correlated agreement for curves in the Johnson regime with the explicit bound `errorBound`; its limitations name the weighted form as open. Declared dependency. Its definitions, lemmas and bound are used; its core proof is repeated with one counting step changed and a stronger conclusion, which implies its first conjunct."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited PR #26 (another account): the strong mutual form (one tuple of codewords for all seeds) in the unique-decoding regime, where the close codeword is unique; its limitations say it is not proved in the Johnson regime. Part 1 is the seed-wise analogue in the Johnson regime, weaker than that form: the joint codewords depend on the seed and its codeword. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/60",
+      "relationship": "Credited PR #60 (another account): exact counts of seeds at which a given inconsistent support fits, for rational curves, with no Johnson-radius assumption. A different statement: it gives no bound for all agreement sets of a given size. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Credited PR #28 (another account) and our PR #83: folding soundness in the Johnson regime from PR #17, with the strong form in the unique-decoding regime only. Part 1 is the seed-wise form, not #28's strong form. Not used."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 (ePrint 2020/654), Sections 5 to 8",
+      "relationship": "The source of the mathematics: correlated agreement in the Johnson regime, its weighted form (Section 7) and the use of the weighted form for FRI (Section 8). Cited from memory, not re-read. Part 2 is the weighted form with PR #17's bound in place of the paper's, for real weights at most 1."
+    },
+    {
+      "reference": "Arnon, Chiesa, Fenzi, Yogev, 'WHIR: Reed-Solomon Proximity Testing with Super-Fast Verification', EUROCRYPT 2025 (ePrint 2024/1586)",
+      "relationship": "Defines mutual correlated agreement and, as we recall, proves it for Reed-Solomon codes up to the unique-decoding radius and conjectures it beyond. Part 1 matches that definition for the curve generator (1, z, .., z^l). Cited from memory, not re-read."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.1: Johnson-regime correlated agreement in the mutual and weighted forms that FRI and WHIR soundness use",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Proves correlated agreement in the Johnson regime and its weighted form (Section 7). This bundle formalizes the weighted form and the mutual form on the credited formalization of PR #17.",
+        "priority_evidence": "Published at FOCS 2020 and in the Journal of the ACM, 2023 (IACR ePrint 2020/654)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2024/1586",
+        "title": "WHIR: Reed-Solomon Proximity Testing with Super-Fast Verification",
+        "authors": [
+          "Gal Arnon",
+          "Alessandro Chiesa",
+          "Giacomo Fenzi",
+          "Eylon Yogev"
+        ],
+        "relationship": "Defines mutual correlated agreement, the notion of part 1.",
+        "priority_evidence": "Published at EUROCRYPT 2025 (IACR ePrint 2024/1586)."
+      }
+    ],
+    "discovery_basis": "Searched the claims, titles and limitations of the credited records in the repository and the titles and texts of PRs 1 to 94 of this track for weighted or mutual correlated agreement in the Johnson regime: none (PR #60 concerns a different weighted statement; PR #17 names the weighted form as remaining, and PR #26 has the strong mutual form in the unique-decoding regime only). Read the bundle of PR #17 to find where its proof fixes the close codewords and where it counts. The literature could not be consulted from the working environment: the papers are cited from memory, and novelty is claimed against this track's formal results only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-johnson-mutual-weighted-correlated-agreement.json",
+    "reproduce": "pnp check research/submissions/rs-johnson-mutual-weighted-correlated-agreement.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+      "use": "The statement is written with its `JohnsonCA.curveEval` and `JohnsonCA.errorBound`. The main lemma calls its lemmas, among them `exists_gs_interpolation_poly`, `gs_vanish_on_good_z`, `pigeonhole_irreducible_factor_ZXY`, `exists_separable_expand_aux`, `syl_bezout`, `henselP_deg_and_zDeg`, `hensel_coeff_eq` and `syl_vanish_card_le`. Part 3 takes its multiplicity from the coverage conjunct of `rs_johnson_correlated_agreement`.",
+      "importance": "Supplies the algebraic machinery of the Johnson-regime argument and the explicit bound. Only its core lemma is proved again, because its conclusion had to be strengthened; the rest is used as is."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Fable 5.2: the statement, the changed counting step, the derivation of the three parts and the Lean formalization. The main lemma adapts the core proof of PR #17 by its author (released under the same license) and repeats most of its lines."
+  }
+}

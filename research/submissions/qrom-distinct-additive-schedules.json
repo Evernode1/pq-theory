@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Collision-free measure-and-reprogram for distinct QROM targets",
+  "claim": "For k distinct addresses and q additive oracle calls, the state with all targets patched is exactly a signed sum over N schedules. Each target uses output or a distinct query with a before/after write. With M possible tables, M times the sum of real squared test norms is at most N times the sum over original tables, replacement tables and admissible schedules. Thus uniform averaging costs N squared, with N positive and strictly below (2q+1)^k for q>0 and k>1.",
+  "novelty": "The proof cancels conflicting query assignments before applying Cauchy-Schwarz. It needs only additive gates on amplitude arrays and additive tests into a normed group. This covers complex linear circuits and table-dependent acceptance tests without choosing an inner product on the intermediate states. An involution exchanges target entries between tables.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2003.05207",
+      "relationship": "Lemma 4 and Theorem 6 give the (2q+1)^(2k) loss. Remark 5 notes vanishing conflicts; the formal expansion here uses only admissible schedules."
+    },
+    {
+      "reference": "pq-theory #144",
+      "relationship": "Revises the same uncredited proof. Integer signs, additive maps, explicit inverse answer translation and a denominator-free bound replace the Hilbert-space presentation."
+    }
+  ],
+  "research_direction": "T1.4: Measure and reprogram multiple distinct quantum oracle addresses",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Refactoring of the original uncredited #144 derivation of the signed expansion, schedule pruning and finite-table averaging argument."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-distinct-additive-schedules.json",
+    "reproduce": "Replay DistinctReprogram.distinct_measure_and_reprogram under Policy v7 with the listed Mathlib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proof design, additive generalization and Lean formalization."
+  },
+  "limitations": "Fixed targets and coherent query registers. Squared norms represent probabilities only for appropriately normalized circuits and tests. No interactive simulator translation or optimality claim."
+}

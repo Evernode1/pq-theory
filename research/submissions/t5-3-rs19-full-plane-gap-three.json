@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3/T5.4: RS(19,4) full affine plane 361/361 seeds 7-close below Johnson (49<57), joint agreement exactly 4, plane gap 3",
+  "claim": "SummitT53RS19Plane.result proves a finite below-Johnson correlated-agreement certificate for an affine plane, on Summit rungs T5.3 (below-Johnson small-field thresholds) and T5.4 (finite counterexample certificate), for the full-domain Reed-Solomon code RS(19,4) over F_19 (evaluations of degree-at-most-3 polynomials on all 19 coordinates). For the three explicit generator words wordU = [3, 10, 10, 1, 1, 18, 0, 8, 8, 9, 7, 12, 10, 13, 7, 5, 3, 1, 8], wordV = [12, 10, 15, 0, 13, 17, 5, 4, 6, 7, 17, 14, 10, 10, 14, 14, 5, 0, 18] and wordW = [4, 5, 1, 2, 18, 16, 4, 14, 7, 4, 11, 12, 13, 6, 10, 17, 17, 10, 8] (packed five bits per coordinate in the definitions), the theorem proves all of: agreement 7 is strictly below the Johnson threshold, 7^2 = 49 < 57 = 19*3 = n*(k-1); every one of the 361 plane seeds (s, t) in F_19^2 has wordU + s*wordV + t*wordW agreeing with a cubic codeword in at least 7 coordinates; no five distinct coordinates are jointly cubic for all three generators, so the joint common agreement of the plane is at most 4; and four joint coordinates are attained, so the joint agreement is exactly 4. The plane gap is therefore 7 - 4 = 3 at a below-Johnson radius, with the whole plane (361 of 361 seeds) close. The seed part is a kernel decide check over explicit cubic witnesses per seed; the joint bound is a kernel decide check over all 11628 increasing five-tuples via the divided-difference congruence for cubic agreement. Self-contained core Lean, imports [], and the only definitions in the statement are the three generator words and cubic evaluation.",
+  "novelty": "Checked 2026-12-11 against all 113 pq-theory PR titles and bodies (open and closed, #1-#113): zero hits for 'affine plane', 'full plane', 'plane gap', 'RS(19,4)' or '361 seeds'. The new quantity is the seed-space dimension of a below-Johnson correlated-agreement failure: credited PR #101 is a full affine line (23 of 23 seeds, dimension 1) with gap 3 for RS(23,4), and PR #106 is the same line shape at gap 4; this certificate is the first full affine plane (361 of 361 seeds, dimension 2) close at a below-Johnson radius with joint agreement exactly 4. The credited affine-space results PR #76, PR #80 and PR #26 are exact thresholds in the unique-decoding regime (their hypothesis k + 3t <= n fails here by a wide margin: agreement 7 at length 19 is distance 12, and 4 + 36 = 40 > 19), so they do not cover a full plane staying 7-close below Johnson with joint agreement 4. PR #108 is a single-word list-size certificate for RS(19,3) and has no seed space. New here: the explicit generator triple over F_19, the 361 explicit per-seed cubic witnesses, and the empty joint-5-set check over all 11628 five-tuples.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #101: Summit T5.3/T5.4: RS(23,4) full line 8-close below Johnson (64<69), joint agreement exactly 5, gap 3",
+      "relationship": "Full affine line (dimension 1, 23 seeds) close below Johnson with joint agreement 5. This certificate raises the seed-space dimension to a full affine plane (dimension 2, 361 seeds) for RS(19,4), 7-close below Johnson (49<57) with joint agreement exactly 4; the gap stays 3 while the close seed set grows from a line to a plane."
+    },
+    {
+      "reference": "pq-theory credited PR #76: Exact correlated-agreement threshold for affine spaces of Reed-Solomon words",
+      "relationship": "Exact threshold for r-dimensional affine spaces under the unique-decoding hypothesis k + 3t <= n. This plane sits far outside that regime (distance 12 at length 19, dimension 4), at a below-Johnson agreement, where the threshold theorem gives no joint-agreement conclusion; the certificate shows the whole plane can still be close with joint agreement only 4."
+    },
+    {
+      "reference": "pq-theory credited PR #80: Summit T5: exact affine-space correlated-agreement threshold over a product grid, unequal coefficient sets, k + 3t <= n",
+      "relationship": "Product-grid coefficient sets with the same unique-decoding hypothesis. This certificate uses the full square grid F_19 x F_19 of seeds but at below-Johnson agreement 7, outside the k + 3t <= n regime, and pins the exact joint agreement at 4."
+    },
+    {
+      "reference": "pq-theory credited PR #26: Summit T5: Unique-decoding linear-n curve CA, strong MCA, and r-dimensional affine-space CA",
+      "relationship": "Correlated agreement for affine spaces in the unique-decoding regime. This finite plane certificate is the complementary below-Johnson data point: full-plane closeness with a joint-agreement gap of 3 where unique-decoding correlated agreement no longer applies."
+    },
+    {
+      "reference": "pq-theory credited PR #108: Summit T5.2/T5.4: RS(19,3) exact list 13 at agreement 6 below Johnson (36<38), agreement-8 list empty",
+      "relationship": "Single received word list-size certificate at dimension 3. This certificate is dimension 4 and a different quantity: closeness of all 361 seeds of an affine plane versus the joint agreement of its three generators, with no list-size statement."
+    },
+    {
+      "reference": "pq-theory credited PR #20: Summit T5: Quadratic RS(11, 3) gap-2 cross-Johnson counterexample and sharp two-pencil threshold (formal)",
+      "relationship": "Line/pencil gap-2 counterexample at dimension 3. This certificate is a plane (three generators) at dimension 4 with gap 3 and every seed close, extending the finite-counterexample line of work in seed-space dimension rather than in gap size."
+    }
+  ],
+  "research_direction": "Summit T5.3 below-Johnson thresholds and T5.4 finite certificate: RS(19,4) full affine plane, 361/361 seeds 7-close (49<57), joint agreement 4, gap 3",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity-gap, correlated-agreement, and Johnson-regime setting; agreement 7 for RS(19,4) sits strictly below the Johnson threshold since 7^2 = 49 < 57 = 19*3, and the plane seed space is the dimension-2 affine-space form of the correlated-agreement question.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      }
+    ],
+    "discovery_basis": "Random search over generator triples in F_19^19, scoring each triple by the number of plane seeds (s, t) whose word agrees with a cubic in at least 7 coordinates and by the number of jointly cubic five-coordinate sets; the exhibited triple has all 361 seeds 7-close and no jointly cubic five-set. Verified in Python by exhaustive enumeration of all 19^4 = 130321 cubics per seed (maximum seed agreement histogram: 259 seeds at exactly 7, 100 at 8, 2 at 9) and of all 11628 five-coordinate subsets for joint cubicity, before formalizing. The Lean proof rechecks the seed witnesses and the joint bound by kernel decide."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-3-rs19-full-plane-gap-three.json",
+    "reproduce": "pnp check research/submissions/t5-3-rs19-full-plane-gap-three.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true in about 58 seconds, axioms propext/Classical.choice/Quot.sound, canonical statement size 9514 bytes by the local serializer (limit 32768)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: random search for the F_19 generator triple, exhaustive Python verification over all 130321 cubics per seed and all 11628 five-coordinate subsets, duplication check against all 113 open/closed pq-theory PR titles and bodies, and authoring of the self-contained Lean formalization and this record."
+  },
+  "limitations": "Scope is one finite instance: full-domain RS(19,4) over F_19 and one explicit affine plane with its 361 seeds. It does not prove a general below-Johnson affine-space threshold, a maximum plane gap over all generator triples, or any WHIR/FRI soundness statement. The exactness is the enumerated per-seed cubic witnesses plus the kernel decide joint bound over the 11628 increasing five-tuples; agreement 7 is the largest below-Johnson agreement for these parameters since 8^2 = 64 > 57."
+}

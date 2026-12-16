@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact monomial agreement spectra for RS(16,2) and RS(16,3) over GF(16), list-3 cliffs at agreement six",
+  "claim": "RsGf16MonomialProfile.result gives the complete exact agreement histogram of every monomial received word x^e, 3<=e<=14, against both full-domain Reed-Solomon codes RS(16,2) (256 affine codewords) and RS(16,3) (4096 quadratic codewords) over the binary field GF(16)=F2[t]/(t^4+t+1). The theorem is stated with no candidate-defined declarations: M/W/R are the packed word tables for b*x, c*x^2 and x^e (64-bit block per index, nibbles proved in the source equal to the field values), F packs the fiber sizes of a word's 16 nibbles in base 32, and H converts fiber sizes to the base-8192 agreement histogram of the 16 constant shifts, so digit t (t=0..7) of each listed packed value is the exact number of codewords agreeing in exactly t coordinates, summing to the full code size; no agreement above 7 occurs and every spectrum gap is exact (digit-by-digit counts are also proved as the count2_*/count3_* theorems in the source). The sharp cases are list-3 cliffs beyond the Johnson radius with maximizers classified in the statement: against RS(16,2), x^6 and x^11 have maximum agreement 6 (6^2=36>32=k*n) attained by exactly the three codewords b*x with b in {1,6,7}, the cube roots of unity, and x^11 has spectrum {0,1,2,6}; against RS(16,3), x^6 and x^7 have maximum agreement 6 (36>32=(k-1)*n) with list size exactly 3 (x^12 likewise by its histogram), agreement 5 never occurring, the x^6 maximizers being exactly b*x and the x^7 maximizers exactly b*x^2 for b in {1,6,7}. Supporting theorems in the bundle certify the field (multiplication table proved equal to carryless reduction mod t^4+t+1, associativity, distributivity over xor, inverses a^14, t primitive of order 15, cube roots of unity exactly {1,6,7}), the x^5/x^10 agreement-5 maximizers against RS(16,2) (spectrum {0,1,2,5}), the gapped Frobenius spectra (x^4: {0,1,4} resp. {0,1,2,4}; x^8: {0,1,2} resp. {0,1,2,4}), and the exact weight distributions RS(16,2): weights 0/15/16 with counts 1/240/15 and RS(16,3): weights 0/14/15/16 with counts 1/1800/480/1815, so both minimum distances are attained and MDS-tight. This resubmits the closed PR #97 content with the statement restructured to zero candidate-defined declarations (estimated rendered statement about 18,455 bytes, under the 32,768-byte limit that the earlier form exceeded at about 36,930 bytes).",
+  "novelty": "All credited and open pq-theory T5 records work over prime fields, abstract fields, or product grids: pencils x^(n+1)+z*x^n (#75, #90), RS(7,2) over F7 (#15), RS(11,3) (#20, #29), the Legendre word over odd-characteristic fields (#53, open), Johnson-regime correlated agreement (#17), and extension-degree spectra of close seeds (#84). None treats a binary extension field, although GF(2^m) is the field shape of binary FRI/WHIR-style proximity tests, and none gives a complete agreement spectrum with its gaps. This bundle is the first binary-field record on the track: the full histogram for every non-codeword monomial exponent at two dimensions simultaneously, exhibiting exact list-3 cliffs strictly beyond the Johnson radius (agreement 6 where 36>32) whose maximizers are exactly the cube-root-of-unity multiples, plus gapped Frobenius spectra. The underlying monomial facts are elementary in isolation; the contribution is the complete, gap-exact, two-dimension classification in the binary-field setting the track has not covered, in one kernel-checked self-contained bundle.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #15: Exact lossless correlated agreement at two adjacent radii for RS(7,2) over F7 (credited)",
+      "relationship": "Prime-field dimension-two exact thresholds; this bundle is the binary-field GF(16) analogue at dimensions two and three, for all monomial received words with complete spectra rather than two radii of one line."
+    },
+    {
+      "reference": "pq-theory PR #53: Legendre word vs RS dimension-two code, exact agreement spectrum and list cliff (open)",
+      "relationship": "Closest in shape (one received word, spectrum plus cliff) but over odd-characteristic fields for the quadratic-character word; here the field is GF(16), the words are all monomials x^e, and both dimensions 2 and 3 are classified."
+    },
+    {
+      "reference": "pq-theory PR #17: Full Johnson-regime correlated agreement for Reed-Solomon codes over arbitrary finite fields (credited)",
+      "relationship": "General Johnson-regime theorem; this bundle gives exact list sizes (exactly 3) and maximizers strictly beyond the Johnson radius in a concrete binary-field case, where the general theorem gives no list bound."
+    },
+    {
+      "reference": "pq-theory PR #75: RS pencil x^(n+1)+z*x^n exact agreement and joint agreement over every finite field (credited)",
+      "relationship": "Abstract-field pencil agreement maxima; this bundle fixes the binary field and instead classifies the entire agreement histogram, including gaps and counts at every level, for every monomial exponent."
+    },
+    {
+      "reference": "pq-theory PR #84: Exact extension-degree spectrum, least period, and converse construction for close Reed-Solomon seeds (credited)",
+      "relationship": "Extension degrees of close seeds over abstract fields; no binary-field instance, spectrum, or maximizer classification is given there."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps in binary fields: exact monomial spectra and beyond-Johnson list cliffs over GF(16)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity/list-decoding setting and Johnson-regime context for the exact spectra formalized here.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      }
+    ],
+    "discovery_basis": "Computed the full agreement histograms independently in Python over GF(16) for all monomial exponents 3..14 at dimensions 2 and 3, checked duplication on 2026-12-11 against all 90 pq-theory PR titles (open and closed) and the 63 credited submission slugs on the research branch (zero binary-field/GF(16)/covering-radius/weight-distribution records), then formalized the complete classification in self-contained core Lean and verified locally with Lean 4.36.0 at trust level 0 (axiom propext only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-gf16-monomial-agreement-spectra.json",
+    "reproduce": "pnp check research/submissions/rs-gf16-monomial-agreement-spectra.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true in about one minute, no sorry or native_decide, axioms [propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: independent Python computation of the GF(16) agreement spectra, duplication check against all pq-theory PR titles and credited submission slugs, and authoring of the self-contained Lean formalization and this record."
+  },
+  "limitations": "One binary field (GF(16)), full domain, dimensions 2 and 3, and monomial received words only: it does not by itself prove a proximity-gap theorem for general binary fields, rates, or received words, nor any WHIR/FRI soundness statement, and the monomial agreement facts are elementary rather than new mathematics. Proofs are finite kernel decide checks over the 256/4096 codewords (via a fiber-counting histogram), so the bundle is a verified exact spectrum/cliff classification for this case rather than a conceptual proof that generalizes to GF(2^m)."
+}

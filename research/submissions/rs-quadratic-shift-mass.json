@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: exact four-hit list mass and additive coset rigidity for quadratic block shifts in RS(q,2)",
+  "claim": "In a finite field F of order q choose A of size k >= 3. At seed t the word is x^2+t on A and x^2 elsewhere. Let M count triples (t,m,b) such that mx+b matches at least four coordinates. Then 4M counts ordered triples (x,y,z) with x,y distinct in A, z outside A and x+y-z also outside A and distinct from z. In particular 4M <= k(k-1)(q-k), with equality iff A is closed under x+y-z, the coset criterion for an additive subgroup. At q>16 four is below the degree-one sqrt(q) benchmark.\n\nEach quadratic block supplies at most two hits. Mark one hit in each block of a successful decoder. Their partners are reflections in the common slope m. From the first pair x,y and the outside mark z recover m=x+y, b=z^2-mz and t=mx+b-x^2. This is a bijection and counts each success four times.\n\nSaturation forces every reflection for a distinct pair in A to preserve the complement, hence A. A third point u realizes the missing diagonal reflection as 2x-z=x+(x+u-z)-u when z differs from x. Conversely closure preserves the complement. In odd characteristic doubling about x permutes A by finiteness, forcing the fixed point of each reflection into A. In characteristic two a distinct pair cannot yield a fixed point. Thus no outside mark is lost.",
+  "novelty": "The two quadratic root bounds alone give no count at the four-agreement threshold. The marked-hit identity makes the entire loss from the ordered-triple bound explicit, including outside fixed points in odd characteristic. It also gives an inverse statement across all fields: saturation recovers the additive geometry of the shifted block. The root pairing and coset criterion themselves are classical.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/631",
+      "relationship": "Our previous two-site pencil counted successful seeds and classified exceptional directions. Here the translated block has arbitrary size at least three. We count decoder multiplicities across all seeds and determine all saturating sets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/818",
+      "relationship": "That work permits a list of shifts at every coordinate and fixes a slope in odd characteristic. Here there is a single word at each seed, a binary partition of coordinates, and a four-hit incidence identity across slopes in every characteristic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1084",
+      "relationship": "Related two-block scalar and joint decoding problem with a zero block. Here both blocks have quadratic curvature, so neither patch is an affine decoder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1161",
+      "relationship": "The piecewise degree bound gives the agreement ceiling. We count all incidences at that ceiling across a pencil and classify the domains with largest mass."
+    }
+  ],
+  "research_direction": "T5.2. Bound the sum of list sizes over a received line below Johnson and determine which coordinate partitions saturate the bound.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/631",
+        "authors": [
+          "pavan20006"
+        ],
+        "title": "Summit T5: a sharp q-3 versus half-field gap for four agreements on two-coordinate quadratic RS pencils",
+        "relationship": "Our previous two-site pencil counted successful seeds and classified exceptional directions. Here the translated block has arbitrary size at least three. We count decoder multiplicities across all seeds and determine all saturating sets.",
+        "priority_evidence": "Public pull request on pq-theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/818",
+        "authors": [
+          "pavan20006"
+        ],
+        "title": "Summit T5: sharp per-slope tail and forced two-level remainder for quadratic translate lists in RS(q,2)",
+        "relationship": "That work permits a list of shifts at every coordinate and fixes a slope in odd characteristic. Here there is a single word at each seed, a binary partition of coordinates, and a four-hit incidence identity across slopes in every characteristic.",
+        "priority_evidence": "Public pull request on pq-theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1084",
+        "authors": [
+          "ryssroad"
+        ],
+        "title": "T5: Exact two-block Reed–Solomon lists and exceptional seed images",
+        "relationship": "Related two-block scalar and joint decoding problem with a zero block. Here both blocks have quadratic curvature, so neither patch is an affine decoder.",
+        "priority_evidence": "Public pull request on pq-theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1161",
+        "authors": [
+          "zvuhonftuz"
+        ],
+        "title": "Summit T5: piecewise-polynomial RS centre list frontier: non-piece agreement at most sum min(part,t), list above m*t exactly pieces (formal)",
+        "relationship": "The piecewise degree bound gives the agreement ceiling. We count all incidences at that ceiling across a pencil and classify the domains with largest mass.",
+        "priority_evidence": "Public pull request on pq-theory."
+      }
+    ],
+    "discovery_basis": "Compared the public pq-theory pencil, list recovery and two-block results. Derived the marked-hit count and equality proof. No exhaustive priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-quadratic-shift-mass.json",
+    "reproduce": "Run pnp check research/submissions/rs-quadratic-shift-mass.json --lean in the pinned Policy v7 environment. The selected theorem is ShiftMass.sharp."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xff6f52997390911a1c387da2782593e6fe29e2ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex derived the marked-hit bijection and saturation criterion, wrote the Lean proof, enumerated small finite fields and prepared this record for pavan20006."
+  },
+  "limitations": "Full domain, affine decoders and one uniform shift on a fixed subset. This counts seed-decoder pairs, not distinct successful seeds or the maximum list at one seed. Equality may be impossible for a prescribed k. The Lean statement uses ternary closure directly. The interpretation as a coset follows by translating by a member of A. No general summit solution is claimed."
+}

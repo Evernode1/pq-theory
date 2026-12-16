@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Sharp adaptive compressed-QROM mass of an exact k-edge preimage chain with a two-query-per-edge optimizer",
+  "claim": "For a prescribed path p with k distinct source vertices over a finite abelian group of order m, measure the compressed database for exactly its k edges and nothing else. After any q coherent queries with arbitrary interleaved unitaries on address, response and finite workspace, this probability is zero for q < k and at most (4(1-1/m)^2/m)^k for all q. A circuit of length 2k attains the latter bound. The reversible response convention is y -> H(x)-y. Compression is applied to the uniform purification after the last query.",
+  "novelty": "The proof separates query degree from attainable concentration. A last-query slice removes at most one centered factor, even when all earlier addresses interfere. The absolute row sums of the compression tensor then give an all-budget bound. A reversible read, diagonal sign and second read align every oracle fiber with a common basis vector, saturating the triangle inequality without a fresh-address assumption on the upper bound.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Basic",
+      "relationship": "Provides the database, uniform amplitude and one-cell compression matrix used directly in the measured probability."
+    },
+    {
+      "reference": "pq-theory #270 and #219",
+      "relationship": "Contrasts fresh phase chain recording and adaptive Merkle double openings with an exact database atom optimized over sequential circuits."
+    }
+  ],
+  "research_direction": "Summit T1.1: adaptive quantum recording and extraction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the centered tensor cancellation and matching sign circuit from the pinned matrix entries. Comparison limited to the supplied track digest and library, not a global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-chain-atom.json",
+    "reproduce": "Replay Main.chain with the pinned policy v7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Derived the bound and constructed and formalized the attaining circuit.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Not arbitrary-path inversion or containment with extra records. The intermediate budgets k through 2k-1 are not optimized separately."
+}

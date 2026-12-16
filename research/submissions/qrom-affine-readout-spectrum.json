@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Exact spectrum and reconstruction threshold for affine compressed-oracle readout",
+  "claim": "For every affine family r+K of binary oracle tables, the bounded-record VCVio readout has rank equal to the number of distinct restricted parities of weight at most q. A parity is reconstructible iff it has a representative of weight at most q. Every restricted parity is a row Gram eigenvector, with eigenvalue |K|/2^|X| times the number of its representatives of weight at most q.",
+  "novelty": "This resolves both the loss of individual parity modes and the exact squared singular values, not just a tablewise overlap. Equal modes are precisely equal binary linear forms on K, so q crosses a sharp minimum-weight threshold for each dual coset, independent of the affine shift.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #88, exact sparse relation readout",
+      "relationship": "Computes pairwise Gram entries and a common diagonal for arbitrary relations; does not diagonalize affine relations or give a rank or reconstruction threshold."
+    },
+    {
+      "reference": "arXiv:1510.08352, Quantum Oracle Classification - The Case of Group Structure",
+      "relationship": "Low-weight character restrictions arise in query-success optimization. Here they give exact multiplicities and eigenvalues in the pinned compressed readout, without an optimal-success claim."
+    }
+  ],
+  "research_direction": "Summit T1.4: exact spectral extraction from bounded-record compressed oracles.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Factor each binary database column into a nonzero scalar and its support parity; group Gram contributions by dual coset and diagonalize by character orthogonality."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-affine-readout-spectrum.json",
+    "reproduce": "Replay the normalized bundle with Policy v7; inspect CosetReadout.qrom_affine_readout_spectrum."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized column factorization, the exact Gram spectrum and rank, and the criterion for reconstructing a restricted parity."
+  },
+  "limitations": "Finite binary ideal QROM. Reconstruction is a linear readout property, not a claim of deterministic physical distinguishability, an efficient inverse, or signature security."
+}

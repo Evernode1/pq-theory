@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: x-Norm centre x^(r+2) vs RS(r^2,2) exact spectrum, list r-1 at r+2 above Johnson, cliff 4..r+1, e-census",
+  "claim": "XNormCentreSpectrum.xnorm_centre_exact_spectrum. Let F be a finite field of characteristic p>=3 with |F|=r^2, r=p^m, m>=1, and w(x)=x^(r+2)=x*N(x) where N(x)=x^(r+1) is the relative norm to the r-fixed subfield. For RS(r^2,2), the affine lines a+bX on all of F, agree a b=#{x:w(x)=a+bx}, lines i=#{(a,b):agree a b=i}, and e=#{c:Tr c=1, N c=1} with Tr c=c+c^r: every line has agreement in {0,1,2,3,r+2}; exactly r-1 lines attain r+2, namely a=0 with nonzero r-fixed slope b; no agreement lies in 4..r+1, so the list at r+2, strictly above the Johnson threshold r, has exact size r-1 and drops directly to level 3. Exact census: 6*lines 3+2(r+1)r(r-1)=(r+1)^2(r-1)(r-2)+2(r+1)(r-1)e; lines 2=(r-e)(r^2-1); 2*lines 1+r+r^3=r^4+r^2+2+2e(r^2-1); 3*lines 0=(r^2-1)(r^2+1-e). Moreover e<=2, e=1 if p=3, and for p!=3, e=0 iff -3 is a square in the r-fixed subfield and e=2 otherwise (equivalently e=0,2,1 for r=1,2,0 mod 3). Proof: for a!=0 the norm values t=N(x) of agreement points are distinct roots of t^3-Tr(b)t^2+N(b)t-N(a), giving agree<=3; agreement-three lines are counted by ordered configurations (t1,t2,b) with N(b-(t1+t2))=t1*t2, whose degenerate cases t3 in {0,t1,t2} are empty or counted by the c-set above; the remaining levels follow from the first two factorial moments.",
+  "novelty": "Checked 2026-12-14 against all 946 pq-theory PR titles (379 open, 347 merged, 220 closed), credited research-branch submissions, and GitHub issue/code search for x^(r+2), x-Norm centre, norm pencil and unit-circle centre. No x^(r+2) agreement spectrum exists in credited or open work; the search caught and excluded the exact unit-circle centre x^(r-1) of open PR 886. Closest neighbours: credited norm centre x^(r+1) (PR 732, levels {0,1,2,r+1}, top attained by constants), trace centre (PR 706), Frobenius centre (PR 849), subfield-indicator centre (open PR 895) and norm pencil x^(p+1)+t x^p (credited, top decoders only). Here the centre is x*N(x): top level r+2 is attained through the origin, the second level is 3, and the full census depends on the -3 square class e in {0,1,2}, via a cubic norm-value equation and an ordered-configuration count not present in those results. Spectrum formulas were brute-force verified over GF(25), GF(49), GF(81), GF(121), GF(169) before formalizing.",
+  "prior_art": [
+    {
+      "reference": "Credited PR 732: norm centre x^(r+1) vs RS(r^2,2) exact agreement spectrum, list r-1 at r+1, cliff 3..r",
+      "relationship": "Multiplicative norm centre with top attained by constants and second level 2. This centre x*N(x)=x^(r+2) has top r+2 through the origin, second level 3, and an e-dependent census; neither statement implies the other."
+    },
+    {
+      "reference": "Open PR 886: unit-circle centre x^(r-1) vs RS(r^2,2) exact spectrum, list r+1 at r-1 below Johnson",
+      "relationship": "Adjacent exponent r-1 with values in mu_(r+1) and top below Johnson. The present exponent r+2 has top above Johnson and a different cubic norm-value mechanism; PR 886 was excluded as a duplicate candidate during the search."
+    },
+    {
+      "reference": "Credited PR 706 trace centre and PR 849 Frobenius centre spectra vs RS(q,2); open PR 895 subfield-indicator centre",
+      "relationship": "Additive/Frobenius/subfield centres with different level sets and no -3 square-class census parameter."
+    },
+    {
+      "reference": "Credited rs-norm-pencil-joint-lists: w_t(x)=x^(p+1)+t x^p large decoders and joint overlap",
+      "relationship": "Norm pencil top decoders only, prime field. This is the full spectrum of x^(r+2) at prime-power r, including exact 0/1/2/3 counts and the 4..r+1 cliff."
+    },
+    {
+      "reference": "Credited PR 357: exact factorial moments of RS agreement to any centre",
+      "relationship": "General moments alone do not give the agree<=3 bound for a!=0, the top classification, or the ordered-configuration level-three count proved here."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding above Johnson, exact agreement spectrum of the x-Norm centre",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 946 pq-theory PR titles, credited research-branch slugs, and GitHub issue/code search for x^(r+2), x-Norm centre, norm pencil, unit-circle centre; read bodies of same-family PRs 732, 886, 895 and the credited norm-pencil submission. Brute-force spectra over GF(25), GF(49), GF(81), GF(121), GF(169) identified levels {0,1,2,3,r+2} and the e-census before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xnorm-centre-rs2-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/xnorm-centre-rs2-spectrum.json under Policy v7. Select XNormCentreSpectrum.xnorm_centre_exact_spectrum; conjuncts are levels {0,1,2,3,r+2}, lines (r+2)=r-1, exact census at 3,2,1,0 in terms of e, e<=2 with p=3 and -3-square dichotomy, and emptiness of all other levels. Local Lean 4.36 typecheck clean, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The x-Norm centre exact agreement spectrum over RS(r^2,2), including the cubic norm-value bound, ordered-configuration level-three count and -3 square-class census, is the contribution."
+  },
+  "limitations": "Dimension-two code on the full quadratic field F_(r^2) only, r=p^m with p>=3 and m>=1; characteristic 2 is excluded because the degenerate-configuration count uses division by 2 and the -3 dichotomy. It does not treat RS(r^2,k) for k>2, norm centres from higher-degree extensions, or the norm pencil."
+}

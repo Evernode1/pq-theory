@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: Exact worst and second-worst puncture losses for Reed–Solomon automorphism words below Johnson",
+  "claim": "Let K be a finite field of size n, σ a field automorphism with q fixed elements, q² < n and 3 ≤ r ≤ q. Decode x ↦ σ(x) by all affine polynomials ax+b (RS dimension 2) at fixed agreement q. Write D=(n−1)/(q−1). The full list has nD/q elements. Removing r sites destroys exactly rD−r+1 decoders if all sites lie in one decoder's agreement set. Every other r-site deletion destroys at most rD−2r+3. Both levels are attained for each r, so the worst and second-worst losses differ by r−2. The proof counts surviving decoders directly on the remaining domain.",
+  "novelty": "The additional result is a sharp gap for list loss under arbitrary punctures, including an attaining configuration for the second level. Two hits force a whole affine copy of the fixed field. When a deletion set first leaves a single block, every earlier site determines a different already-hit block through the new site. Each later deletion meets at least two already-hit blocks. This gives the runner-up bound and the construction with one point off a block attains it. The family includes x ↦ x^p over F_(p^m) for primes p ≥ 3 and m ≥ 3.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/181",
+      "relationship": "Studies puncturing for an inside-Johnson family via uniform incidence. Here the agreement threshold is strictly below the square-root bound and the first two loss levels are separated by an exact gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/22",
+      "relationship": "Provides linearized-subspace list lower bounds including the dimension-two case. We study the exact puncture spectrum at its top two loss levels for automorphism centres."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Affine_space",
+      "relationship": "Classical affine geometry supplies the interpretation of secant blocks as lines over a fixed field. The Lean proof derives incidence and cardinality directly from the field automorphism."
+    }
+  ],
+  "research_direction": "T5.2. Quantify the stability of large Reed–Solomon lists below Johnson under adversarial puncturing.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/181",
+        "relationship": "Studies puncturing for an inside-Johnson family via uniform incidence. Here the agreement threshold is strictly below the square-root bound and the first two loss levels are separated by an exact gap.",
+        "title": "Sharp puncture losses and exact Reed-Solomon lists strictly inside Johnson",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "priority_evidence": "Public reference linked above."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/22",
+        "relationship": "Provides linearized-subspace list lower bounds including the dimension-two case. We study the exact puncture spectrum at its top two loss levels for automorphism centres.",
+        "title": "Infinite-family Reed-Solomon sharpness and counterexamples",
+        "authors": [
+          "playfaculty"
+        ],
+        "priority_evidence": "Public reference linked above."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Affine_space",
+        "relationship": "Classical affine geometry supplies the interpretation of secant blocks as lines over a fixed field. The Lean proof derives incidence and cardinality directly from the field automorphism.",
+        "title": "Affine space",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Public reference linked above."
+      }
+    ],
+    "discovery_basis": "Reviewed pq-theory submissions and public PRs on Frobenius centres, puncture losses and Johnson sharpness. Derived and formalized the two-level loss result independently. No exhaustive literature or priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-puncture-gap.json",
+    "reproduce": "Run pnp check research/submissions/rs-puncture-gap.json --lean in the pinned Policy v7 environment. The selected theorem is SecantGap.punctureGap."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xff6f52997390911a1c387da2782593e6fe29e2ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex derived the incidence argument, constructed both witnesses, wrote and checked the Lean proof and prepared the record for pavan20006."
+  },
+  "limitations": "The agreement threshold stays fixed under puncturing. The centre is a field automorphism and the code has dimension two. The proof does not classify all second-level configurations or settle the general Reed–Solomon proximity conjecture. The Frobenius example illustrates the hypotheses and is not a separate formal claim."
+}

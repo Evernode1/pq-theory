@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact radius-two list spectrum for redundancy-three Reed–Solomon codes",
+  "claim": "For every finite evaluation set D in any field, with n = |D| = k+3, the radius-two list of degree-<k polynomials is finite and its size is determined by the received word's three weighted moments (a,b,c). If b² = ac, the size is one exactly at the zero syndrome or when a ≠ 0 and b/a is in D, and zero otherwise. If b² ≠ ac, it is half the number of x in D for which b−ax is nonzero and (c−bx)/(b−ax) is a distinct point of D. Every syndrome occurs. The universal cap floor(n/2) is attained on every full-field domain, in all characteristics.",
+  "novelty": "An exact census of the entire decoder list for every received word and prescribed puncture, not just a bound or a count of close seeds. Disjoint two-point supports are the retained two-cycles of a fractional linear involution. The singular case and syndrome surjectivity complete the spectrum; neither is inferred from a lower witness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/65",
+      "relationship": "Also uses moment geometry, but counts close seeds of an affine word pencil at redundancy four rather than all radius-two decoders of one word at redundancy three."
+    },
+    {
+      "reference": "https://doi.org/10.1090/conm/632/12631",
+      "relationship": "Jurrius–Pellikaan §5 gives projective arc and conic list enumerators. We formalize a per-syndrome affine partner formula for every puncture, not a global histogram."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2111.03210",
+      "relationship": "Higher-order MDS codes study list decoding at the generalized Singleton radius; here we count the entire list for each center."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.4: exact finite-length list decoding and sharp attainable list bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean construction via weighted interpolation and secant pairing; uses no prior submission's proof source."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-redundancy-three-exact-radius-two.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RSSecant.rs_redundancy_three_exact_radius_two."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local Policy v7 replay, with AI assistance."
+  },
+  "limitations": "Radius two and redundancy three only. Maximum attainment is asserted for full-field domains, not all punctures."
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Sharp RS line-list tradeoff around a high-agreement decoder, attained at 18 and 4 on 27 sites",
+  "claim": "Remove one distinguished line from the list. Let A be its matches and s the number of remaining sites. Write L_j for the number of other lines matching at least j positions. For every r >= 2, r(r-1)L_(r+1) + 2r L_(r+2) + 2(L_3 - L_(r+1)) <= s(s-1). The formal theorem works for any incidence table with at most one match on A per competitor and at most one competitor through each pair outside A, as holds for distinct affine lines on distinct evaluation sites. For s=9 this forces L_4 <= 12, with L_3=12 and L_5=0 whenever L_4=12. A full-length RS(27,2) example has 18 matches with zero and exactly twelve other lines with four matches. The theorem checks the witness and counts the three tails over all 728 other slope/intercept pairs.",
+  "novelty": "The global pair bound at n=27 and threshold 4 permits 58 lines. Even charging the distinguished 18-hit line first leaves a budget for 33 competitors. Restricting to pairs outside its matches and pricing three tails simultaneously gives the sharp 12 and prohibits both extra 3-hit and 5-hit competitors at equality. To attain the bound, project the nine affine points [u:v:1] and four directions [u:v:0] of the order-three projective plane by x=(u+2Tv)/(w+Tu+T²v), y=w/(w+Tu+T²v), then fill the unused x positions with zeros. This yields distinct abscissas and preserves the twelve nonzero four-point lines. The artifact checks the resulting coordinates directly.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "Uses disjoint ordered pairs of matching sites to bound a single tail. The new budget removes all anchor sites and charges three tails at once."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/614",
+      "relationship": "Our earlier work concerned symbol edits in regular slope tables. Here no edit or slope regularity is assumed. The problem is conditional list extremality for one fixed received word."
+    }
+  ],
+  "research_direction": "T5.2 Reed-Solomon list sizes below Johnson conditioned on the presence of a high-agreement line",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the track ledger and open titles for packing, projective planes and anchor or rich lines, and checked merged submission text. The base packing argument and projective plane are standard. Independently searched for a projection in F27, enumerated all lines in Python and checked the bound and example in Lean. No exhaustive literature priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-anchor-trade.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-anchor-trade.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x083f342c872b945e7f1c6ecbf9c4bb0fa66ff5b8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex derived the conditional three-tail inequality, constructed and tested the example, and wrote the proof and record. No prior proof bundle is imported."
+  },
+  "limitations": "The universal proof uses the two stated incidence conditions, not a formal reduction from an abstract field library. The explicit calculation implements base-three arithmetic modulo T³-T-1 in Lean core. The interpretation as a field and projective construction are explanatory. Sharpness is established for the displayed parameter set only. No unconditional global list maximum is asserted."
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Folded RS mutual correlated agreement to one block above overlap, and an exact beyond-Johnson seed maximum",
+  "claim": "SeedGeometry.folded_mutual_gap. Over every finite field of size q take n disjoint geometric blocks (a,ag,...,ag^(m-1)) of nonzero points with 1,g,...,g^D distinct. Decode polynomials of degree <= D. For arbitrary block words y_0,...,y_l and weights x, call a seed bad if SOME decoder f of sum x_j y_j on SOME set C of >= s whole blocks fails to lift: there are no polynomials p_j of degree <= D matching y_j on ALL of C with f=sum x_j p_j. Thus off the exceptional set every decoder with at least s whole-block agreements lifts on its own full agreement set, without discarding a block.\n\nSuppose 0<L<=m<=D<mn<q, d<s<=n, L(D+1-L)<(Ld+1)(m+1-L) and (l+1)(n-s)<L(s-d). Layouts exist. On every layout, set h=n-s. For powers x=(1,z,...,z^l), the number of distinct bad z is at most floor(l(h+1)(s-d+h(L-1))/(s-d)). For arbitrary indexed weights, replace the leading l by b whenever every subset of more than b seed labels spans the coefficient space. For powers, if D<(s-1)m and l(h+1)<=q, some batch already has l(h+1) bad seeds at decoder zero. In particular the linear order in n cannot be removed at fixed positive fractional slack (s-d)/n and fixed l>0 with h proportional to n.\n\nAt any positive d, n=d+1+h, L=(l+1)h+1, m=L+L(L-1)(d-1), D=dm and mn<q, the power bound holds at s=d+1, just one above maximum pairwise block overlap. Separately, at q>=2130706433^6 the theorem gives n=65536, m=512, D=4194304, s=12800, l=1, at most 21606559 bad seeds and 2^128*21606559<q. Here s^2<8192n, strictly beyond even the block-distance Johnson radius.\n\nExact extremum: for positive d,m, H>=2, n=d+H, D=dm, mn<q and H+H^3<q, on every layout the maximum over affine batches and fixed polynomials u,v,P of the number of bad seeds with a decoder u+zv+c_z P at s=d+2 is exactly binomial(H,2). Supports and c_z may depend on z. This includes ordinary RS (m=1), and is strictly beyond Johnson whenever (d+2)^2<dn, e.g. d>=3 and H>=6.",
+  "novelty": "The target is seed-wise lifting, not a list bound. Integrates the published subspace-design proximity-gap approach in Lean, with explicit integer thresholds, an arbitrary-generator version, a linear lower construction and an exact one-residual-direction extremum. No design, list, interpolation, or soundness hypothesis is imported. The proof spans pairs (decoder, seed weights). Only the vertical kernel vanishes on common hits. A folded determinant with a staircase removed at both ends charges the sum of local kernel dimensions. Minimal overfull restrictions are independent and hit the vertical threshold exactly, so incidence counting bounds the rank without assuming a small ambient decoder space. At rank zero, every bad support must touch a low-population block; the base cost is b(n-s+1), not a union bound over supports. At positive rank a second induction compares excess seed count per vertical dimension, including fibres equal to the whole set. This yields the explicit linear-in-length bound at fixed fractional slack and polynomial error count even at s=d+1 with growing width. For a pencil plus one residual direction the rank is at most one, giving the exact triangular ceiling. A greedy restricted-sumset construction attains it in every characteristic: multiply scalar lines -x^2+zx by the locator of a common d-block core, one distinct challenge per unordered petal pair. Interpolation on the core plus one petal rules out a joint lift. This second argument needs neither wide blocks nor unique decoding.",
+  "prior_art": [
+    {
+      "reference": "Goyal and Guruswami, Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes, STOC 2026, https://doi.org/10.1145/3798129.3800864",
+      "relationship": "Central mathematical antecedent: near-capacity proximity gaps and mutual correlated agreement for subspace-design codes including folded RS. No claim to originate either result. Here the kernel proof includes the determinant input, a concrete finite seed law, arbitrary coefficient generators with a spanning threshold, and matching restricted extrema."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/443 (t5-ragged-frs-packing-singleton)",
+      "relationship": "Reuses and adapts our determinant, basis, layout and arithmetic source. Its selected list theorem is not used: fixed-word excess hits do not control vertical kernels of varying received words. The new submodule interface and graph and seed arguments replace its list partition and list extremum."
+    },
+    {
+      "reference": "Forbes and Guruswami, Dimension Expanders via Rank Condensers, https://arxiv.org/abs/1411.7455; Guruswami and Kopparty, Explicit subspace designs, Combinatorica 36 (2016)",
+      "relationship": "Folded Wronskians and subspace intersection budgets are established techniques. Here the finite r(D+1-r) multiplicity budget at nonzero points is applied to vertical decoder subspaces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/96 and https://github.com/MuncleUscles/pq-theory/pull/164",
+      "relationship": "Mutual and tensor correlated agreement for ordinary RS above the Johnson agreement threshold. The unrestricted small-error result here uses geometric blocks to go below that threshold, not a stronger theorem for all ordinary RS domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388 and https://github.com/MuncleUscles/pq-theory/pull/410",
+      "relationship": "Sharp unique-decoding bounds for curves, affine spaces and polynomial-map folding. Here many competing decoders are allowed and the guarantee concerns each decoder and support, not just the existence of one joint fit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/35, #60, #417 and #318",
+      "relationship": "#35 establishes the ordinary-RS high-agreement l(t+1) exceptional-seed threshold with bucketed monic-root constructions; #60 realizes prescribed root families outside an interpolation core. Our zero-decoder lower example uses that construction principle on whole blocks. #417 and #318 concern fixed-support or interpolation-support counting. The new unrestricted result couples varying supports through vertical kernels beyond the ordinary unique-decoding regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24, #192 and #221",
+      "relationship": "#24's dimension-one specialization already exhibits the quadratic pair-sum pencil. #192 and #221 concern grouped-code lists. Here a common-core locator and distinct restricted sums realize different failed-lift seeds, and the vertical-rank argument supplies a matching universal upper bound for one residual decoder direction."
+    },
+    {
+      "reference": "Jeronimo, Algorithmic List Decoding at Capacity and Optimal Proximity Gaps for Reed-Solomon Codes, https://arxiv.org/abs/2609.05870",
+      "relationship": "Different recent direction: ordinary RS over prime fields using hidden derivatives. This submission uses geometric blocks over arbitrary finite fields, not that algorithm or an unrestricted ordinary RS capacity claim."
+    }
+  ],
+  "research_direction": "T5: mutual correlated agreement beyond Johnson for geometric folded RS and exact seed thresholds with one residual decoder direction",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/3798129.3800864",
+        "title": "Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes",
+        "authors": [
+          "Rohan Goyal",
+          "Venkatesan Guruswami"
+        ],
+        "relationship": "Prior mathematical result on proximity gaps of subspace-design codes including folded RS. The proof here develops explicit finite inequalities and lower examples from the ground up.",
+        "priority_evidence": "Published in STOC 2026, DOI 10.1145/3798129.3800864."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/443",
+        "title": "Weighted overlapping folded RS agreement and exact beyond-Johnson lists at unbounded dimension and list size",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Portions of the low-level Lean source are reused and generalized; the earlier selected conclusion is not a proof dependency.",
+        "priority_evidence": "Merged pq-theory PR #443; credited pr-443-64cc7f02ce06-4620d60b5d54."
+      }
+    ],
+    "discovery_basis": "Checked the research brief, submission files, credit ledger, all-state PR titles and descriptions, and bibliographic records and abstracts for related proximity-gap work. The search is not exhaustive and no worldwide priority or best-known constant is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folded-mutual-capacity-gap.json",
+    "reproduce": "Run pnp check research/submissions/t5-folded-mutual-capacity-gap.json --lean under Policy v7. Select SeedGeometry.folded_mutual_gap; the arbitrary-generator bound, width schedule, concrete field-size calculation and exact restricted extremum are conjuncts of that theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the vertical-rank and incidence proofs and extremal examples, adapted the determinant primitives, and wrote and checked the Lean formalization with AI assistance."
+  },
+  "limitations": "The general error ceiling need not be tight and can exceed the field size; the exact binomial maximum requires the one-direction residual form, not arbitrary decoders. At one block of slack the displayed width grows with the parameters. The unrestricted result is for whole geometric blocks, not single-symbol agreement on arbitrary RS domains, and does not describe the usual short-order FRI cosets. The numerical bound is for a single uniform challenge over a field meeting a cardinality inequality, not a field construction, an implemented protocol, a multi-round soundness bound or a Fiat-Shamir security estimate."
+}

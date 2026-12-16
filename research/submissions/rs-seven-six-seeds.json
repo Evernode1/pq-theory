@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Six of seven RS(7,2) seeds reach four agreements with joint agreement only two",
+  "claim": "Over Fin 7 with modular arithmetic, u=0010230 and v=0001544 admit explicit affine decoders matching u+t*v on four positions for every t except 5. At 5 no decoder reaches four. Every pair of affine decoders for u and v simultaneously matches on at most two positions, attained by zero decoders. Thus even six successful challenges cannot force joint agreement on a third position.",
+  "novelty": "PR 15 rules out four joint positions with seven near seeds. Its wordU and wordV still have a common triple. This independent construction loses one seed but rules out even three joint positions, reaching the interpolation floor. The proof checks all 2401 decoder pairs by kernel reduction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/15",
+      "relationship": "Same code, different guarantee. The earlier four-agreement witness excludes common four-supports. Here six seeds suffice for a counterexample to even a common triple."
+    }
+  ],
+  "research_direction": "Summit T5.4 finite counterexamples to lossy correlated agreement for Reed-Solomon codes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pq-theory research submissions, recent credits, and GitHub searches for RS(7,2) and pencil. Read PR 15 and evaluated its witness. Searched two-dimensional subspaces modulo affine words independently. Not an exhaustive literature review."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-seven-six-seeds.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-seven-six-seeds.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x582d53d8cb7687ccd799c40d4eda36f02f8a21f5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex performed the finite search, constructed the decoder table and wrote and tested the Lean proof with owner authorization."
+  },
+  "limitations": "Only this full-domain seven-element field instance. No general upper bound on good seeds or asymptotic statement. The search and comparison with PR 15 are not part of the formal theorem."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sharp support-test threshold for long sponge squeezes, least transcript mass (c-1)!(c!)^(r-1)",
+  "claim": "Selected theorem SqueezeSupport.squeeze_support_threshold. Let R (r >= 2 symbols) and C (c symbols) be finite, p a uniformly random permutation of R x C, s a fixed start state, and out(p) the rate transcript i -> (p^(i+1) s).1 for i < q (the squeezed rate after each permutation call). If q >= rc, then with m = (c-1)! (c!)^(r-1), N = (rc)! and K = r^q: (1) every possible transcript has at least m permutations producing it; (2) some possible transcript has exactly m; (3) the support test D (accept iff the transcript is possible) maximises real-minus-uniform-tape acceptance over all tests S (cleared-denominator form #{out in S} K + |D| N <= #{out in D} K + |S| N for all S) if and only if N <= m K. Proof: for any p0 with cycle length d at s, rate-preserving permutations fixing s (exactly m of them) conjugate the cycle onto other cycles with the same rate word, and each cycle position set extends in (rc-d)! ways (completion count of a consistent partial table), so a double count gives at least m permutations; for the word that visits each rate in one run of length c and ends at s, a border argument forces every producing permutation to have a full cycle, and each is a conjugate of p0 by one of the m rate-preserving maps, so the count is exactly m; the threshold follows by comparing the lightest supported transcript with 1/K. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-13 against all pq-theory PR titles 1-502 mentioning sponge, squeeze, capacity, transcript or permutation, and the closest bodies. #499 (open) bounds the number of states with equal squeeze output by c (a deterministic fiber size, no distribution over permutations); #11 and #127 use one squeezed block per message; #130 and #500 give transcript laws for query strategies over many prefixes, not for one long orbit; #154 one-round simulation. No record gives the least positive transcript mass of a long squeeze or the necessary-and-sufficient threshold at which the support test is optimal.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/499",
+      "relationship": "Open deterministic squeeze fiber bound (at most c states share an output); this record is about the distribution of the output over random permutations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/500",
+      "relationship": "Our open transcript law for adaptive prefix-tree strategies; this record treats a single long orbit, where the minimum mass and the support threshold are exact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/127",
+      "relationship": "Credited all-pairs birthday strategy with one squeezed block per message."
+    }
+  ],
+  "research_direction": "Summit T2.5: explicit sponge distinguishers, long-output squeeze statistics and the exact threshold for support testing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exhaustive enumeration for (r, c) in {(2,1), (2,2), (3,1), (2,3), (3,2)} and q = rc-1..rc+2 matched minimum mass (c-1)!(c!)^(r-1) and the threshold N <= mK, suggesting the statement proved here."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-squeeze-support-threshold.json",
+    "reproduce": "Run pnp check research/submissions/sponge-squeeze-support-threshold.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 3e136388). Selected theorem: SqueezeSupport.squeeze_support_threshold."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target proposed by an AI agent operated by the account holder; the conjugation double count, the border argument and all Lean in the artifact were written by Claude. Work done by AI agents operated by the account holder.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Fixed known start state, a single squeeze orbit, rate observed after every call, q >= rc (output at least as long as the state space, far beyond practical budgets). Only the support test is analysed; the general likelihood-ratio test for q < rc is not. No padding, absorption or quantum queries."
+}

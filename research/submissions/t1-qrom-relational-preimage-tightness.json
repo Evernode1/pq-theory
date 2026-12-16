@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 QROM relational preimage tightness: q-query finder succeeds >= q^2/(32 |Y|), matching tweaked-target bound 8 (q+1)^2/|Y| up to a constant",
+  "claim": "RelationalPreimageTight.qrom_relational_preimage_tight machine-checks the matching lower bound for the credited input-dependent (tweaked) target preimage bound (t1-qrom-tweaked-target-preimage, qrom_relation_preimage_bound <= 8 m (q+1)^2/|Y|, single-target core Pr[H a = c a] <= 8 (q+1)^2/|Y|): for every finite domain X, finite additive group codomain Y, every q >= 1, every fixed target function c : X -> Y, and |X| >= 4 q^2, |Y| >= 4 q^2, there exist registers A, B and a program x : QuantumComp2 LocalSig.instruments (qromSpec X Y) A B X with x.IsQueryBound (fun _ => q) such that for every input substate rho with trace 1, qromEvalDistMap2 LocalSig.Interp.instruments x rho (fun H a => H a = c a) {True} >= (32 : ENNReal)^-1 * q^2 / |Y|. The finder is explicit: k = floor((q-1)/2) Grover iterations mark points a whose response register equals the input-dependent target c a, for 2k+1 <= q oracle calls total, with no classical pre-query. This matches the credited tweaked-target upper bound up to a constant factor in the regime |X|, |Y| >= 4 q^2, so the quadratic query dependence for relational/tweakable-hash preimage search is optimal: allowing the target to depend on the input (one target per tweak, as in WOTS+C chain addressing) does not make preimage search harder than the fixed-target case, and Grover is optimal for it. It closes the relational variant explicitly left uncovered by the credited preimage tightness (qrom-preimage-grover-tightness limitations: 'the relational (tweaked-target) variant and second preimages are not covered').",
+  "novelty": "Credited tightness companions exist for collision, fixed-target preimage, and (in flight) second-preimage; the credited preimage tightness explicitly does not cover the relational/tweaked variant, and the credited tweaked-target result is the upper bound only. The new content is the input-dependent marking predicate markRel c p = (p.2 = c p.1): the phase flip tests the response against a target that varies with the input register, so the marked set is exactly the relational preimages {x : H x = c x} with no spectator register and no union over targets. The moments are exact for arbitrary c: E[m] = |X|/|Y| and E[m^2] <= mu + mu^2 for mu = |X|/|Y|, by resampling at x (H x is independent of the fixed value c x, and for x != x' the pair event costs exactly 1/|Y|^2), feeding the truncation inequality with s = 1, which yields the same constant 1/32 as fixed-target preimage tightness and range q >= 1. The Grover core (program/amplitude bridge, two-amplitude dynamics, growth without overshoot, truncation arithmetic) is restated and adapted with credit from the credited preimage tightness, no dependency pinned. Searched 2026-12-13: open PRs matching relational preimage / tweaked tightness / relation preimage / input-dependent tightness in pq-theory: none; credited submissions contain t1-qrom-tweaked-target-preimage (upper bound only) and qrom-preimage-grover-tightness (fixed target set, relational variant explicitly excluded), no relational tightness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-qrom-tweaked-target-preimage.json",
+      "relationship": "Credited input-dependent (tweaked) target preimage upper bound qrom_relation_preimage_bound <= 8 m (q+1)^2/|Y| with single-target core Pr[H a = c a] <= 8 (q+1)^2/|Y|; this lower bound matches that core up to a constant. Upper bound only; no finder or tightness there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-preimage-grover-tightness.json",
+      "relationship": "Credited fixed-target-set preimage Grover tightness (success >= |S| q^2/(32 |Y|)); its limitations explicitly exclude the relational (tweaked-target) variant proved here. Its Grover core is restated and adapted with credit; the input-dependent marking predicate and relational moments are new. No dependency pinned."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a2-qrom-preimage-bound.json",
+      "relationship": "Credited T1.2 multi-target preimage upper bound underlying both the tweaked-target bound and the fixed-target tightness; different event (H a in a fixed set S vs H a = c a)."
+    }
+  ],
+  "research_direction": "Summit T1: optimality of relational/tweakable-hash preimage search in the QROM for leanXMSS budgets.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-preimage-grover-tightness.json",
+        "title": "QROM preimage Grover tightness",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited Grover core restated and adapted: program/amplitude bridge, two-amplitude dynamics and growth-without-overshoot bound, truncation inequality and averaging arithmetic. Its stated limitation (relational variant not covered) is the gap closed here.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-qrom-tweaked-target-preimage.json",
+        "title": "T1 QROM preimage bound for input-dependent (tweaked) targets",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The upper bound whose single-target core this lower bound matches up to a constant.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "The credited preimage tightness lists the relational (tweaked-target) variant as not covered, while the tweaked-target upper bound is credited. Key observation: the Grover marking predicate can test the response register against the input-dependent target c x directly, so the marked set is exactly the relational preimages and their count has the same first two moments as the fixed-target case (resampling independence of H x from the fixed c x), giving the identical constant."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-relational-preimage-tightness.json",
+    "reproduce": "pnp check research/submissions/t1-qrom-relational-preimage-tightness.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Imports: VCVio.Quantum.Oracle.Classical, VCVio.Quantum.Oracle.Model. Selected theorem RelationalPreimageTight.qrom_relational_preimage_tight; relPre/markRel/relCount (finder: Grover marking response = c x), perh_branch_ge/pre_perH (per-oracle reduction), grovAB_lower/main_grovAB_half (growth without overshoot), avg_rel_sum/avg_rel_sq (first and second moments of the relational-preimage count), avg_rel (truncated averaging), relPre_isQueryBound (2k+1 calls). Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) against VCVio@de1c84d6 + Mathlib with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the relational variant explicitly left uncovered by the credited preimage tightness, designed the input-dependent marking predicate so the marked set is exactly the relational preimages, proved the relational count moments by resampling and the averaging/final constant q^2/(32 |Y|) under |X|, |Y| >= 4 q^2 and q >= 1; adapted the credited preimage Grover core with credit; wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Single relational target function c only: the m-target union factor of the credited upper bound (H a in R a, |R a| <= m) is not matched here; a finder for m input-dependent targets per point needs separate budget accounting. Range hypotheses |X| >= 4 q^2 and |Y| >= 4 q^2 and q >= 1, as in the credited preimage tightness; outside this regime the bound q^2/(32 |Y|) is not claimed. The target function c is fixed independently of H, matching the upper bound's hypothesis. The constant 1/32 is not optimized. The Grover core is restated from the credited preimage tightness rather than imported as a pinned dependency, so the artifact is self-contained but duplicates that machinery."
+}

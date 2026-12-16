@@ -1,0 +1,36 @@
+{
+  "attribution": {
+    "contributions": "Statement, Lean proof and local compile check, with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E"
+  },
+  "claim": "Summit T1 compressed-oracle recording / Merkle binding. For any q-query quantum algorithm in the quantum random oracle model (output alphabet size N=|Y|), any k>=1, and any output-dependent choice of k distinct tags, each carrying two Merkle-style paths of length at most h along the same route with a genuine difference somewhere (different leaves or a differing sibling at some level) and equal evaluated roots, the actual classical output probability is at most min(1, (512*(q/k+h+1)^3/N)^k). Tags are chosen after the queries from the algorithm output, path verification is the real fold evaluation under the oracle, query allocation across labels is arbitrary, and the bound carries no factor depending on the total number of tags and no additive decompression error: the per-label cost is the amortized q/k, not q. The constant 512 is explicit.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/qrom-tagged-merkle-binding.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/qrom-tagged-merkle-binding.json and the hosted preflight on the pinned Policy v7 verifier. Selected theorem: Main.tagged_binding (dependencies [])."
+  },
+  "kind": "lemma",
+  "limitations": "Constant 512 is not optimized and the single-tag constant is weaker than credited #25; the contribution is the k-label amortized actual-output form. Paths share the same route per tag and length at most h; tag packing must be injective with tag recovery (domain separation). No signature-forgery composition is claimed.",
+  "novelty": "Credited #219 bounds k recorded database paths only; its limitations state it does not cover unrecorded classical outputs. Credited #25 bounds one pair of actual outputs. This submission closes the gap between them: k post-selected distinct tags with real path-output verification, at the amortized per-label scale q/k+h+1 cubed over N, raised to k, with explicit constant 512 and no tag-total factor or decompression error term. The obstacle is passing from recorded-database collisions to the actual output event for many labels simultaneously without paying per label or losing an additive error; the proof uses per-tag multiplicative weights controlling single-query norm growth by 1+1/T with T=q/k+2h+1 and a verification-tree witness retaining mass (1-1/N)^(4k), closing directly on the output probability. No credited or open submission gives the multi-label actual-output bound (checked credited index and open PRs 2026-12-13).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/219",
+      "relationship": "Credited (1200): k-tag recorded-path projection bound; limitations explicitly exclude unrecorded classical outputs. This submission proves the actual-output probability bound for post-selected tags."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/25",
+      "relationship": "Credited: one pair of actual Merkle outputs in the QROM game. This submission is the k-label amortized form with per-label cost q/k."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Gap identified from credited #219 limitations (recorded paths only, not unrecorded classical outputs) against credited #25 (single actual-output pair). Per-tag multiplicative-weight potential and verification-tree witness argument worked out and formalized independently with AI assistance.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T1: compressed QROM recording, Merkle binding, multi-label actual-output probability.",
+  "schema_version": 3,
+  "title": "Summit T1: tagged Merkle multi-label actual-output binding in the QROM, success at most min(1,(512(q/k+h+1)^3/N)^k)"
+}

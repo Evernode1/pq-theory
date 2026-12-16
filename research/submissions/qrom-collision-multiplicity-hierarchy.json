@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: Coupled double- and triple-collision bounds in the compressed QROM",
+  "claim": "For q calls to VCVio’s compressed oracle with N possible answers, let c = sqrt(6q/N). Starting from the empty database, the measured mass on at least k distinct double-collision values is at most choose(q,k)^2 c^(2k) times the initial mass. For any cutoff k the recorded three-collision mass is at most q^2 (sqrt(6k/N) + choose(q,k+1)c^(k+2))^2 times the initial mass. In particular q <= s^3 and N >= 1536 s^7 imply mass at most 1/64 for normalized input. This covers arbitrary finite workspaces and database-preserving contractions.",
+  "novelty": "Proves a one-way transition bound restricted by the source sector: creating a triple can only hit a double fiber of the table with the queried cell removed. Low-population sectors thus pay for at most k possible values; the high-population penalty is controlled by a binomial tail for distinct repeated values. The coupled hierarchy gives a finite-size bound at the N^(3/7) query scale, beyond a single collision probability or fixed-target direct product.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #2; qrom-distinct-recorded-preimages",
+      "relationship": "These bound single collisions and hits on fixed lists, respectively. Neither bounds creating triples through dynamic double fibers."
+    },
+    {
+      "reference": "On Finding Quantum Multi-collisions (CRYPTO 2019)",
+      "relationship": "Gives multi-collision query exponents. We formalize the recorded triple case with an explicit finite-size bound."
+    }
+  ],
+  "research_direction": "Summit T1.1: concrete quantum multi-collision bounds in the compressed random-oracle model.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof using the pinned phase-cell row bound and Fourier equivalence; derives explicit cut-dependent bounds and a numerical query threshold."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-collision-multiplicity-hierarchy.json",
+    "reproduce": "Replay the bundle with Policy v7, selecting CollisionFiltration.qrom_collision_multiplicity_hierarchy."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the source-restricted transition estimate, the two coupled mass bounds, and the explicit critical-scale certificate."
+  },
+  "limitations": "Bounds measured compressed records in the finite query circuit model. No transfer to unrecorded output witnesses or claim about concrete hash functions is made."
+}

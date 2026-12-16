@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp generalized birthday recording in a coherent fresh phase batch with an overlap correction",
+  "claim": "Let Y be a finite abelian group of size N with a nonzero complex character, t in Y and 1 <= k <= q. Start q distinct cells empty and apply one compressed phase query per cell with arbitrary normalized joint amplitudes on the retained character tuple. The greatest mass of databases containing k distinct recorded cells summing to t is the fraction B of Y^q with such a subset, attained by using the nonzero character throughout. Moreover N^2 B <= N + (choose(q,k)-1)(N-1). Addition is XOR for binary vector spaces.",
+  "novelty": "The event ranges over all overlapping k-subsets of one database. Unlike an all-equal collision or independent tagged targets, subsets share outputs and may have dependent sums. Coupling blank cells to uniform completions gives the exact optimum; charging only hits outside an anchor event improves the ordinary union bound.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "Uses the existing one-cell phase matrix and its fresh column. The extremum and overlap correction are batch results."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned phase action by coordinate translation and counting. Comparison limited to the supplied digest and library; no claim of literature priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/phase-batch-ksum-overlap.json",
+    "reproduce": "Check SumBatch.optimum with the pinned policy v7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted derivation and Lean formalization of the recording optimum and counting bound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fresh fixed addresses and retained Fourier controls only, not adaptive repeated queries or a full sponge reduction. Tightness concerns B, not the polynomial estimate for every parameter."
+}

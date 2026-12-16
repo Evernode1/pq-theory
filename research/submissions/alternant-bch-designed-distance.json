@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3: alternant/BCH designed-distance bound - consecutive parity checks force subfield weight at least delta",
+  "claim": "For fields K and F with an algebra structure K to F, distinct evaluation points x_i in F, nowhere-zero multipliers v_i in F, and any nonzero subfield word c in K^n satisfying the delta-1 consecutive parity checks sum_i c_i v_i x_i^j = 0 in F for every j < delta-1, the Hamming weight of c is at least delta. This is the designed-distance bound for alternant codes (BCH and Goppa codes included): no nonzero subfield codeword of an alternant code of designed distance delta has weight below delta.",
+  "novelty": "No credited record or open/closed PR on pq-theory states the alternant/BCH designed-distance bound: GitHub searches 2026-12-14 for BCH bound, alternant distance, designed distance, consecutive roots and Hartmann-Tzeng returned no direct statement (BCH open hits are only our Delsarte trace-duality PR and the Gabidulin PR). Closest work is open #558 (binary Goppa squarefree distance doubling, a special-family strengthening) and open #454 (same-field Reed-Solomon dual distance with minimum-support classification), neither of which states the subfield alternant bound for arbitrary multipliers and arbitrary delta. The obstruction is Lagrange/Vandermonde rigidity of consecutive powers: a support of size s < delta carries a Lagrange basis polynomial of degree s-1 <= delta-2 whose monomial expansion, fed into the consecutive checks, forces a support coordinate to vanish. It is the distance half of the alternant parameter package, complementary to the dimension half given by Delsarte trace duality, and not a parameter or census extension of any credited result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/558",
+      "relationship": "Open: binary Goppa distance doubling Gamma(a,g)=Gamma(a,g^2) for squarefree g, distance at least 2t+1. Special binary Goppa family; does not state the general alternant/BCH designed-distance bound over arbitrary subfield, multipliers and delta."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/454",
+      "relationship": "Open: exact same-field Reed-Solomon dual distance k+1 with minimum-support classification. Same-field dual codewords, not subfield alternant words with arbitrary multipliers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/694",
+      "relationship": "Our Delsarte trace duality for subfield subcodes (dimension side). Distinct obstruction (trace nondegeneracy) and statement; this result is the distance side for the same alternant family."
+    }
+  ],
+  "research_direction": "Summit T5.3 - below-Johnson small-field thresholds; alternant/BCH/Goppa designed distance",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pq-theory open/closed PRs by keyword (BCH bound, alternant distance, designed distance, consecutive roots, Hartmann-Tzeng, Griesmer, Hamming/sphere-packing, Chevalley-Warning) and slug availability on research on 2026-12-14. Statement brute-force validated over GF(8)/GF(2), GF(4)/GF(2) and GF(9)/GF(3) with random evaluation points and multipliers before drafting; minimum weight delta is attained in the samples."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/alternant-bch-designed-distance.json",
+    "reproduce": "Run the pinned Policy v7 verifier on AlternantBCH.alternant_bch_designed_distance (zero self-definitions in the statement; selective Mathlib imports: LinearAlgebra.Lagrange, Algebra.Polynomial.Degree.Support). Locally compiled with Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, exit 0 with warningAsError and -j 1, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC3c4D520aE3b8ADe6829f62acE0362d4C0961eA5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Python brute-force validation over GF(4)/GF(8)/GF(9), and the Lean proof (Lagrange basis rigidity against consecutive checks), with AI assistance."
+  },
+  "limitations": "Designed-distance lower bound only: alternant distance can strictly exceed delta (e.g. expurgated binary BCH), and no dimension, list-decoding, MCA or exact-distance claim is made. Requires distinct evaluation points and nowhere-zero multipliers; the consecutive checks start at exponent 0, with other starting exponents absorbed into the multipliers."
+}

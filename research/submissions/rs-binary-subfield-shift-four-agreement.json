@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact four-agreement slope census for binary Reed–Solomon subfield shifts",
+  "claim": "For a finite binary field E, any subfield K, and the received word x²+c on K and x² elsewhere, every affine decoder has at most four agreements. Each nonzero slope a in K for which t²+a·t=c has a solution outside K contributes exactly |K|/2 four-hit decoders, and no other slope contributes. Over GF(16), the exact list size across all offsets is 0 at zero, 4 for nonzero offsets in GF(4), and 2 otherwise.",
+  "novelty": "Counts actual maximally agreeing affine decoders for a piecewise shift on an arbitrary binary subfield, with a reusable slope census and an exact all-offset GF(16) comparison at fixed code parameters. It does not reuse the fixed-slope count for the global quartic pencil or the puncturing experiment.",
+  "research_direction": "Summit T5: exact Reed–Solomon list counts at a fixed agreement threshold for a structured family.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/979",
+      "relationship": "Fixed-slope centre/intercept incidence for x^4+s*x². The subfield-localized profile and exact all-slopes list counts are different."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1353",
+      "relationship": "Translation-orbit congruence for periodic centres; this result is an exact slope census for a different received-word family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1493",
+      "relationship": "At most three arbitrary quadratic edits; here the entire subfield is shifted and the binary root-pair law counts slope fibres."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1532",
+      "relationship": "Punctures evaluation sites; no evaluation site is removed here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the slope and intercept counts from the subfield root partition, then independently replayed actual affine decoders."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-binary-subfield-shift-four-agreement.json",
+    "reproduce": "Run pnp check research/submissions/rs-binary-subfield-shift-four-agreement.json --lean. Root: BinaryShift.contribution."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcBE38ec1268b44bBC2f84aDe008Cf0dB7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the contribution; Codex assisted the mathematical argument, Lean proof and independent direct replay.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This concerns a specified shifted-parabola family, not general received words. The abstract census reduces to a slope predicate; all offset values are kernel-resolved over GF(16). The GF(64) and GF(256) numerical replays are not claimed as Lean proofs."
+}

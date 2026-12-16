@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: multi-round adaptive FRI cumulative error budget telescopes to |D0|-|DR| under history filtering",
+  "claim": "Summit T5 Reed-Solomon proximity gaps / FRI soundness. In the credited #28 adaptive RS-IOPP protocol (coset-folding tower D0->...->DR, degrees k_r=(l_r+1)k_{r+1}, thresholds t_r=(l_r+1)t_{r+1}, unique-decoding regime k_R+2e<=|D_R|, t_R=|D_R|-e), the bad-challenge count at every round r and every subhistory H of the true pass set is at most l_r*|D_{r+1}|, measured at the shrunken round domain, not at the initial domain size. The per-round costs telescope exactly: sum_r l_r*|D_{r+1}| = |D0|-|DR|, so along any true history the cumulative bad-challenge budget is at most |D0|-|DR|. Consequently, for an initial oracle not t0-close to RS[D0,k0], the full protocol acceptance count satisfies ioppAcceptCard <= (|D0|-|DR|)*|F|^(R-1)*(|D0|^Q-(t0-1)^Q) + |F|^R*(t0-1)^Q. The history filtering is handled without any uniformity assumption: surviving original points are counted with full fibre multiplicity, and a clean-seed step (from the sharp curve theorem of #358) recovers all matching weight after non-uniform historical screening.",
+  "novelty": "Credited #28 proves multi-round adaptive RS-IOPP soundness but states each round's unique-decoding commit error via the lifted-pullback bound at the initial domain size, E_r = l_r*(|D0|+(|D0|-t0)), repeated at every round. This submission replaces that with the per-round shrunken-domain budget l_r*|D_{r+1}| for the actual adaptive protocol, proves the exact telescoping cumulative budget |D0|-|DR|, and feeds it into the complete acceptance count. The obstacle is that earlier rounds' query checks screen out part of the original positions, so folded fibres carry non-uniform weights; the proof counts surviving points with multiplicity and uses a clean seed retaining full weight, rather than assuming uniformity. Single-round sharpness is credited (#410, #444); no credited or open submission gives the multi-round adaptive cumulative budget (checked credited index and open PRs 2026-12-13).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Credited: exact coset-folding proximity gaps and multi-round adaptive RS-IOPP soundness; its unique-decoding per-round error is stated at the initial domain size. This submission proves the shrunken-domain per-round budget and exact cumulative telescope for the same protocol."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+      "relationship": "Credited: sharp unique-decoding curve correlated agreement (more than l*n close seeds force a joint fit). Used for the clean-seed step that retains full matching weight under history filtering."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/410",
+      "relationship": "Credited: exact single-round unique-decoding folding constant l*|D'|, attained on FRI domains. This submission is the multi-round adaptive cumulative form, not the single-round constant."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/96",
+      "relationship": "Credited: mutual and weighted correlated agreement in the Johnson regime. The present budget is unique-decoding regime only; Johnson-regime cumulative budget is not claimed."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, multi-round adaptive FRI cumulative error budget.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Gap identified from credited #28's unique-decoding error term being stated at the initial domain size in every round. Per-round shrunken-domain budget, exact telescoping sum, and the non-uniform fibre-weight (history filtering) obstacle were worked out and formalized independently with AI assistance; the tape/query counting framework adapts credited #28 under the same license."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fri-adaptive-history-cumulative-budget.json",
+    "reproduce": "Run pnp check research/submissions/fri-adaptive-history-cumulative-budget.json and the hosted preflight on the pinned Policy v7 verifier. Selected theorem: HistoryFRI.budget (dependencies pr-28, pr-358)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-28-5271d17e391a-eaf0844de353",
+      "use": "The adaptive RS-IOPP protocol definitions (isCosetDomain, cosetFold, passSet, fnClose, ioppAcceptCard, prefixProd) state this record; the tape and query counting steps adapt its counting framework.",
+      "importance": "Provides the actual multi-round adaptive protocol whose per-round and cumulative error budgets are sharpened here."
+    },
+    {
+      "id": "pr-358-08c96a3dae9e-ffbad0c6ea98",
+      "use": "rs_unique_decoding_sharp_curve_ca applied in the clean_seed lemma: a sharp curve with many decoders has a seed at which every agreeing site is a joint agreement, retaining all matching weight.",
+      "importance": "Supplies the sharp threshold that makes the shrunken-domain budget l_r*|D_{r+1}| hold under non-uniform history filtering."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Unique-decoding regime only (k_R+2e<=|D_R|); no Johnson-regime cumulative budget and no joint-optimality claim. The per-round bound is for subhistories of the true pass set of #28's protocol; other FRI variants (different query schedules, out-of-domain sampling, batching) are not covered. The acceptance bound requires initial farness from RS[D0,k0]; the budget conclusions themselves do not."
+}

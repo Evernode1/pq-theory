@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: centre x^10 vs RS(131,2) exact spectrum [0, 1, 2, 3, 4, 10], list 13 at 10 (formal)",
+  "claim": "Rs131X10Centre.rs131_x10_centre_spectrum_spectrum proves in Lean 4.36, no imports, exact agreement spectrum of x^10 against RS(131,2) lines a+b*x over F_131 full domain: census over 17161 codewords 0:6487, 1:5721, 2:3640, 3:1170, 4:130, 10:13, gaps [5, 6, 7, 8, 9]. List size at agreement 10 exactly 13. Companion total theorem: spectrum counts sum to 17161, so all other agreement counts are exactly 0.",
+  "novelty": "Searched 2026-12-15 all open/closed pq-theory PR titles (1342 listed): no RS(131,2) x^10 centre title. None determines this census/gaps/list 13.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited monomial-centre RS spectra",
+      "relationship": "Same T5 monomial-centre spectrum shape at different parameters; does not determine this census."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open RS centre spectrum PRs",
+      "relationship": "RS centre spectra over other fields/centres; no overlap with this census."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact monomial-centre list sizes and agreement gaps",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-15 over all open/closed pq-theory PR titles (1342 PRs listed); parameters q>=59 chosen for exact agreement gaps and small exact list; census computed then proved by kernel-checked finite counting in row blocks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs131-x10-centre-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs131-x10-centre-spectrum.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3832bDFE36f6d87Aa03E2FeCe80F68a2B9F12d88",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected uncovered (131,2,x^10) instance from duplicate search, computed exact census, stated spectrum/total theorems, wrote Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner)."
+  },
+  "limitations": "Exact finite instance on the T5 ladder, not a general proximity-gap theorem; does not determine spectra for other fields, dimensions or centres."
+}

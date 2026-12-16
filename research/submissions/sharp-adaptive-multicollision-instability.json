@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact finite-domain multicollision instability and an adaptive compressed-oracle recording bound",
+  "claim": "For finite nonempty X, uniform answers in finite Y and j >= 1, let P mean that j+1 distinct addresses record one common value. Put n(s)=min(|Y|,floor(min(s,|X|-1)/j)). At query budget s+1 the VCVio instability of P equals n(s)/|Y|. A database of size j*n(s) with an empty address attains this numerator. For a normed-state trajectory starting on the empty database with contractive queries and event-commuting contractive work steps, assuming squared query commutator cost at most six times event instability, the squared P-component after q steps is at most (sum over s<q of sqrt(6*n(s)/|Y|))^2. The component vanishes for q<j+1.",
+  "novelty": "Counts disjoint full buckets rather than all occupied cells. The formula includes both output saturation and the spare-address constraint. The lower construction embeds a rectangular grid of addresses and labels its rows injectively. The adaptive sum uses each prefix budget rather than a terminal worst case.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Instability, instability_eq_iSup",
+      "relationship": "Provides the uniform fresh-extension supremum. This proof evaluates it for arbitrary multiplicity thresholds."
+    },
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.BinaryPartition",
+      "relationship": "Motivates the generic factor-six commutator hypothesis; its operator theorem is not imported here."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sharp-adaptive-multicollision-instability.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted derivation, Lean implementation and verification of the packing, witness and trajectory bound."
+  },
+  "limitations": "Sharpness concerns one-step instability, not optimal quantum success. The adaptive transfer assumes a commutator estimate on the trajectory and does not instantiate a concrete oracle circuit.",
+  "research_direction": "Adaptive QROM multicollision recording",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by packing disjoint answer fibers and reserving one address for the final update, then summing event commutator costs."
+  }
+}

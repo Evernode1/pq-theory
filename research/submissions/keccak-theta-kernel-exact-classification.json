@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak theta-kernel classification: all column parities equal, 2^1281 states, 3200 weight-2 minimizers",
+  "claim": "Summit T2.3/T2.4 Keccak differential-trail infrastructure: the exact structure of the theta kernel, the case split credited trail-weight work makes on the column-parity kernel. Self-contained core-only Lean 4.36 model (imports []): a state A x y z with x<5, y<d, z<64 (Keccak-f[1600]: d=5), column parity C[x,z]=xor over y<d of A[x,y,z], theta correction D[x,z]=C[x-1,z] xor C[x+1,z-1] with indices mod 5 and mod 64. Main theorem KeccakThetaKernel.keccak_theta_kernel_exact, for all parameters n (column groups) and d (depth), packages: (1) D=0 at every (x,z) iff every column parity C[x,z] equals one common bit; the obstruction is the orbit of (x,z)->(x+2,z-1) on Z/5 x Z/64 -- five steps shift z by -5 and gcd(5,64)=1, so the orbit is all 320 columns and no nonconstant parity pattern is in the kernel. (2) Counting states as n column groups of depth d (Keccak: n=320 groups indexed by (x,z), d=5): the all-even-parity and all-odd-parity branches each contain exactly (2^(d-1))^n states (d>=1), so the kernel has exactly 2*(2^(d-1))^n states for n,d>=1 -- 2^1281 for Keccak, i.e. kernel dimension 1281 with an even branch split. (3) Extremal weights: for n>=2 every kernel state has weight 0 or at least 2; weight-2 minimizers number exactly n*C(d,2) plus the boundary term d^2 when n=2 (Keccak: exactly 3200); the all-odd branch has minimum weight exactly n attained by exactly d^n states (Keccak: weight 320, 5^320 states); every state has weight at most n*d and the maximum is attained by a kernel state.",
+  "novelty": "Credited Keccak work uses the column-parity kernel only as a case split for trail-weight bounds: outside-kernel three-round weight at least 26 versus 24 inside, a theta three-slice kernel lemma inside the five-round weight-46 bound, and a parity-kernel return bound for seven states. None of them classifies the kernel states, counts them, or computes their extremal weights. The theta kernel as a concept is standard Keccak background and is not claimed as new in isolation; the packaged content is the exact all-parameter classification (D=0 iff all 320 column parities agree, via the gcd(5,64)=1 orbit obstruction), the exact branch counts and total 2^1281, and the exact extremal-weight counts -- 3200 weight-2 minimizers with the n=2 boundary term, all-odd branch minimum 320 attained 5^320 times, maximum attained -- formalised core-only with the Keccak specialisation included in the selected theorem.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-3round-outside-kernel-weight-26.json",
+      "relationship": "Credited: three-round trail weight at least 26 when the middle difference is outside the column-parity kernel (24 otherwise). It uses kernel membership as a hypothesis split for a weight bound; it does not classify kernel states, count them (2^1281), or compute extremal kernel weights."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-five-round-weight-46.json",
+      "relationship": "Credited: five-round trail weight at least 46 via a two-slice density lemma for theta and a three-slice kernel lemma. A trail-weight bound using theta/kernel lemmas internally, not an exact theta-kernel classification, branch count, or minimizer count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-seven-state-weight-71.json",
+      "relationship": "Credited: seven Keccak states weigh at least 71 by a parity-kernel return bound. Again the kernel enters as a return/weight argument across states, not as the exact single-theta kernel structure classified and counted here."
+    }
+  ],
+  "research_direction": "Summit T2.3/T2.4: exact Keccak theta-kernel classification, branch counts and extremal weights.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the pq-theory evidence index (184 entries) and 198 open PR titles on 2026-12-12: credited/open kernel work is trail-weight bounds and kernel-trail minimizers, with no theta-kernel classification, count or extremal-weight result; keyword searches for theta kernel / column parities / kernel dimension returned only the trail-weight papers cited as prior art. Orbit size (320) and all count formulas were verified by brute force over small n,d before formalization, including the n=2 boundary term in the weight-2 minimizer count. Independent core-only construction; the theta kernel concept itself is standard Keccak background and is not claimed in isolation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-kernel-exact-classification.json",
+    "reproduce": "Run the pinned Policy v7 verifier on KeccakThetaKernel.keccak_theta_kernel_exact (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Scope is exactly one theta step: D[x,z]=C[x-1,z] xor C[x+1,z-1] on x in Z/5, z in Z/64, depth d over y (Keccak d=5). No differential-trail weight bound is derived here; the result is the exact kernel structure that kernel case splits in trail analyses range over. Counting is over the group enumeration states n d (n column groups of depth d; Keccak n=320, d=5), which is the grouping of a state by its (x,z) columns; the D=0 iff statement is for the function model A x y z directly. Branch counts need d>=1, the total kernel count n,d>=1, and the weight-0-or-at-least-2 statement n>=2, all stated inside the selected theorem; the weight-2 minimizer formula includes the exact d^2 boundary term at n=2 rather than assuming the Keccak regime."
+}

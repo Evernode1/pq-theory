@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: quartic centre x^4 vs RS(q,3) exact top-two-level agreement spectrum, characteristic-two gap at agreement 3 (formal)",
+  "claim": "Exact top-two-level agreement spectrum of the quartic centre x^4 against quadratic words, the Reed-Solomon code RS(q,3) over a finite field of q >= 5 elements: no quadratic word agrees with x^4 at more than 4 points; writing L3 and L4 for the numbers of quadratic words with agreement exactly 3 and exactly 4, L3 + 4*L4 = C(q,3). In characteristic two agreement exactly 3 never occurs (L3 = 0 and 4*L4 = C(q,3), so L4 = q(q-1)(q-2)/24). In odd characteristic q*L4 = C(q,4) and 2*L3 = (q-1)(q-2), so L4 = (q-1)(q-2)(q-3)/24 and L3 = (q-1)(q-2)/2: both top levels are populated with exact counts, and the characteristic-two gap is the only vanishing top level.",
+  "novelty": "The x^4 centre against dimension 3 is not in the track. Refresh on 14 Dec 2026: title sweep of 208 open and 444 closed research PRs (652 total), plus body searches for quartic centre and x^4 agreement spectrum. Nearest records are #667 (cubic centre x^3 vs RS(q,3), agreement-3 list C(q,3): one level, different centre), #669 and #556 closed (quartic centre x^4 vs RS(q,2): dimension 2, agreement-4 list by -2 squareness), #665 (inverse centre vs RS(q,2) with characteristic-two gap), #419 closed (degree-(d+1) centres of RS[q,d]: list size at the top agreement only, C(q,d+1)/q, no second level and no characteristic gap), #635 (x^4 + t x^2 pencil on RS(q,2) in characteristic two). The new content is the full two-level spectrum for x^4/RS(q,3): the joint identity L3 + 4 L4 = C(q,3), the characteristic-two vanishing of L3, and the exact odd-characteristic split. Disjoint from our active #626 Keccak second-derivative census and queued #655, #651, #664 chi records.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/667",
+      "relationship": "Cubic centre x^3 vs RS(q,3), exact agreement-3 list C(q,3). Same code, different centre, one level."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/669",
+      "relationship": "Quartic centre x^4 vs RS(q,2) exact agreement spectrum by -2 squareness. Dimension 2; here dimension 3 with a characteristic-two gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/556",
+      "relationship": "Closed: quartic centre x^4 vs RS(q,2), agreement-3 gap iff -2 nonsquare. Dimension 2 gap criterion differs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+      "relationship": "Closed: list size C(q,d+1)/q for degree-(d+1) centres of RS[q,d]. Top level only; no L3 level, no characteristic-two gap, no joint identity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/665",
+      "relationship": "Inverse centre x^-1 vs RS(q,2) exact spectrum with characteristic-two gap at agreement 3. Different centre and dimension."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding: exact agreement spectra of monomial centres beyond the Johnson bound.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/667",
+        "title": "Cubic centre x^3 vs RS(q,3) agreement-3 list (track record)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Nearest track record: same RS(q,3) code, cubic centre; the quartic two-level spectrum is proved independently here.",
+        "priority_evidence": "Open research PR on the track before this submission; disclosed as prior art, no theorem imported."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-14 over pq-theory: title sweep of 208 open and 444 closed research PRs plus body searches for quartic centre and x^4 agreement spectrum; no x^4 vs RS(q,3) spectrum found. The counts are proved by ordered-triple and ordered-quadruple fiber counting over the agreement sets, with the characteristic-two and odd-characteristic quadruple counts separated by a translation argument."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quartic-centre-rs-q3-agreement-spectrum-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quartic-centre-rs-q3-agreement-spectrum-exact.json --lean. The source also compiles standalone against Mathlib with Lean 4.36, sorry and native_decide count 0, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact agreement-3 and agreement-4 list sizes for the quartic centre x^4 against RS(q,3) in every characteristic: joint identity L3 + 4 L4 = C(q,3), characteristic-two gap L3 = 0, and the odd-characteristic formulas q L4 = C(q,4), 2 L3 = (q-1)(q-2), by fiber counting over ordered distinct triples and zero-sum quadruples. No credited dependency is reused. Prepared with AI assistance."
+  },
+  "limitations": "Full-field domain RS(q,3) with q >= 5 and the monomial centre x^4 only; punctured domains, other centres and agreement levels below 3 are not counted. Counts are exact list sizes, not decoder runtime or list-decoding capacity beyond this centre."
+}

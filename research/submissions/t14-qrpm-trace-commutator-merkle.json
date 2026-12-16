@@ -1,0 +1,104 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Adaptive recorded-prefix Merkle extraction and binding against a bidirectional quantum permutation adversary",
+  "claim": "qrpm_trace_online_merkle proves a two-stage shared-permutation bound. Sample a uniform permutation p on A. In a measured prefix, s policies (list order right to left) choose forward or inverse addresses from the entire partial graph so far. Record the resulting edges, allowing repeats. The graph determines k > 0 roots, the input substate and an arbitrary q-query QuantumComp with coherent forward and inverse access to that same p. Its output specifies a batch of partial vectors and salted Merkle proofs at arbitrary fixed depths. All checks use H(x) = digest(p(pad x)). The extractor uses only the prefix graph restricted to padded inputs, with outputs projected through digest.\n\nThe bad event on returned outcomes is a digest collision in that restricted record OR acceptance of the whole batch with any failure of extraction: each recovered vector must agree at every submitted position and its trapdoor must regenerate the entire submitted proof on that domain. For injective padding, l > 0 bounding both the legal input count and every digest fiber, and l N + s ≤ |A|, the probability is at most [s(s+1) + (k+2s)(2+16q²)]/N for positive N. The statement cross-multiplies the uniform average. If s ≤ l and l·2^256 ≤ |A| it explicitly gives N = 2^256−1. Repeating a root and depth gives binding: inconsistent messages at a common position or unequal proofs on the same domain cannot both agree with the one extraction. No collision-free prefix is assumed.\n\nThe same theorem supplies a pre-switch edge load μ of total at most q, simultaneously for all events and input transpositions a,b, with absolute square-root probability change at most sqrt(4q(μ(a)+μ(b))). It also gives ||RV−VR|| ≤ 4m sqrt(4u/n) for a coherent partition read and a compressed database-controlled unitary on m cells with n possible answers, when at most u fresh answers per cell change the label. No monotonicity is needed. The auxiliary qrpm_active_online_merkle specializes this operator estimate to guarded multiExtract reads via a residual permutation decoder.",
+  "novelty": "The first missing edge of a submitted path is selected from the prefix and the submitted proof, not by consulting the hidden permutation. Its claimed digest must be a committed root or a child label of a recorded node. The same argument selects a witness across a batch, so only k roots and at most 2s shared half-preimages are charged, without guessing a path position or multiplying by the number of leaves.\n\nA fresh-partner switch preserves the whole adaptive prefix in both directions. Summing over candidate padded inputs and admissible partners on opposite axes charges forward and inverse quantum mass in the unmodified run. A separate induction uses the same switch count to pay for collisions already present when extraction runs: an inverse prefix request can aim at a particular digest but must land in the padding. This gives a game bound without replacing the permutation by independent functions. The product-compression commutator is a separate operator guarantee, not a premise asserting a faithful log of quantum queries.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2609.28469",
+      "relationship": "The product-register estimate uses a residual seed, not their permutation POVM. The game instead controls adaptive measured edges followed by coherent queries using transpositions."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2103.03085",
+      "relationship": "Don, Fehr, Majenz and Schaffner motivate controlling online reads by a commutator. This result uses a joint label and a permutation-dependent circuit, not a random-oracle extraction game."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "The root/half-preimage method motivates the first-missing-edge reduction. We use the pinned salted extractor and prove an adaptive measured-prefix bound for a single permutation."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio",
+      "relationship": "Uses PermutationConditioning, Comp.Hybrid, compressed cell matrices, SaltedMerkle.extract_binding, half-preimage and online-label counting. VCVio merkle_online and merkle_offline concern random functions, not this permutation game."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32 and https://github.com/MuncleUscles/pq-theory/pull/364",
+      "relationship": "Adapts acastellana’s projector, cell mass and event lemmas via #364 and its two-axis transposition argument. Here both axes must preserve a growing adaptive graph and the adversary can depend on it. Neither signature theorem is invoked."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/323 and pq-theory research/artifacts/qrom-adaptive-merkle-path-binding.json",
+      "relationship": "Random-function opening bounds, including adaptive common-route binding. Here commitments are prefix-determined, the verifier uses one permutation with inverse access, and extraction must regenerate the submitted proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/154 and https://github.com/MuncleUscles/pq-theory/pull/193",
+      "relationship": "These address sponge simulation and distinguishing error, rather than the effect of moving a coherent extraction across a permutation-controlled circuit."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/issues/1056",
+      "relationship": "Motivation for a shared-permutation extraction library. A measured prefix with a quantum continuation does not settle general on-the-fly quantum extraction."
+    }
+  ],
+  "research_direction": "Summit T1.4: permutation trace programming, non-monotone coherent reads and Merkle binding for a measured prefix with a quantum continuation.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2609.28469",
+        "title": "Compressed Permutation Oracles Revisited",
+        "authors": [
+          "Joseph Carolan",
+          "Christian Majenz"
+        ],
+        "relationship": "Motivates two-sided permutation access and clarifies the distinction from the active-register construction used here.",
+        "priority_evidence": "arXiv preprint 2609.28469, September 2026."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2103.03085",
+        "title": "Online-Extractability in the Quantum Random-Oracle Model",
+        "authors": [
+          "Jelle Don",
+          "Serge Fehr",
+          "Christian Majenz",
+          "Christian Schaffner"
+        ],
+        "relationship": "The online-extraction commutator method motivates the operator-norm target.",
+        "priority_evidence": "EUROCRYPT 2022, in particular Theorem 3.1."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Alessandro Chiesa",
+          "Zijing Di",
+          "Zihan Hu",
+          "Yuxi Zheng"
+        ],
+        "relationship": "Source of the joint Merkle extraction framework and partition method formalized in the pinned library.",
+        "priority_evidence": "IACR Cryptology ePrint Archive report 2025/2166."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+        "title": "One WOTS+C signature is unforgeable in the QROM",
+        "authors": [
+          "acastellana (GitHub)"
+        ],
+        "relationship": "Adapted deterministic-oracle projection, mass summation and event proofs via #364. The credited signature theorem is not used.",
+        "priority_evidence": "Credited pq-theory contribution pr-32-d333c95e01f0-a4d565012d0f."
+      }
+    ],
+    "discovery_basis": "Combine transpositions outside an adaptive measured graph with the first unrecorded edge in a root-to-leaf check. Use the two axes of the switch separately to control targeted inverse and forward queries."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-qrpm-trace-commutator-merkle.json",
+    "reproduce": "Run pnp check research/submissions/t14-qrpm-trace-commutator-merkle.json --lean with the pinned Policy v7 environment. The selected theorem is qrpm_trace_online_merkle."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the adaptive prefix, switch counting, Merkle extraction reduction, probability bound and active-register commutator with AI assistance. Adapted general quantum hybrid lemmas from acastellana (#32) via #364 and the transposition method of #364."
+  },
+  "limitations": "The adaptive prefix records classical addresses and answers; it is not a coherent measurement of arbitrary superposition queries. The roots are fixed by that prefix, before the quantum suffix. Suffix outputs choose openings, not new roots. The probability covers joint acceptance (one shared padded hash table, possibly repeated keys), not unrestricted quantum collision finding, adaptively interleaved extraction rounds, or quantum-chosen commitment transcripts. The statement counts returned outcomes for subnormalized executions. The prefix policies are deterministic given the partial graph. The legal input bound matters for inverse search and the estimate may be vacuous for narrow permutations or large budgets. The 256-bit case is a cardinality specialization, not a claim about concrete Keccak.\n\nThe commutator and its auxiliary permutation decoder still use a fixed register footprint and an independent residual extension. They do not implement the Carolan–Majenz POVM or compile arbitrary QRPM adversaries into query-sparse permutation databases. The game proof uses switches and classical trace stability, not an inferred extraction guarantee from a norm bound. No signature unforgeability theorem is claimed."
+}

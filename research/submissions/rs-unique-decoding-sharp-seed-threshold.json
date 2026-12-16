@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp unique-decoding correlated agreement: more than l*n close seeds force a joint fit (lines: exactly n at every radius, with #82; #26 had l(n+e))",
+  "claim": "Theorem SharpUD.rs_unique_decoding_sharp_curve_ca (Lean 4.36.0, Mathlib only, no dependency, axioms propext, Classical.choice, Quot.sound). Setting of credited #26 (Conjunct 2): any field F, a finite domain D of n points, 0 < k, a radius e with k + 2e <= n, l >= 0, words u_0..u_l : D -> F and the curve u_z = sum_j z^j u_j. A seed z is close if some polynomial of degree < k agrees with u_z on at least n - e points of D.\n\nStatement: if every seed of a finite set S is close and l*n < |S|, there are D' in D with |D'| >= n - e and polynomials f_0..f_l of degree < k with f_j = u_j on D' (correlated agreement).\n\nFor lines (l = 1) the threshold n is exact at every unique-decoding radius: credited #82 gives n close seeds whose generators have no common correction on every domain of complete fibres. So the largest number of close seeds of a line without correlated agreement is exactly n there: the n/|F| constant of BCIKS20 Theorem 4.1. Credited #26 proves the threshold l(n+e).\n\nProof. (1) As in #26: r' is the largest r <= e whose r x r polynomial Hankel determinant is nonzero. Every seed has at most r' errors, and all but at most l*r' seeds have exactly r'. (2) New: Q(x,Z) is the determinant of the (r'+1) x (r'+1) matrix with r' rows of polynomial syndromes S_{i+j}(Z) and the row x^j. Rank-drop lemma: if N(z) kills the coefficient vectors of L, LX, ..., LX^(d-1) for a monic L, then (Z-z)^d divides det N (induction by column replacement). Hence at every seed with m <= r' errors E, (Z-z)^(r'-m+[x in E]) divides Q(x,Z) for every x. This includes the low-error seeds that #26 discards. (3) Common zeros B of Q: extracting the exact power of (Z-z) from the cofactor vector gives a nonzero kernel polynomial vanishing on E_z and B, so |E_z u B| <= r' at every seed. (4) If |B| = r', the words fit jointly off B (#26's full case). Otherwise puncture B: with r1 = r' - |B| >= 1, every seed has at most r1 errors on D\\B, and no point keeps Q1(x,.) = 0. Double counting root multiplicities gives |S| r1 <= sum_x sum_z mult <= |D\\B| l r1. So |S| <= l n, a contradiction.",
+  "novelty": "Checked on 2026-12-12 against the claims of all 354 pq-theory PRs (search: unique decoding, k + 2t, n seeds). Credited #26 proves unique-decoding correlated agreement for curves with threshold l(n+e). Its count discards the up to l*r' seeds at which the r' x r' Hankel determinant vanishes (seeds with fewer than r' errors), which costs the +e. This record counts those seeds too, through the order of vanishing of a bivariate locator at each seed (new rank-drop lemma), and handles common zeros of the locator at seeds of every error count. The result is the threshold l*n. For lines this is the exact constant at every radius, because credited #82 attains n. Before this, the exact line threshold n was proved only at radius t = 2 (credited #69 and #210). Credited #81, which only re-derived the attainment, was rejected as covered by #82. This record proves the matching upper bound for every radius and every domain.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited unique-decoding curve correlated agreement with threshold l(n+e). This record reuses its CC0 syndrome/Hankel infrastructure and full-error-set case and replaces its counting step, sharpening the threshold to l*n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/82",
+      "relationship": "Credited construction with n close seeds and no common correction at every radius on fibre domains; together with this record it gives the exact line threshold n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/210",
+      "relationship": "Credited exact bound n at t = 2, n = k + 4 by a combinatorial charge argument that does not extend to larger radii; this record proves the bound for every radius."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/69",
+      "relationship": "Credited exact maximum (n or n - 1) at radius two; this record gives the upper bound n for all radii but not the n - 1 refinement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/81",
+      "relationship": "Rejected record re-deriving the attainment of n at every radius and quoting BCIKS20 Theorem 4.1 for the upper bound; no formal upper bound there."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement thresholds for Reed-Solomon codes in the unique-decoding regime",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Theorem 4.1 there gives the n/|F| error for lines in the unique-decoding regime (as quoted in track records). The paper text was not accessible from this environment, so the proof here is independent: a rank-drop count of root multiplicities of a determinantal bivariate locator, built on #26's formal infrastructure.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; the statement predates this record."
+      }
+    ],
+    "discovery_basis": "Started from the gap between credited #26 (l(n+e)) and credited #82 (n attained). Paper analysis of the Hankel pencil showed that the seeds #26 discards are exactly the rank-drop points of the locator, which can be counted with multiplicity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-unique-decoding-sharp-seed-threshold.json",
+    "reproduce": "Run pnp check research/submissions/rs-unique-decoding-sharp-seed-threshold.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: SharpUD.rs_unique_decoding_sharp_curve_ca."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the rank-drop counting argument, proved the new lemmas (rank_drop, vanish_of_ker, qPoly_dvd, union_le, the puncture-and-count step) and the main theorem. Sections 1-2 adapt CC0 code from credited #26 (and curveEval from #17), marked in the source. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "For curves of degree l >= 2 the threshold l*n is proved but not shown tight. The theorem is the correlated-agreement form (agreement on n - e common points, as in #26), not a classification of the extremal pencils. It does not show the n - 1 bound when (t+1) does not divide n (proved only at t = 2 by #69). Unique-decoding regime only (k + 2e <= n); nothing in the list-decoding or Johnson regimes. Hamming metric over Mathlib polynomials, not ArkLib definitions. Mutual / strong-MCA and out-of-domain parts of #26 are not restated with the sharp threshold."
+}

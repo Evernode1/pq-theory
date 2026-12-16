@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Frobenius-centre spectrum {0,1,p} and census for RS(q,2) below Johnson, list p(p+1) at q=p^2",
+  "claim": "For a finite field F of prime characteristic p with q=|F|>=p^2, the Frobenius centre w(x)=x^p against the dimension-two Reed-Solomon code of affine lines aX+b on all of F has exact agreement spectrum {0,1,p}: no line agrees in 2..p-1 points and none in more than p points, although p^2<=q<2q puts agreement p strictly below the Johnson agreement threshold sqrt(2q). The exact census is p(p-1)*lines_p=q(q-1), lines_1+p*lines_p=q^2, lines_0+lines_1+lines_p=q^2, where lines_i counts lines agreeing in exactly i points; in particular lines_p>0 and for q=p^2 the list at agreement p has exactly p(p+1) lines. A slope a attains agreement p for some intercept iff r^(p-1)=a for some nonzero r; for every other slope every intercept has agreement exactly 1. Proof: the agreement set is a coset of the kernel of x^p-a*x, whose cardinality is 1 or p (polynomial root bound plus prime-field multiples of any nonzero kernel element), and the census follows from the first two agreement moments over all q^2 lines.",
+  "novelty": "Fresh dedupe 2026-12-14: the full pq-theory ledger (pnp list, 486 records, 311 credited) contains zero Frobenius-centre claims (nearest credited centres: inverse #665, trace #706, norm #732, cubic punctured #663, quartic #669), and none of the 293 open research PRs claims the Frobenius centre spectrum (nearest: cubic-extension Frobenius line #643, Legendre centre #785). The spectrum {0,1,p} with the gap 2..p-1, the slope criterion r^(p-1)=a, the exact census, and the q=p^2 list size p(p+1) below Johnson are formalized from scratch with no dependencies.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #706 (credited): exact trace-centre spectrum {0,1,p,p^(m-1)} for RS(q,2)",
+      "relationship": "Nearest credited centre: the trace word Tr(x), a different centre with a different spectrum (agreement p^(m-1) attained by constants) and different census. The Frobenius centre x^p has spectrum {0,1,p}, constant lines agree exactly once, and the attaining slopes are exactly the (p-1)-th powers; no shared proof or dependency."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #732 (credited): exact norm-centre spectrum {0,1,2,r+1} for RS(r^2,2)",
+      "relationship": "Norm word x^(r+1) over a quadratic extension, agreement r+1 above the Johnson threshold sqrt(2) r. The Frobenius centre attains only p<=sqrt(q), strictly below Johnson, with a gap 2..p-1 and census p(p-1) lines_p=q(q-1); different centre, spectrum, and proof."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #665 (credited): exact inverse-centre spectrum for RS(q,2), max agreement 3",
+      "relationship": "Inverse word x^-1 with max agreement 3. The Frobenius centre has max agreement p (arbitrary prime), spectrum {0,1,p} with an empty interval 2..p-1, and slope criterion r^(p-1)=a; different centre and kernel-coset proof."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #643 (open): cubic-extension Frobenius line in RS(s^3,2), s^2+s+1 close seeds",
+      "relationship": "Open correlated-agreement line result over a cubic extension, counting close seeds of a line. This candidate is the Frobenius centre itself against all lines over every finite field with q>=p^2: exact spectrum, slope criterion, and full census; different quantity and proof."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding: exact centre spectra and list sizes below the Johnson radius for dimension-two codes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the full pq-theory ledger fresh on 2026-12-14 (pnp list, 486 records, 311 credited) for Frobenius/linearized/centre claims: Frobenius centre absent; nearest credited centres inverse #665, trace #706, norm #732, cubic #663, quartic #669. Searched all 293 open research PR titles: cubic-extension Frobenius line #643 and Legendre centre #785 are nearest; no Frobenius-centre spectrum claim. Formalized from scratch via the kernel-coset structure of x^p-a*x and the first two agreement moments."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/frobenius-centre-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/frobenius-centre-spectrum.json --lean, or hosted preflight on the PR. Local Lean 4.36 compile clean (warningAsError), axioms exactly propext/Classical.choice/Quot.sound, no dependencies, imports declared in the artifact imports field only (source contains no import lines)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x115A0935BAEbf6B0F2A3B6A844A78Ce294C547D8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing Frobenius centre in the T5 exact-spectrum ledger; proved the spectrum {0,1,p} via the kernel-coset structure of x^p-a*x (kernel cardinality 1 or p by polynomial root bound and prime-field multiples), the slope criterion r^(p-1)=a with agreement exactly 1 for all other slopes and intercepts, the exact census from the first two agreement moments, the below-Johnson bound p^2<=q<2q, and the q=p^2 list size p(p+1); formalized self-contained in Lean 4.36 with Mathlib only and no credited dependencies."
+  },
+  "limitations": "Dimension-two codes and the Frobenius centre only; the spectrum/census mathematics is elementary finite-field algebra, and the contribution is the exact gap 2..p-1, slope criterion, census identities, and below-Johnson list size p(p+1) at q=p^2 formalized from scratch, none of which appears in the credited ledger or open PRs. Higher-dimensional RS(q,k) Frobenius-centre spectra are not classified."
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Adaptive multi-user XMSS^MT QROM strong unforgeability with whole-user disclosure and no signing-slot loss",
+  "research_direction": "T1: concrete multi-user QROM strong unforgeability of stateful hypertree hash signatures",
+  "claim": "Ladder.mu_xmss_mt_adaptive_corr_qrom_suf proves honest completeness and strong unforgeability in a shared domain-separated additive QROM. There are U users, d+1 layers of height h and (2^h)^(d+1) bottom addresses per user. An address has one radix-2^h digit per layer. The secret is a uniform independent array of n chain starts per WOTS key. The two encodings, of messages and of certified roots, may be any antichains of n digits in 0..w. Verification reconstructs each lower root and uses it as the message at the next layer; only the final root is trusted.\n\nAll top roots are public. A VCVio adversary with persistent quantum memory and a global q-query cap can adaptively interleave quantum oracle access with classical requests for any user/address/message or the complete chain-start array of any user, stop early, and select its target at the end. A first signing request returns the full signature; reuse returns none. A verifying output wins if its user was never disclosed and the exact user/address/message/signature tuple was not issued. In particular, changing only the upper part counts.\n\nFor Q=q+(d+1)(nw+1+h), success is at most [4(2Q+1)^2+8Q^2]/|Y|. There is no multiplicative user, leaf, horizon, or chain-length factor on q^2. For example, with d=4, h=10, n=128, w=15, q=2^40 and |Y|=2^256 the formula is below 2^-171. Lean checks the numerator is below 2^85 for these costs and proves the general address count. The proof includes a deterministic layer-indexed decomposition into a hidden bottom or upper chain value, a different chain predecessor, or a different Merkle predecessor including leaf compression (a literal collision under a faithful oracle). Honest completeness also composes with a heterogeneous top layer: an upstream leanXMSS certificate signed over an encoding of the public root verifies on the root recovered from the honest hypertree path.",
+  "novelty": "Earlier #72 fixes all signing requests; #359 permits adaptive signing but has a quadratic slot term and no corruption oracle. Here neither salts nor an advance directory of certificates is needed. A single finite permutation plants every chain and Merkle output jointly and retains exactly the displaced random cells. A transcript exposes upward-closed suffixes of individual chains, or all positions of a disclosed user. Even a request for an already used leaf cannot expose a second suffix. Conditional averaging bounds both the quantum weight at each query index and the terminal probability of guessing a hidden value on the selected path. Thus hiding all unopened predecessors costs one hybrid, not one per chain step. A tagged pullback routes exposed addresses to a static page of constants. With the planted values fixed, comparing the verifier to one with all off-point hits erased produces a single compressed-oracle target per input. Reverse induction from the top root accounts for substitutions of child roots and certificate-only changes. The proof uses #576's runtime library and its upstream completeness result for a root certificate, not its single-user security bound. The single simultaneous O2H hybrid also removes #72/#359’s w^2 chain-length factor (8Q^2 vs 8w^2 Q^2, a 225x improvement at w=15) and sharpens #359’s 5-layer 2^50-leaf q=2^40 bound from < 2^-128 (at s=2^20) to < 2^-171 for arbitrary U and horizon k.",
+  "limitations": "Abstract stateful XMSS^MT, not an implementation or byte-equivalence theorem for RFC 8391 or leanVM. Leaf compression hashes the entire vector of tips in one call. All users and tree addresses are separated by the domain; keys are independent arrays rather than PRF expansions. At every layer the tree index has a full padded address; only digits above the layer are active. All padding keys are included in disclosure. The oracle has a public identity summand in addition to the uniform hash cells; unused randomness there is ignored. The query bound is worst-case over public inputs and reply functions, not an expected budget. Signing and disclosure are classical, not coherent, and the challenger work is not charged against q. The signing log stores first messages and disclosure bits; signatures are deterministic and include the address for freshness. No grinding, rollback, stateless address selection, QRPM, or concrete sponge security. The optional upstream certificate is a completeness result only, not a security claim for the mixed scheme or for arbitrary root encodings. No matching lower bound or optimality of the constants is claimed. The message space is finite with decidable equality, and the numerical check evaluates the bound formula without exhibiting a concrete antichain.",
+  "dependencies": [
+    {
+      "id": "pr-576-7178b9053949-fe2603bb8aac",
+      "use": "The fourth conjunct of leanxmss_upstream_adaptive_qrom_strong_unforgeability verifies an upstream signature on the certified top root, transported to the recovered root by hypertree correctness. Uses XmssUpAdapt.hSp, hRt, tp, the constant-runtime and total-query tagged bind lemmas, histU, hRt_br, kw_sl, tsum_qw_le, simHP, iqb_simHP and ed2_simHP. Uses the transitive #239 finite means and square-root inequality, #78 event monotonicity and #37 oracle patching, classical programs and compressed option relation theorem.",
+      "importance": "Supplies upstream certificate correctness for the composed verifier. Gives a proved one-query coherent pullback, indexed hybrid comparison and compressed-oracle search interface. Its port alphabet is used only as a countable label space. The game, key distribution, disclosure filtration, verifier and reduction here are new."
+    }
+  ],
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/72",
+      "relationship": "Non-adaptive multi-user hypertree with sequential tip compression. Here signing and raw-key disclosure are adaptive; we use vector compression, radix addresses and one simultaneous hidden-predecessor hybrid."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/359",
+      "relationship": "Public-canopy adaptive multi-layer reduction using randomized message hashes and a signing-slot term. The present direct-encoding game adds whole-user disclosures without a directory or slot multiplier; it is not the same salted scheme."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/750",
+      "relationship": "Adaptive raw-key disclosure in the single-tree upstream scheme. Its growing masks and conditioning on revealed coins motivate the suffix filtration; here updates open individual chain positions and there is no parameter birthday term in the separated model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/804",
+      "relationship": "Stopping-time single-user upstream proof. We use neither grinding nor its stopping law. Conditioning on a path and separating the verification charge are related techniques."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+      "relationship": "Runtime dependency and source of correctness for an optional upstream top certificate. Its single-user bound does not imply our multi-user hypertree bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #37, #78, #239",
+      "relationship": "Transitive compressed recording, classical query simulation, event and averaging utilities via #576. The recording bound itself is prior work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/618",
+      "relationship": "Related deterministic address-tagged hypertree extraction. The result here bounds success in a quantum adaptive multi-user signing game with disclosures."
+    },
+    {
+      "reference": "https://www.rfc-editor.org/rfc/rfc8391#section-4.2",
+      "relationship": "XMSS^MT architecture of certifying the child root with the next WOTS key. Algorithms here are idealized rather than the RFC serialization or key-generation PRF."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+        "title": "Adaptive upstream leanXMSS QROM strong unforgeability",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Imported upstream correctness, runtime and earlier compressed-oracle infrastructure, as detailed in dependencies.",
+        "priority_evidence": "Merged PR #576, bundle 815f58066003c4f8f68ce012b5d5ac07d3ff2598db95b015df1096d385b1893f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/750",
+        "title": "Adaptive multi-user upstream leanXMSS with raw-key disclosure",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Conceptual starting point for mask refresh and interleaving disclosures with signing.",
+        "priority_evidence": "Merged PR #750, t1-leanxmss-upstream-adaptive-mu-corr-qrom-suf."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/72",
+        "title": "Non-adaptive multi-user hypertree security",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Motivates the target bound and the hypertree layer decomposition.",
+        "priority_evidence": "Merged PR #72, t1-mu-xmss-mt-hypertree-qrom-strong-unforgeability."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/359",
+        "title": "Adaptive XMSS^MT with a public canopy",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Prior adaptive multi-layer game and certificate-only freshness comparison.",
+        "priority_evidence": "Merged PR #359, t1-adaptive-xmss-mt-public-canopy."
+      }
+    ],
+    "discovery_basis": "Read the merged non-adaptive, public-canopy, upstream adaptive, disclosure and stopping-time proofs. Developed a joint planting and suffix-revelation proof for a different direct-encoding hypertree, with an erased verifier and compressed recording."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-mu-xmss-mt-adaptive-corr-qrom-suf.json",
+    "reproduce": "Run pnp check research/submissions/t1-mu-xmss-mt-adaptive-corr-qrom-suf.json --lean with the pinned pq-theory Policy v7 verifier and Lean 4.36.0."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the joint sampling permutation, per-chain suffix filtration, adaptive exposure and terminal prediction bounds, layer extraction and erased-verifier reduction with AI assistance. Uses the credited #576 dependency closure as described above."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Multi-user keyed sponge: exact optimal advantage and exact iff threshold for output-collision test optimality",
+  "claim": "Summit T2.5 companion distinguisher, multi-user keyed setting. U users hold independent uniform capacity keys K u : C, all absorb the same public rate block m0 : R into a uniform permutation pi of R x C and squeeze the rate (pi (m0, K u)).1; the ideal transcript is uniform on Fin U -> R. With r=|R|, c=|C|, 2<=U and U-1<=r, counts are uniform counting ratios over (Fin U -> C) x Perm (R x C) with cleared denominators: margin(t)=r^U*count(t)-c^U*(r*c)! and gain(S)=sum of margins over S, which is r^U*c^U*(r*c)! times the signed advantage Pr_real[S]-Pr_ideal[S]. Theorem MultiUserSponge.result proves: (1) every test S has gain at most the sum of positive transcript margins, and the likelihood-ratio test {t | 0<margin(t)} attains it (exact optimal advantage); (2) the output-collision test (accept iff two users squeeze the same rate) is optimal among all tests iff c^U*(r*c)! <= r^U*pairCount, where pairCount=(c)_U*(c)_2*c^(U-2)*(r*c-U)! + (c)_(U-1)*c^(U-1)*(r*c-(U-1))! is the exact count of a transcript with exactly one colliding pair. Key steps: exact counts for collision-free transcripts (margin always <=0) and one-pair transcripts, a Schur-convexity merging lemma for the exponent-weighted permutation mass (pairing pi with its rate-label swap), and a splitting induction showing every collision transcript has count at least pairCount. Self-contained, dependencies [].",
+  "novelty": "Credited sponge steps on this track are single-user or shared-capacity: PR #513 (475 pts, aligned random-function sponge, collision test optimal iff c^q<=(c)_q+r*(c)_(q-1)), PR #598 (225 pts, two users sharing one capacity under a random function), PR #127 (225 pts, exact signed advantage for one sponge). Open PR #647 is two-user permutation capacity reuse with full-state transcripts; #584/#644 are single-user keyed absorb/MAC forgery. None treats U users with independent capacity keys absorbing a common block under one permutation, and none gives an iff optimality threshold for the collision test in that game. The Neyman-Pearson positive-part form of the optimal gain is standard and is disclosed as such; the new content is the exact transcript law for this game, the merging/splitting argument that one-pair transcripts are the least likely collision transcripts, and the resulting exact threshold pairCount with both directions proved for all U, r, c at once.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+      "relationship": "Credited (475 pts): single-user aligned random-function sponge; collision test optimal iff c^q<=(c)_q+r*(c)_(q-1). Different game (random function, one user, q queries); no keys, no multi-user transcript law, different threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/598",
+      "relationship": "Credited (225 pts): two users sharing one capacity under a random function, exact optimal advantage from capacity-collision masses. Shared capacity and random function, not independent keys under a permutation; no collision-test iff threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/647",
+      "relationship": "Open PR: two-user permutation capacity reuse with full-state transcripts, advantage 1-(N)_(2q-s)/(N)_q^2. Full-state leakage and capacity reuse; here only squeezed rates leak and keys are independent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/584",
+      "relationship": "Open PR: single-user keyed sponge absorb under public permutation probes with truncated digest, exact optimal test. One user with probe access; no multi-user collision structure or threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/644",
+      "relationship": "Open PR: single-user keyed one-call sponge MAC forgery success c/(r*c-d). Forgery game, not distinguishing; no optimal-test characterization."
+    },
+    {
+      "reference": "Neyman-Pearson lemma (classical hypothesis testing)",
+      "relationship": "The positive-part/likelihood-ratio form of the optimal gain is the classical Neyman-Pearson argument, formalized here for the finite counting model; novelty is claimed only for the exact law, merging/splitting bound, and threshold of this game."
+    }
+  ],
+  "research_direction": "T2.5 companion sponge distinguishers: tightness of the sponge bound in the multi-user keyed setting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "pq-theory research brief (Summit Roadmap T2.5)",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "T2.5 plans tightness of the sponge bound via an explicit distinguisher (B3, 1000 pts planned); T2 territory owns companion sponge distinguishers. This submission is a step on that ladder.",
+        "priority_evidence": "Track README as cloned 2026-12-14; T2.5 listed as planned, not yet enrolled, so no enrolled statement_hash is claimed."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14 via GitHub API full-text search on MuncleUscles/pq-theory (sponge: 28 items; keyed sponge: PRs #584/#644; multi-user: 8 items, all T1 XMSS; multiuser: 0) and the on-chain ledger dump (388 items; credited sponge claims pr-11/127/364/513/595, no credited keyed or multi-user sponge claim). Closest neighbors #513/#598/#647/#584/#644 read and differentiated in prior_art. Search limits: titles/full text and ledger claim text only; unmerged branches outside PRs not visible."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-theory-t25-multiuser-keyed-sponge.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5: prepend the three imports to the artifact source and compile; kernel check passes and #print axioms MultiUserSponge.result gives [propext, Classical.choice, Quot.sound]. Locally: pnp format both JSON files, then pnp check research/submissions/pq-theory-t25-multiuser-keyed-sponge.json (static)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Model design (independent capacity keys, common absorbed block, rate-only squeeze), exact transcript counts, merging lemma, splitting induction, threshold iff, and the full Lean formalization were produced for this submission. The Neyman-Pearson optimal-test form is classical prior art and is disclosed as such."
+  },
+  "limitations": "Ideal-permutation model with a single absorbed block and rate-only squeeze: no multi-block absorb, no capacity leakage, no duplexing, and no claim about concrete Keccak-f[1600] rounds or the T2 differential-trail bound itself. Keys are independent and uniform and the absorbed block is common to all users; adversarially chosen distinct blocks, related keys, and quantum queries are outside scope. Assumes 2<=U and U-1<=r so a one-pair transcript exists; advantage is stated with cleared denominators as exact counting ratios, not as real-valued probabilities. This is a companion-distinguisher step toward T2.5 tightness, not the enrolled T1.1 milestone."
+}

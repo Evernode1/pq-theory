@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon curves: exact close-seed count (d/d0)(n/t) at (d - d0)t + 1 steps past for every divisor d0 of d, over every field",
+  "claim": "Selected theorem RSCurveDivisor.result (Lean 4.36.0, Mathlib, dependency: credited #452; upper bound of credited #812 copied verbatim; axioms propext, Classical.choice, Quot.sound). Setting (#293): power batching of degree d, words u_0..u_d on a domain D of n points batched with the powers of a seed z into sum_j z^j u_j; a seed is close when its word agrees with a polynomial of degree < k off at most t points (Close); a joint fit is one set of at most t points off which every u_j does (Joint); the curve is S steps past when k + (d + 2) t = n + S. The divisor family: d = c d0 and S = (d - d0) t + 1 (that is c - 1 multiples of d0 t past one step), for every c, d0, t >= 1. (1) Upper bound, every field: if k >= 1 and there is no joint fit, at most max(d(t + 1), floor(c n / t)) seeds are close. (2) Attainment: for n = m t with m >= d0 + 2, a prime field carries a degree-d curve with no joint fit and exactly c m close seeds (#452's composed curve at rho = 0). (3) Exact maximum: if moreover m >= d0 (t + 1), no curve over any field with these parameters and no joint fit has more than c m close seeds; so the maximum is exactly c m = (d / d0)(n / t). Proof: #812's bound |Z| <= d(t + 1) or |Z| (n - k - 2t + 1) <= d n has n - k - 2t + 1 = d0 t here, so |Z| t <= c n; #452's construction supplies the matching curve. Consequences. This settles the case left open in #452's limitations ('at radius t >= 2 the construction gives a lower bound c m + rho with no matching upper bound, so the exact count in the band 2s >= d + 2 remains open for t >= 2') at rho = 0, for every radius: for every divisor d0 of d the composed curves are optimal. It gives exact counts at the new step counts S = (d - d0) t + 1 for all proper divisors d0 > 1 of d, between #293 (d0 = d, S = 1) and #812/#685 (d0 = 1, S = (d - 1) t + 1); for example d = 4, d0 = 2, t = 2, S = 5: exactly n close seeds for even n >= 12, about twice floor((n + S - 1)/t) = floor((n + 4)/2), the count #353 proves for 2S <= d + 1. At t = 1 it recovers #452's count q n for r - 1 = d0 dividing d.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory records and the open PRs. Exact close-seed counts for power-batched curves were known one step past (#293, s = 1), for 2s <= d + 1 (#353), at radius one for every redundancy (#452), and at s = (d - 1) t + 1 (#812 with #685). #452 constructed curves with c m + rho close seeds at s = ((c - 1) d0 + rho) t + 1 for every radius and stated: 'At radius t >= 2 the construction gives a lower bound (c m + rho close seeds) with no matching upper bound, so the exact count in the band 2s >= d + 2 remains open for t >= 2.' This record proves the matching upper bound at rho = 0 for every radius, so the maximum at s = (d - d0) t + 1 is exactly (d / d0)(n / t) for every divisor d0 of d (n = m t, m >= max(d0 + 2, d0 (t + 1))). For d0 strictly between 1 and d these step counts had no exact value in any record or open PR. The upper bound is #812's Berlekamp-Welch bound specialised to n - k - 2t + 1 = d0 t, where the factor d0 cancels; the observation that it meets #452's composed curves exactly is new.",
+  "limitations": "Exact only at rho = 0, that is at s = (d - d0) t + 1 with d0 dividing d, and only for t | n with n/t >= max(d0 + 2, d0 (t + 1)); for d = c d0 + rho with 0 < rho < d0 the bound (c d0 + rho) n /(d0 t) exceeds #452's c m + rho. Attainment is over a prime field chosen by the construction, the upper bound holds over every field. Needs k >= 1. Ordinary correlated agreement for one curve: no mutual form, interleaving, list decoding or protocol soundness. #812 part 1 (curve_upper) is copied verbatim into the bundle (namespace RSCurveUpperCopy, with the three matrix lemmas it uses from #697), so the only formal dependency is credited #452; a bundle depending on #812 directly is assembled into one module with #460's tree, which the hosted verifier rejects.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/452",
+      "relationship": "Credited radius-one count and composed-curve construction at every radius; its part 2 at rho = 0 is the attainment here, and its stated open problem (exactness at t >= 2) is settled here at rho = 0."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/812",
+      "relationship": "Upper bound max(d(t + 1), d n/(n - k - 2t + 1)) over every field (same contributor); its part 1 is the upper half here. Its part 1 (curve_upper, with three matrix lemmas from #697) is copied verbatim into this bundle; not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Defines Close and Joint; its count one step past is the case d0 = d."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/685",
+      "relationship": "Attainment d floor(n/t) at s = (d - 1) t + 1 (same contributor), the case d0 = 1 with #812. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/353",
+      "relationship": "Exact counts for 2s <= d + 1; the step counts here satisfy 2s >= d + 2 once d0 < d. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/697",
+      "relationship": "Credited (same contributor); its matrix lemmas exists_ker_of_all_subdet_zero, pow_dvd_det_of_kernel and natDegree_det_le_col are copied verbatim into this bundle as part of #812's upper-bound proof. Not a formal dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Correlated agreement over curves (Theorem 1.5); this record gives the exact number of close seeds for a family of parameters past its unique-decoding regime.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "Comparing #812's bound d n/(n - k - 2t + 1) with #452's construction table: at rho = 0 the parameters give n - k - 2t + 1 = d0 t and the two counts coincide."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-curve-divisor-family-exact-seed-count.json",
+    "reproduce": "Run pnp check research/submissions/rs-curve-divisor-family-exact-seed-count.json --lean, or submit a claim for hosted Lean. Selected theorem: RSCurveDivisor.result (dependency pr-452; #812 part 1 copied in RSCurveUpperCopy)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-452-42030f749a27-ee73a6bd590f",
+      "use": "Its selected theorem radius_one_curves, part 2 at rho = 0 (a prime-field curve of degree c d0 on m full fibres of X^t with no joint fit and c m close seeds, k + (c d0 + 2) t = n + (c - 1) d0 t + 1), gives the attainment in result. Its theorem radius_one_curves is also marked directly in the proof body of result (uses_dep).",
+      "importance": "Supplies the matching construction that makes the count exact."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Observed that #812's bound meets #452's composed curves exactly at rho = 0, and proved the exact count for every divisor d0 of d in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

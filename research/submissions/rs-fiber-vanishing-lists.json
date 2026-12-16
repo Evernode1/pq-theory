@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon lists from vanishing symmetric functions on fiber domains: C(q/p,a)*p/q codewords of full-length RS[F_q, p(a-2)+1] at agreement p*a",
+  "claim": "Let F be any field, phi in F[X] monic of degree t >= 1, and D a finite subset of F that is a union of |B| full t-point fibers {x in D : phi(x) = b}, b in B. Fix a >= j+1 and the received word phi^a on D. Lean theorem RsVanishingLists.rs_fiber_vanishing_lists proves: for every a-subset S of B whose nodal polynomial prod_{b in S}(X - b) has its j coefficients below the leading one equal to zero (e_1(S) = ... = e_j(S) = 0), g_S = phi^a - prod_{b in S}(phi - b) has degree <= t(a-1-j), i.e. lies in RS[D, t(a-1-j)+1], and agrees with phi^a on exactly t*a points of D; S -> g_S is injective; and every polynomial of degree <= t(a-1-j) agrees with phi^a on at most t*a points of D. For j = 1 the condition is sum_{b in S} b = 0 (RsVanishingLists.coeff_top_eq_neg_sum). RsVanishingLists.zero_sum_count proves that when B is closed under subtraction and (a : F) != 0, exactly C(|B|,a)/|B| of the a-subsets of B have sum 0 (|B| * count = C(|B|,a)); RsVanishingLists.rs_fiber_zero_sum_lists combines the two: at least C(|B|,a)/|B| codewords of RS[D, t(a-2)+1] agree with phi^a on exactly t*a points. RsVanishingLists.rs_full_field_zero_sum_lists instantiates this on every finite field F of characteristic p with phi = X^p - X and D = F (full length n = q): with B = {x^p - x : x in F}, q = p*|B|, and for 2 <= a, p not dividing a, there is a set L of codewords of RS[F, p(a-2)+1], |L| * |B| = C(|B|,a), each agreeing with (X^p - X)^a on exactly p*a points of F. RsVanishingLists.witness_zmod13 is a decide witness over ZMod 13 (phi = X^2, D = nonzero residues, B = squares, a = 3): two codewords of RS[12,3] at agreement 6.",
+  "novelty": "Closest work: merged #73 (finite-rs-power-fiber-seed-spectrum), which for power fibers phi = X^c classifies by nodal coefficients the seeds z giving (i+2)c hits for x^((i+2)c) + z x^((i+1)c) at degree <= ic, i.e. the j = 1 degree drop for phi = X^c; merged #419 (t5-degree-succ-centre-list-size), which proves the exact count C(q,d+1)/q by the same translation argument in the case phi = X, D = F; and our open fiber-domain PR #627 (lists of size C(M,m) for RS[D, t(m-1)+1] at agreement t*m, received word phi^m, the case j = 0). Merged #596 gives C(s-1,m+1)/s subset lists on smooth domains by a different (product) route. Relative to these, the new content is the general statement for every monic phi with full fibers and every j, the zero-sum count on any subtraction-closed B, and the full-length characteristic-p instance via x^p - x. The new step here is that each vanishing elementary symmetric function of S lowers the degree of g_S by t while keeping the agreement at t*a, so at the same dimension t(a-2)+1 the agreement rises from t(a-1) (PR #627) to t*a, at the price of restricting S to zero-sum sets; together with the exact zero-sum count on subtraction-closed B (a translation bijection, needing only (a : F) != 0) this gives explicit, field-structure-only lists of size C(q/p,a)p/q for the full-length Reed-Solomon code over every finite field of characteristic p, via the Artin-Schreier map x^p - x. Ben-Sasson-Kopparty-Radhakrishnan obtain much larger full-length lists in characteristic 2 from subspace polynomials, where all coefficients except those at powers of 2 vanish; Guruswami-Rudra and Cheng-Wan relate RS list size and deep holes to subset sums. We are not aware of a machine-checked statement of the vanishing-coefficient degree drop for general phi and j, or of the full-length characteristic-p zero-sum lists; the power-fiber case (#73) and the phi = X count (#419) are already credited.",
+  "prior_art": [
+    {
+      "reference": "E. Ben-Sasson, S. Kopparty and J. Radhakrishnan, Subspace polynomials and limits to list decoding of Reed-Solomon codes, IEEE Trans. Inf. Theory 56(1):113-120, 2010, https://doi.org/10.1109/TIT.2009.2034780",
+      "relationship": "Full-length RS lists over F_(2^m) from subspace polynomials, whose coefficients vanish except at powers of 2; much larger lists in characteristic 2. This submission uses only the first j vanishing coefficients, on arbitrary fiber domains and every characteristic. Cited from memory, not re-read."
+    },
+    {
+      "reference": "V. Guruswami and A. Rudra, Limits to list decoding Reed-Solomon codes, IEEE Trans. Inf. Theory 52(8):3642-3649, 2006, https://doi.org/10.1109/TIT.2006.878164",
+      "relationship": "Super-polynomial RS list lower bounds for structured evaluation sets. Cited from memory, not re-read."
+    },
+    {
+      "reference": "Q. Cheng and D. Wan, On the list and bounded distance decodability of Reed-Solomon codes, SIAM J. Comput. 37(1):195-209, 2007, https://doi.org/10.1137/S0097539705447335",
+      "relationship": "Connects RS decoding to subset-sum problems over finite fields, the same zero-sum condition used here for j = 1. Cited from memory, not re-read."
+    },
+    {
+      "reference": "pq-theory PR #73, finite-rs-power-fiber-seed-spectrum (merged)",
+      "relationship": "For power fibers phi = X^c, nodal coefficients classify the seeds z for which x^((i+2)c) + z x^((i+1)c) has (i+2)c hits at degree <= ic; power fibers lift negative subset sums. This is the j = 1 degree drop for phi = X^c; this submission proves it for every monic phi with full fibers and every j, and adds the count."
+    },
+    {
+      "reference": "pq-theory PR #419, t5-degree-succ-centre-list-size (merged)",
+      "relationship": "Exact list size C(q,d+1)/q at agreement d+1 for degree-(d+1) centres of RS[q,d], via (d+1)-subsets with prescribed sum and the translation S -> S + t when char does not divide d+1. This is the case phi = X, D = F of the zero-sum count here (exact there; here a lower bound on general fiber domains, with the same translation argument on a subtraction-closed B)."
+    },
+    {
+      "reference": "pq-theory PR #596, rs-smooth-domain-lists-proximity-gap-failure (merged)",
+      "relationship": "On smooth (FRI) domains, subset lists of at least C(s-1,m+1)/s codewords at agreement k+2h-1, and a folding lemma lifting lists through a degree-m map phi with |D| = m|G|. A different subset-counting route (products of roots of X^s - a rather than vanishing sums) on a narrower domain class; the folding lemma is the general-phi lifting step in another form. Merged 2026-12-13T17:24:27Z, after this proof was written."
+    },
+    {
+      "reference": "pq-theory PR #627, rs-fiber-union-lists (open, same contributor)",
+      "relationship": "Same fiber setting and received-word family; it is the case j = 0 (no vanishing condition), lists of size C(M,m) at agreement t*m for RS[D, t(m-1)+1]. This submission is the vanishing-coefficient strengthening and the full-length zero-sum instance, not a restatement; it does not import #627."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon list-decoding limits: explicit lists from vanishing symmetric functions on fiber domains, full-length char-p instance",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.2009.2034780",
+        "title": "Subspace Polynomials and Limits to List Decoding of Reed-Solomon Codes",
+        "authors": [
+          "E. Ben-Sasson",
+          "S. Kopparty",
+          "J. Radhakrishnan"
+        ],
+        "relationship": "Vanishing-coefficient (subspace polynomial) construction of full-length RS lists in characteristic 2.",
+        "priority_evidence": "Published in IEEE Transactions on Information Theory 56(1):113-120, January 2010 (Crossref metadata checked 2026-12-13)."
+      },
+      {
+        "reference": "https://doi.org/10.1137/S0097539705447335",
+        "title": "On the List and Bounded Distance Decodability of Reed-Solomon Codes",
+        "authors": [
+          "Q. Cheng",
+          "D. Wan"
+        ],
+        "relationship": "Relates Reed-Solomon decoding to subset sums over finite fields, the zero-sum condition used here for j = 1.",
+        "priority_evidence": "Published in SIAM Journal on Computing 37(1):195-209, 2007 (Crossref metadata checked 2026-12-13)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/73",
+        "title": "Reed-Solomon power-fiber seed spectra, descent along field embeddings, and the threshold-halving query penalty",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Proves the j = 1 nodal-coefficient degree drop for power fibers phi = X^c; this submission generalizes it to every monic phi with full fibers and every j.",
+        "priority_evidence": "Merged into pq-theory research on 2026-12-11T01:08:13Z; record research/submissions/finite-rs-power-fiber-seed-spectrum.json."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+        "title": "Summit T5: exact list size C(q,d+1)/q for degree-(d+1) centres of RS[q,d], subset-sum equidistribution phase",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Proves the exact subset-sum count C(q,d+1)/q by translation in the case phi = X, D = F; the zero-sum count here is the same argument on a subtraction-closed B.",
+        "priority_evidence": "Merged into pq-theory research on 2026-12-12T20:57:04Z; record research/submissions/t5-degree-succ-centre-list-size.json."
+      }
+    ],
+    "discovery_basis": "Literature: Ben-Sasson-Kopparty-Radhakrishnan, Guruswami-Rudra and Cheng-Wan, cited from memory and not re-read; their DOIs were checked against Crossref on 2026-12-13. pq-theory: on 2026-12-13 the merged records on upstream research 8896e1c12 were searched for zero-sum, subset-sum, Artin-Schreier, x^p - x, vanishing symmetric functions and deep holes; #73 (power-fiber nodal-coefficient seeds), #419 (C(q,d+1)/q by translation) and #596 (smooth-domain subset lists and folding, merged the same day) are the close neighbours and are credited above. Open PRs other than our own #627 were not searched. No further literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-fiber-vanishing-lists.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-fiber-vanishing-lists.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Lean 4.36.0 / Mathlib fc4f59e proof, Mathlib only: the vanishing-coefficient degree drop of X^a - prod_S(X - b) and its composition with phi, the at-most-t*a agreement bound, the translation bijection counting zero-sum a-subsets of a subtraction-closed set, the Artin-Schreier fibers of x^p - x (each of size p, via the p roots of X^p - X in the prime field), and a ZMod 13 decide witness. Written and machine-checked with an AI coding agent."
+  },
+  "limitations": "Only lower bounds on list size; the true lists can be larger. The count C(|B|,a)/|B| is exact only for zero-sum sets (j = 1); for j >= 2 the theorem gives codewords for every qualifying S but no count. The full-length instance is beyond the Johnson radius only when (p*a)^2 < q*(p(a-2)+1), e.g. q = 81, p = 3, a = 4: agreement 12, dimension 7, list >= C(27,4)/27 = 650, 144 < 567; for q = p it is empty of content (|B| = 1). Averaging arguments give larger non-explicit lists at some of these parameters; the value here is an explicit, structured family. The ZMod 13 witness is not beyond the Johnson radius (36 = 12*3); it only shows the general hypotheses are satisfiable with a nonempty zero-sum family. Stated over F13, a type alias of ZMod 13, to avoid slow instance unification. No proximity-gap or correlated-agreement statement."
+}

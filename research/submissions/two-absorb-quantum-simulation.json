@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: Two-block quantum sponge simulation and distinguishing error with a shared permutation",
+  "claim": "Let a prefixes each have b distinct second blocks, with rate alphabet size r, capacity size c and n=a+ab<c. Absorb both blocks through the SAME uniform permutation, adding the second block to the intermediate rate. There is one randomized permutation simulator for a uniform function on the ab messages, consistent on every message. For any VCVio runtime family on the function and permutation, any quantum program and measurable event, real mass dominates ideal mass times alpha=(c-1) falling n times r^n divided by (rc) falling n. For normalized ideal runs the sum of distinguishing errors in either orientation is at least alpha, regardless of query count. Thus no query budget achieves advantage above 1-alpha for normalized runs.",
+  "novelty": "Second-round addresses depend on the first answers and siblings share a capacity. Assign distinct non-IV capacities to all trie nodes, then use within-prefix cancellation to embed the input addresses. Complete the partial permutation on complementary charts. The permutation recovers both the programmed table and every seed coordinate, giving an injective coupling and a common component of explicit mass even with joint primitive access.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #154",
+      "relationship": "One-round simulation; here the same permutation is reused at data-dependent addresses, with a statistical rather than exact guarantee."
+    },
+    {
+      "reference": "pq-theory #189",
+      "relationship": "Multi-block preimage bounds concern a different task from joint real/ideal distinguishing."
+    }
+  ],
+  "research_direction": "T2.3: quantum sponge simulation beyond one absorption",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent finite embedding proof. Search limited to the track digest and pinned library interfaces, not a literature priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/two-absorb-quantum-simulation.json",
+    "reproduce": "Replay TwoAbsorb.simulate with the pinned Policy v7 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Developed the simulator, counting argument and Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Offline full-table simulator, not uniform marginal or efficient. Loss depends on trie size, not queries. Exactly two blocks; no optimality claim."
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.2 tightness: a q-query QROM preimage finder with success at least |S| q^2/(32|Y|), matching the multi-target preimage bound up to a constant",
+  "claim": "Selected theorem PreimageTight.qrom_preimage_tight, stated with library definitions only and in the vocabulary of the T1.2 statement (PR #3's qrom_preimage_bound: same QuantumComp₂ adversary type over qromSpec X Y with output in X, same IsQueryBound, same event H a ∈ S for a target set S : Finset Y, and the same qromEvalDistMap₂ average over a uniform H : X -> Y). For all finite X, Y with Y an additive commutative group, every S : Finset Y and all q with 1 <= q, 4 q^2 <= |X| and 4 q^2 |S| <= |Y|, there are registers A, B and a program x : QuantumComp₂ LocalSig.instruments (qromSpec X Y) A B X with x.IsQueryBound (fun _ => q) such that for every input state rho of trace 1, (32)^-1 * |S| * q^2 / |Y| <= qromEvalDistMap₂ LocalSig.Interp.instruments x rho (fun H a => H a ∈ S) {True}. Together with PR #3 (at most 8 |S| (q+1)^2 / |Y|) this brackets the optimal q-query multi-target preimage probability in this model within a factor 256 ((q+1)/q)^2 <= 1024 on the stated range. The program is Grover search for a point whose oracle value lies in S: with k = floor((q-1)/2), prepare the uniform superposition over X with a zero Y register; run k iterations, each being an oracle query, a gate that flips the phase when y ∈ S and negates y, a second query that uncomputes, and the uniform diffusion on X; make one more query, measure and output x. This uses 2k + 1 <= q queries and no ancilla; for k = 0 it outputs a uniformly random point, which already succeeds with probability |S|/|Y|. S is arbitrary (empty S makes the bound 0). The input register A is the one-point register, so the hypothesis trace rho = 1 is satisfiable and fixes the input.",
+  "novelty": "Checked on 2026-12-12 against all pq-theory PRs (titles of all open and closed PRs and the records on the research branch): the track has upper bounds for this quantity (PR #3, the relational variant t1-qrom-tweaked-target-preimage, and the open PR #132 improving the coefficient) and no record or open PR proving that a quantum algorithm attains order |S| q^2/|Y| preimage probability in the QuantumComp₂/qromSpec model averaged over a uniform function. The nearest records are PR #147 (exact Grover optimum in its own profiled search model, where the marked set is the oracle rather than the preimage of a target set under a random function) and our PR #355 (the collision analogue). New here relative to #355: (1) a different program (no classical table, marking by membership of the answer in a fixed target set, output of a single point) and a different event; (2) a per-function bound in which the marked set is the full preimage H^-1(S), of random size, instead of a second-preimage set attached to a table; (3) a different average: first and second moment of the hit count #{x | H x ∈ S} over uniform H (exact mean |X||S|/|Y|, second moment at most mu + mu^2 by pair counting) and a truncation that discards functions with too many hits; (4) a single program for every q >= 1 with no small-q case split, and a statement for arbitrary target sets S, matching the multi-target form of PR #3 rather than the single-target case. The Grover core (semantic bridge and amplitude recurrence) is reused from #355 by copy, as stated below.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3",
+      "relationship": "Credited T1.2 upper bound 8 |S| (q+1)^2/|Y|. Not a dependency (nothing from its proof is used); its statement form is mirrored so the two results bracket the same quantity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/355",
+      "relationship": "Our own credited record (collision tightness). Its Grover core (definitions of the iteration, the bridge from QuantumComp₂ semantics to amplitude operators, the amplitude recurrence and the query-bound lemmas, about 35 KB) is copied into namespace PreimageTight, because declarations must live in one namespace; it is not imported, so it is not listed as a dependency. The program, the per-function bound, the moment computations and the main theorem are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/147",
+      "relationship": "Credited exact Grover optimality in a separate profiled search model. Not used: different model and a marked set given by the oracle itself, with no average over random functions and no target set in the range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/132",
+      "relationship": "Open PR by another author improving the coefficient of the relational preimage upper bound. Read by title only. It is on the upper-bound side; this record is the matching attack."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9605043",
+      "relationship": "Grover, A fast quantum mechanical algorithm for database search (STOC 1996): the algorithm formalized here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9605034",
+      "relationship": "Boyer, Brassard, Hoyer and Tapp, Tight bounds on quantum searching: Grover search with several marked items, the regime used here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2015/1256",
+      "relationship": "Huelsing, Rijneveld and Song, Mitigating multi-target attacks in hash-based signatures: states that multi-target preimage search over random functions has success of order |S| q^2/|Y| and that this is tight; no machine-checked proof of the attack side is known to us."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS quantum unforgeability in the QROM): tightness of the T1.2 preimage bound up to a constant",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9605043",
+        "title": "A fast quantum mechanical algorithm for database search",
+        "authors": [
+          "Lov K. Grover"
+        ],
+        "relationship": "The search algorithm and its quadratic success law. Here it is analysed by an explicit amplitude recurrence without angles, for a marked set computed from an additive oracle with uncomputation.",
+        "priority_evidence": "Proceedings of STOC 1996, pages 212-219; arXiv quant-ph/9605043 (1996)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9605034",
+        "title": "Tight bounds on quantum searching",
+        "authors": [
+          "Michel Boyer",
+          "Gilles Brassard",
+          "Peter Hoyer",
+          "Alain Tapp"
+        ],
+        "relationship": "Grover search with an unknown number of marked items; the proof here handles the random number of preimages by a first and second moment argument instead.",
+        "priority_evidence": "arXiv quant-ph/9605034 (May 1996); Fortschritte der Physik 46 (1998), pages 493-505."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-preimage-grover-tightness.json",
+    "reproduce": "pnp check research/submissions/qrom-preimage-grover-tightness.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem PreimageTight.qrom_preimage_tight; no dependencies. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace PreimageTight; structural recursion only. An exact numeric model of the bound (not part of the evidence) confirmed the final inequality on 3200 parameter sets with q = 1..40, at and above the range boundary."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The Lean development: the program preimg, the per-function success bound, the query bound, the moments avg_hit_sum and avg_hit_sq, the truncated average and the assembly; the Grover core is our own from PR #355. Work done by AI coding agents (Claude) operated by the account holder. The algorithm is Grover's; the model and the statement vocabulary are VCVio's and PR #3's.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "A formalization of a known algorithm, not a new attack, and it shares its Grover core with our PR #355 (copied, about 35 KB of the 61 KB source). The constants are loose: the lower bound |S| q^2/(32|Y|) and PR #3's upper bound 8|S|(q+1)^2/|Y| differ by a factor between 256 and 1024. The range 4q^2 <= |X| and 4q^2|S| <= |Y| is required (the bound is only claimed below constant success probability, and the domain must be large enough for that regime). The program is built over the fixed local signature LocalSig.instruments with its standard interpretation, not for an arbitrary signature. Only query complexity is counted. The statement is about uniformly random functions, not about a concrete hash, and it does not cover the relational (tweaked-target) variant or second preimages. Tightness of T1.2 is not an enrolled milestone of the track."
+}

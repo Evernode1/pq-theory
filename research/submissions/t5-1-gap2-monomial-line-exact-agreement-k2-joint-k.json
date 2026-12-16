@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: gap-2 monomial line (x^(k+2),x^k) on RS(F_p,k): every seed exact agreement k+2, joint exactly k, below Johnson",
+  "claim": "Summit T5.1 (Johnson-regime correlated agreement, explicit constants), Lean 4.36 with Mathlib imports. Let p be prime, k >= 4, p > 4k+30, and consider the affine line u + t v with u = x^(k+2), v = x^k against ordinary Reed-Solomon RS(F_p,k) (degree < k on the full domain F_p). Jointly: (1) below Johnson: (k+2)^2 < k p; (2) every seed t in F_p has a degree < k decoder agreeing with x^(k+2) + t x^k on at least k+2 points, and no degree < k polynomial agrees on more than k+2 points, so the per-seed maximum agreement is exactly k+2 for all p seeds; (3) joint agreement of the pair (x^(k+2), x^k) is exactly k: attained by interpolation on any k points, and no common agreement set has more than k points. Hence all p seeds are bad at agreement k+2 with a two-agreement gap between passing and joint agreement, below the Johnson bound. This is the exact exponent-gap threshold: the gap-1 line (x^(k+1),x^k) has no seed reaching k+2, while gap 2 lifts every seed to exactly k+2 with joint agreement unchanged at k. The obstacle is constructing, for each prescribed t, a symmetric agreement set S of size k+2 with e1(S) = 0 and e2(S) = t: this reduces to writing -t as a sum of (k+2)/2 squares of pairwise-opposite-free nonzero representatives, proved by counting solutions of a^2+b^2 = C (at least p-2, via rational parametrization of the circle) and avoiding an explicit forbidden set, which is where the constant p > 4k+30 comes from.",
+  "novelty": "No credited or open pq-theory submission treats the gap-2 monomial line (x^(k+2),x^k) at general k: operation and title-concept searches (correlated agreement, proximity gap, affine line, exponent gap, gap two monomial line, k+2 joint agreement, all seeds agreement k+2, consecutive powers gap, monomial line joint, two agreement gap) return only the neighbours below. The gap-1 line reaches only k+1 and no seed reaches k+2; the square-lift line has agreement/dimension ratio 2 under tower hypotheses; curve batching bounds bad seeds at agreement k+1. None states exact per-seed maximum k+2 for every seed with joint agreement exactly k below Johnson for this line.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/722",
+      "relationship": "Open gap-1 line (x^(k+1),x^k) on full-length RS(F_q,k): all q seeds bad at agreement k+1, no seed reaches k+2, char-2 dichotomy. This submission is the exact exponent-gap threshold: gap 2 lifts every seed to exact maximum agreement k+2 while joint agreement stays exactly k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/735",
+      "relationship": "Open square-lift line x^(2s)+t x^s at dimension s, agreement exactly 2s, joint s, under quartic-tower hypotheses. Agreement/dimension ratio 2 and conditional; here ratio (k+2)/k near 1, unconditional over prime fields p > 4k+30, general k >= 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/733",
+      "relationship": "Open degree-l curve batching upper bound l*C(n,e) on bad seeds at agreement k+1, attained. An upper-bound/exact-maximum count at agreement k+1; here a specific line at agreement k+2 with all p seeds attaining the exact per-seed maximum and joint agreement exactly k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Merged full Johnson-regime correlated agreement with explicit errorBound. At agreement k+2 with p > 4k+30 the error bound exceeds p, so all-seeds-bad is consistent; this submission gives the exact maxima on both sides for the gap-2 line inside that regime."
+    }
+  ],
+  "research_direction": "Summit T5.1: gap-2 monomial line (x^(k+2),x^k) exact agreement k+2 for every seed, joint exactly k, below Johnson.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Ishay Haviv",
+          "Hadas Hillel",
+          "Nadav Kohen"
+        ],
+        "relationship": "Establishes proximity gaps / correlated agreement for Reed-Solomon codes in the Johnson regime, the framework in which bad seeds at a given agreement level are counted. This submission formalizes an exact two-agreement-gap family inside that regime with explicit constant p > 4k+30.",
+        "priority_evidence": "Classical correlated-agreement framework; no discovery claimed for proximity gaps or the Johnson bound. The exact gap-2 monomial-line maxima are the formalized content."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Johnson_bound",
+        "title": "Johnson bound",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "States the Johnson bound list-decoding radius; agreement k+2 with (k+2)^2 < k p is the below-Johnson condition used here.",
+        "priority_evidence": "Classical bound; no discovery claimed."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-14: operation-name and title-concept searches over open/closed/merged pq-theory PRs (correlated agreement, proximity gap, affine line, interleaved, folded, reciprocal, Johnson, batching, seed, erasure, masked/partial batching, projective line, translation/shift batching, derivative line, Frobenius line, multiplicity correlated agreement, exponent gap monomial, gap two monomial line, k+2 joint agreement, all seeds agreement k+2, x^(k+2), consecutive powers gap, monomial line joint, two agreement gap, bad seeds maximum); near neighbours #722/#767/#735/#635/#733/#17/#20 read at statement level, none stating the gap-2 line exact maxima. No prior merit rejection of this result found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-1-gap2-monomial-line-exact-agreement-k2-joint-k.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Gap2CA.main; Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Prime fields only, k >= 4 and p > 4k+30 (explicit constant from the forbidden-set avoidance in the sum-of-squares construction); full-length domain F_p and the single monomial line (x^(k+2),x^k) only. Smaller p, k = 2,3, extension fields, and other exponent gaps are not treated; the Johnson-regime error bound is not improved."
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: Adaptive multi-user QROM strong unforgeability of upstream leanXMSS with adaptive raw-key disclosure",
+  "claim": "Lean 4.36.0 theorem leanxmss_upstream_adaptive_mu_corr_qrom_suf for Statement.LeanXmss (leanVM@b813e679). Proves the three Keccak-instantiation identities and honest completeness, then bounds strong forgery in a shared byte QROM for U independent uniform 32-byte keys. The adversary sees all public keys and can adaptively mix raw-key disclosures and chosen-user, chosen-leaf, chosen-message signing requests over any finite horizon. It may halt early. Its final target must never have been disclosed and the exact verifying (user, leaf, message, signature) must not have been returned. With q total quantum queries the probability is at most U(U-1)/2^129 + U(U-1)/2^256 + 20 U q^2/2^256 + (4 (2(q+226)+1)^2 + 24 (q+226)^2)/2^128 + 40 q^2/2^96. No user factor on either 128- or 96-bit query term, and no horizon or leaf-count factor.\n\nFor P the actual public parameter, its collision probability is exactly 1 - S(2^256,U)^2 S(2^128,U), S(n,U)=(n)_U/n^U using the falling factorial. Includes the exact two-user specialization and lower bound x/(1+x), x=choose(U,2)/2^128. Equal scheme seeds force identical public keys and signing responses, with a winning disclosure/sign/transfer transcript on any successful signature, plus a nonvacuity witness. At U=2^20 and q=2^32 the bound is below 2^-26 and more than 2^18 times smaller than U times #576's single-user expression, which lies strictly between 2^-9 and 1.",
+  "novelty": "Extends #576 from one user to an adaptively selected, unexposed target under adaptive corruptions. The reduction does not guess the target. It disintegrates the actual key/seed/parameter law, restores hidden key-expansion cells upon disclosure, and tracks query weight under a monotone transcript-dependent reveal mask. Grinding windows are exchanged by a partial injection on each fixed output path. Distinct parameters give each verification input at most one owner. Each domain receives a virtual signing table and a separate ordinary message table, so the distinguished virtual message need not be hidden or excluded. On the complement of the stopping set, a uniform mark and nonzero offset separate rare target hits from an oracle that cannot hit. Newly disclosed domains return to their real pages. For a fixed terminal path the unrevealed rows may still be resampled without changing path weight; a depth-226 verifier pays for one row only. The parameter birthday law is exact, not a claim that every public-parameter collision yields a forgery.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+      "relationship": "Direct dependency. Generalizes its tagged runtime, query-weight induction and grinding-window methods, reuses its completeness, coordinate shifts and chain/leaf resampling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/239",
+      "relationship": "Transitive via #576: byte codec, abstract cells, Keccak bridges, stopping-set locality, mixing bijection, forgery extraction and depth-226 classical verification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+      "relationship": "Transitive via #239. Uses the stopping-set resampling identity for a fresh independent page in each domain."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned algorithms and serialization. No change to the message, leaf binding, key schedule or verification rule."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/37",
+      "relationship": "Transitive classical oracle programs and depth bounds, used for the final verifier comparison."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/670",
+      "relationship": "Studies a duty-lifted message variant. This proof instead preserves the upstream message and treats independent keys and disclosures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/93",
+      "relationship": "Earlier adaptive abstract multi-user result; here the explicit upstream byte algorithms and adaptive raw-key disclosures are handled without a slot multiplier."
+    }
+  ],
+  "research_direction": "Summit T1: concrete multi-user QROM security of upstream leanXMSS under adaptive signing and corruption",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+        "title": "Adaptive chosen-leaf, chosen-message QROM strong unforgeability of upstream leanXMSS",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Direct dependency. Generalizes its tagged runtime, query-weight induction and grinding-window methods, reuses its completeness, coordinate shifts and chain/leaf resampling.",
+        "priority_evidence": "Merged pq-theory PR #576; bundle 815f58066003c4f8f68ce012b5d5ac07d3ff2598db95b015df1096d385b1893f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/239",
+        "title": "Upstream leanXMSS fixed-message QROM strong unforgeability",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Transitive via #576: byte codec, abstract cells, Keccak bridges, stopping-set locality, mixing bijection, forgery extraction and depth-226 classical verification.",
+        "priority_evidence": "Merged pq-theory PR #239, preceding #576."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+        "title": "Multi-user XMSS with seed-derived keys and grinding",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Transitive via #239. Uses the stopping-set resampling identity for a fresh independent page in each domain.",
+        "priority_evidence": "Merged pq-theory PR #78; also draws on the classical program framework from #37."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "Statement.LeanXmss at leanVM b813e679",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned algorithms and serialization. No change to the message, leaf binding, key schedule or verification rule.",
+        "priority_evidence": "Published leanVM commit b813e6792f81be77b6b6bef8baae539a0426fe48."
+      }
+    ],
+    "discovery_basis": "Extension of the merged upstream single-user development. New ingredients include adaptive vector reveals, pathwise window exchange, per-domain stopped pages with target-avoiding complements, and the exact public-parameter collision law."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-upstream-adaptive-mu-corr-qrom-suf.json",
+    "reproduce": "Run pnp check research/submissions/t1-leanxmss-upstream-adaptive-mu-corr-qrom-suf.json --lean with the pinned pq-theory Policy v7 verifier and Lean 4.36.0."
+  },
+  "dependencies": [
+    {
+      "id": "pr-576-7178b9053949-fe2603bb8aac",
+      "use": "Uses the Keccak bridges via the first three conjuncts, honest_complete, the tagged-runtime inequalities, grinding shifts, and di_chlf / rs_chlf_inj. Adapts the single-user history and weight proofs to augmented queries and vector-valued private randomness.",
+      "importance": "Provides the upstream single-user framework and the entire transitive #239/#78/#37 library. The multi-user reduction needs the underlying cell, stopping-set and verifier lemmas, not a union bound over the single-user theorem."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the multi-user adaptive disclosure reduction, exact collision and transfer results, and numerical separation with AI assistance, extending #576 and the transitive work credited above."
+  },
+  "limitations": "Ideal byte QROM only: inputs of length at most Lb >= 1056, longer strings mapped to zero; the Keccak bridges do not establish security of a concrete sponge. The global query cap must hold for all public keys and reply functions. Classical requests consume a user/leaf on first attempt even if grinding fails. Disclosed users can continue to interact but cannot be targets. This is strong signature freshness, not duty binding or security against state rollback. Parameter collisions are an obstruction to the disjoint-domain argument, not a matching forgery lower bound. Transfer needs equal scheme seeds and a successful signing response; the constant-oracle example is a witness, not a typical random oracle. The numerical comparison is between explicit upper bounds, not actual attack probabilities or a lower bound on all possible reductions."
+}

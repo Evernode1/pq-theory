@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact unique-decoding correlated agreement: l*n for curves of every degree and n*|F|^(r-1) for affine spaces of every dimension, at every radius",
+  "claim": "Theorem SharpUDExact.result (Lean 4.36.0, Mathlib, one dependency: credited #358; axioms propext, Classical.choice, Quot.sound). Setting of #26/#358: a field F, a domain D of n points, Reed-Solomon codewords of degree < k, radius e, k + 2e <= n. A point is close if its word agrees with a polynomial of degree < k on at least n - e points of D; a joint fit is one set of n - e points on which every generator agrees with such a polynomial.\n\nSelected statement (WordClose, JointFit and affWord name the predicates and the affine word):\n1. Curves. For all l, e >= 1 and m >= 2 there are a prime p, the domain D of the n-th roots of unity in F_p with n = m(e+1), and k = n - 2e (so k + 2e = n). There is a degree-l curve with no joint fit and a set of exactly l*n close seeds (the ln-th roots of unity), and no set of close seeds is larger. So #358's l*n is exact for every degree l and radius e.\n2. Affine spaces, bound (any finite F). If more than n * |F|^r points c of F^(r+1) make v_0 + sum c_i v_(i+1) close, the generators have a joint fit. #26 proved this with (n + e) * |F|^r.\n3. Affine spaces, exactness. For all e >= 1, m >= 2 and r there are a prime field, a domain of n = m(e+1) points and generators with no joint fit and a set of exactly n * p^r close points in F_p^(r+1), at k = n - 2e.\nThe general constructions are separate theorems in the bundle and hold over any field. In `attain`, D is a union of complete fibres of a monic P of degree e + 1, H = N_D div P, and phi has degree l. The curve u_0 = (X - phi_0) H, u_j = -phi_j H has seed word (x - phi(z)) H(x), every seed with phi(z) in D is close, and there is no joint fit. In `affine_attain`, the family u_0 = xH, u_1 = -H, u_i = 0 has all c with c_1 in D close.\n\nThese are the constants l*n/|F| and n/|F| of BCIKS20's unique-decoding theorems for curves and affine spaces: neither can be lowered for any degree, dimension or radius.\n\nProof. Constructions (attain, fibre_close): with lambda = P(a) and E the other e points of the fibre of a, P - lambda = (X - a) N_E (a monic polynomial with e + 1 prescribed roots). From N_D = P H + R and N_D = N_E N_{D \\ E} we get N_E (N_{D \\ E} - (X - a) H) = lambda H + R. So g = (X - a) H - N_{D \\ E} has degree at most n - 2e - 1 and equals (x - a) H(x) on D \\ E. The top word -lc(phi) H has degree n - e - 1 >= k, so it agrees with no codeword on n - e points. Prime fields (fields): Dirichlet primes p = 1 mod ln (Mathlib) and primitive roots. X^(e+1) - a^(e+1) has at most e + 1 roots, and a*zeta^j with zeta of order e + 1 gives e + 1 of them in D. Part 2: #26's line-to-affine double count (CC0 code, reused verbatim) with #358's line threshold n in place of n + e. Part 3: the close points are the c with c_1 in D, and part 2 bounds them.",
+  "novelty": "Checked on 2026-12-12 against the claims of all pq-theory PRs through #361 (search: unique decoding, k + 2e, l*n, affine space, curve). Credited #358 proved the curve upper bound l*n. Its limitations say that tightness for degree l >= 2 was open, and it was exact only for lines (with #82). Credited #26 proved the affine-space threshold (n + e)|F|^(r-1) only, and no record gives an exact affine constant in the unique-decoding regime. #76 and the later affine records are exact only for k + 3t <= n or one step past it. #76's limitations report 15 > 10 close points at |F| = 5, n = 3, k = t = 1, r = 2 (k + 2t = n). That equals n|F|^(r-1) = 15, the constant proved exact here. New here: (i) degree-l curves with l*n close seeds and no joint fit, for every l and e, so #358 is exact for every degree; (ii) the sharp affine threshold n|F|^(r-1) in every dimension, with a matching family, so both BCIKS20 unique-decoding constants (curves and affine spaces) are exact. The line construction is proved directly (fibre_close, a short nodal-division identity), not taken from #82. Brute force before formalization (outside Lean) found plane maxima exactly n*p at (p,n,k,e) = (5,3,1,1), (5,4,2,1), (7,3,1,1), (7,4,2,1), (7,5,3,1).",
+  "limitations": "Exactness is proved on domains that are unions of complete fibres of a degree-(e+1) polynomial, which needs (e+1) | n, and with k = n - 2e exactly (the boundary k + 2e = n). On other domains, or for k + 2e < n, only the upper bounds hold. For instance, the line maximum is below n for some n (#69, #210 at t = 2). Curves attaining l*n here are reparametrized lines (u_0 + phi(z) u_1): no claim that every extremal curve has this form. The affine bound is for S = F (all of F^r), as in #26; it is not stated for product seed sets S^r. Its proof is #26's reduction with the sharp line constant, so the new mathematical content of part 3 is the combination with #358, not a new reduction. Correlated-agreement form only (no strong MCA or out-of-domain statements). Hamming metric over Mathlib polynomials, not ArkLib definitions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+      "relationship": "Credited sharp upper bound l*n for curves at k + 2e <= n. Used as the formal dependency for both the curve bound and the line threshold inside the affine reduction. This record shows the bound is attained for every degree l."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited unique-decoding curve and affine-space CA with thresholds l(n+e) and (n+e)|F|^(r-1). Its line-to-affine reduction (CC0) is reused verbatim, with only the line threshold changed to n. This sharpens the affine constant to n|F|^(r-1), and this record proves it exact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/82",
+      "relationship": "Credited exact proximity spectrum of quotient parameter spaces; for s = 1 it gives lines with n close seeds on complete-fibre domains. This record re-proves that line directly and lifts it to curves of every degree (through any degree-l map phi) and to affine spaces of every dimension, which #82 does not treat."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Credited exact affine-space threshold (t+1)|S|^(r-1) for k + 3t <= n. This record gives the exact affine constant in the complementary unique-decoding boundary k + 2e = n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/81",
+      "relationship": "Rejected: it re-derived #82's line attainment. This record does not claim the line case as new. Its new content is the curve and affine-space exactness and the sharp affine bound."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement thresholds for Reed-Solomon codes in the unique-decoding regime",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Its unique-decoding theorems give errors l*n/|F| (curves) and n/|F| (affine spaces), as quoted in track records. This record proves both constants exact. The paper text was not accessible from this environment.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; the statements predate this record."
+      }
+    ],
+    "discovery_basis": "After #358, its stated open point (tightness for l >= 2) was resolved by pulling the fibre line back through phi. A brute-force search over small prime fields then showed plane maxima of exactly n*p. That pointed to #26's affine reduction being sharp once fed #358's line constant, with the same fibre construction attaining it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-unique-decoding-exact-curve-affine-constants.json",
+    "reproduce": "Run pnp check research/submissions/rs-unique-decoding-exact-curve-affine-constants.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: SharpUDExact.result (dependency pr-358)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-358-08c96a3dae9e-ffbad0c6ea98",
+      "use": "rs_unique_decoding_sharp_curve_ca (more than l*n close seeds force a joint fit) gives the curve bound in `bound` and the line threshold n inside `affine_space_ca_sharp`. Its curveEval, eq_of_agree_ge_k, unique_close_poly and card_roots_le_natDegree_finset are reused.",
+      "importance": "Supplies both upper bounds. The constructions (fibre_close, attain, affine_attain), the prime-field existence (fields) and the exactness statements are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the curve and affine constructions and proved fibre_close, attain, bound, fields, affine_attain, affine_exact and the combined theorem. affine_space_ca_sharp is credited #26's CC0 unique_decoding_affine_space_ca with the line threshold changed to #358's n, marked in the source. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

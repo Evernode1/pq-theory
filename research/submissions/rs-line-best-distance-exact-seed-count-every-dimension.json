@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS lines at best distance d in every dimension: d+1 close seeds for k+2t+d <= n, 1+max(d, floor((n-d)/t)) at k+2t+d = n+1, attained",
+  "claim": "Theorem RSBestDistance.best_distance_lines (Lean 4.36.0, Mathlib, no dependency). Over any field, take the Reed-Solomon code of dimension k (polynomials of degree below k) on a domain of n points, a radius t, and a line u + z v of received words with no joint fit (no set of at most t points off which u and v both agree with codewords). If some seed has u + z v within distance d of the code:\n1. if k + 2t + d <= n, at most d + 1 seeds are close (within distance t);\n2. if t >= 1 and k + 2t + d = n + 1, at most 1 + max(d, floor((n - d)/t)) seeds are close.\nBoth are attained by lines whose best distance (the least distance over all seeds) is exactly d and which have no joint fit:\n3. for 1 <= d <= t, k + 2t < n and k + 2t + d <= n + 1: d + 1 close seeds on every domain, over every field with d nonzero elements;\n4. for 1 <= d <= t and m >= max(d, 2): over a prime field, on a domain of n = d + m t points with k + 2t + d = n + 1 (in the proof, d points of one fibre and m full fibres of X^t - c), m + 1 = 1 + max(d, (n - d)/t) close seeds.\n\nSummit T5: this is the close-seed count of lines graded by best distance in every dimension k, which the credited #98 and #104 give for k = 1 and k = 2 only. At d = t, part 1 is the classical t + 1 for k + 3t <= n and part 2 is #184's max(t + 1, floor(n/t)); at d = 1, part 2 is the unique-decoding boundary k + 2t = n. The dimension-one and two count d + 1 at n >= k + 2t + 1 does not hold for larger k: part 4 gives 5 close seeds at (n, k, t, d) = (10, 5, 2, 2).",
+  "novelty": "New in this bundle:\n1. The bounds of parts 1 and 2 in every dimension, by grouping the close seeds by the slope of their decoders relative to the best seed: seeds in two groups have error sets covering n - k + 1 points together with the best seed's, and inside one group distinct seeds cancel the best seed's errors at distinct points.\n2. The attaining lines of parts 3 and 4, with best distance exactly d and no joint fit, and with them the fact that d + 1 is not the count in dimension k >= 3 at n = k + 2t + 1.\n\nReused or known: #98 and #104 (another account) prove the count for k = 1 and 2, including the band beyond part 2; their proofs are not used. Part 4's line is the degree-one curve of our credited #293 on the fibres over m values and 0, with the fibre over 0 cut to d points; its prime-field fibres are copied from #293. #184 (another account) is the case d = t of parts 2 and 4.",
+  "limitations": "The count is settled only for k + 2t + d <= n + 1. For k >= 3 the band k + 2t + d >= n + 2 remains open; it contains the unique-decoding boundary k + 2t = n at best distance 2 <= d <= t. Part 4 attains 1 + floor((n - d)/t) only when t divides n - d, over prime fields chosen large enough (primes p = 1 mod t), with m >= d; for other lengths in the regime of part 2 only d + 1 is attained (part 3, which needs d >= 2 there). Part 3 needs d nonzero field elements. Lines only, not curves, and no characterization of the extremal lines.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/98",
+      "relationship": "Credited PR #98 (another account): the exact count at best distance d in dimension one, d + 2 at n = 2t + 1 and d + 1 for n >= 2t + 2. Parts 1 to 3 agree with it at k = 1 where both apply; #98 also covers the band this record leaves open, at k = 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/104",
+      "relationship": "Credited PR #104 (another account): the same count in dimension two for d < t, d + 2 at n = 2t + 2 and d + 1 for n >= 2t + 3. Parts 1 to 3 agree with it at k = 2 where both apply; #104 also covers the band this record leaves open, at k = 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited PR #184 (another account): lines one step past k + 3t <= n have at most max(t + 1, floor(n/t)) close seeds, attained on fibre domains. That is the case d = t of parts 2 and 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Our credited PR #293: curves one step past k + (d+2)t <= n with an attaining curve on fibres of a polynomial. Part 4 uses its degree-one curve on a domain whose fibre over 0 is cut to d points, and copies its prime-field fibre lemma."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/317",
+      "relationship": "PR #317 (another account; open when this record was written): for n >= k + 3t the truncated distance profile of a line with no joint fit sums to at most t + 1, which implies part 1 when n >= k + 3t. Part 1 holds for k + 2t + d <= n, and part 2 lies outside n >= k + 3t."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 (ePrint 2020/654)",
+      "relationship": "Correlated agreement for lines in the unique-decoding regime, whose count t + 1 for k + 3t <= n is the case d = t of part 1. Cited from memory and not re-read."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof, the Lean formalization and the numerical checks."
+  },
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): exact close-seed counts for lines graded by best distance, in every dimension",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Correlated agreement for lines in the unique-decoding regime. This result grades the count of close seeds by the best distance of the line, in every dimension, with attaining lines; the argument is new and does not follow the paper.",
+        "priority_evidence": "Published at FOCS 2020 and in the Journal of the ACM, 2023 (IACR ePrint 2020/654)."
+      }
+    ],
+    "discovery_basis": "Searched the title, claim and limitations of the 191 credited records and the titles and texts of the PRs up to #479 of this track for a best-distance count beyond dimension two: none (\"best distance\" occurs only in #98 and #104). Before the Lean proof, an exhaustive search over all lines on F_7, F_11 and F_13 and on two smaller domains of F_13 found no line above either bound in 16 cases, and lines attaining them, and the fibre construction was checked numerically in four cases. Limit of the search: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-best-distance-exact-seed-count-every-dimension.json",
+    "reproduce": "pnp check research/submissions/rs-line-best-distance-exact-seed-count-every-dimension.json --lean"
+  }
+}

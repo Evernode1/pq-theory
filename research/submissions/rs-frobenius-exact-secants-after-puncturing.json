@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact secant losses for punctured Frobenius-centre Reed–Solomon lists",
+  "claim": "For a Frobenius received word on GF(p²), every degree-at-most-m decoder above m² agreements after arbitrary puncturing is affine. At the p−1 threshold, the lost decoders are exactly the distinct secants determined by erased graph points. For each erasure budget 2≤r≤p, the exact minimum loss is 1 and maximum loss is C(r,2); equality at the upper bound holds exactly when no three erased graph points lie on one affine decoder.",
+  "novelty": "The exact deletion loss is controlled by secant collisions, not by the erasure count alone. The proof gives an arbitrary-domain decoder above the degree-square cutoff and connects this to a sharp minimum and maximum at the one-error relaxation. Subfield deletions attain the minimum and a prime-subfield parabola attains the maximum.",
+  "research_direction": "Summit T5: exact effects of arbitrary puncturing on large Frobenius-centre Reed–Solomon lists.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/924",
+      "relationship": "Proves the full-domain Frobenius cliff and the nonlinear degree-square obstruction; the obstruction is rederived, not claimed as new. This proof determines the exact losses of decoders after puncturing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/849",
+      "relationship": "Computes the dimension-two full-domain Frobenius census; not the punctured list structure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/181",
+      "relationship": "A separate strictly-inside-Johnson family with linear puncture loss via disjoint incidence blocks. The current Frobenius centre tolerates one erasure and two erasures interact through duplicated secants."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1349",
+      "relationship": "Galois-equivariant list descent concerns orbit counts, not the exact loss of punctured lists."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened public PQ Theory results for Frobenius centres, puncturing, and secants. Extended the full-domain obstruction to count distinct lost decoders using finite geometry."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-frobenius-exact-secants-after-puncturing.json",
+    "reproduce": "Run pnp check research/submissions/rs-frobenius-exact-secants-after-puncturing.json --lean with the pinned Policy v7 verifier. Use the selected theorem FrobeniusPuncture.contribution; no external certificate is required."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "mieayam9 directed the research. Codex assisted the new puncture analysis, Lean formalization and independent GF(49) replay.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope is the Frobenius centre in a quadratic extension of a prime field, not every received word or every agreement threshold. To identify the affine p−1 list with the degree-at-most-m list requires m≥1 and m²<p−1. The exact attained extrema are proved for erasure budgets 2 through p. No milestone is claimed."
+}
