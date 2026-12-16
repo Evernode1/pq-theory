@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact differential-boomerang joint spectrum of Keccak chi row - twelve (DDT,BCT) counts, maxima 8/4/2 and 16/12/2, support 4/8/16, layer budgets",
+  "claim": "For the Keccak chi row on 5-bit patterns, with cnt the difference distribution table, bct the boomerang connectivity table, and rw the restriction weight of an input difference (2 for a singleton, 4 if it contains three cyclically consecutive bits, else 3), the joint spectrum over all 1024 pairs (a,b) is exactly twelve values: (cnt,bct) = (32,32) once, (0,32) 62 times, (8,12), (4,12), (4,8) 20 times each, (4,4) 80, (2,2) 176, (0,16) 30, (0,12) 10, (0,8) 90, (0,4) 70 and (0,0) 445. For every nonzero a the differential maximum is exactly 2^(5-rw a) (8, 4 or 2 by class), attained, with exactly 2^(rw a) output differences in the support (4, 8 or 16); cnt a b = 8 forces a to be a singleton pattern, so the twenty weight-2 transitions are exactly the singleton-input ones. The boomerang maximum over nonzero b is exactly 16, 12 or 2 by the same rw class, attained, and bct a b = 16 forces a singleton. Over any list of chi rows the total restriction weight W is zero iff every row difference is zero and at least 2 otherwise; two compatible chi layers (cnt a b nonzero on every row) with any active row have total weight at least 4, each active row costing rw a + rw b >= rw a + 2. Chi is proved a permutation with its explicit inverse table. Self-contained core Lean, imports [].",
+  "novelty": "Fresh duplication scan 2026-12-16 over the 400 most recent pq-theory PRs (#1524-#1923, titles and bodies): no joint differential-boomerang spectrum. Nearest neighbours are single-table or single-budget results: #1708 bounds chi differential uniformity by 8 without the exact per-class maxima, support sizes or counts; #1613 classifies differential branch-number extremals, not the DDT spectrum; #1869 gives boomerang row uniformity 16 with weight suppression 12/2 at layer level, not the exact BCT counts, the joint (cnt,bct) distribution, or the singleton-forcing peak classification; #413/#848 price restriction weight through theta/lambda and use the row weight table without proving its differential-boomerang spectrum. The new content is the complete twelve-value joint census with class-wise maxima and support sizes for both tables from one restriction-weight classification, plus the one- and two-layer compatible budgets it implies.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1708",
+      "title": "Summit T2: Keccak chi row differential uniformity at most 8, trail weight at least 2",
+      "authors": [
+        "cristinaesposito540-pixel"
+      ],
+      "relationship": "Bounds the DDT maximum by 8. This result gives the exact maximum 8/4/2 by restriction-weight class, support sizes 4/8/16, all twelve joint (DDT,BCT) counts, and layer budgets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1869",
+      "title": "Summit T2: Keccak chi boomerang layer exact frontier - row uniformity 16, weight suppression 12/2, layer bound sharp (formal)",
+      "authors": [
+        "liuyucc01"
+      ],
+      "relationship": "Boomerang uniformity 16 and suppression at layer level. This result gives the exact BCT census jointly with the DDT, per-class maxima 16/12/2 with attainment, and singleton-forcing at the peak."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1613",
+      "title": "Summit T2: exact differential branch number of the Keccak chi row is 2, with full classification of the 40 extremal transitions",
+      "authors": [
+        "lanting462"
+      ],
+      "relationship": "Branch-number extremals. This result classifies transitions by DDT/BCT value and restriction-weight class over all 1024 pairs, a different census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "title": "Summit T2 exact Keccak theta-chi restriction-weight budget: w(a) + w(theta a) >= 8 on 64 slices, fan-out gap to 10, equality only in the theta kernel, sharp",
+      "authors": [
+        "halihalibt"
+      ],
+      "relationship": "Restriction weight through theta. This result proves the row-level differential-boomerang spectrum behind the row weights and the compatible two-chi-layer budget; no theta propagation is claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/848",
+      "title": "Summit T2: exact Keccak lambda restriction-weight budget W(a)+W(lambda a)>=8 after rho-pi regrouping, equality only two-bit theta kernel",
+      "authors": [
+        "gqzy1"
+      ],
+      "relationship": "Restriction weight through the full linear layer. This result is the row-table foundation: exact joint spectrum, class maxima and support sizes, without lambda regrouping."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1718",
+      "title": "Exact differential hull clustering frontier for two Keccak chi steps: actual probability exceeds best trail by 7/12/24/16 (formal)",
+      "authors": [
+        "matian33"
+      ],
+      "relationship": "Hull clustering over two chi steps. This result prices single-trail row transitions and compatible layer weight exactly; hull probabilities are not reproved."
+    }
+  ],
+  "research_direction": "T2 Keccak differential trail weight: chi row differential-boomerang joint spectrum and restriction-weight layer budgets",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T2 Keccak-f[1600] differential trail weight ladder and companion distinguishers",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition: T2 is machine-checked Keccak-f[1600] differential trail weight bounds and companion distinguishers; this result gives the exact chi-row differential-boomerang spectrum and layer budgets used in trail accounting."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-differential-boomerang-joint-spectrum-layer-budgets.json",
+    "reproduce": "pnp check research/submissions/t2-keccak-chi-differential-boomerang-joint-spectrum-layer-budgets.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true on the artifact source (imports []), canonical size 25,706 of 32,768 bytes, axioms propext, Classical.choice, Quot.sound only"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of the 400 most recent pq-theory PRs (#1524-#1923) on 2026-12-16 found no joint differential-boomerang spectrum; restriction-weight class classification and layer budgets formalised in core Lean."
+  },
+  "limitations": "Scope is the chi row and row-list budgets: theta/rho/pi regrouping between chi layers is not priced, so the two-layer budget is for compatible consecutive chi layers, not a full multi-round differential or boomerang trail bound. The row tables are finite (32x32) and machine-checked by decide; the layer statements are the general consequences."
+}
