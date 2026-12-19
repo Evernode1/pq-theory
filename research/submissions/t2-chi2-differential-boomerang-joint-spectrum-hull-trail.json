@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact differential-boomerang joint spectrum of squared Keccak chi row, peaks 14/24, hull-trail gap, layer budgets",
+  "claim": "For f = chi composed with chi, the squared Keccak chi row on 5-bit patterns (two chi layers, no intervening linear layer), with cnt its difference distribution table and bct its boomerang connectivity table (f is an involution and chi has order four, both proved), the joint spectrum over all 1024 pairs (a,b) is exactly eighteen values: (cnt,bct) = (0,0) 380 times, (0,4) 190, (0,8) 110, (0,16) 10, (0,32) 62, (2,2) 80, (2,6) 20, (2,10) 10, (2,14) 15, (2,22) 1, (4,4) 20, (4,8) 45, (4,16) 15, (4,24) 10, (6,6) 20, (6,10) 25, (8,16) 5, (14,18) 5 and (32,32) once. Per rotation orbit of the input difference the exact maxima (attained) and support sizes are: singleton cnt 14/6, bct 24/29; adjacent pair 6/9, 24/14; distance-two pair 8/8, 16/22; consecutive triple 6/9, 16/19; weight-3 non-consecutive 6/10, 14/17; weight-4 6/10, 16/18; a=31: 4/11, 22/17 (packed base-32 tables in the statement). Peaks are classified both ways: cnt=14 iff a is a singleton and b=a; cnt=8 iff a is a distance-two pair and b=a; bct=24 iff (a,b) is one of ten listed pairs (singleton against the containing adjacent pair, oriented). Aggregation: sum cnt = 1024, sum cnt^2 = sum bct = 5888, sum bct^2 = 101536. Hull versus trails: the two-step trail sum over intermediate differences is at most 144 for nonzero a, equal to 144 exactly at ten listed pairs, while the exact hull count at (1,1) is 32*cnt 1 1 = 448. Over any list of active rows the cnt product is at most 14^n, at most 8^n with no singleton row, and the bct product at most 24^n. Root statement is core-inline (local lets only, no candidate declarations); imports [].",
+  "novelty": "Fresh duplication scan 2026-12-19 via GitHub search/API over MuncleUscles/pq-theory (queries: differential-linear, DLCT, Walsh spectrum, chi iterate differential, squared chi, chi squared boomerang, hull trail chi, joint spectrum boomerang; latest-100 titles): no joint differential-boomerang spectrum of the squared chi row. Nearest neighbours, all closed unmerged except #1718 open: #1137 gives only the DDT uniformity 14 of two iterated chi layers; #1439 gives BCT spectra/uniformity 24 for chi and chi^2 separately, not the joint census, per-orbit caps/supports, peak iff classifications, aggregation identities, trail-peak classification or layer product budgets; #1718 (open) prices hull clustering ratios, not the exact trail-sum maximum 144 with its ten attaining pairs against the 448 hull count; #1963 is the author's own single-chi joint spectrum (verifier-stopped, not credited), a different row map with twelve values; #1869 is the single-chi boomerang layer frontier; #1249 is the DLCT of the second iterate. The new content is the complete eighteen-value joint census of chi^2 with orbit-exact maxima/supports for both tables, two-way peak classifications, conservation sums, the hull-trail gap, and arbitrary-row layer budgets in one statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1137",
+      "relationship": "DDT uniformity 14 only (closed unmerged). This result gives the full joint (DDT,BCT) census, orbit caps/supports, peak iffs, aggregation, hull-trail gap and layer budgets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1439",
+      "relationship": "BCT spectra separately (closed unmerged). This result pairs DDT and BCT jointly over all 1024 pairs with orbit-exact maxima/supports and two-way peak classifications."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1718",
+      "relationship": "Open hull-clustering ratios. This result gives the exact trail-sum maximum 144, its ten attaining pairs, and the 448 hull count at the peak, inside the joint spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1963",
+      "relationship": "Author's single-chi joint spectrum, verifier-stopped and not credited. This is the squared row chi^2: eighteen joint values, different peaks 14/24, core-inline root statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1869",
+      "relationship": "Single-chi boomerang layer frontier. This result is the chi^2 row joint spectrum with 14^n/8^n/24^n product budgets over arbitrary active row lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1249",
+      "relationship": "Differential-linear table of chi^2. This result is the differential and boomerang tables of chi^2 jointly, not the DLCT."
+    }
+  ],
+  "research_direction": "T2 Keccak differential trail weight: squared chi row differential-boomerang joint spectrum, hull-trail gap, layer budgets",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T2 Keccak-f[1600] differential trail weight ladder and companion distinguishers",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition: T2 is machine-checked Keccak-f[1600] differential trail weight bounds and companion distinguishers; this result gives the exact squared-chi-row differential-boomerang spectrum and layer budgets used in trail accounting.",
+        "priority_evidence": "Track README on main branch, checked 2026-12-19 during duplication scan."
+      }
+    ],
+    "discovery_basis": "Fresh duplication scan 2026-12-19 via GitHub search/API over MuncleUscles/pq-theory (differential-linear, DLCT, Walsh spectrum, chi iterate differential, squared chi, chi squared boomerang queries) found DDT-uniformity and single-layer neighbours but no squared-chi joint differential-boomerang spectrum; orbit classification, hull-trail gap and layer budgets were then formalised in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-chi2-differential-boomerang-joint-spectrum-hull-trail.json",
+    "reproduce": "pnp check research/submissions/t2-chi2-differential-boomerang-joint-spectrum-hull-trail.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true on the artifact source (imports []), canonical size 29,859 of 32,768 bytes, axioms propext, Quot.sound only"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan via GitHub search/API on 2026-12-19 found no squared-chi joint differential-boomerang spectrum; orbit classification, hull-trail gap and layer budgets formalised in core Lean with a core-inline root statement."
+  },
+  "limitations": "Scope is the squared chi row (two chi layers with no theta/rho/pi regrouping between them), so the layer budgets price consecutive chi-squared rows, not a full multi-round Keccak trail bound. The row tables are finite (32x32) and machine-checked by decide; the orbit tables and peak sets are packed base-32/bitmask constants in the statement, decoded in the claim. Neighbouring chi^2 results (#1137/#1439) closed unmerged, so merit risk is real."
+}
