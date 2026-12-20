@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact polynomial gcd frontier over every field: Bezout, monic uniqueness, coprime iff, Euclid, lcm, common roots",
+  "claim": "Over every field, given by an explicit field-axiom bundle so finite fields are instances, for coefficient sequences of arbitrary support bound (convolution product, evaluation, exact degree), six exact frontiers in one core-inline statement (local lets only, zero candidate-defined declarations in the root statement, imports []). (1) Gcd existence: every pair f,g has a d with a Bezout combination d = u f + v g, d dividing both f and g, every common divisor dividing d, d nonzero iff at least one of f,g is nonzero in the sense that d is zero when both are zero and nonzero otherwise, and deg d at most deg f and at most deg g whenever those degrees are exact. (2) Monic uniqueness: when f,g are not both zero there is a monic gcd of exact degree n, it is the unique monic gcd, and every common divisor has degree at most n, with equality iff it is a nonzero constant multiple of the monic gcd. (3) Coprime frontier: 1 = u f + v g for some u,v iff every common divisor of exact degree m has m = 0; coprimality implies Euclid's lemma (f dividing g h implies f dividing h), no common root, and Gauss's lemma (f and h both coprime to g implies f h coprime to g). (4) Lcm: there are d,l with d a gcd, f and g dividing l, every common multiple a multiple of l, the exact product identity f g = d l coefficientwise, and deg f + deg g = deg d + deg l at exact degrees. (5) Common roots and common linear power factors are exactly those of a gcd: f(a) = g(a) = 0 iff d(a) = 0, and (X-a)^k divides both f and g iff it divides d, for every a and k. (6) List aggregation: every finite list of supported polynomials has a gcd dividing each member, universal among common divisors, and equal to an explicit coefficientwise aggregate of pairwise products of Bezout coefficients with the list members. This is the factorisation and key-equation algebra underneath Sudan/Guruswami-Sudan list decoding and Berlekamp-Welch decoding on the T5 ladder.",
+  "novelty": "Fresh duplication scan 2026-12-19 via the connected GitHub connector over MuncleUscles/pq-theory: list_pull_requests newest 599 PRs (#1895-#2497) plus local title indexes back to #1 (1,546 titles), and search_issues queries 'polynomial gcd', 'Bezout polynomial', 'Euclidean algorithm polynomial', 'coprime polynomial' and 'greatest common divisor', each returning total_count 0. Keyword scans found no polynomial gcd/Bezout/coprime/lcm lifecycle: the only gcd hit in the fresh 599 is #2390 (integer gcd in a Johnson pairwise budget) and the only Bezout hit is #1906 (elliptic-curve seed Bezout dichotomy). Nearest neighbours differentiated in prior_art: #715 (author's credited multiplication/exact-division lifecycle, which has no gcd, Bezout, coprime, Euclid, lcm or common-root classification), #421/#2449 (Welch-Berlekamp key equation and error locator for a received word, not the gcd algebra itself), #650 (Guruswami-Sudan list decoding, which uses factorisation but does not state the gcd frontier), and #2344 (nodal resultant vanishing iff common root for RS pairs, not the gcd common-root and common (X-a)^k factor classification). The new content is the complete every-field gcd package: existence with Bezout and universality, monic uniqueness with associate classification at the degree ceiling, coprime iff with Euclid and Gauss, lcm with exact product identity and degree additivity, common-root/common-power classification, and list aggregation, in one statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/715",
+      "relationship": "Author's credited multiplication/division lifecycle over every field. It has no gcd existence, Bezout combination, monic uniqueness, coprime criterion, Euclid/Gauss lemmas, lcm product identity, or common-root classification; this result proves that gcd frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+      "relationship": "Key-equation agreement budget for a received word. This result is the underlying polynomial gcd/Bezout/coprime/lcm algebra over every field, with no received word or agreement hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2449",
+      "relationship": "Open error-locator frontier for Berlekamp-Welch decoding. This result classifies common roots and common (X-a)^k factors of an arbitrary pair by their gcd, and proves the full coprime/lcm package."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/650",
+      "relationship": "Guruswami-Sudan list decoding, whose factorisation step uses polynomial gcd algebra. This result does not reprove list decoding; it proves the exact gcd/Bezout/monic-uniqueness/coprime/lcm frontier that factorisation relies on."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2344",
+      "relationship": "Open nodal resultant vanishing iff common root for RS pairs. This result gives the gcd itself: common roots and common linear power factors are exactly those of the gcd, inside the complete Bezout/coprime/lcm package."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2390",
+      "relationship": "Open Johnson list bound whose gcd is the integer gcd in a pairwise budget. This result is about polynomial gcd over every field: Bezout, monic uniqueness, coprime iff, Euclid, Gauss and lcm."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: polynomial gcd, Bezout, coprime and lcm frontier for Sudan and Berlekamp-Welch factorisation",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition: T5 is Reed-Solomon proximity gaps and correlated agreement; this result proves the polynomial gcd/Bezout/coprime/lcm factorisation algebra used by Sudan/Guruswami-Sudan and Berlekamp-Welch decoding on that ladder.",
+        "priority_evidence": "Checked 2026-12-19/20 against track README and cited source; duplication scan in HANDOFF.md found no polynomial gcd/Bezout/coprime/lcm lifecycle credited, open or closed."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Guruswami%E2%80%93Sudan_list_decoding_algorithm",
+        "title": "Guruswami-Sudan list decoding algorithm",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "List decoding by bivariate interpolation and factorisation; the factorisation step is polynomial gcd/Bezout algebra of the kind classified here over every field.",
+        "priority_evidence": "Checked 2026-12-19/20 against track README and cited source; duplication scan in HANDOFF.md found no polynomial gcd/Bezout/coprime/lcm lifecycle credited, open or closed."
+      }
+    ],
+    "discovery_basis": "Extension audit 2026-12-19/20: extends credited pq-theory#715 every-field multiplication/division lifecycle to the gcd/Bezout/coprime/lcm/common-root package it did not cover; duplication scan of newest 599 PRs plus local indexes (1,546 titles) and five GitHub searches (polynomial gcd, Bezout polynomial, Euclidean algorithm polynomial, coprime polynomial, greatest common divisor) returned no matching lifecycle. Anchored to Summit T5 Reed-Solomon proximity/correlated agreement: factorisation and key-equation algebra under Sudan/Guruswami-Sudan and Berlekamp-Welch decoding."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-polynomial-gcd-coprime-lcm-frontier-every-field.json",
+    "reproduce": "pnp check research/submissions/t5-polynomial-gcd-coprime-lcm-frontier-every-field.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true on the artifact source (imports []), canonical size 14,880 of 32,768 bytes, axioms propext, Classical.choice, Quot.sound only"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan via GitHub connector on 2026-12-19 found no polynomial gcd/Bezout/coprime/lcm lifecycle; Euclidean gcd, monic uniqueness, coprime/Euclid/Gauss, lcm, common-root and list-aggregation frontiers formalised in core Lean with a core-inline root statement."
+  },
+  "limitations": "Scope is univariate polynomials over an abstract field given by explicit axioms; no finite-field cardinality, extension-field or ArkLib ReedSolomon object is used, so the result is the algebraic factorisation step of T5 decoding rather than a proximity-gap bound itself. Coprime implies no common root in the field, but the converse is not claimed (it fails without algebraic closure); the exact coprime criterion proved is the degree-zero common-divisor iff. Support bounds for Bezout coefficients are existential, not explicit degree bounds."
+}
