@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon shortening exact frontier: locator quotient iff, spectrum, MDS attainment, collapse, interpolation (formal)",
+  "claim": "Over every field, given by an explicit field-axiom bundle so finite fields are instances, for Reed-Solomon evaluation words of coefficient sequences supported below k at distinct points, the complete shortening frontier in one core-inline statement (local lets only, zero candidate-defined declarations in the root statement, imports []). Fix a shortening set S of s distinct evaluation points. (1) Quotient characterization: a supported word vanishes on S iff it is the convolution product of a unique quotient supported below k-s with the locator polynomial of S, so shortening drops the support bound by exactly s. (2) Shortened separation spectrum: two shortened words agreeing outside S on a sublist either agree on fewer than k-s such points or are coefficientwise equal, and every agreement count m < k-s is attained exactly with disagreement at every other point outside S. (3) MDS attainment: when s < k a nonzero shortened word vanishes on S and at exactly k-s-1 further points and nowhere else, so the shortened code keeps minimum distance n-k+1. (4) Collapse threshold: at s >= k the only shortened word is zero, and at s = k-1 a nonzero shortened word exists, so the threshold is sharp. (5) Shortened interpolation: prescribed values at any k-s points disjoint from S are interpolated by exactly one shortened word. Shortening is the subcode operation underneath T5 Reed-Solomon proximity, list recovery and correlated agreement arguments.",
+  "novelty": "Fresh duplication scan 2026-12-25 via the connected GitHub connector over MuncleUscles/pq-theory: list_pull_requests newest 600 PRs (#2959-#3558) title scan found zero shortening hits, and search_issues queries 'shortening Reed-Solomon', 'shortened Reed-Solomon' and 'locator quotient Reed-Solomon' each returned total_count 0; the slug is absent from the canonical research tree. Neighbours differentiated in prior_art: the author's #3188 credited errors-and-erasures frontier (unique decoding, no shortening subcode, no quotient characterization), #3253 projection puncture frontier (deleting coordinates, the dual operation, no vanishing constraint), #3278 zero-sum subcode (one linear constraint, dimension dichotomy, no locator quotient or spectrum), #2986 projected code dimension defect (abstract projection, not the Reed-Solomon shortening quotient), and #3067 syndrome kernel frontier (check-matrix kernel, no shortened separation spectrum, MDS attainment or interpolation). The new content is the complete every-field shortening package: locator-quotient iff with uniqueness and exact support drop, separation spectrum with exact attainment, MDS attainment, sharp collapse threshold, and shortened interpolation existence and uniqueness, in one statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3188",
+      "relationship": "Author's credited errors-and-erasures exact frontier (separation spectrum, s+2e uniqueness and sharpness, MDS attainment, interpolation). It has no shortening subcode, no locator-quotient characterization and no collapse threshold; the present result is the shortening operation, a different named frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3253",
+      "relationship": "ArkLib projection puncture exact frontier: deleting coordinates, distance loss iff and fiber counts. Puncturing is the dual operation to shortening; it imposes no vanishing constraint and states no locator quotient, shortened spectrum or shortened interpolation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3278",
+      "relationship": "Reed-Solomon zero-sum subcode exact frontier: one linear constraint with a dimension k or k-1 dichotomy. Shortening by s points is s independent vanishing constraints with an exact quotient characterization, spectrum, attainment and collapse threshold, none of which the zero-sum result states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2986",
+      "relationship": "Projected code dimension defect exact frontier for abstract projections. It is not stated for Reed-Solomon evaluation words and has no locator polynomial, quotient uniqueness, separation spectrum or interpolation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3067",
+      "relationship": "ArkLib byCheckMatrix syndrome kernel, dimension-rank and threshold frontier. A syndrome kernel description does not give the shortening quotient iff, the shortened agreement spectrum with attainment, MDS attainment, or shortened interpolation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/715",
+      "relationship": "Author's credited multiplication/division lifecycle over every field, the polynomial machinery extended here. It has no evaluation-word shortening, spectrum, attainment or interpolation classification."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: shortening subcode frontier, locator quotient, separation spectrum and interpolation",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition: T5 is Reed-Solomon proximity gaps and correlated agreement; shortening is a core subcode operation in those arguments, and this result proves its exact every-field frontier.",
+        "priority_evidence": "Checked 2026-12-25 against track README and cited neighbours; duplication scan found no shortening package credited, open or closed."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2005/133/download/",
+        "title": "Explicit Capacity-Achieving List-Decodable Codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Atri Rudra"
+        ],
+        "relationship": "List-decoding context for Reed-Solomon codes on the T5 ladder; shortening and puncturing are standard subcode operations in proximity and list-recovery arguments.",
+        "priority_evidence": "Source checked as background only; no statement, proof or text is copied from it."
+      }
+    ],
+    "discovery_basis": "Extension audit 2026-12-25: after pq-theory#3188 merged credited 1200 points, rescanned the newest 600 pq-theory PRs; shortening had zero title/search hits while puncturing, zero-sum subcode and syndrome neighbours were taken, so the complete shortening frontier was built extending the author's credited #3188 machinery."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-shortening-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t5-rs-shortening-exact-frontier.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true PASS on the artifact source and on a reconstruction from the artifact JSON, axioms propext, Classical.choice, Quot.sound only, canonical size 16128/32768, defs=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan via GitHub connector on 2026-12-25 found no shortening frontier package; quotient characterization, spectrum, MDS attainment, collapse threshold and shortened interpolation proved in core Lean over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is univariate evaluation words over an abstract field given by explicit axioms at lists of distinct points; no finite-field cardinality, ArkLib ReedSolomon object, dual code identification, or list-size bound is claimed. Shortening is stated for a set S of distinct evaluation points inside the evaluation list; the quotient support bound k-s uses truncated subtraction, with the collapse conjunct covering s >= k separately."
+}
