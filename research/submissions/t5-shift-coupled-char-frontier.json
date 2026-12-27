@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: shift-coupled monomial agreement exact frontier: cap k+1, extremals iff h-invariant, characteristic dichotomy, 2-torsion parity obstruction (formal)",
+  "claim": "Over every field, given by an explicit field-axiom bundle so finite fields are instances, for dimension k >= 2, a list xs of distinct points and a nonzero shift h, the exact shift-coupled agreement frontier of the monomial centre x^(k+1) against coefficient sequences p supported below k, in one core-inline statement (local lets only, zero candidate-defined declarations in the root statement, imports []). Shift-coupled agreement counts points x of xs where p agrees with x^(k+1) at x and at x+h simultaneously. (1) Cap, attainment and torsion dichotomy: shift-coupled agreement is at most k+1; k+1 is attained iff some (k+1)-subset A of xs is sum-zero (locator coefficient at k vanishes) and h-invariant (x in A implies x+h in A); and if no m with 1 <= m <= k+1 has m-fold sum of h equal to zero, every p has shift-coupled agreement at most k. (2) Extremal classification iff: shift-coupled agreement equals k+1 iff the agreement set A is such an h-invariant sum-zero (k+1)-subset and p = x^(k+1) - locator_A exactly. (3) Packing: distinct extremal agreement sets meet in at most k-1 points of xs. (4) Exact profile: an extremal word has ordinary and shift-coupled agreement both exactly k+1, every iterate x + m*h of a point of A stays in A, and some m with 1 <= m <= k+1 has m-fold sum of h equal to zero, so extremals force torsion of h. (5) Level-k classification iff: shift-coupled agreement equals k iff either an h-invariant k-subset A of xs with the exactness condition on the extra point a = locator_A coefficient at k-1 and p = x^(k+1) - locator_A*(x-a), or a defect (k+1)-set B (not necessarily inside xs) that is sum-zero, has exactly k points x of xs with x and x+h both in B, and p = x^(k+1) - locator_B. Shift-coupled agreement is the finite-difference surface of Reed-Solomon proximity: one word tested at two translated points against the monomial centre.",
+  "novelty": "All-history duplication scan 2026-12-27 over 4247 MuncleUscles/pq-theory PRs (#1-#4256, titles with merged flags): shift-coupled 0 hits, shift agreement 0, translated agreement 0, translation-coupled 0, x+h 0, p(x+h 0; the only finite-difference title is #4169, vanishing third finite difference characterizing dimension<=3 words over ZMod p, a different surface. Neighbours differentiated in prior_art: #4136, the author's interleaved pair (x^(k+1), x^(k+3)) with two rows and e1=e3=0, was final-rejected 2026-12-27 as a routine locator-division extension; here one word is coupled to its own translate and the extremal conditions collapse: invariance forces (k+1)-torsion, sum-zero is automatic away from characteristic two, and in characteristic two the locator coefficient is 0 or h vanishing iff 4 divides k+1, a parity obstruction with no analogue in the interleaved pair; level k also splits into invariant and defect types. #1712/#464 are single-centre top lists with no shift coupling, #2775/#3114 are translation-curve/band seed counts, and #1353 is periodic-centre list orbits. No every-field, every-k, every-shift shift-coupled monomial frontier with extremal iff, characteristic dichotomy, packing, profile and level-k classification was found in credited or any history.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4136",
+      "relationship": "Author's interleaved monomial pair (x^(k+1), x^(k+3)) versus RS(k), final-rejected 2026-12-27 as routine locator division: two rows, extremals iff e1 = e3 = 0. Here a single word is coupled to its own translate; the two extremal conditions collapse via power-sum invariance (sum-zero automatic away from characteristic two, locator coefficient 0 or h with 4 | k+1 parity obstruction in characteristic two), and level k has invariant/defect types, none stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1712",
+      "relationship": "Single monomial centre x^(k+1) exact list frontier: top list bijects with sum-zero (k+1)-subsets. That is ordinary agreement at one point per coordinate; the shift coupling imposes h-invariance of the extremal set, forces torsion of h, and creates the level-k invariant/defect dichotomy, which is not stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4169",
+      "relationship": "Vanishing third finite difference at every step characterizes dimension<=3 Reed-Solomon words over ZMod p. A finite-difference characterization of the code itself in fixed small dimension over a prime field; no monomial centre, no shift-coupled agreement count, no extremal sets, torsion dichotomy or level-k classification at every k over every field."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2775",
+      "relationship": "Translation curve MCA seeds at agreement k+1 classified by sum = -(k+1)z with characteristic dichotomy and exact list count. That counts bad seeds on a translation curve; here the dichotomy is for the extremal set itself: invariance forces (k+1)-torsion, sum-zero is automatic away from characteristic two, and characteristic two has the 4 | k+1 parity obstruction. No shift-coupled agreement, packing, or level-k split is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1353",
+      "relationship": "Periodic-centre Reed-Solomon list translation orbits: Artin-Schreier fixed members and list size mod p. Orbit counting for a periodic centre; no shift-coupled monomial agreement frontier, no h-invariant sum-zero extremal iff, and no level-k classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3654",
+      "relationship": "Interleaved cubic/quartic centre (x^3, x^4) versus RS dimension two: exact joint-agreement frontier at three positions. Single dimension k = 2, two rows and consecutive centres; no translate coupling, no h-invariance or torsion, and no every-k level-k dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/464",
+      "relationship": "Single monomial centre x^(k+s) versus dimension k: agreement budget k+s, top level iff the top s locator coefficients vanish. One centre tested once per point; the second translated test x+h, h-invariance, forced torsion and defect-type level-k words are absent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3597",
+      "relationship": "Author's Reed-Solomon shortening frontier, final-rejected as routine locator division. Shortening is a univariate subcode construction; the present result is a shift-coupled agreement classification whose extremals must be h-invariant and force torsion of the shift, with packing and a two-type level-k classification, not a shortening or puncturing installment."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: shift-coupled monomial agreement, h-invariant extremals, characteristic dichotomy, parity obstruction, level-k",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition: T5 is Reed-Solomon proximity gaps and correlated agreement; shift-coupled agreement is a finite-difference proximity surface, and this result proves its exact every-field monomial frontier.",
+        "priority_evidence": "Checked 2026-12-27 against track README and cited neighbours; all-history title scan of 4247 PRs found no shift-coupled monomial frontier."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2005/133/download/",
+        "title": "Explicit Capacity-Achieving List-Decodable Codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Atri Rudra"
+        ],
+        "relationship": "List-decoding context for Reed-Solomon codes on the T5 ladder; coupled agreement at translated points is a proximity surface behind list-decoding and correlated-agreement bounds.",
+        "priority_evidence": "Source checked as background only; no statement, proof or text is copied from it."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-27: pq-theory#3597 shortening and #4136 interleaved gap-(1,3) pair were final-rejected as routine locator-division extensions (parameter change on the same locator quotient), so the pool53 shift-coupled backup was audited for the same risk and strengthened: power-sum invariance of an h-invariant set collapses its two extremal conditions into a characteristic dichotomy with a characteristic-two parity obstruction (locator coefficient 0 or h, vanishing iff 4 | k+1), which is the headline phenomenon; all-history scan of 4247 PR titles found zero shift-coupled hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-shift-coupled-char-frontier.json",
+    "reproduce": "pnp check research/submissions/t5-shift-coupled-char-frontier.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true PASS on the artifact source and on a reconstruction from the artifact JSON, axioms propext, Classical.choice, Quot.sound only, canonical size 23102/32768, defs=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: all-history duplication scan on 2026-12-27 (4247 PRs) found no shift-coupled monomial agreement frontier; cap, extremal classification, packing, exact profile, level-k invariant/defect classification, and the characteristic dichotomy with 2-torsion parity obstruction (sum-zero automatic away from characteristic two) proved in core Lean over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is shift-coupled agreement of one dimension-k word (k >= 2) with the monomial centre x^(k+1) at x and x+h for a fixed nonzero shift h, over an abstract field given by explicit axioms, on a list of distinct points; sum-zero is stated as vanishing of the locator coefficient at index k, and characteristic/torsion as vanishing of m-fold sums of h. No finite-field cardinality, list-size count, MCA error bound, other centre, or other coupling map is claimed."
+}
