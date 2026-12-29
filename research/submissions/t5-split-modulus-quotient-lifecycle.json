@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: split-modulus quotient ring lifecycle: idempotent Boolean algebra, unit/zero-divisor/nilpotent iff, ideal lattice, residue aggregation (formal)",
+  "claim": "Over every field, given by an explicit field-axiom bundle so finite fields are instances, for every duplicate-free node list xs of length n >= 1, the complete lifecycle of the split-modulus quotient ring F[X]/(prod_{a in xs}(X-a)), represented by coefficient sequences supported below n, in one core-inline statement (local lets only, zero candidate-defined declarations in the root statement, imports []). (1) Evaluation bijection: every value assignment on xs has exactly one representative, given by the explicit Lagrange aggregation; basis polynomials are Kronecker on xs, pairwise orthogonal, and sum to the constant one polynomial; every representative is the aggregation of its own values. (2) Remainder and residue aggregation: every polynomial of any support bound has a unique quotient-remainder pair modulo the nodal product, the remainder has the same values on xs, and the residue sum over xs of value divided by nodal derivative prod_{y != a}(a-y) equals the top coefficient of the remainder; for a representative it equals its coefficient at n-1, and the bare residue sum is 1 iff n = 1, else 0. (3) Idempotent Boolean algebra: a representative is idempotent iff its values are the indicator of a unique subset S of xs; subset idempotents are explicit basis sums with product law given by intersection and complement sum one. (4) Unit, zero-divisor, nilpotent and annihilator iff classification: unit iff no value vanishes, with unique inverse given by interpolating reciprocal values; a nonzero annihilating partner exists iff some value vanishes, regular iff no value vanishes, nilpotent iff the representative is zero, and the annihilator of f is exactly the representatives vanishing off the zero coordinates of f, aggregated over those coordinates. (5) Ideal lattice and zero-set spectrum: every ideal is exactly the representatives vanishing on a subset S of xs, and a subset S is the exact zero set of a nonzero representative iff |S| < n. (6) Rigidity: every F-linear derivation of the coordinate ring vanishes on xs, and every F-linear multiplicative unital endomorphism respecting equality on xs is coordinate precomposition by a map sigma with sigma(xs) inside xs. This is the quotient-ring algebra behind Reed-Solomon evaluation, Lagrange interpolation, CRT decoding and nodal-weight duality in post-quantum proof systems.",
+  "novelty": "All-history duplication scan 2026-12-29 over 4561 MuncleUscles/pq-theory PRs (#1-#4570, titles with merged flags): idempotent 0 hits, nilpotent 0, quotient ring 0, split-modulus 0, ideal lattice 0, endomorphism 0, partial fraction 0, Chinese remainder 0; CRT 2 hits with the merged #841 heterogeneous weighted-modulus unique decoding, and Lagrange 17 hits with 0 merged. The closest neighbours are #841 (CRT agreement rigidity and weighted unique decoding 2*Ew+k <= sum w_i, no quotient-ring classification), #1531 (commutative-ring coefficient RS proximity trichotomy over rings such as Z and ZMod 6, no field quotient idempotents, ideals, derivations or endomorphisms), #2848/#2886 (ArkLib/CompPoly interpolation bijection and Lagrange basis expansion only), and #4125 (partial-fraction vanishing for KZG opening combination, no residue-to-top-coefficient aggregation or ring lifecycle). The new content is the whole-system bundle: evaluation bijection plus remainder/residue exact accounting, idempotent Boolean algebra with intersection and complement laws, unit/zero-divisor/regular/nilpotent/annihilator iff classification with attainment witnesses, the full ideal lattice, the exact zero-set spectrum, and derivation/endomorphism rigidity, every field and every node list, with zero hypotheses beyond distinct nodes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/841",
+      "relationship": "Merged heterogeneous polynomial CRT weighted-modulus unique decoding frontier: block-modulus CRT agreement rigidity, weighted unique decoding 2*Ew+k <= sum w_i, sharp ambiguity witnesses. A decoding result over weighted blocks; it has no split-modulus quotient-ring lifecycle, no idempotent Boolean algebra, unit/zero-divisor/nilpotent/annihilator classification, ideal lattice, residue aggregation, or derivation/endomorphism rigidity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1531",
+      "relationship": "Merged commutative-ring Reed-Solomon proximity trichotomy: regular iff root bound, unit iff interpolation, zero-divisor collapse, with unique-decoding and packing bounds over rings such as the integers and ZMod 6. Coefficient-ring proximity, not the field quotient ring F[X]/(nodal product): no subset idempotents, complement/intersection laws, annihilator aggregation, ideal lattice, zero-set spectrum, residue sum, or derivation/endomorphism classification here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2848",
+      "relationship": "Open ArkLib EvaluationDomain exact frontier: linear interpolation bijection onto degreeLT with Lagrange expansion, vanishing iff nodal divisibility, scaling dichotomy. Interpolation and nodal vanishing for a pinned domain only; the present result adds remainder/residue exact accounting and the full quotient-ring classification (idempotents, units, zero divisors, nilpotents, annihilators, ideals, zero sets, derivations, endomorphisms) over every field and node list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4125",
+      "relationship": "Closed unmerged Lagrange partial-fraction vanishing frontier for the pinned ArkLib LagrangePartialFraction identity used to combine KZG opening proofs: weighted residual sum vanishes iff the challenge equals the interpolant value, unique challenge recovery. No residue aggregation to the remainder top coefficient, no bare residue sum dichotomy, and no quotient-ring idempotent/ideal/rigidity lifecycle."
+    }
+  ],
+  "research_direction": "T5 quotient-ring lifecycle: split-modulus evaluation, idempotents, ideals, residue aggregation, derivation/endomorphism rigidity",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition for T5; Reed-Solomon evaluation on a node list is the quotient ring by the nodal product, and this result proves its complete every-field lifecycle frontier behind interpolation, CRT decoding and nodal-weight duality.",
+        "priority_evidence": "Checked 2026-12-29 against track neighbours; all-history title scan of 4561 PRs found no idempotent, nilpotent, quotient-ring, ideal-lattice or endomorphism title."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2019/953",
+        "title": "PLONK: Permutations over Lagrange-bases for Oecumenical Noninteractive arguments of Knowledge",
+        "authors": [
+          "Ariel Gabizon",
+          "Zachary J. Williamson",
+          "Oana Ciobotaru"
+        ],
+        "relationship": "Source of Lagrange-basis evaluation/interpolation over a node domain in post-quantum proof systems; this result is the exact quotient-ring lifecycle of that evaluation algebra.",
+        "priority_evidence": "Source checked as background only; no statement, proof or text is copied from it."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-29: recent pq-theory rejects #3597 shortening, #4136 interleaved, #4297 shift-coupled and #4515 grand-product were routine locator/level extensions, so a whole-system lifecycle surface was chosen instead of another agreement cap. All-history scan of 4561 PR titles found idempotent, nilpotent, quotient ring, split-modulus, ideal lattice and endomorphism at 0 hits, CRT only in merged decoding #841, and Lagrange interpolation/basis neighbours #2848/#2886/#4125 with no ring classification. The bundle was then built as one exact accounting: evaluation bijection and Lagrange aggregation give coordinates; remainder division gives residue aggregation to the top coefficient; coordinate values classify idempotents, units, zero divisors, regular elements, nilpotents and annihilators by iff; basis idempotents classify every ideal and every zero set; delta coordinates force derivation vanishing and endomorphism coordinate rigidity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-split-modulus-quotient-lifecycle.json",
+    "reproduce": "pnp check research/submissions/t5-split-modulus-quotient-lifecycle.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true PASS on the artifact source and on a reconstruction from the artifact JSON, axioms propext, Classical.choice, Quot.sound only, canonical size 29532/32768, defs=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: all-history duplication scan on 2026-12-29 (4561 PRs) found no split-modulus quotient-ring lifecycle; evaluation bijection, remainder/residue aggregation, idempotent Boolean algebra, unit/zero-divisor/nilpotent/annihilator iff classification, ideal lattice, zero-set spectrum and derivation/endomorphism rigidity proved in core Lean over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is the split squarefree modulus prod_{a in xs}(X-a) over an abstract field given by explicit axioms, representatives supported below n = |xs| >= 1, and operations read through values on xs. Repeated nodes and prime-power moduli, where nilpotents and derivations are nontrivial, general commutative-ring coefficients, probability and commitment binding are not claimed. Endomorphisms are F-linear, multiplicative, unital and respect equality on xs."
+}
