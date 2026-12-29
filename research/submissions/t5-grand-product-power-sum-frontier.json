@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: grand-product permutation exact frontier: bad budget n-1, sum level n-2, power-sum n-3 vs char-2 obstruction, extremal factorisation (formal)",
+  "claim": "Over every field, given by an explicit field-axiom bundle so finite fields are instances, for every n >= 3 and value lists a, b of length n, the exact frontier of the grand-product permutation argument gp(a, gamma) = prod_i (gamma + a_i), in one core-inline statement (local lets only, zero candidate-defined declarations in the root statement, imports []). A challenge is bad when the two grand products agree there. (1) Budget: n distinct challenges force a to be a permutation of b (not merely product identity), a permutation agrees everywhere, a non-permutation pair has at most n-1 bad challenges in any duplicate-free list, gp(a, gamma) = 0 iff -gamma is an entry of a, and the difference polynomial has top coefficient 0 at index n and sum(a) - sum(b) at index n-1. (2) Sharpness at every challenge set: for every duplicate-free Gamma of length n-1 there are length-n non-permutation lists agreeing exactly on Gamma (iff), not only somewhere. (3) Sum level: equal sums drop the bad budget to n-2, and every duplicate-free Gamma of length n-2 is the exact agreement set of an equal-sum non-permutation pair, in every characteristic. (4) Extremal factorisation at both levels: agreement on n-1 distinct challenges forces the difference polynomial to be (sum(a) - sum(b)) times the locator of Gamma coefficientwise, and agreement on n-2 distinct challenges under equal sums forces it to be its index-(n-2) coefficient times the locator of Gamma. (5) Power-sum characteristic dichotomy: if 1+1 != 0, equal sums and equal sums of squares drop the bad budget to n-3 and every Gamma of length n-3 is attained exactly; if 1+1 = 0 this fails sharply, since every Gamma of length n-2 is the exact agreement set of a non-permutation pair with equal sums and equal sums of squares. The grand product is the permutation argument accumulator behind Plonk-style copy constraints and lookup/permutation checks in post-quantum proof systems.",
+  "novelty": "All-history duplication scan 2026-12-29 over 4480 MuncleUscles/pq-theory PRs (#1-#4489, titles with merged flags): grand product 0 hits, grand-product 3 hits all closed unmerged, permutation argument 0, Plonk 0, power-sum 1, elementary symmetric 0. The closest neighbour #718 proved over Rat only that m distinct challenges force grand-product identity (explicitly not multiset equality), m-1 never suffice, and zero-factor masking; it has no finite-field/every-field statement, no permutation conclusion, no exact agreement set iff, and none of the sum level, extremal factorisation, or power-sum characteristic dichotomy here. #3146/#2824 bound agreeing points of the pinned ArkLib multivariate grand-product check on a weight grid, a different surface with no challenge-budget levels. #770 is the merged logUp inverse-sum budget over Rat. The new phenomenon is the level structure: each equal power sum buys exactly one fewer bad challenge away from characteristic two, characteristic two is an exact obstruction at the second level, extremals factor as a scalar times the challenge locator at both levels, and every prescribed challenge set is attained as the exact agreement set at each level.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/718",
+      "relationship": "Closed unmerged grand-product challenge budget over Rat: m distinct challenges force product identity, m-1 never suffice, zero-factor masking exact; its own text disclaims multiset equality and finite fields. Here every field including finite fields, the conclusion is permutation of the value lists, agreement sets are exact iff at every prescribed Gamma, and the sum level n-2, extremal factorisation at two levels, and power-sum characteristic-two dichotomy are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3146",
+      "relationship": "Closed unmerged sharper soundness bound for the pinned ArkLib multivariate grand-product check on a weight grid (agreeing points plus (card-1)|F|^(m-1) at most card|F|^m). A grid-counting refinement of Schwartz-Zippel; no univariate challenge budget levels, no sum/power-sum drop, no extremal factorisation, no characteristic-two obstruction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/770",
+      "relationship": "Merged logUp inverse-sum lookup budget over Rat: m good challenges pin multiplicities, m-1 never suffice, pole masking exact. A rational-function lookup surface with poles; the present result is the polynomial grand product over every field with permutation conclusion and the sum/power-sum level structure, which has no analogue there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4475",
+      "relationship": "Open single-transposition frontier for the pinned ArkLib PermutationFingerprint: acceptance iff an untouched factor vanishes, beta = 0, or swapped values agree. One swap of a bivariate fingerprint; no arbitrary list pair, no bad-challenge budget, no power-sum levels or characteristic dichotomy."
+    }
+  ],
+  "research_direction": "T5 permutation arguments: grand-product bad-challenge budget, sum and power-sum levels, characteristic-two obstruction, extremal factorisation",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition for T5; the grand-product permutation argument is a correlated-agreement/challenge-budget surface of the same family as the merged logUp budget #770, and this result proves its exact every-field level frontier.",
+        "priority_evidence": "Checked 2026-12-29 against track README neighbours; all-history title scan of 4480 PRs found no grand-product power-sum frontier."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2019/953",
+        "title": "PLONK: Permutations over Lagrange-bases for Oecumenical Noninteractive arguments of Knowledge",
+        "authors": [
+          "Ariel Gabizon",
+          "Zachary J. Williamson",
+          "Oana Ciobotaru"
+        ],
+        "relationship": "Source of the grand-product permutation argument: copy constraints are checked by comparing prod_i (gamma + a_i) against prod_i (gamma + b_i) at a random challenge; this result is the exact bad-challenge frontier of that check.",
+        "priority_evidence": "Source checked as background only; no statement, proof or text is copied from it."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-29: recent pq-theory rejects #3597/#4136/#4297 were routine locator-division extensions, so a non-locator surface was chosen. All-history scan of 4480 PR titles found grand-product only in closed #718 (Rat, product identity, no levels) and #3146/#2824 (multivariate grid bound). The level structure was then derived: top-coefficient cancellation gives budget n-1, equal sums cancel the next coefficient for n-2, equal sums of squares cancel one more exactly when 1+1 != 0 via 2*e2 = sum^2 - sumsq, and characteristic two blocks that cancellation with an exact n-2 witness; extremals factor through the challenge locator at both levels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-grand-product-power-sum-frontier.json",
+    "reproduce": "pnp check research/submissions/t5-grand-product-power-sum-frontier.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true PASS on the artifact source and on a reconstruction from the artifact JSON, axioms propext, Classical.choice, Quot.sound only, canonical size 14441/32768, defs=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: all-history duplication scan on 2026-12-29 (4480 PRs) found no grand-product power-sum frontier; bad-challenge budget with permutation conclusion, exact agreement sets at every prescribed challenge list, sum level, extremal factorisation at two levels, and the power-sum characteristic-two dichotomy proved in core Lean over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is the univariate grand product prod_i (gamma + a_i) for two lists of equal length n >= 3 over an abstract field given by explicit axioms; bad challenges are counted inside a duplicate-free challenge list, and characteristic two is stated as 1+1 = 0. No probability, commitment binding, multivariate fingerprint weights, denominator/lookup form, or higher power-sum levels beyond sums and sums of squares are claimed."
+}
