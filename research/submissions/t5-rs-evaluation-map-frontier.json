@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS evaluation map exact frontier: agreement cap B-1 sharp, weight floor, unique-decoding iff, injectivity/interpolation thresholds (formal)",
+  "claim": "Over every field, given by an explicit field-axiom bundle so finite fields are instances, the exact frontier of the Reed-Solomon evaluation map sending coefficient sequences supported below B to their values at n distinct points, in one core-inline statement (local lets only, zero candidate-defined declarations in the root statement, imports []). (1) Linearity aggregation: evaluation commutes with coefficientwise sums, scalar multiples, and aggregation of any list of coefficient sequences. (2) Agreement cap: two supported-below-B codewords agreeing at B or more of the distinct points are coefficientwise equal. (3) Sharp attainment: for 1 <= B and B-1 <= n there is a supported-below-B locator word with top coefficient 1 vanishing exactly at the first B-1 points, agreement exactly B-1 with the zero word and Hamming weight exactly n-(B-1). (4) Weight floor: every nonzero supported-below-B codeword has weight at least n-(B-1) in the exact accounting n <= weight + (B-1). (5) Unique-decoding radius iff: for 1 <= B <= n, every received word has at most one codeword within Hamming distance t iff 2t < n-(B-1), with the midpoint locator word attaining failure at every larger radius. (6) Injectivity threshold iff: evaluation on supported-below-B sequences is injective (full agreement forces equality) iff B <= n. (7) Interpolation threshold iff: every received word is interpolated by a supported-below-B sequence iff n <= B. This is the MDS backbone of Reed-Solomon proximity testing in post-quantum proof systems.",
+  "novelty": "All-history duplication scan 2026-12-30 over 4799 MuncleUscles/pq-theory PRs (titles to #4808, 1264 merged): evaluation map 0 hits, evaluation frontier 0, interpolation threshold 0, injectivity threshold 0. The closest neighbours are #3039 (merged Vandermonde rank-kernel: injective iff n<=m, surjective iff m<=n for the abstract Vandermonde matrix; no agreement count, weight floor, unique-decoding radius, or locator attainment), #2848 (EvaluationDomain interpolation bijection and Lagrange expansion on a pinned domain; no agreement/weight/decoding frontier over arbitrary distinct points and every field), #4569 (minimum-weight spectrum count and Singleton bound over a finite field; no unique-decoding iff, injectivity/interpolation thresholds, or every-field aggregation bundle), and #3618 (evalExcept coordinate-line root bound; one line, no whole-map frontier). The new content is the whole-system evaluation-map bundle over every field, every B and every distinct point set: aggregation, agreement cap B-1 with exact locator attainment, weight floor, the unique-decoding radius iff 2t < n-(B-1) with midpoint sharpness, and both dimension thresholds B<=n and n<=B, with zero hypotheses beyond distinctness where stated.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3039",
+      "relationship": "Merged ArkLib Vandermonde rank-kernel exact frontier: injective iff n<=m, surjective iff m<=n, kernel dimension exact, for the abstract Vandermonde matrix. No agreement count cap, locator attainment with exact weight, weight floor, or unique-decoding radius iff for the evaluation map over arbitrary distinct points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2848",
+      "relationship": "Closed unmerged ArkLib EvaluationDomain exact frontier: linear interpolation bijection, Lagrange expansion, nodal vanishing, scaling dichotomy on a pinned evaluation domain. No every-field agreement cap B-1, weight floor, unique-decoding iff, or injectivity threshold over arbitrary distinct point sets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4569",
+      "relationship": "Closed unmerged exact minimum-weight Reed-Solomon spectrum: iff classification, count C(n,k)(q-1), sharp Singleton bound over a finite field. A weight-spectrum count; no unique-decoding radius iff with midpoint sharpness, interpolation/injectivity thresholds, or aggregation bundle over every field."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3618",
+      "relationship": "Closed unmerged ArkLib evalExcept coordinate-line exact frontier: root bound sharp, vanishing threshold, minimal lift on one coordinate line. One line only; the present result is the whole evaluation map for every B, n, distinct points and field, with agreement, weight, decoding and dimension thresholds."
+    }
+  ],
+  "research_direction": "T5 RS evaluation map frontier: agreement cap, weight floor, unique-decoding iff, dimension thresholds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition for T5; the evaluation map is the object whose agreement behaviour every T5 proximity result measures, and this result proves its complete every-field frontier.",
+        "priority_evidence": "Checked 2026-12-30 against track neighbours; all-history title scan of 4799 PRs found no evaluation map, evaluation frontier, interpolation threshold or injectivity threshold title."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2017/134/",
+        "title": "Fast Reed-Solomon Interactive Oracle Proofs of Proximity",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Iddo Bentov",
+          "Yinon Horesh",
+          "Michael Riabzev"
+        ],
+        "relationship": "FRI/STIR proximity testing is built on Reed-Solomon evaluation and agreement; this result is the exact every-field frontier of that evaluation map.",
+        "priority_evidence": "Source checked as background only; no statement, proof or text is copied from it."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-30: recent pq-theory rejects #3597 shortening, #4136 interleaved, #4297 shift-coupled, #4515 grand-product, #4572 split-modulus quotient lifecycle and #4716 FRI folding lifecycle were routine locator/level extensions or textbook operator algebra, so a sharp-threshold surface was chosen instead of another operator lifecycle. All-history scan of 4799 PR titles (to #4808) found evaluation map, evaluation frontier, interpolation threshold and injectivity threshold at 0 hits; neighbours #3039 Vandermonde rank-kernel, #2848 EvaluationDomain interpolation, #4569 minimum-weight spectrum and #3618 coordinate-line root bound each cover one slice. The bundle was built as one exact accounting: synthetic division gives the root/agreement cap by induction on B; the locator product over B-1 points attains agreement B-1 and weight n-(B-1) exactly; agreement plus weight equals n gives the weight floor; disagreement triangle counting plus the midpoint locator word gives the unique-decoding radius iff; the locator product over all n points and delta-word interpolation give the two dimension thresholds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-evaluation-map-frontier.json",
+    "reproduce": "pnp check research/submissions/t5-rs-evaluation-map-frontier.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true PASS on the artifact source and on a reconstruction from the artifact JSON, axioms propext, Classical.choice, Quot.sound, canonical size 11167/32768, defs=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: all-history duplication scan on 2026-12-30 (4799 PRs) found no RS evaluation map frontier; agreement cap B-1 with locator attainment, weight floor, unique-decoding radius iff, injectivity and interpolation thresholds, and aggregation proved in core Lean over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is univariate Reed-Solomon evaluation of coefficient sequences supported below B at n distinct points over an abstract field given by explicit axioms. List decoding beyond unique radius, correlated agreement, folded/multiplicity codes, and commitment binding or soundness probabilities are not claimed. The unique-decoding iff is stated for 1 <= B <= n; attainment needs B-1 <= n."
+}
