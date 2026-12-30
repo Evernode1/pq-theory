@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: FRI folding operator lifecycle: unique bad challenge, fiber/kernel iff, pair recovery, iterated weight aggregation, commutation rigidity (formal)",
+  "claim": "Over every field, given by an explicit field-axiom bundle so finite fields are instances, the complete lifecycle of the binary FRI folding operator fold_r(c)_j = c_{2j} + r*c_{2j+1} on coefficient sequences, in one core-inline statement (local lets only, zero candidate-defined declarations in the root statement, imports []). (1) Support halving: support below 2B folds to support below B, and the top folded coefficient c_{2B-2} + r*c_{2B-1} vanishes for exactly one challenge r when c_{2B-1} is nonzero (the unique bad challenge), and for no challenge otherwise. (2) Fiber and kernel iff: fold_r(c) = d iff c is parametrized by an arbitrary odd part o with c_{2j} = d_j - r*o_j and c_{2j+1} = o_j; fold_r(c) = 0 iff c_{2j} = -r*c_{2j+1} for every j. (3) Injectivity frontier: folding is injective on support below B iff B <= 1, with an explicit kernel witness at every B >= 2. (4) Linearity aggregation: folding commutes with coefficientwise sums, scalar multiplication, and aggregation of any list of coefficient sequences. (5) Evaluation identity and antipodal pair recovery: c(x) = fold_r(c)(x^2) + (x-r)*odd(c)(x^2) exactly, and when x+x is nonzero the folded value at x^2 is ((x+r)*c(x) + (x-r)*c(-x))/(x+x). (6) Iterated folding: support below 2^m * B folds through any m challenges to support below B; the final constant after m folds is the exact weight aggregation sum_i c_i * w_i where w_i is the product of the challenges at the set bits of i; the constant-one monomial attains final constant 1 for every challenge list. (7) Commutation rigidity: fold_s after fold_r equals fold_r after fold_s on every coefficient sequence iff r = s. (8) Exact-support attainment: every monomial X^d with d < B is the fold of a sequence supported below 2B. This is the folding algebra behind FRI/STIR proximity testing in post-quantum proof systems.",
+  "novelty": "All-history duplication scan 2026-12-30 over 4702 MuncleUscles/pq-theory PRs (#1-#4711, titles with merged flags): folding lifecycle 0 hits, fold operator 0, iterated fold 0, folding map 0, pair recovery 0, final constant 0, weight aggregation 0, antipodal 2-to-1 folding only in merged #551 (one word t^6+t^5, one agreement cliff). The closest neighbours are #2718 (even-odd decomposition over the rationals: unique even/odd pair, antipodal recovery of the even part, degree halving; no challenge fold c_{2j}+r*c_{2j+1}, no fiber/kernel classification, no bad challenge, no iterated weight aggregation, no commutation rigidity), #4333 (additive characteristic-two coset folding pair and translation defect, a different folding polynomial), #4596 (terminal agreement moments after iterated binary folding for biased samplers, a proximity moment bound with no operator lifecycle), and #551 (single-word antipodal fold list cliff). The new content is the whole-system operator bundle over every field and every challenge: support halving with the unique bad challenge dichotomy, fiber parametrization and kernel iff, the exact injectivity frontier B <= 1, linearity aggregation, the evaluation identity with antipodal pair recovery, iterated-fold support and final-constant bit-weight aggregation with attainment, commutation rigidity iff r = s, and the exact-support attainment spectrum, with zero hypotheses.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2718",
+      "relationship": "Closed unmerged even-odd folding frontier over the rationals: unique even/odd decomposition p = expand 2 E + X * expand 2 O, recovery by contract/divX, antipodal recovery of the even part, degree halving sharp at every k. No challenge fold c_{2j}+r*c_{2j+1}: no fiber parametrization, kernel iff, unique bad challenge, injectivity frontier, iterated final-constant weight aggregation, or commutation rigidity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4333",
+      "relationship": "Closed unmerged additive characteristic-two folding: folded pair for the linearized coset polynomial Z = X(X+a), degree halving iff, translation defect, coset query recovery. A different folding polynomial in characteristic two only; the present result is the binary even/odd challenge fold over every field with its fiber/kernel/bad-challenge/iterated-aggregation lifecycle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4596",
+      "relationship": "Merged sharp Reed-Solomon terminal agreement moments after iterated binary folding with biased challenges: exact worst-case agreement moments for per-round samplers at exact block distance. A proximity moment bound, not the folding operator lifecycle: no fiber/kernel classification, bad-challenge uniqueness, pair-recovery identity, bit-weight final-constant formula, or commutation rigidity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/551",
+      "relationship": "Merged antipodal 2-to-1 FRI folding cliff for the single word t^6+t^5 on a symmetric integer domain over the rationals: manufactured bad challenges and an m=7 list-collision cliff below Johnson. One word and one agreement level; the present result classifies the fold operator itself for every field, challenge, coefficient sequence, support bound and challenge list."
+    }
+  ],
+  "research_direction": "T5 FRI folding lifecycle: bad challenge, fiber/kernel iff, pair recovery, iterated weight aggregation, commutation rigidity",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition for T5; binary FRI folding is the operator whose iterated agreement behaviour the T5 proximity results measure, and this result proves its complete every-field lifecycle frontier.",
+        "priority_evidence": "Checked 2026-12-30 against track neighbours; all-history title scan of 4702 PRs found no folding lifecycle, fold operator, iterated fold, pair recovery, final constant or weight aggregation title."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2017/134/",
+        "title": "Fast Reed-Solomon Interactive Oracle Proofs of Proximity",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Iddo Bentov",
+          "Yinon Horesh",
+          "Michael Riabzev"
+        ],
+        "relationship": "Source of the FRI folding operator fold_r(c)_j = c_{2j} + r*c_{2j+1} and its iterated application in post-quantum proof systems; this result is the exact every-field lifecycle of that operator.",
+        "priority_evidence": "Source checked as background only; no statement, proof or text is copied from it."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-30: recent pq-theory rejects #3597 shortening, #4136 interleaved, #4297 shift-coupled, #4515 grand-product and #4572 split-modulus quotient lifecycle were routine locator/level extensions or textbook algebra, so a pinned-operator lifecycle surface was chosen instead of another agreement cap or ring classification. All-history scan of 4702 PR titles found folding lifecycle, fold operator, iterated fold, folding map, pair recovery, final constant and weight aggregation at 0 hits; neighbours #2718 even-odd decomposition, #4333 additive char-2 folding, #4596 iterated-folding agreement moments and #551 single-word antipodal cliff have no operator classification. The bundle was then built as one exact accounting: coefficientwise fold gives support halving and the unique bad challenge; the odd part parametrizes every fiber and the kernel; a two-coefficient witness gives the injectivity frontier; evaluation splitting gives the identity and antipodal recovery; induction over the challenge list gives final-constant bit-weight aggregation; a monomial witness gives commutation rigidity and exact-support attainment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-fri-folding-lifecycle.json",
+    "reproduce": "pnp check research/submissions/t5-fri-folding-lifecycle.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true PASS on the artifact source and on a reconstruction from the artifact JSON, axioms propext, Quot.sound only, canonical size 14543/32768, defs=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: all-history duplication scan on 2026-12-30 (4702 PRs) found no FRI folding operator lifecycle; support halving with unique bad challenge, fiber/kernel iff classification, injectivity frontier, linearity aggregation, evaluation identity with antipodal pair recovery, iterated final-constant weight aggregation, commutation rigidity and exact-support attainment proved in core Lean over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is the binary even/odd FRI fold fold_r(c)_j = c_{2j} + r*c_{2j+1} over an abstract field given by explicit axioms, coefficient sequences with the stated support bounds, and iterated folds over a finite challenge list. Arity-m folding, additive coset folding, domain-restricted proximity/agreement bounds, sampler moments, and commitment binding or soundness probabilities are not claimed. Pair recovery needs x+x nonzero; in characteristic two the antipodal pair collapses and only the evaluation identity is claimed there."
+}
