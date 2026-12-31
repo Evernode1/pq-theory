@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "KZG polynomial commitment quotient opening exact frontier: single/batch iff, sharp support, uniqueness, bad-claim rigidity (formal)",
+  "claim": "Over every field, given by an explicit field-axiom bundle so finite fields are instances, the exact frontier of the KZG polynomial-commitment quotient opening for coefficient sequences supported below B, in one core-inline statement (local lets only, zero candidate-defined declarations in the root statement, imports []). The opening identity is coefficientwise: f = y + (X-z)q, and for a batch f = g + (prod_{i<m}(X-z_i))q with g the interpolant of the claims, the product built by iterated linear factors. (1) Single opening iff: for 1 <= B, a quotient supported below B-1 satisfying the identity exists iff the claimed y equals f(z); the quotient is unique. (2) Sharp support: for 2 <= B some opening has quotient top coefficient 1 at B-2, so the B-1 bound cannot drop; likewise the batch bound B-m is sharp for m < B, with quotient top coefficient 1 at B-m-1 and the opened polynomial vanishing at every batch point. (3) Batch opening iff: for m <= B and distinct points, an interpolant supported below m and a quotient supported below B-m satisfying the identity exist iff every claim equals the true evaluation; interpolant and quotient are both unique. (4) Bad-claim rigidity: if y differs from f(z), no quotient at any support bound satisfies the identity. (5) Aggregation: openings at a point add and scale, and finite sums of openings aggregate with quotient the sum of the quotients. (6) Challenge separation: two openings at one point, at arbitrary quotient support bounds, force the claimed values equal to each other and to f(z). (7) Thresholds: B distinct points determine a supported-below-B polynomial and every claim vector interpolates; for m >= B claims are realisable iff they agree with the interpolant of the first B claims at every point, and then the polynomial is unique. This is the algebraic backbone a KZG opening proof certifies.",
+  "novelty": "All-history duplication scan 2026-12-30 over 4799 MuncleUscles/pq-theory PR titles (to #4808): polynomial commitment 0 hits, quotient opening 0, evaluation proof 0; KZG occurs only in #1526/#1237 (closed unmerged trapdoor-challenge frontier: d+1 trapdoor points force honesty, no quotient existence/uniqueness/sharp-support bundle) and batch opening only in #2022/#1565 (closed unmerged RS batch opening challenge frontier: prescribed bad sets and reuse bounds, no coefficientwise quotient identity or support accounting). Closest quotient neighbours are #3367 (closed DEEP quotient: opened-set agreement iff unique vanishing quotient for RS proximity) and #2336 (closed locator-divisibility: vanishing iff locator quotient in a length budget); neither states the commitment opening dichotomy for arbitrary claims, sharp B-1/B-m support attainment, bad-claim rigidity at every bound, aggregation of openings, challenge separation, or the interpolation/overdetermined-claim thresholds. The new content is that whole bundle over every field, every B, m and distinct point set, with zero hypotheses beyond distinctness and the stated size bounds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1526",
+      "relationship": "Closed unmerged KZG opening trapdoor-challenge exact frontier: d+1 trapdoor points force honesty and d is classified, for the setup/trapdoor side. No coefficientwise quotient opening iff for arbitrary claims, sharp B-1/B-m support attainment, quotient uniqueness, bad-claim rigidity at every bound, or aggregation bundle over every field."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2022",
+      "relationship": "Closed unmerged T5 Reed-Solomon batch opening exact challenge frontier: prescribed bad sets, seed restriction and reuse bounds for RS batch opening challenges. A proximity/challenge analysis; no batch quotient identity f = interpolant + locator product times quotient with exact B-m support, uniqueness, or overdetermined-claim threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3367",
+      "relationship": "Closed unmerged Summit T5 DEEP quotient exact frontier: opened-set agreement iff unique vanishing quotient, with degree spectrum gap, in the RS proximity setting. Vanishing-quotient agreement only; no commitment opening dichotomy for arbitrary claimed values, sharp support attainment, challenge separation, or opening aggregation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2336",
+      "relationship": "Closed unmerged T5 RS locator-divisibility exact frontier over a field: vanishing iff locator quotient in exact length budget. Divisibility of a vanishing polynomial only; no interpolant-plus-quotient batch opening iff against arbitrary claims, single-point bad-claim rigidity, or interpolation/overdetermination thresholds."
+    }
+  ],
+  "research_direction": "KZG quotient opening frontier: single/batch iff, sharp support, uniqueness, bad-claim rigidity",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder context; quotient openings are the certificate shape behind polynomial-commitment and proximity arguments, and this result proves the complete every-field algebraic frontier of that opening identity.",
+        "priority_evidence": "Checked 2026-12-30/31 against track neighbours; all-history title scan of 4799 PRs found no polynomial commitment, quotient opening or evaluation proof title."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2010/526",
+        "title": "Constant-Size Commitments to Polynomials and Their Applications",
+        "authors": [
+          "Aniket Kate",
+          "Gregory M. Zaverucha",
+          "Ian Goldberg"
+        ],
+        "relationship": "The KZG polynomial commitment scheme, whose evaluation proof is exactly a quotient witness for f - y divisible by X - z; this result formalises that quotient opening identity, its batch form, sharp support and rigidity over every field.",
+        "priority_evidence": "Source checked as background only; no statement, proof or text is copied from it."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-31 after pq-theory#4811 (RS evaluation map frontier) was relayed rejected, following final merit rejects #4716 FRI folding lifecycle, #4572 split-modulus quotient ring lifecycle and #4515 grand-product frontier: RS evaluation/shortening/folding and operator-lifecycle surfaces are exhausted, so a fresh commitment surface was chosen. All-history scan of 4799 PR titles (2026-12-30, to #4808) found polynomial commitment, quotient opening and evaluation proof at 0 hits; KZG only in closed trapdoor #1526/#1237 and batch opening only in closed RS #2022/#1565, with DEEP quotient #3367 and locator-divisibility #2336 the closest quotient neighbours. The bundle was built as one exact accounting: synthetic division gives the single quotient and its coefficientwise identity; descending rigidity from the support top gives quotient uniqueness; peeling one distinct point at a time gives the batch interpolant-plus-locator-quotient identity with support B-m; monomial quotients attain both support bounds; evaluating a putative bad opening at the challenge point kills it at any bound; openings add, scale and finite-sum aggregate; the root cap gives interpolation uniqueness at B points and the overdetermined-claim consistency iff beyond it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kzg-quotient-opening-frontier.json",
+    "reproduce": "pnp check research/submissions/kzg-quotient-opening-frontier.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true PASS on the artifact source and on a reconstruction from the artifact JSON, axioms propext, Classical.choice, Quot.sound, canonical size 16075/32768, defs=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: all-history duplication scan on 2026-12-30 (4799 PRs) found no polynomial-commitment quotient opening frontier; single/batch opening iff, sharp quotient support, uniqueness, bad-claim rigidity, aggregation, challenge separation and interpolation/overdetermined thresholds proved in core Lean over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is the algebraic quotient-opening identity over an abstract field given by explicit axioms: no pairing, trusted setup, commitment binding, or soundness probability is claimed, and no Fiat-Shamir or batching-randomness analysis is included. Single-opening existence is stated for 1 <= B and sharpness for 2 <= B (resp. m < B for batch); the batch iff needs m <= B and distinct points."
+}
